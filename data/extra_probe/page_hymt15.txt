@@ -1,0 +1,104 @@
+https://arxiv.org/html/2512.24092v1
+
+CAPTIONS
+Figure 1: Benchmark performance of HY-MT1.5 models and state-of-the-art baselines.
+(a) Model size versus Flores-200 (XX ⇔ \Leftrightarrow XX) translation quality for different-scale open-source models.
+(b) Model size versus WMT25 translation quality for different-scale open-source models.
+Figure 2: Comparison of model size versus translation quality across Flores-200 and WMT25 datasets for open-source models.
+Figure 3: Training pipline of HY-MT1.5-1.8B and HY-MT1.5-7B.
+Table 1: Performances of state-of-the-art models on Flores-200 ( Team et al., 2022 ) , WMT25 ( Kocmi et al., 2025 ) , and Mandarin ⇔ \Leftrightarrow Minority translation. Specifically, we report the Chinese-centric (ZH ⇔ \Leftrightarrow XX), English-centric (EN ⇔ \Leftrightarrow XX), XX ⇔ \Leftrightarrow XX, and Mand. ⇔ \Leftrightarrow Min. performances of HY-MT1.5-1.8B, HY-MT1.5–7B, and prominent existing systems. Here, Mand. ⇔ \Leftrightarrow Min. denotes Mandarin ⇔ \Leftrightarrow Minority translation. Values denoted with ∗ indicate that the metric scores for the corresponding model are computed only for the supported language pairs; approximately half of the total languages are unsupported. Values replaced by − - indicate that the model does not support the language pairs of the corresponding test set. Models with open-source weights are marked with † . HY-MT1.0-7B refers to our previous model, Hunyuan-MT-7B 6 6 6 https://github.com/Tencent-Hunyuan/Hunyuan-MT . Baselines are categorized into three groups: (1) ultra-large general models , (2) medium to small-sized general models , and (3) translation-specialized models .
+Table 2: Human evaluation of translation quality for the Chinese-to-English (ZH ⇒ \Rightarrow EN) and English-to-Chinese (EN ⇒ \Rightarrow ZH) directions. The highest scores are shown in bold.
+Figure 4: Average response time versus translation quality for different translation models.
+Table 3: Case studies across different scenarios, including terminology, context and format translation.
+Table 4: Translation performance metrics of different quantization schemes. The highest and second-best scores are shown in bold and underlined , respectively.
+
+0,1,2
+,KL(πθ∥πteacher)=𝔼x∼πθ[logπθ(xt+1∣x1..t)−logπteacher(xt+1∣x1..t)]KL(\pi_{\theta}\parallel\pi_{\text{teacher}})=\mathbb{E}_{x\sim\pi_{\theta}}\left[\log\pi_{\theta}(x_{t+1}\mid x_{1..t})-\log\pi_{\text{teacher}}(x_{t+1}\mid x_{1..t})\right],
+
+
+0,1,2,3,4,5,6
+Models,Metrics,FLORES-200,FLORES-200,FLORES-200,WMT25,Mand.⇔\LeftrightarrowMin.
+Models,Metrics,ZH ⇔\Leftrightarrow XX,EN ⇔\Leftrightarrow XX,XX ⇔\Leftrightarrow XX,WMT25,Mand.⇔\LeftrightarrowMin.
+Gemini 3.0 pro,XCOMET-XXL,0.8982,0.9413,0.8773,0.5505,0.5921
+"(DeepMind, 2025)",CometKiwi,0.7882,0.8809,0.7530,0.6552,0.5274
+DeepSeek-V3.2†,XCOMET-XXL,0.8752,0.9231,0.8421,0.5013,0.5133
+"(DeepSeek-AI et al., 2025)",CometKiwi,0.7798,0.8736,0.7521,0.6353,0.5253
+Qwen3-235B-A22B†,XCOMET-XXL,0.8539,0.9029,0.8018,0.4375,0.4493
+"(Team, 2025)",CometKiwi,0.7651,0.8586,0.7313,0.5820,0.4456
+Qwen3-32B†,XCOMET-XXL,0.8185,0.8670,0.7433,0.3605,0.4110
+"(Team, 2025)",CometKiwi,0.7429,0.8329,0.6965,0.5016,0.3841
+Phi-4-mini-3.8B†,XCOMET-XXL,0.5839,0.6284,0.4606,0.2357,0.3542
+"(Microsoft et al., 2025)",CometKiwi,0.4327,0.6182,0.3482,0.2819,0.2003
+Tower-Plus-72B†,XCOMET-XXL,0.7969,0.8416,0.7002,0.4100,0.3855
+"(Rei et al., 2025)",CometKiwi,0.7182,0.8113,0.6553,0.5554,0.3540
+Seed-X-PPO-7B†,XCOMET-XXL,0.7856,0.8312,0.6896,0.4783,0.4206
+"(Cheng et al., 2025)",CometKiwi,0.7145,0.8160,0.6436,0.6623,0.4861
+GemmaX2-28-2B-v0.1†,XCOMET-XXL,0.7142,0.8208,0.6376,0.2679,0.3596
+"(Cui et al., 2025)",CometKiwi,0.6746,0.8095,0.6310,0.3750,0.3981
+Google-Translator,XCOMET-XXL,0.6929,0.7700,0.6225,0.3893,0.3338
+Google-Translator,CometKiwi,0.6169,0.7552,0.5947,0.5938,0.3209
+Baidu-Translator,XCOMET-XXL,0.7690,0.8209,0.6807,0.2662,–
+Baidu-Translator,CometKiwi,0.6789,0.7770,0.6369,0.3284,–
+iFLYTEK-Translator,XCOMET-XXL,0.8196,0.8397,0.7467,0.2742,0.5011
+iFLYTEK-Translator,CometKiwi,0.7326,0.8035,0.6868,0.4747,0.4871
+Doubao-Translator,XCOMET-XXL,0.8091,0.8673,0.7653,0.3567,0.5314∗
+Doubao-Translator,CometKiwi,0.7156,0.8349,0.6993,0.5869,0.4061∗
+Microsoft-Translator,XCOMET-XXL,0.8234,0.8917,0.8007,0.3993,0.5196
+Microsoft-Translator,CometKiwi,0.7297,0.8546,0.7253,0.5994,0.3218
+Youdao-Translator (Lite),XCOMET-XXL,0.8474∗,0.8930∗,0.7840∗,0.4499∗,0.4525∗
+Youdao-Translator (Lite),CometKiwi,0.7720∗,0.8656∗,0.7599∗,0.6520∗,0.5050∗
+HY-MT1.0-7B†,XCOMET-XXL,0.8643,0.9065,0.7829,0.6023,0.6082
+HY-MT1.0-7B†,CometKiwi,0.7913,0.8610,0.7210,0.6735,0.4162
+HY-MT1.5-1.8B†,XCOMET-XXL,0.8361,0.8942,0.7840,0.5308,0.5806
+HY-MT1.5-1.8B†,CometKiwi,0.7655,0.8411,0.7182,0.6195,0.4084
+HY-MT1.5-7B†,XCOMET-XXL,0.8690,0.9093,0.8098,0.6159,0.6174
+HY-MT1.5-7B†,CometKiwi,0.7924,0.8650,0.7336,0.6885,0.4455
+
+
+0,1,2,3
+Model,ZH⇒\RightarrowEN,EN⇒\RightarrowZH,Avg.
+Baidu-Translator,2.75,2.46,2.55
+iFLYTEK-Translator,2.88,2.54,2.65
+Doubao-Translator,2.97,2.48,2.64
+Microsoft-Translator,2.94,2.57,2.69
+Google-Translator,2.84,2.10,2.34
+HY-MT1.5-1.8B,3.01,2.61,2.74
+
+
+0,1
+Scenario 1: Terminology Translation,Scenario 1: Terminology Translation
+Example #1,孕育出一颗混元珠
+Terminology,”混元珠”: Chaos Pearl
+Prompt Template,参考下面的翻译：
+,{terminology} 翻译成 {terminology_target_language}
+,
+,将以下文本翻译为{target_language}，注意只需要输出翻译后的结果，不要额外解释：
+,{source text}
+Without Terminology,Give birth to a Hunyuan Pearl
+With Terminology,Give birth to a Chaos Pearl
+Scenario 2: Context Translation,Scenario 2: Context Translation
+Example #2,The Educational and Inspirational Poetics of Pilots
+Prompt Template,{context}
+,参考上面的信息，把下面的文本翻译成{target_language}，注意不需要翻译上文，也不要额外解释：
+,{source text}
+Context,"However, given the rise of the boxed DVD model that enables viewers to consume a series chronologically, viewers are now more likely to start at the beginning of a series, as they recognize that many complex television programs are designed to be watched from the start. For commercial television programs, that start is the unusual entity known as the pilot."
+Without Context,飞行员们身上的教育与激励性诗歌之美
+With Context,《试播集：教育与启示性的诗歌艺术》
+Scenario 3: Format Translation,Scenario 3: Format Translation
+Example #3,"<s1>The rain it raineth every day，</s1><s2>as Shakespeare noted, apparently even on Saturn. The cosmos, it seems, is no comfort at this moment.</s2><s3>Adam Gopnik on confronting uncertain times.</s3>"
+Prompt Template,将以下<source></source >之间的文本翻译为中文，注意只需要输出翻译后的结果，不要额外解释，原文中的<sn></sn>标签表示标签内文本包含格式信息，需要在译文中相应的位置尽量保留该标签。输出格式为：<target>str</target>
+,
+,<source>{{{source_text_with_format}}}</source>
+Without Format,<1> 雨天天都在下，</s1><s2>正如莎士比亚所言，显然在土星上也是如此。此刻，宇宙似乎并不能给人带来任何安慰。</s2><s3>亚当·戈普尼克谈如何面对充满不确定性的时代。</s3>
+With Format,<target><s1> 雨日日日不停地下着，</s1><s2>正如莎士比亚所言，看来在土星上也是如此。此刻的宇宙似乎并不能带来安慰。</s2><s3>亚当·戈普尼克谈面对不确定时代的挑战。</s3></target>
+
+
+0,1,2,3,4
+Models,Metrics,FLORES-200,FLORES-200,FLORES-200
+Models,Metrics,ZH ⇔\Leftrightarrow XX,EN ⇔\Leftrightarrow XX,XX ⇔\Leftrightarrow XX
+HY-MT1.5-1.8B,XCOMET-XXL,0.8361,0.8942,0.7840
+HY-MT1.5-1.8B,CometKiwi,0.7655,0.8411,0.7182
+HY-MT1.5-1.8B-FP8,XCOMET-XXL,0.8379,0.8905,0.7794
+HY-MT1.5-1.8B-FP8,CometKiwi,0.7659,0.8396,0.7156
+HY-MT1.5-1.8B-Int4,XCOMET-XXL,0.8060,0.8665,0.7336
+HY-MT1.5-1.8B-Int4,CometKiwi,0.7462,0.8234,0.6884

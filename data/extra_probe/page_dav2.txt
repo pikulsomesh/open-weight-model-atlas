@@ -1,0 +1,277 @@
+https://arxiv.org/html/2406.09414v2
+
+CAPTIONS
+Figure 1 : Depth Anything V2 significantly outperforms V1 [ 89 ] in robustness and fine-grained details. Compared with SD-based models [ 31 , 25 ] , it enjoys faster inference speed, fewer parameters, and higher depth accuracy.
+Figure 2: Robustness (1st row, the misleading room layout) of Depth Anything V1 and Fine-grained detail (2nd row, the thin basketball net) of Marigold.
+Table 1: Preferable properties of a powerful monocular depth estimation model.
+(a) Label noise in transparent object (depth sensor)
+(b) Label noise in repetitive pattern (stereo matching)
+(c) Label noise in dynamic objects (SfM)
+(d) Caused errors in model prediction
+Figure 3 : Various noise in “GT” depth labels (a: NYU-D [ 70 ] , b: HRWSI [ 83 ] , c: MegaDepth [ 37 ] ) and prediction errors in correspondingly trained models (d). Black regions are ignored during training.
+(a) Coarse depth of real data (HRWSI [ 83 ] , DIML [ 14 ] )
+(b) Depth of synthetic data (Hypersim [ 58 ] , vKITTI [ 9 ] )
+(c) Predictions of models trained on labeled real images (middle) and synthetic images (right)
+Figure 4 : Depth labels of real images (a) and synthetic images (b), and the corresponding model predictions (c). The labels of synthetic images are highly precise, and so are their trained models.
+Figure 5 : Qualitative comparison of different vision encoders on synthetic-to-real transfer. Only DINOv2-G produces a satisfying prediction. For quantitative comparisons, please refer to Section B.6 .
+Figure 6 : Failure cases of the most capable DINOv2-G model when purely trained on synthetic images. Left: the sky should be ultra far. Right: the depth of the head is not consistent with the body.
+Figure 7 : Depth Anything V2. We first train the most capable teacher on precise synthetic images. Then, to mitigate the distribution shift and limited diversity of synthetic data, we annotate unlabeled real images with the teacher. Finally, we train student models on high-quality pseudo-labeled images.
+Figure 8 : Visualization of widely adopted but indeed noisy test benchmark [ 70 ] . As highlighted, the depth of the mirror and thin structures are incorrect (black pixels are ignored). In comparison, our model predictions are accurate. The noise will cause better models instead achieve lower scores.
+(a) Annotation pipeline
+(b) Encompass 8 scenarios
+Figure 9 : Our proposed evaluation benchmark DA-2K. (a) The annotation pipeline for relative depth between two points. Points are sampled based on SAM [ 33 ] mask predictions. Disagreed pairs among four depth models will be popped out for annotators to label. (b) Detail of our scenario coverage.
+Table 2 : Zero-shot relative depth estimation. Better: AbsRel ↓ \downarrow , δ 1 \delta_{1} ↑ \uparrow . Solely from the metrics, Depth Anything V2 is better than MiDaS, but merely comparable with V1. But indeed, the focus and strengths of our V2 ( e . g ., fine-grained details, robust to complex layouts, transparent objects, etc. ) cannot be correctly reflected on these benchmarks. Similar results ( i . e ., better model but worse score) are also observed in [ 7 , 28 ] .
+Table 3 : Performance on our proposed DA-2K evaluation benchmark, which encompasses eight representative scenarios. Even our most lightweight model is superior to all other community models.
+(a) NYU-D dataset
+(b) KITTI dataset
+Table 4 : Fine-tuning our Depth Anything V2 pre-trained encoder to in-domain metric depth estimation, i . e ., training and test images share the same domain. All compared methods use the encoder size close to ViT-L.
+Table 5 : Importance of pseudo-labeled (unlabeled) real images ( 𝒟 u \mathcal{D}^{u} ). 𝒟 l \mathcal{D}^{l} : precisely labeled synthetic images.
+Table 6 : Comparison between originally manual label and our produced pseudo label on the DIML dataset [ 14 ] . Our produced pseudo labels are of much higher quality than the manual labels provided by DIML.
+Table 7 : Our training data sources.
+(a) Cityscapes dataset
+(b) ADE20K dataset
+Table 8 : Transferring our Depth Anything V2 encoders to semantic segmentation. We adopt Mask2Former as our segmentation model. We achieve the results without Mapillary [ 1 ] or COCO [ 40 ] pre-training.
+Table 9 : Transferring performance of each labeled dataset with ViT-L. Best results , second best results .
+Table 10 : Transferring performance by incorporating each unlabeled dataset with ViT-S. Best , second best .
+Table 11 : Training the model solely on SA-1B for the same iterations as all sets (thus more cycles) with ViT-S.
+Table 12 : Results under different models and strategies in the NTIRE 2024 Transparent Surface Challenge [ 54 ] .
+Table 13 : Comparison among various pre-trained encoders when purely trained on synthetic images.
+Image
+Loss weight 0.5
+Loss weight 2.0
+Loss weight 4.0
+Figure 10 : Effect of the gradient matching loss ℒ g ​ m \mathcal{L}_{gm} in terms of fine-grained details.
+Figure 11 : Test-time resolution scaling up can further improve the prediction sharpness.
+Figure 12 : Adding real training dataset, e . g ., HRWSI, to synthetic training datasets, will ruin the original fine-grained depth predictions.
+Table 14 : Per-scenario accuracy (%) of Depth Anything V2 on our proposed benchmark DA-2K.
+Table 15 : Eight evaluation scenarios encompassed in our DA-2K. We use the keywords generated by GPT-4 to download images of corresponding scenarios on Flickr.
+Figure 13 : Comparison between Depth Anything V1 [ 89 ] and our V2 in open-world images.
+Figure 14 : Comparison between Marigold [ 31 ] and our V2 in open-world images.
+Figure 15 : Comparison between ZoeDepth [ 6 ] and our fine-tuned metric depth model.
+Figure 16 : Qualitative comparison of the DINOv2-small-based depth model trained solely on labeled synthetic images and solely pseudo-labeled real images. The robustness is tremendously enhanced.
+Figure 17 : Visualization of our produced pseudo depth labels. From top to bottom, the highly diverse images are sampled from BDD100K [ 97 ] , Google Landmarks [ 81 ] , ImageNet-21K [ 60 ] , LSUN [ 98 ] , Objects365 [ 65 ] , Open Images V7 [ 35 ] , Places365 [ 103 ] , and SA-1B [ 33 ] datasets, respectively.
+Figure 18 : Qualitative results on widely adopted test benchmarks, e . g ., KITTI, NYU, and DIODE.
+Figure 19 : Visualization of images and precise sparse annotations on our benchmark DA-2K. Please zoom in to better view the annotated pairs. The green point is annotated as closer than the red point . From top to bottom, the images are sampled from indoor, outdoor, non-real, transparent/reflective, adverse style, aerial, underwater, and object scenarios, respectively.
+
+0,1,2
+,,
+,,
+Image,Marigold [31],Depth Anything V1 [89]
+
+
+0,1,2,3,4,5,6
+Preferable Properties,Fine,Transparent,Reflections,Complex,Efficiency,Transferability
+Preferable Properties,Detail,Objects,Reflections,Scenes,Efficiency,Transferability
+Marigold [31],✓,✓,✓,✗,✗,✗
+Depth Anything V1 [89],✗,✗,✗,✓,✓,✓
+Depth Anything V2 (Ours),✓,✓,✓,✓,✓,✓
+
+
+0,1,2,3,4,5,6,7,8,9,10,11
+Method,Encoder,KITTI [24],KITTI [24],NYU-D [70],NYU-D [70],Sintel [8],Sintel [8],ETH3D [62],ETH3D [62],DIODE [76],DIODE [76]
+Method,Encoder,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+MiDaS V3.1 [7],ViT-L,0.127,0.850,0.048,0.980,0.587,0.699,0.139,0.867,0.075,0.942
+Depth Anything V1 [89],ViT-S,0.080,0.936,0.053,0.972,0.464,0.739,0.127,0.885,0.076,0.939
+Depth Anything V1 [89],ViT-B,0.080,0.939,0.046,0.979,0.432,0.756,0.126,0.884,0.069,0.946
+Depth Anything V1 [89],ViT-L,0.076,0.947,0.043,0.981,0.458,0.760,0.127,0.882,0.066,0.952
+Depth Anything V2,ViT-S,0.078,0.936,0.053,0.973,0.500,0.718,0.142,0.851,0.073,0.942
+Depth Anything V2,ViT-B,0.078,0.939,0.049,0.976,0.495,0.734,0.137,0.858,0.068,0.950
+Depth Anything V2,ViT-L,0.074,0.946,0.045,0.979,0.487,0.752,0.131,0.865,0.066,0.952
+Depth Anything V2,ViT-G,0.075,0.948,0.044,0.979,0.506,0.772,0.132,0.862,0.065,0.954
+
+
+0,1,2,3,4,5,6,7,8
+Method,Community Models,Community Models,Community Models,Community Models,Depth Anything V2 (Ours),Depth Anything V2 (Ours),Depth Anything V2 (Ours),Depth Anything V2 (Ours)
+Method,Marigold [31],Geowizard [20],DepthFM [25],Depth Anything V1 [89],ViT-S,ViT-B,ViT-L,ViT-G
+Accuracy (%),86.8,88.1,85.8,88.5,95.3,97.0,97.1,97.4
+
+
+0,1,2,3,4,5,6
+Method,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow
+Method,δ1\delta_{1},δ2\delta_{2},δ3\delta_{3},AbsRel,RMSE,log10
+AdaBins [5],0.903,0.984,0.997,0.103,0.364,0.044
+DPT [55],0.904,0.988,0.998,0.110,0.357,0.045
+P3Depth [51],0.898,0.981,0.996,0.104,0.356,0.043
+SwinV2 [44],0.949,0.994,0.999,0.083,0.287,0.035
+AiT [49],0.954,0.994,0.999,0.076,0.275,0.033
+VPD [102],0.964,0.995,0.999,0.069,0.254,0.030
+IEBins [67],0.936,0.992,0.998,0.087,0.314,0.038
+ZoeDepth [6],0.951,0.994,0.999,0.077,0.282,0.033
+Ours (ViT-S),0.961,0.996,0.999,0.073,0.261,0.032
+Ours (ViT-B),0.977,0.997,1.000,0.063,0.228,0.027
+Ours (ViT-L),0.984,0.998,1.000,0.056,0.206,0.024
+
+
+0,1,2,3,4,5,6
+Method,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow
+Method,δ1\delta_{1},δ2\delta_{2},δ3\delta_{3},AbsRel,RMSE,RMSE log
+AdaBins [5],0.964,0.995,0.999,0.058,2.360,0.088
+P3Depth [51],0.953,0.993,0.998,0.071,2.842,0.103
+NeWCRFs [99],0.974,0.997,0.999,0.052,2.129,0.079
+SwinV2 [44],0.977,0.998,1.000,0.050,1.966,0.075
+NDDepth [66],0.978,0.998,0.999,0.050,2.025,0.075
+GEDepth [91],0.976,0.997,0.999,0.048,2.044,0.076
+IEBins [67],0.978,0.998,0.999,0.050,2.011,0.075
+ZoeDepth [6],0.971,0.996,0.999,0.054,2.281,0.082
+Ours (ViT-S),0.973,0.997,0.999,0.053,2.235,0.081
+Ours (ViT-B),0.979,0.998,1.000,0.048,1.999,0.072
+Ours (ViT-L),0.983,0.998,1.000,0.045,1.861,0.067
+
+
+0,1,2,3,4,5,6,7,8,9,10,11,12,13
+Encoder,𝒟l\mathcal{D}^{l},𝒟u\mathcal{D}^{u},KITTI [24],KITTI [24],NYU-D [70],NYU-D [70],Sintel [8],Sintel [8],ETH3D [62],ETH3D [62],DIODE [76],DIODE [76],DA-2K
+Encoder,𝒟l\mathcal{D}^{l},𝒟u\mathcal{D}^{u},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},Acc (%)
+ViT-S,✓,,0.104,0.889,0.084,0.928,0.518,0.702,0.155,0.827,0.087,0.926,89.8
+ViT-S,✓,✓,0.085,0.928,0.054,0.971,0.491,0.723,0.143,0.849,0.074,0.941,94.1
+ViT-S,,✓,0.078,0.936,0.053,0.973,0.500,0.718,0.142,0.851,0.073,0.942,95.3
+ViT-B,✓,,0.094,0.912,0.062,0.963,0.618,0.715,0.148,0.842,0.076,0.940,92.9
+ViT-B,✓,✓,0.080,0.938,0.049,0.976,0.515,0.732,0.137,0.859,0.068,0.950,96.7
+ViT-B,,✓,0.078,0.939,0.049,0.976,0.495,0.734,0.137,0.858,0.068,0.950,97.0
+ViT-L,✓,,0.081,0.937,0.048,0.976,0.516,0.731,0.133,0.864,0.071,0.949,96.0
+ViT-L,✓,✓,0.075,0.947,0.045,0.979,0.542,0.741,0.130,0.866,0.066,0.953,97.3
+ViT-L,,✓,0.074,0.946,0.045,0.979,0.487,0.752,0.131,0.865,0.066,0.952,97.1
+Teacher model (ViT-G),Teacher model (ViT-G),Teacher model (ViT-G),0.075,0.947,0.044,0.979,0.530,0.767,0.131,0.865,0.066,0.954,97.4
+
+
+0,1,2,3,4,5,6,7,8,9,10,11
+Label Source,KITTI [24],KITTI [24],NYU-D [70],NYU-D [70],Sintel [8],Sintel [8],ETH3D [62],ETH3D [62],DIODE [76],DIODE [76],DA-2K
+Label Source,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},Acc (%)
+Manual Label,0.122,0.882,0.074,0.952,0.581,0.693,0.159,0.832,0.126,0.890,80.2
+Pseudo Label,0.099,0.901,0.062,0.963,0.514,0.701,0.147,0.843,0.084,0.929,89.7
+
+
+0,1,2,3
+Dataset,Indoor,Outdoor,# Images
+Precise Synthetic Images (595K),Precise Synthetic Images (595K),Precise Synthetic Images (595K),Precise Synthetic Images (595K)
+BlendedMVS [92],✓,✓,115K
+Hypersim [58],✓,,60K
+IRS [77],✓,,103K
+TartanAir [79],✓,✓,306K
+VKITTI 2 [9],,✓,20K
+Pseudo-labeled Real Images (62M),Pseudo-labeled Real Images (62M),Pseudo-labeled Real Images (62M),Pseudo-labeled Real Images (62M)
+BDD100K [97],,✓,8.2M
+Google Landmarks [81],,✓,4.1M
+ImageNet-21K [60],✓,✓,13.1M
+LSUN [98],✓,,9.8M
+Objects365 [65],✓,✓,1.7M
+Open Images V7 [35],✓,✓,7.8M
+Places365 [103],✓,✓,6.5M
+SA-1B [33],✓,✓,11.1M
+
+
+0,1,2
+Method,Encoder,mIoU
+DDP [30],Swin-S [45],82.4
+Depth Anything V2,Small,82.9
+DDP [30],Swin-B [45],82.5
+Depth Anything V2,Base,83.9
+Segmenter [74],ViT-L [17],82.2
+SegFormer [85],MiT-B5 [85],82.4
+Mask2Former [13],Swin-L [45],83.3
+OneFormer [29],Swin-L [45],83.0
+OneFormer [29],ConvNeXt-XL [46],83.6
+DDP [30],ConvNeXt-L [46],83.2
+Depth Anything V2,Large,85.6
+
+
+0,1,2
+Method,Encoder,mIoU
+UperNet [84],InternImage-S [78],50.1
+Depth Anything V2,Small,53.9
+UperNet [84],InternImage-B [78],50.8
+Depth Anything V2,Base,57.1
+UperNet [84],InternImage-XL [78],55.0
+UperNet [84],BEiT-L [4],56.3
+Mask2Former [13],Swin-L [45],56.4
+ViT-Adapter [12],BEiT-L [4],58.3
+OneFormer [29],Swin-L [45],57.4
+OneFormer [29],ConNeXt-XL [46],57.4
+Depth Anything V2,Large,58.6
+
+
+0,1,2,3,4,5,6,7,8,9,10
+Labeled Dataset,KITTI [24],KITTI [24],NYU-D [70],NYU-D [70],Sintel [8],Sintel [8],ETH3D [62],ETH3D [62],DIODE [76],DIODE [76]
+Labeled Dataset,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+BlendedMVS [92],0.088,0.919,0.069,0.957,0.538,0.661,0.150,0.839,0.095,0.915
+Hypersim [58],0.086,0.928,0.054,0.972,0.550,0.711,0.123,0.884,0.088,0.937
+IRS [77],0.100,0.900,0.055,0.973,0.435,0.738,0.149,0.831,0.084,0.931
+TartanAir [79],0.094,0.913,0.063,0.963,0.618,0.710,0.159,0.820,0.088,0.929
+VKITTI 2 [9],0.102,0.896,0.127,0.842,0.887,0.663,0.215,0.714,0.134,0.867
+All labeled data,0.081,0.937,0.048,0.976,0.516,0.731,0.133,0.864,0.071,0.949
+
+
+0,1,2,3,4,5,6,7,8,9,10
+Dataset,KITTI [24],KITTI [24],NYU-D [70],NYU-D [70],Sintel [8],Sintel [8],ETH3D [62],ETH3D [62],DIODE [76],DIODE [76]
+Dataset,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+Labeled datasets,0.104,0.889,0.084,0.928,0.518,0.702,0.155,0.827,0.087,0.926
++ BDD100K,0.091,0.916,0.071,0.951,0.600,0.708,0.153,0.834,0.087,0.927
++ Google Landmarks,0.091,0.918,0.063,0.963,0.566,0.704,0.145,0.844,0.078,0.938
++ ImageNet-21K,0.089,0.923,0.060,0.965,0.579,0.703,0.148,0.840,0.083,0.932
++ LSUN,0.093,0.913,0.055,0.970,0.529,0.707,0.148,0.839,0.084,0.931
++ Objects365,0.089,0.920,0.058,0.967,0.551,0.701,0.145,0.846,0.080,0.937
++ Open Images V7,0.089,0.921,0.060,0.965,0.606,0.712,0.144,0.847,0.080,0.937
++ Places365,0.090,0.919,0.059,0.967,0.539,0.705,0.150,0.839,0.080,0.937
++ SA-1B,0.092,0.915,0.067,0.956,0.652,0.708,0.142,0.850,0.080,0.935
++ All unlabeled data,0.085,0.928,0.054,0.971,0.491,0.723,0.143,0.849,0.074,0.941
+
+
+0,1,2,3,4,5,6,7,8,9,10,11,12
+Unlabeled Sets,# Images,Iterations,KITTI [24],KITTI [24],NYU-D [70],NYU-D [70],Sintel [8],Sintel [8],ETH3D [62],ETH3D [62],DIODE [76],DIODE [76]
+Unlabeled Sets,# Images,Iterations,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+SA-1B [33],11M,480K,0.090,0.915,0.073,0.948,0.588,0.707,0.141,0.852,0.073,0.942
+All eight sets,62M,480K,0.085,0.928,0.054,0.971,0.491,0.723,0.143,0.849,0.074,0.941
+
+
+0,1,2,3,4,5,6
+Method,Zero-shot (no fine-tuning),Zero-shot (no fine-tuning),Zero-shot (no fine-tuning),Simple fine-tuning,Simple fine-tuning,First place
+Method,MiDaS V3.1 [7],Depth Anything V1 [89],V2 (Ours),DINOv2 [50],Depth Anything V2 (Ours),First place
+δ1\delta_{1} (↑\uparrow),0.259,0.535,0.836,0.758,0.912,0.917
+
+
+0,1,2,3,4,5,6,7,8,9,10
+Encoder,KITTI [24],KITTI [24],NYU-D [70],NYU-D [70],Sintel [8],Sintel [8],ETH3D [62],ETH3D [62],DIODE [76],DIODE [76]
+Encoder,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+BEiT-L [4],0.149,0.814,0.068,0.950,0.777,0.627,0.145,0.846,0.103,0.912
+SAM-L [33],0.104,0.893,0.186,0.745,0.703,0.688,0.143,0.849,0.108,0.907
+SynCLR-L [75],0.278,0.650,0.344,0.469,1.608,0.493,0.301,0.638,0.262,0.712
+DINOv2-L [50],0.081,0.937,0.048,0.976,0.516,0.731,0.133,0.864,0.071,0.949
+DINOv2-L Reg [16],0.078,0.942,0.049,0.975,0.522,0.734,0.138,0.856,0.068,0.952
+DINOv2-G [50],0.075,0.947,0.044,0.979,0.530,0.767,0.131,0.865,0.066,0.954
+DINOv2-G Reg [16],0.084,0.926,0.061,0.964,0.753,0.729,0.141,0.852,0.086,0.931
+
+
+0,1,2,3,4,5,6,7,8,9,10,11
+Encoder,𝒟l\mathcal{D}^{l},ℒu\mathcal{L}^{u},Indoor,Outdoor,Non-real,Transparent,Adverse style,Aerial,Underwater,Object,Mean
+ViT-S,✓,,88.1,87.8,90.8,86.9,90.6,93.8,94.9,89.9,89.8
+ViT-S,,✓,92.9,93.0,98.4,94.4,95.7,96.4,99.2,96.6,95.3
+ViT-B,✓,,91.2,91.9,95.7,90.2,90.9,96.4,94.9,96.6,92.9
+ViT-B,,✓,96.2,94.8,98.7,96.3,96.7,99.0,100,97.3,97.0
+ViT-L,✓,,94.5,93.9,98.4,93.9,96.3,97.4,99.2,98.0,96.0
+ViT-L,,✓,96.4,93.9,99.0,96.3,97.3,99.5,99.2,98.0,97.1
+
+
+0,1
+Evaluation scenario,Keywords
+Indoor,"room, home, living room, kitchen, bedroom, office, store, library, restaurant, museum, hall"
+Outdoor,"road, outdoor, street, urban, rural, park, beach, mountain, downtown, alley,"
+Outdoor,"skyscraper, traffic, bridge, construction, parade, fireworks, festival, sporting event"
+"Non-real (e.g., AIGC, painting, etc.)","AI-generated, computer-generated, artwork, oil painting, impressionism, realism, abstract art,"
+"Non-real (e.g., AIGC, painting, etc.)","cartoon, animation, comic, caricature, illustration, fantasy, sci-fi, cyberpunk, alien, mythology"
+Transparent / reflective surfaces,"glass, window, crystal, ice, water, transparent, clear, acrylic, plastic, reflective, mirror, see-through"
+"Adverse style (e.g., foggy, dark, etc.)","fog, dark, night, mid-night, overexposed, blur, snow, rain"
+Aerial,"aerial, landscape, drone view, bird’s eye view, city, cityscape, satellite view, top-down view"
+Underwater,"underwater, ocean, sea, coral reef, diving, submarine, aquarium, marine life, shipwreck"
+Object,"car, bicycle, motorcycle, airplane, bus, train, truck, boat, traffic light, fire hydrant, stop sign,"
+Object,"parking meter, bench, bird, cat, dog, horse, sheep, cow, elephant, bear, zebra, giraffe, backpack,"
+Object,"umbrella, sports ball, kite, baseball bat, cup, fork, knife, spoon, bowl, banana, apple,"
+Object,"chair, bed, dining table, microwave, oven, toaster, sink, refrigerator, vase, scissors, teddy bear"
+
+
+0
+s
+","
+
+
+0
+s
+","

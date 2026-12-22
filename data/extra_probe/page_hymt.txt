@@ -1,0 +1,231 @@
+https://arxiv.org/html/2509.05209v1
+
+CAPTIONS
+Figure 1: Benchmark performance of Hunyuan-MT models and state-of-the-art baselines.
+Table 1: Examples of prompt template.
+Figure 2: Post-training pipeline of the Hunyuan-MT-7B and Hunyuan-MT-Chemira-7B models.
+Table 2: Supported languages.
+Table 3: Prompt template of Hunyuan-MT-Chimera-7B.
+Table 4: Performances of state-of-the-art models on Flores-200, WMT-24pp, and Mandarin ⇔ \Leftrightarrow Minority translation. Specifically, we report the Chinese-centric (ZH ⇒ \Rightarrow XX and XX ⇒ \Rightarrow ZH), English-centric (EN ⇒ \Rightarrow XX and XX ⇒ \Rightarrow EN), XX ⇒ \Rightarrow XX, and Mand. ⇔ \Leftrightarrow Min. performances of Hunyuan-MT-7B, Hunyuan-MT-Chemira-7B, and prominent existing systems. Here, Mand. ⇔ \Leftrightarrow Min. denotes Mandarin ⇔ \Leftrightarrow Minority translation. Models with open-source weights are marked with † . Baselines are categorized into three groups: (1) ultra-large general models , (2) medium to small-sized general models , and (3) translation-specialized models .
+Table 5: Comparison among Hunyuan-7B-Base and other strong open-source baselines. The highest and second-best scores are shown in bold and underlined , respectively.
+Table 6: Comparison among Hunyuan-7B-Base ⋆ and Qwen3-8B-Base. Here, Hunyuan-7B-Base ⋆ denotes the Hunyuan-7B-Base model after MT-oriented Pre-training. The highest and second-best scores are shown in bold and underlined , respectively.
+Table 7: Comparative case studies across different scenarios. Red text highlights translation errors in Google-Translator outputs.
+Table 8: Comparative case studies across different scenarios. Red text highlights translation errors in Google-Translator outputs.
+Table 9: Case studies of the Hunyuan-MT-Chemira-7B model.
+Table 10: Human evaluation of translation quality for the Chinese-to-English (ZH ⇒ \Rightarrow EN) and English-to-Chinese (EN ⇒ \Rightarrow ZH) directions.
+
+0
+Prompt Template for ZH⇔\LeftrightarrowXX Translation.
+把下面的文本翻译成<target_language>，不要额外解释。
+<source_text>
+"Prompt Template for XX⇔\LeftrightarrowXX Translation, excluding ZH⇔\LeftrightarrowXX."
+"Translate the following segment into <target_language>, without additional explanation."
+<source_text>
+
+
+0,1,2,3,4,5
+Languages,Abbr.,Languages,Abbr.,Languages,Abbr.
+Chinese,zh,Malay,ms,Marathi,mr
+English,en,Indonesian,id,Hebrew,he
+French,fr,Filipino,tl,Bengali,bn
+Portuguese,pt,Hindi,hi,Tamil,ta
+Spanish,es,Traditional Chinese,zh-Hant,Ukrainian,uk
+Japanese,ja,Polish,pl,Tibetan,bo
+Turkish,tr,Czech,cs,Kazakh,kk
+Russian,ru,Dutch,nl,Mongolian,mn
+Arabic,ar,Khmer,km,Uyghur,ug
+Korean,ko,Burmese,my,Cantonese,yue
+Thai,th,Persian,fa,,
+Italian,it,Gujarati,gu,,
+German,de,Urdu,ur,,
+Vietnamese,vi,Telugu,te,,
+
+
+0
+Prompt Template for Hunyuan-MT-Chimera-7B.
+Analyze the following multiple <target_language> translations of the <source_language>
+segment surrounded in triple backticks and generate a single refined <target_language>
+"translation. Only output the refined translation, do not explain."
+The <source_language> segment:
+```<source_text>```
+The multiple <target_language> translations:
+1. ```<translated_text1>```
+2. ```<translated_text2>```
+3. ```<translated_text3>```
+4. ```<translated_text4>```
+5. ```<translated_text5>```
+6. ```<translated_text6>```
+
+
+0,1,2,3,4,5,6,7,8
+Models,Metrics,Flores-200,Flores-200,Flores-200,Flores-200,Flores-200,WMT24pp,Mand.⇔\LeftrightarrowMin.
+Models,Metrics,ZH ⇒\Rightarrow XX,XX ⇒\Rightarrow ZH,EN ⇒\Rightarrow XX,XX ⇒\Rightarrow EN,XX ⇒\Rightarrow XX,WMT24pp,Mand.⇔\LeftrightarrowMin.
+GPT4.1,XCOMET-XXL,0.8843,0.8593,0.8996,0.9405,0.8258,0.8032,0.4904
+OpenAI (2025),CometKiwi,0.7859,0.7725,0.8702,0.8730,0.7424,0.7688,0.5020
+Claude-Sonnet-4,XCOMET-XXL,0.9013,0.8590,0.9114,0.9390,0.8548,0.8120,0.5111
+Anthropic (2025),CometKiwi,0.7883,0.7739,0.8742,0.8732,0.7668,0.7804,0.5033
+Gemini-2.5-Pro,XCOMET-XXL,0.9146,0.8748,0.9295,0.9432,0.8773,0.8250,0.5811
+DeepMind (2025),CometKiwi,0.7859,0.7828,0.8869,0.8720,0.7674,0.7876,0.5418
+DeepSeek-V3-0324†,XCOMET-XXL,0.8848,0.8542,0.9010,0.9319,0.8082,0.8109,0.4865
+DeepSeek-AI (2024),CometKiwi,0.7722,0.7708,0.8684,0.8703,0.7450,0.7840,0.4839
+Google-Translator,XCOMET-XXL,0.7615,0.6243,0.7638,0.7761,0.6225,0.5796,0.3692
+Google-Translator,CometKiwi,0.6647,0.5691,0.7242,0.7863,0.5947,0.5454,0.2891
+Tower-Plus-9B†,XCOMET-XXL,0.7726,0.7912,0.7884,0.8704,0.6608,0.6977,0.3912
+Rei et al. (2025),CometKiwi,0.6633,0.7429,0.7576,0.8475,0.6141,0.6741,0.3466
+Tower-Plus-72B†,XCOMET-XXL,0.7703,0.8235,0.7829,0.9002,0.7002,0.7276,0.3855
+Rei et al. (2025),CometKiwi,0.6795,0.7569,0.7603,0.8624,0.6553,0.7071,0.3540
+Seed-X-PPO-7B†,XCOMET-XXL,0.8010,0.7702,0.8181,0.8442,0.6896,0.7388,0.4206
+Cheng et al. (2025),CometKiwi,0.7089,0.7201,0.8118,0.8202,0.6436,0.7297,0.4861
+GemmaX2-28-9B-v0.1†,XCOMET-XXL,0.8687,0.8280,0.8806,0.9108,0.8119,0.7173,0.4269
+Cui et al. (2025),CometKiwi,0.7604,0.7595,0.8576,0.8635,0.7371,0.7242,0.5178
+Gemma-3-12B-IT†,XCOMET-XXL,0.8567,0.8249,0.8781,0.9189,0.8020,0.7527,0.4280
+Team et al. (2025a),CometKiwi,0.7603,0.7582,0.8498,0.8666,0.7320,0.7329,0.4186
+Gemma-3-27B-IT†,XCOMET-XXL,0.8783,0.8441,0.9036,0.9331,0.8381,0.7742,0.4558
+Team et al. (2025a),CometKiwi,0.7667,0.7718,0.8630,0.8646,0.7471,0.7577,0.4844
+Qwen3-8B†,XCOMET-XXL,0.7250,0.8056,0.7468,0.8825,0.6544,0.6532,0.3737
+Team (2025),CometKiwi,0.6605,0.7507,0.7257,0.8521,0.6285,0.6344,0.3166
+Qwen3-14B†,XCOMET-XXL,0.7826,0.8318,0.8027,0.9049,0.7228,0.6983,0.3944
+Team (2025),CometKiwi,0.7116,0.7674,0.7877,0.8639,0.6887,0.6839,0.3568
+Qwen3-32B†,XCOMET-XXL,0.7933,0.8436,0.8186,0.9154,0.7433,0.7099,0.4110
+"(Team, 2025)",CometKiwi,0.7139,0.7719,0.8001,0.8657,0.6965,0.6930,0.3841
+Qwen3-235B-A22B†,XCOMET-XXL,0.8509,0.8569,0.8765,0.9292,0.8018,0.7665,0.4493
+Team (2025),CometKiwi,0.7551,0.7750,0.8475,0.8696,0.7313,0.7465,0.4456
+Llama-3.1-8B-Instruct†,XCOMET-XXL,0.6385,0.5148,0.6848,0.6412,0.4408,0.5130,0.3016
+AI@Meta (2025a),CometKiwi,0.6581,0.6185,0.7234,0.7746,0.5782,0.5990,0.2944
+Llama-4-Scout-17B-16E-†,XCOMET-XXL,0.8529,0.8266,0.8673,0.8929,0.7788,0.7550,0.4472
+Instruct AI@Meta (2025b),CometKiwi,0.7457,0.7417,0.8418,0.8523,0.7275,0.7422,0.4646
+Hunyuan-MT-7B†,XCOMET-XXL,0.8758,0.8528,0.9112,0.9018,0.7829,0.8585,0.6082
+Hunyuan-MT-7B†,CometKiwi,0.7963,0.7863,0.8742,0.8477,0.7210,0.8061,0.4162
+Hunyuan-MT-Chemira-7B†,XCOMET-XXL,0.8974,0.8719,0.9306,0.9132,0.8268,0.8787,0.6089
+Hunyuan-MT-Chemira-7B†,CometKiwi,0.8066,0.7914,0.8849,0.8514,0.7424,0.8129,0.4417
+,,,,,,,,
+
+
+0,1,2,3,4
+,Llama-3-8B-Base,Qwen2.5-7B-Base,Qwen3-8B-Base,Hunyuan-7B-Base
+MMLU-Pro,35.36,45.00,56.73,57.79
+SuperGPQA,20.54,26.34,31.64,30.47
+BBH,57.70,70.40,78.40,82.95
+GPQA,25.80,36.36,44.44,44.07
+GSM8K,55.30,85.36,89.84,88.25
+MATH,20.50,49.80,60.80,74.85
+MultiPL-E,31.45,50.73,58.75,60.41
+CRUX-O,36.80,48.50,62.00,60.75
+IINCLUDE,44.94,53.98,59.40,59.55
+
+
+0,1,2,3,4,5,6
+,Flores-200,Flores-200,WMT24pp,WMT24pp,Mandarin⇔\LeftrightarrowMinority,Mandarin⇔\LeftrightarrowMinority
+,XCOMET-XXL,CometKiwi,XCOMET-XXL,CometKiwi,XCOMET-XXL,CometKiwi
+Qwen3-8B-Base,57.88,55.46,35.89,36.69,32.02,23.98
+Hunyuan-7B-Base⋆,67.41,65.87,48.34,46.29,39.95,28.05
+
+
+0,1
+Scenario 1: Chinese Social,Scenario 1: Chinese Social
+Example #1,都知道小红薯在国外疯魔了，数据来告诉你有多逆天！
+Testing Points,“小红薯”: REDnote.
+Huanyuan-MT-7B,"Everyone knows that REDnote has become incredibly popular abroad, and the data is proof of just how remarkable its success is!"
+Google-Translator,Everyone knows that sweet potatoes are popular abroad. Here are the statistics to tell you how popular they are!
+Example #2,没有一个外国人可以逃脱拼多多砍一刀
+Testing Points,“砍一刀”: Its core mechanism revolves around social sharing to reduce product prices.
+Huanyuan-MT-7B,No foreigner can escape the price cuts offered by Pinduoduo.
+Google-Translator,No foreigner can escape Pinduoduo’s cuts
+Scenario 2: English Slang,Scenario 2: English Slang
+Example #1,Oh!You are killing me!
+Testing Points,"”You are killing me”: it is an informal and exaggerated English expression used to emphasize intense feelings like extreme amusement, frustration, or being overwhelmed."
+Huanyuan-MT-7B,哦！你真要把我笑死了！
+Google-Translator,噢！你要杀死我了！
+Example #2,"If you need advice on vintage vinyl, talk to Jim; he’s the OG collector around here."
+Testing Points,"”OG”: s a slang term originally short for ”Original Gangster,” now mainly used to describe a senior, authoritative, or pioneering person/thing in a field (with no negative connotation, often a term of recognition)."
+Huanyuan-MT-7B,如果你需要关于复古黑胶唱片方面的建议，可以找吉姆聊聊——他是这里最资深的收藏家。
+Google-Translator,如果您需要有关老式黑胶唱片的建议，请与 Jim 联系；他是这里的 OG 收藏家。
+Scenario 3: Terminology,Scenario 3: Terminology
+Example #1,已知有血液疾病及尿酸性肾结石的患者不推荐使用本品，二岁以下儿童不得服用。
+Testing Points,"“血液疾病”: blood disorder, “尿酸性肾结石”: uric acid kidney stone."
+Huanyuan-MT-7B,"This product is not recommended for patients with known blood disorders or uric acid kidney stones, and it should not be taken by children under the age of two."
+Google-Translator,"Patients with known blood diseases and uricidal kidney stones are not recommended for use, and children under two years of age are not allowed to take it."
+Scenario 4: Place Name,Scenario 4: Place Name
+Example #1,"Unit 602, HUANGPU Complex, 654 Huangpu Drive, Huangpu District, Guangzhou, Guangdong Province, 510000, China"
+Huanyuan-MT-7B,中国广东省广州市黄埔区黄埔大道654号黄埔大厦602单元，邮编510000
+Google-Translator,"Unit 602, HUANGPU Complex, 654 Huangpu Drive, Huangpu District, Guangzhou, Guangdong Province, 510000, China"
+,
+
+
+0,1
+Scenario 5: Less Commonly Used Languages,Scenario 5: Less Commonly Used Languages
+Example #1,"Questo avviene anche in Norvegia, Svezia e Nuova Zelanda, ma in generale è un fatto piuttosto singolare (ad es. nei Paesi Bassi il rapporto è di uno a quaranta)."
+Testing Points,Italian ⇒\Rightarrow English
+Huanyuan-MT-7B,"This is also the case in Norway, Sweden, and New Zealand. However, overall it’s a rather unusual phenomenon; for example, in the Netherlands the ratio is one to forty."
+Google-Translator,"This also occurs in Norway, Sweden and New Zealand, but in general it is a rather singular fact (e.g. in the Netherlands the relationship is one by forty)."
+Example #2,Mehrere Geiseln wurden gerettet und es gibt bisher mindestens sechs bestätigte Tote.
+Testing Points,German ⇒\Rightarrow English
+Huanyuan-MT-7B,"Several hostages have been rescued, and there are at least six confirmed deaths so far."
+Google-Translator,Several hostages have been saved and there are at least six confirmed deaths so far.
+Example #3,
+Testing Points,Korean ⇒\Rightarrow Chinese
+Huanyuan-MT-7B,这样的群体通常由1到3只同类的成年雄性，以及多达30只雌性和幼崽组成。
+Google-Translator,一个狼群由一至三只同种成年雄性和最多 30 只雌性及其幼崽组成。
+Example #4,
+Testing Points,Persian ⇒\Rightarrow Chinese
+Huanyuan-MT-7B,如果您在冬季前往北极或南极，将会目睹极夜现象，也就是说太阳始终无法升出地平线。
+Google-Translator,如果您在冬季参观北极或南极，您会看到一个极地夜晚，这意味着太阳不会高于地平线。
+Scenario 6: Ethnic Minority Languages,Scenario 6: Ethnic Minority Languages
+Example #1,
+Testing Points,Kazakh ⇒\Rightarrow Chinese
+Huanyuan-MT-7B,你担心你的丈夫不同意你这样做吗？
+Google-Translator,不欢迎Kieuingulets吗？
+Example #2,
+Testing Points,Tibetan ⇒\Rightarrow Chinese
+Huanyuan-MT-7B,只有尊重他们，才能真正改变他们。
+Google-Translator,只有尊重它们，才能进行改革。
+,
+
+
+0,1
+Scenario 7: Hunyuan-MT-Chemira-7B Case Study,Scenario 7: Hunyuan-MT-Chemira-7B Case Study
+Example #1,"I recently returned to d2 after several year, now I’m windering: Where do you guys sell/buy your stuff? Do you just make a game “O xxx N yyy” and hope for the best? Or are there a website that’s more efficient?"
+Testing Points,"”d2”: Diablo II, ”make a game “O xxx N yyy””: it means creating a game room where the room name uses ”O” (short for ”Offer,” standing for the item xxx you want to sell) and ”N” (short for ”Need,” standing for the item yyy you want in exchange) to inform other players of your trading needs."
+Model #1,我最近几年后又回到了d2，现在我在想： 你们一般在哪里买卖装备？你们只是开个游戏房间“O xxx N yyy”，然后碰运气吗？还是有更高效的网站？
+Model #2,我最近在几年后重新回到了d2，现在我想知道： 你们都在哪里买卖东西？你们是直接创建一个”O xxx N yyy”的游戏然后碰运气吗？还是有更高效的网站？
+Model #3,我最近时隔几年又回来玩d2了，想问一下： 各位都是在哪里交易物品的？是自己建个名叫“出xxx换yyy”的房间然后随缘等，还是有更高效的网站？
+Model #4,时隔多年重回暗黑2，现在我想知道： 你们都在哪买卖装备？是直接建个“O物品换N符文”的房间碰运气吗？还是有更高效的交易网站？
+Model #5,我最近在离开几年后重新回到d2，现在我很疑惑： 你们都是在哪里买卖东西的？你们只是做一款游戏叫“O xxx N yyy”，然后听天由命吗？还是有更高效的网站？
+Model #6,我最近在几年后回到了d2，现在我在想： 你们这些人在哪里卖/买你们的东西？你们只是做一个游戏“O xxx N yyy”然后希望是最好的吗？还是有一个更有效率的网站？
+Hunyuan-MT- Chemira-7B,时隔多年，我又重新开始玩《暗黑破坏神2》（Diablo II），现在我想知道： 大家都是在哪里进行物品交易的？是通过自己创建名为“O xxx N yyy”的游戏房间来交易，然后听天由命吗？还是有更高效的交易网站？
+Example #2,"Now I obviously can’t get out and shut it on the main road, so I pull down a few side streets and ensure that no one fucking knows I’ve quickly jumped out and shut it.I jump back in and drive home like nothing’s happened."
+Testing Points,"”no one fucking knows”: it means that absolutely no one is aware of, with the word ”fucking” used here as a strong informal intensifier to emphasize the degree of secrecy—stressing that the action is completely unknown to anyone."
+Model #1,显然我不能在主路上下车去关门，所以我驶进几条小路，确保没人他妈的知道我迅速下车把门关上了。我跳回车里，像什么都没发生一样开车回家。
+Model #2,我显然不能在主路上下车去关门，所以我拐进了几条小巷，确保没有人知道我快速跳下车关了门。我跳回车里，像什么都没发生一样开车回家。
+Model #3,我显然不能在主路上停车关门，于是我拐进几条小路，确保他妈的没人知道我赶紧跳下车把门关上。我再跳回车里，若无其事地开车回家。
+Model #4,现在我显然没法在大马路上停车关门，所以我拐进几条小巷，确保没人他妈发现我迅速跳下车关好门。我跳回车里，若无其事地开回家。
+Model #5,现在我显然不能在主干道上停下来关门，所以我拐进几条小街，确保没人他妈的知道我迅速跳下车把门关上。我跳回车上，像什么都没发生一样开车回家。
+Model #6,显然我不能在主路上下车去关门，所以我驶进几条小路，确保没人他妈的知道我迅速下车把门关上了。我跳回车里，像什么都没发生一样开车回家。
+Hunyuan-MT-Chemira-7B,显然我不能在主路上停车、下车去关门；于是我把车拐进几条小巷，确保没有人看到我迅速下车把门关上。之后我再跳回车里，若无其事地开车回家。
+Example #3,希望我们能得到三分，不过那将是一场棘手的比赛，因为他们在上一场比赛中取得了不错的成绩，但是有这么多人支持我们，我相信我们一定可以继续前进，取得好成绩。
+Testing Points,"”三分”: three points, not for winning three of the matches"
+Model #1,"Hopefully, we can win all three of those matches. It’s going to be a tough competition, though, because they performed well in their last match. But with so many people supporting us, I believe we can continue to do well and achieve good results."
+Model #2,"Hopefully, we can manage to win three of these matches. It’s going to be a tough competition, though, because they performed well in their last match. But with so many people supporting us, I believe we can keep going and achieve good results."
+Model #3,"Hopefully, we can manage to win three of these matches. It’s going to be a tough challenge, though, because they performed well in their last match. But with so many people supporting us, I’m confident that we can continue to move forward and do well."
+Model #4,"Hopefully, we can secure three points. It’s going to be a tough match, because they performed well in their last game. However, with so many people supporting us, I believe we can continue to move forward and do well."
+Model #5,"Hopefully, we can secure three points. It’s going to be a tough match, though; they performed well in their last game. But with so many people supporting us, I’m confident that we can continue to move forward and do well."
+Model #6,"Hopefully, we can secure three points. It’s going to be a tough match, though; they performed well in their last game. But with so many people supporting us, I believe we can continue to move forward and do well."
+Hunyuan-MT-Chemira-7B,"I hope we can secure those three points, but it’s going to be a tough match, as they performed well in their last game. However, with so many people supporting us, I’m confident that we can continue to move forward and achieve good results."
+Example #4,一辆 1948 年的福特水星汽车穿过佐治亚州门罗小镇的一群围观者，朝着小小的摩尔滩桥隆隆奔行。
+Model #1,"A 1948 Ford Mercury drove through a crowd of onlookers in the town of Monroe, Georgia, and then made its way across the small Moorestown Bridge."
+Model #2,"A 1948 Ford Mercury drove through a crowd of onlookers in the town of Monroe, Georgia, and then made its way across the small Moore’s Bay Bridge."
+Model #3,"A 1948 Ford Mercury convertible drove through a crowd of onlookers in Monroe, Georgia, and then made its way across the small Moore’s Bend Bridge."
+Model #4,"A 1948 Ford Mercury drove through a crowd of onlookers in the town of Monroe, Georgia, and then made its way across the small Moorestown Bridge."
+Model #5,"A 1948 Ford Mercury driven by a man named George White sped through a crowd in Monroe, Georgia, and then over the small Moore’s Bay Bridge."
+Model #6,"A 1948 Ford Mercury driven by a man named Steve Myers sped through a crowd in Monroe, Georgia, and over the small bridge that crosses Moore Creek."
+Hunyuan-MT-Chemira-7B,"A 1948 Ford Mercury sped through a crowd of onlookers in the small town of Monroe, Georgia, on its way towards the tiny Moorestown Bridge."
+
+
+0,1,2,3
+Models,ZH⇒\RightarrowEN,EN⇒\RightarrowZH,Avg.
+Gemini-2.5-Pro,3.225,3.222,3.223
+DeepSeek-V3-0324,3.253,3.203,3.219
+Qwen3-32B,3.137,3.073,3.094
+Google-Translator,2.841,2.101,2.344
+Seed-X-PPO-7B,3.139,3.033,3.068
+Huanyuan-MT-7B,3.258,3.155,3.189

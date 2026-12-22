@@ -1,0 +1,42 @@
+https://arxiv.org/html/2509.26177v1
+
+CAPTIONS
+Table 1: Speaker count distribution (in hours) by dataset. CALLHOME (CH) contains mostly two-speaker phone conversations. VoxConverse (VC) has 43.6 hours of audio with more than 5 speakers, with some samples reaching 15+ active speakers, coming from TV program recordings and public press events. AMI and ALI contain mostly meeting recordings with 4 active speakers.
+Figure 1: Diarization error rate across models showing missed speech (red), false alarm (orange), and speaker confusion (blue) components. We find that Sortformer v2-streaming, DiariZen, and the commercial PyannoteAI models perform the best overall. The numbers above the bar represent the total DER (%, lower is better) for each model. We find that missed speech errors are the most common source of errors, with the exception of Sortformer, which has a higher speaker confusion error than other diarization models.
+Figure 2: We visualize the distribution of speech segment lengths found over all datasets (left). For each diarization model we visualize in which segment length missed speech occurred (right). We find that models exhibit mostly unbiased error patterns across segment lengths, matching dataset composition, indicating that the failures are not from missing short segments but rather from inaccurate onset and end timestamp information across all segment length types.
+Table 2: DER (%, lower is better) aggregated by language. SF stands for Sortformer, SF v2 for Sortformer v2 with chunked audio, and SF v2-stream for Sortformer v2-streaming.
+Table 3: DER (%) aggregated by speaker count. For each column, we compute DER by averaging all samples with the corresponding number of speakers and averaging over them. Bold numbers indicate the best-performing system for each speaker count.
+Table 4: Real-Time Factor (RTF, higher is better) computed as audio length divided by processing time. Processing time is only based on model inference time (without data or model loading). We do not report PyannoteAI’s RTF, as we do not have access to model inference time through the API.
+
+#Speakers,CH,VC,AMI,ALI
+1,0.0,3.2,0.0,0.0
+2,74.2,7.9,0.0,5.9
+3,16.2,4.4,0.8,2.7
+4,6.0,4.7,17.9,6.4
+5+,2.6,43.6,0.0,0.0
+
+
+Model,Zho,Eng,Deu,Jpn,Spa
+DiariZen,10.1,7.0,11.6,15.6,19.1
+SF,13.1,15.5,11.1,16.5,21.9
+SF v2,9.2,15.3,9.6,12.7,21.1
+SF v2-stream,9.4,14.1,9.6,12.7,21.1
+pyannote,19.8,11.5,19.0,28.8,27.3
+pyannoteAI,10.0,6.6,8.3,13.8,14.3
+
+
+Model,1 spk,2 spk,3 spk,4 spk,5+ spk
+DiariZen,2.3,11.4,10.3,12.7,7.1
+SF,1.5,11.5,14.7,21.3,23.9
+SF v2,4.7,10.1,14.3,16.7,22.7
+SF v2-stream,4.7,10.4,14.1,13.2,22.7
+pyannote,3.2,19.9,19.8,17.1,10.6
+pyannoteAI,2.7,9.9,9.1,10.1,6.6
+
+
+Model,ALI,AMI,CH,VC,Avg
+DiariZen,20.4,20.4,20.4,19.6,20.2
+SF,166.7,160.7,177.9,153.4,164.7
+SF v2,223.6,223.7,212.5,197.4,214.3
+SF v2-stream,230.6,197.4,212.5,197.4,209.5
+pyannote,45.5,47.6,43.5,43.5,45.0

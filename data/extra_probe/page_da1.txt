@@ -1,0 +1,182 @@
+https://arxiv.org/html/2401.10891v2
+
+CAPTIONS
+Figure 1 : Our model exhibits impressive generalization ability across extensive unseen scenes. Left two columns: COCO [ 36 ] . Middle two: SA-1B [ 27 ] (a hold-out unseen set). Right two: photos captured by ourselves. Our model works robustly in low-light environments (1st and 3rd column), complex scenes (2nd and 5th column), foggy weather (5th column), and ultra-remote distance (5th and 6th column), etc .
+Table 1: In total, our Depth Anything is trained on 1.5M labeled images and 62M unlabeled images jointly.
+Figure 2 : Our pipeline. Solid line: flow of labeled images, dotted line: unlabeled images. We especially highlight the value of large-scale unlabeled images. The S denotes adding strong perturbations (Section 3.2 ). To equip our depth estimation model with rich semantic priors, we enforce an auxiliary constraint between the online student model and a frozen encoder to preserve the semantic capability (Section 3.3 ).
+Table 2: Zero-shot relative depth estimation. Better: AbsRel ↓ \downarrow , δ 1 \delta_{1} ↑ \uparrow . We compare with the best model from MiDaS v3.1. Note that MiDaS does not strictly follow the zero-shot evaluation on KITTI and NYUv2, because it uses their training images. We provide three model scales for different purposes, based on ViT-S (24.8M), ViT-B (97.5M), and ViT-L (335.3M), respectively. Best , second best results.
+Table 3 : Fine-tuning and evaluating on NYUv2 [ 55 ] with our pre-trained MDE encoder. We highlight best , second best results, as well as most discriminative metrics . ∗ * : Reproduced by us.
+Table 4 : Fine-tuning and evaluating on KITTI [ 18 ] with our pre-trained MDE encoder. ∗ * : Reproduced by us.
+Table 5: Zero-shot metric depth estimation. The first three test sets in the header are indoor scenes, while the last two are outdoor scenes. Following ZoeDepth, we use the model trained on NYUv2 for indoor generalization, while use the model trained on KITTI for outdoor evaluation. For fair comparisons, we report the ZoeDepth results reproduced in our environment.
+Table 6: Examine the zero-shot transferring performance of each labeled training set (left) to six unseen datasets (top). Better performance: AbsRel ↓ \downarrow , δ 1 \delta_{1} ↑ \uparrow . We highlight the best , second , and third best results for each test dataset in bold , underline , and italic , respectively.
+Table 7: Transferring our MDE pre-trained encoder to Cityscapes for semantic segmentation. We do not use Mapillary [ 1 ] for pre-training. s.s./m.s.: single-/multi-scale evaluation.
+Table 8: Transferring our MDE encoder to ADE20K for semantic segmentation. We use Mask2Former as our segmentation model.
+Figure 3 : Qualitative results on six unseen datasets.
+Table 9: Ablation studies of: 1) challenging the student with strong perturbations ( 𝒮 \mathcal{S} ) when learning unlabeled images, and 2) semantic constraint ( ℒ f ​ e ​ a ​ t \mathcal{L}_{feat} ). Limited by space, we only report the AbsRel ( ↓ \downarrow ) metric, and shorten the dataset name with its first two letters.
+Table 10: Comparison between our trained encoder and MiDaS [ 5 ] trained encoder in terms of downstream fine-tuning performance. Better performance: AbsRel ↓ \downarrow , δ 1 ↑ \delta_{1}\uparrow , mIoU ↑ \uparrow .
+Figure 4 : We compare our depth prediction with MiDaS. Meantime, we use ControlNet to synthesize new images from the depth map.
+Table 11: Comparison between the original DINOv2 and our produced encoder in terms of downstream fine-tuning performance.
+Table 12: Ablation studies on different values of the tolerance margin α \alpha for the feature alignment loss ℒ f ​ e ​ a ​ t \mathcal{L}_{feat} . Limited by space, we only report the AbsRel ( ↓ \downarrow ) metric here.
+Table 13: Ablation studies of applying our feature alignment loss ℒ f ​ e ​ a ​ t \mathcal{L}_{feat} to unlabeled data ( U ) or labeled data ( L ).
+Figure 5 : Qualitative results on KITTI. Due to the extremely sparse ground truth which is hard to visualize, we here compare our prediction with the most advanced MiDaS v3.1 [ 5 ] prediction. The brighter color denotes the closer distance.
+Figure 6 : Qualitative results on NYUv2. It is worth noting that MiDaS [ 5 ] uses NYUv2 training data ( not zero-shot ), while we do not.
+Figure 7 : Qualitative results on Sintel.
+Figure 8 : Qualitative results on DDAD.
+Figure 9 : Qualitative results on ETH3D.
+Figure 10 : Qualitative results on DIODE.
+
+0,1,2,3
+,"ℒl=1H​W​∑i=1H​Wρ⁡(di∗,di),\mathcal{L}_{l}=\frac{1}{HW}\sum_{i=1}^{HW}\rho(d_{i}^{*},d_{i}),",,(1)
+
+
+0,1,2,3
+,"d^i=di−t⁡(d)s⁡(d),\hat{d}_{i}=\frac{d_{i}-t(d)}{s(d)},",,(2)
+
+
+0,1,2,3
+,"t⁡(d)=median​(d),s⁡(d)=1H​W​∑i=1H​W|di−t⁡(d)|.t(d)=\textrm{median}(d),\hskip 5.69054pts(d)=\frac{1}{HW}\sum_{i=1}^{HW}|d_{i}-t(d)|.",,(3)
+
+
+0,1,2,3,4
+Dataset,Indoor,Outdoor,Label,# Images
+Labeled Datasets,Labeled Datasets,Labeled Datasets,Labeled Datasets,Labeled Datasets
+BlendedMVS [77],✓,✓,Stereo,115K
+DIML [13],✓,✓,Stereo,927K
+HRWSI [68],✓,✓,Stereo,20K
+IRS [62],✓,,Stereo,103K
+MegaDepth [33],,✓,SfM,128K
+TartanAir [63],✓,✓,Stereo,306K
+Unlabeled Datasets,Unlabeled Datasets,Unlabeled Datasets,Unlabeled Datasets,Unlabeled Datasets
+BDD100K [82],,✓,,8.2M
+Google Landmarks [65],,✓,,4.1M
+ImageNet-21K [50],✓,✓,,13.1M
+LSUN [81],✓,,,9.8M
+Objects365 [53],✓,✓,,1.7M
+Open Images V7 [30],✓,✓,,7.8M
+Places365 [88],✓,✓,,6.5M
+SA-1B [27],✓,✓,,11.1M
+
+
+0,1,2,3
+,"𝒟^u={(ui,T⁡(ui))|ui∈𝒟u}i=1N.\hat{\mathcal{D}}^{u}=\{(u_{i},T(u_{i}))|u_{i}\in\mathcal{D}^{u}\}_{i=1}^{N}.",,(4)
+
+
+0,1,2,3
+,"ua​b=ua⊙M+ub⊙(1−M),u_{ab}=u_{a}\odot M+u_{b}\odot(1-M),",,(5)
+
+
+0,1,2,3,4
+,,"ℒuM=ρ⁡(S⁡(ua​b)⊙M,T⁡(ua)⊙M),\displaystyle\mathcal{L}^{M}_{u}=\rho\big(S(u_{ab})\odot M,\,T(u_{a})\odot M\big),",,(6)
+,,"ℒu1−M=ρ⁡(S⁡(ua​b)⊙(1−M),T⁡(ub)⊙(1−M)),\displaystyle\mathcal{L}^{1-M}_{u}=\rho\big(S(u_{ab})\odot(1-M),T(u_{b})\odot(1-M)\big),",,(7)
+
+
+0,1,2,3
+,ℒu=∑MH​W​ℒuM+∑(1−M)H​W​ℒu1−M.\mathcal{L}_{u}=\frac{\sum M}{HW}\mathcal{L}^{M}_{u}+\frac{\sum(1-M)}{HW}\mathcal{L}^{1-M}_{u}.,,(8)
+
+
+Method,Encoder,KITTI [18],KITTI [18],NYUv2 [55],NYUv2 [55],Sintel [7],Sintel [7],DDAD [20],DDAD [20],ETH3D [52],ETH3D [52],DIODE [60],DIODE [60]
+Method,Encoder,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+MiDaS v3.1 [5],ViT-L,0.127,0.850,0.048,0.980,0.587,0.699,0.251,0.766,0.139,0.867,0.075,0.942
+Depth Anything,ViT-S,0.08,0.936,0.053,0.972,0.464,0.739,0.247,0.768,0.127,0.885,0.076,0.939
+Depth Anything,ViT-B,0.08,0.939,0.046,0.979,0.432,0.756,0.232,0.786,0.126,0.884,0.069,0.946
+Depth Anything,ViT-L,0.076,0.947,0.043,0.981,0.458,0.76,0.23,0.789,0.127,0.882,0.066,0.952
+
+
+0,1,2,3
+,"ℒf​e​a​t=1−1H​W​∑i=1H​Wcos⁡(fi,fi′),\mathcal{L}_{feat}=1-\frac{1}{HW}\sum_{i=1}^{HW}\cos(f_{i},f^{\prime}_{i}),",,(9)
+
+
+Method,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow
+Method,δ1\delta_{1},δ2\delta_{2},δ3\delta_{3},AbsRel,RMSE,log10
+AdaBins [3],0.903,0.984,0.997,0.103,0.364,0.044
+DPT [47],0.904,0.988,0.998,0.11,0.357,0.045
+P3Depth [44],0.898,0.981,0.996,0.104,0.356,0.043
+SwinV2-L [40],0.949,0.994,0.999,0.083,0.287,0.035
+AiT [42],0.954,0.994,0.999,0.076,0.275,0.033
+VPD [87],0.964,0.995,0.999,0.069,0.254,0.03
+ZoeDepth∗ [4],0.951,0.994,0.999,0.077,0.282,0.033
+Ours,0.984,0.998,1.0,0.056,0.206,0.024
+
+
+Method,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Higher is better ↑\uparrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow,Lower is better ↓\downarrow
+Method,δ1\delta_{1},δ2\delta_{2},δ3\delta_{3},AbsRel,RMSE,RMSE log
+AdaBins [3],0.964,0.995,0.999,0.058,2.36,0.088
+DPT [47],0.959,0.995,0.999,0.062,2.573,0.092
+P3Depth [44],0.953,0.993,0.998,0.071,2.842,0.103
+NeWCRFs [83],0.974,0.997,0.999,0.052,2.129,0.079
+SwinV2-L [40],0.977,0.998,1.0,0.05,1.966,0.075
+NDDepth [54],0.978,0.998,0.999,0.05,2.025,0.075
+GEDepth [76],0.976,0.997,0.999,0.048,2.044,0.076
+ZoeDepth∗ [4],0.971,0.996,0.999,0.054,2.281,0.082
+Ours,0.982,0.998,1.0,0.046,1.896,0.069
+
+
+Method,SUN RGB-D [57],SUN RGB-D [57],iBims-1 [29],iBims-1 [29],HyperSim [49],HyperSim [49],Virtual KITTI 2 [8],Virtual KITTI 2 [8],DIODE Outdoor [60],DIODE Outdoor [60]
+Method,AbsRel (↓\downarrow),δ1\delta_{1} (↑\uparrow),AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+ZoeDepth [4],0.52,0.545,0.169,0.656,0.407,0.302,0.106,0.844,0.814,0.237
+Depth Anything,0.5,0.66,0.15,0.714,0.363,0.361,0.085,0.913,0.794,0.288
+
+
+Training set,KITTI [18],KITTI [18],NYUv2 [55],NYUv2 [55],Sintel [7],Sintel [7],DDAD [20],DDAD [20],ETH3D [52],ETH3D [52],DIODE [60],DIODE [60],Mean,Mean
+Training set,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1}
+BlendedMVS [77],0.089,0.918,0.068,0.958,0.556,0.689,0.305,0.731,0.148,0.845,0.092,0.921,0.21,0.844
+DIML [13],0.099,0.907,0.055,0.969,0.573,0.722,0.381,0.657,0.142,0.859,0.107,0.908,0.226,0.837
+HRWSI [68],0.095,0.917,0.062,0.966,0.502,0.731,0.27,0.75,0.186,0.775,0.087,0.935,0.2,0.846
+IRS [62],0.105,0.892,0.057,0.97,0.568,0.714,0.328,0.691,0.143,0.845,0.088,0.926,0.215,0.84
+MegaDepth [33],0.217,0.741,0.071,0.953,0.632,0.66,0.479,0.566,0.142,0.852,0.104,0.91,0.274,0.78
+TartanAir [63],0.088,0.92,0.061,0.964,0.602,0.723,0.332,0.69,0.16,0.818,0.088,0.928,0.222,0.841
+All labeled data,0.085,0.934,0.053,0.971,0.492,0.748,0.245,0.771,0.134,0.874,0.07,0.945,0.18,0.874
+
+
+Method,Encoder,mIoU (s.s.),m.s.
+Segmenter [58],ViT-L [16],-,82.2
+SegFormer [70],MiT-B5 [70],82.4,84.0
+Mask2Former [12],Swin-L [39],83.3,84.3
+OneFormer [24],Swin-L [39],83.0,84.4
+OneFormer [24],ConvNeXt-XL [41],83.6,84.6
+DDP [25],ConvNeXt-L [41],83.2,83.9
+Ours,ViT-L [16],84.8,86.2
+
+
+Method,Encoder,mIoU
+Segmenter [58],ViT-L [16],51.8
+SegFormer [70],MiT-B5 [70],51.0
+Mask2Former [12],Swin-L [39],56.4
+UperNet [69],BEiT-L [2],56.3
+ViT-Adapter [11],BEiT-L [2],58.3
+OneFormer [24],Swin-L [39],57.4
+OneFormer [24],ConNeXt-XL [41],57.4
+Ours,ViT-L [16],59.4
+
+
+ℒl\mathcal{L}_{l},ℒu\mathcal{L}_{u},𝒮\mathcal{S},ℒf​e​a​t\mathcal{L}_{feat},KI,NY,SI,DD,ET,DI
+✓,,,,0.085,0.053,0.492,0.245,0.134,0.07
+✓,✓,,,0.085,0.054,0.481,0.242,0.138,0.073
+✓,✓,✓,,0.081,0.048,0.469,0.235,0.134,0.068
+✓,✓,✓,✓,0.076,0.043,0.458,0.23,0.127,0.066
+
+
+Method,NYUv2,NYUv2,KITTI,KITTI,Cityscapes,ADE20K
+Method,AbsRel,δ1\delta_{1},AbsRel,δ1\delta_{1},mIoU,mIoU
+MiDaS,0.077,0.951,0.054,0.971,82.1,52.4
+Ours,0.056,0.984,0.046,0.982,84.8,59.4
+
+
+Encoder,NYUv2,NYUv2,KITTI,KITTI,ADE20K
+Encoder,AbsRel (↓\downarrow),δ1\delta_{1} (↑\uparrow),AbsRel,δ1\delta_{1},mIoU (↑\uparrow)
+DINOv2,0.066,0.973,0.058,0.971,58.8
+Ours,0.056,0.984,0.046,0.982,59.4
+
+
+α\alpha,KITTI,NYU,Sintel,DDAD,ETH3D,DIODE,Mean
+1.0,0.085,0.055,0.523,0.25,0.134,0.079,0.188
+0.85,0.08,0.053,0.464,0.247,0.127,0.076,0.175
+0.7,0.079,0.054,0.482,0.248,0.127,0.077,0.178
+
+
+0,1,2,3,4,5,6,7,8
+ℒf​e​a​t\mathcal{L}_{feat},ℒf​e​a​t\mathcal{L}_{feat},Unseen datasets (AbsRel ↓\downarrow),Unseen datasets (AbsRel ↓\downarrow),Unseen datasets (AbsRel ↓\downarrow),Unseen datasets (AbsRel ↓\downarrow),Unseen datasets (AbsRel ↓\downarrow),Unseen datasets (AbsRel ↓\downarrow),Mean
+U,L,KITTI,NYU,Sintel,DDAD,ETH3D,DIODE,Mean
+,,0.083,0.055,0.478,0.249,0.133,0.080,0.180
+✓,,0.080,0.053,0.464,0.247,0.127,0.076,0.175
+,✓,0.084,0.054,0.472,0.252,0.133,0.081,0.179
