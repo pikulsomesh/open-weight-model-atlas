@@ -1,6 +1,15 @@
 {
   "evidence_level": "PREDICTED (fitted on MEASURED and PUBLISHED speeds)",
   "range": "middle 80% of held-out errors on CPU tiers; lowest to highest published point elsewhere; never tighter than +-20% (phones: half to 1.5 times, an assumption)",
+  "basis_text": {
+    "cpu": "Based on speeds measured on GitHub's x64 servers.",
+    "apple": "Based on 12 published speeds on 6 devices of this kind.",
+    "gpu": "Based on 10 published speeds on 10 devices of this kind.",
+    "jetson": "Based on 7 published speeds on 1 device of this kind.",
+    "mobile": "Based on 4 published speeds on 1 device of this kind.",
+    "sbc": "Based on 11 published speeds on 1 device of this kind.",
+    "precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit); re-check planned."
+  },
   "cpu": {
     "basis": "MEASURED: llama.cpp on GitHub x64 runners; efficiency relative to measured bandwidth",
     "bandwidth_gbps": 35.2,

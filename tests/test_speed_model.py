@@ -17,6 +17,7 @@ def test_range_brackets_value_on_every_tier():
             continue
         for q in ("Q4_K_M", "Q8_0", "IQ2_XXS", "BF16"):
             p = sm.predict(MODEL, t, 4.4, q, 1.0)
+            assert p["basis"] in MODEL["basis_text"]
             assert p and p["low"] < p["value"] < p["high"], (tid, q)
 
 

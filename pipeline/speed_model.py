@@ -138,11 +138,22 @@ def fit_devices(path: Path = PUBLISHED) -> dict:
     return out
 
 
+def basis_text(devices: dict) -> dict:
+    """{speed entry basis code: sentence}. The site reads it from meta.json (tools/build_site_meta.py)."""
+    out = {"cpu": "Based on speeds measured on GitHub's x64 servers."}
+    for c, e in devices.items():
+        out[c] = (f"Based on {e['n_points']} published speeds on {e['n_devices']} "
+                  f"device{'s' if e['n_devices'] > 1 else ''} of this kind.")
+    return out | {"precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit); "
+                                          "re-check planned."}
+
+
 def fit(points: list[dict]) -> dict:
+    devices = fit_devices()
     return {"evidence_level": "PREDICTED (fitted on MEASURED and PUBLISHED speeds)",
             "range": "middle 80% of held-out errors on CPU tiers; lowest to highest published point elsewhere; "
                      f"never tighter than +-{100 * MIN_SPREAD:.0f}% (phones: half to 1.5 times, an assumption)",
-            "cpu": fit_cpu(points), "devices": fit_devices()}
+            "basis_text": basis_text(devices), "cpu": fit_cpu(points), "devices": devices}
 
 
 def _round(v: float) -> float:
@@ -150,7 +161,8 @@ def _round(v: float) -> float:
 
 
 def predict(model: dict, tier: dict, size_gb: float, quant: str, share: float | None) -> dict | None:
-    """{value, low, high, basis} in tokens per second, or None when the data cannot support a prediction."""
+    """{value, low, high, basis} in tokens per second, or None when the data cannot support a prediction.
+    basis is a key of basis_text(): the sentence would add megabytes if every entry repeated it."""
     bw = (tier.get("bandwidth_gbps") or {}).get("value")
     if not bw or not size_gb or size_gb <= 0 or not share:
         return None
@@ -159,7 +171,6 @@ def predict(model: dict, tier: dict, size_gb: float, quant: str, share: float | 
     if cls == "cpu":
         e = cpu.get(qc) or cpu["4bit"]
         scale = 1.0 if (tier["bandwidth_gbps"].get("status") == "MEASURED") else SUSTAINED
-        basis = "speeds measured on GitHub's x64 servers"
     else:
         e = model["devices"].get(cls)
         if e is None or (cls == "gpu" and size_gb < SMALL_GB):
@@ -167,10 +178,9 @@ def predict(model: dict, tier: dict, size_gb: float, quant: str, share: float | 
         scale = 1.0
         if qc == "low_bit":
             scale = LOW_BIT_GPU.get(cls) or cpu["low_bit"]["efficiency"] / cpu["4bit"]["efficiency"]
-        basis = f"{e['n_points']} published speeds on {e['n_devices']} device{'s' if e['n_devices'] > 1 else ''} of this kind"
     k = bw * scale / (size_gb * share)
     low = e["low"] * (0.5 if cls == "apple" and size_gb < SMALL_GB else 1)
-    return {"value": _round(k * e["efficiency"]), "low": _round(k * low), "high": _round(k * e["high"]), "basis": basis}
+    return {"value": _round(k * e["efficiency"]), "low": _round(k * low), "high": _round(k * e["high"]), "basis": cls}
 
 
 def main() -> int:

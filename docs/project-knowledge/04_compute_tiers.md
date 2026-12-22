@@ -91,7 +91,7 @@ gen_tok_s ≈ bandwidth_gbps × efficiency / GB read per token
 
 - **GB read per token** is the file size times the share of the parameters a token uses. The share is 1 for ordinary models and active ÷ total parameters for mixture-of-experts (MoE) models. An MoE model with an unknown active share gets no prediction: the whole-file figure is about 3× too slow.
 - **Efficiency** comes from `pipeline/speed_model.py`, which writes `bench/calibration/speed_model.json`. CPU tiers use our own runs on GitHub's x64 servers, one value per quantization class. All other tiers use published speeds (`bench/calibration/published_device_speeds.csv`, every row with its source), one value per device class.
-- **Every prediction carries a range** (`low`, `high`) and a `basis`. On CPU tiers the range is the middle 80% of held-out errors. Elsewhere it runs from the lowest to the highest published point, never tighter than ±20%.
+- **Every prediction carries a range** (`low`, `high`) and a `basis` code, whose sentence is in `speed_basis` of `site/data/meta.json`. On CPU tiers the range is the middle 80% of held-out errors. Elsewhere it runs from the lowest to the highest published point, never tighter than ±20%.
 
 Error on data left out of the fit (refit of 2026-12-22):
 

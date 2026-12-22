@@ -251,7 +251,7 @@ def measured_entries(rows: list[dict]) -> dict:
         basis = {}
         if r["backend"].startswith("pytorch_cpu") and r["quant"] == "FP32" and "loaded dtype" not in (r.get("notes") or "") \
                 and (r["model_id"], r["task"]) in unlogged:
-            basis = {"basis": "The weight precision of this run was not recorded (32-bit or 16-bit); re-check planned."}
+            basis = {"basis": "precision_not_logged"}
         out[rid][tier] = {
             **basis,
             "value": float(r["value_mean"]), "metric": metric, "evidence_level": "MEASURED",

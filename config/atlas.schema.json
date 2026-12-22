@@ -410,8 +410,8 @@
           "description": "High end of the likely range (PREDICTED entries)."
         },
         "basis": {
-          "type": "string",
-          "description": "What a PREDICTED value was fitted on, or a caveat on a MEASURED value (e.g. weight precision not recorded)."
+          "enum": ["cpu", "sbc", "mobile", "jetson", "apple", "gpu", "precision_not_logged"],
+          "description": "Code for what a PREDICTED value was fitted on (device class), or a caveat on a MEASURED value. Sentences: speed_basis in site/data/meta.json, basis_text in bench/calibration/speed_model.json."
         }
       },
       "allOf": [
