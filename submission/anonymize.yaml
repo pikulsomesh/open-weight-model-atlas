@@ -53,6 +53,9 @@ replace:
   - ['pikulsomesh/open-weight-model-atlas', 'anonymous/edge-atlas']
   - ['open-weight-model-atlas', 'edge-atlas']
   - ['pikulsomesh', 'anonymous']
+  - ['(?i)\bsomesh mohapatra\b', 'the author']
+  - ['(?i)\bmohapatra, somesh\b', 'Anonymous']
+  - ['(?i)\bmohapatra\b', 'Anonymous']
   - ['(?i)\bsomesh''s\b', 'the author''s']
   - ['(?i)\bsomesh\b', 'the author']
 
@@ -68,4 +71,5 @@ forbid:
   - '(?i)pikulsomesh'
   - '(?i)open-weight-model-atlas'
   - '(?i)somesh'
+  - '(?i)mohapatra'
   - '(?i)claude\.ai/code/(?:session|project)'
