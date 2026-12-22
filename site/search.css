@@ -35,3 +35,4 @@
   .result-bar .copy { margin-left: 0; }
 }
 .sr-list .lic { white-space: nowrap; display: inline-block; }
+.lang-note { margin: 8px 0 0; max-width: 75ch; }
