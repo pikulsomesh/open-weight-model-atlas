@@ -1,16 +1,18 @@
 # Checks which public score sources answer, their terms and how many atlas models they cover
 # (tools/score_probe.py). Reports only; the atlas is not changed. Manual dispatch, or a push to
-# claude/** whose head commit message contains "[score-probe]".
+# claude/** whose head commit message contains "[score-probe]", or "[score-probe eee,opencompass]" to run only the named parts.
+# Also compares every source with our stored copy (tools/source_dates.py).
 name: score-probe
 
 on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["tools/score_probe.py", "ci/workflows/score-probe.yml"]
+    paths: ["tools/score_probe.py", "tools/source_dates.py", "ci/workflows/score-probe.yml"]
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: score-probe-${{ github.ref }}
@@ -18,7 +20,7 @@ concurrency:
 
 jobs:
   probe:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[score-probe]')
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[score-probe')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -29,13 +31,26 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - run: pip install -e ".[dev]"
-      - run: python tools/score_probe.py
+      - id: raw
+        run: |
+          echo "artifact=$(jq -r .artifact data/live/raw_source.json)" >> "$GITHUB_OUTPUT"
+          echo "run=$(jq -r .run_id data/live/raw_source.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {name: '${{ steps.raw.outputs.artifact }}', path: raw/, run-id: '${{ steps.raw.outputs.run }}', github-token: '${{ github.token }}'}
+      - name: Our copies against the live versions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/source_dates.py
+      - name: Candidate sources
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: python tools/score_probe.py $(printf '%s' "$MSG" | grep -oE '\[score-probe [a-z_,]+\]' | head -1 | sed 's/.*probe //; s/\]//' | tr ',' ' ')
       - name: Commit the report
         if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/reports/score_probe*
+          git add docs/reports/score_probe* docs/reports/source_dates.md
           git diff --cached --quiet && exit 0
           git commit -qm "score probe report (run ${GITHUB_RUN_ID})"
           for i in 1 2 3; do git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done
