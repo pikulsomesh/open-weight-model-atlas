@@ -2,7 +2,7 @@
 
 A living, cross-modality matrix of open-weight AI models: which model to use for a given **task**, **hardware** and **license** need. Every model gets a normalized score against the best open-weight model in its sub-area, quality retained at each quantization level, and measured or estimated speed per compute tier.
 
-**Status:** Phase 1 definitions signed off (v0.2.0). Data pipeline next.
+**Counts:** every published count (models, quantized files, scored, timed, per task, device and license) is defined and computed in `tools/atlas_counts.py`. The data also has load-time 8-bit settings, so the number of records is neither a number of models nor of files.
 
 For each task area the atlas shows a **compute × model matrix**: rows are hardware tiers (with cores, RAM/VRAM and the machine numbers were measured on), columns are models, and each cell shows whether the model runs there, the best quantization for that hardware (down to binary/ternary), its score, its speed and how to run it.
 

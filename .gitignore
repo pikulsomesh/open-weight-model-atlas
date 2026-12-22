@@ -41,3 +41,4 @@ kit/.venv/
 
 # local scratch
 rebuttal/
+site/data/counts.json

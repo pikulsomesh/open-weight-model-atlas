@@ -14,13 +14,13 @@ if [ -f site/data/atlas.json ]; then
   # Findings page data (same code as the paper; needs numpy).
   if [ -f paper/analyses.py ]; then python3 tools/build_findings.py site/data/atlas.json "$OUT/data/catchup.json"; fi
   python3 tools/annotate_demo_models.py site/data/atlas.json "$OUT/data/demo_models.json"
+  # Every published count, from the snapshot being published (definitions in the script).
+  python3 tools/atlas_counts.py site/data/atlas.json "$OUT/data/counts.json"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
 fi
 # Hot-swap router results for the Findings page (newest complete bench/hotswap run; copies numbers only).
 if [ -d bench/hotswap/results ]; then python3 tools/build_router_findings.py "" "$OUT/data/router.json"; fi
-# Evidence counts for the About page headline.
-if [ -f docs/reports/coverage.json ]; then cp docs/reports/coverage.json "$OUT/data/coverage.json"; fi
 if [ "$ANON" = "--anonymous" ]; then
   cp site/config.anonymous.js "$OUT/config.js"
   rm -f "$OUT/config.anonymous.js"
