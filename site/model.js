@@ -39,9 +39,8 @@
   const homeUrl = () => `index.html#task=${st.task}&hw=${st.hw}${st.lic ? "&lic=" + st.lic : ""}`;
 
   // ---------- which file to take ----------
-  // The rule in guide.html#quant: Q4_K_M (else the smallest file of at least 4 bits); the 8-bit file for
-  // step-by-step reasoning when it fits; under 4 bits only when nothing else fits. Models without GGUF
-  // files keep the file the atlas picked for the device.
+  // The data names one file per device (best_variant_id; pick_file in pipeline/build.py follows guide.html#quant),
+  // so every page suggests the same one.
   function candidates(tier) {
     const c = st.m.cells.find((x) => x.compute_tier === tier && x.sub_area === st.task) || st.m.cells.find((x) => x.compute_tier === tier);
     if (!c || !c.best_variant_id) return { cell: c, recs: [] };
@@ -52,16 +51,11 @@
     const { cell, recs } = candidates(tier);
     if (!recs.length) return null;
     const best = recs.find((r) => r.id === cell.best_variant_id) || recs[0];
-    let gguf = recs.filter((r) => r.quant_method === "gguf");
-    if (!gguf.length) return { rec: best, cell, larger: null };
-    const easy = gguf.filter((r) => r.compute_fit[tier] === "fits");
-    const all = gguf; if (easy.length) gguf = easy;
-    const type = (t) => gguf.find((r) => String(r.quant_type).toUpperCase() === t);
-    const up = [...gguf].sort((a, b) => bits(a) - bits(b));
-    const rec = (st.task === "text.reasoning" && type("Q8_0")) || type("Q4_K_M") || up.find((r) => nominal(r) >= 4) || up[up.length - 1];
-    const larger = [...all].sort((a, b) => bits(b) - bits(a))[0];
-    const q4 = type("Q4_K_M");
-    return { rec, cell, larger: bits(larger) > bits(rec) ? larger : null, faster: q4 && q4 !== rec ? q4 : null };
+    if (best.quant_method !== "gguf") return { rec: best, cell, larger: null };
+    const gguf = recs.filter((r) => r.quant_method === "gguf");
+    const larger = [...gguf].sort((a, b) => bits(b) - bits(a))[0];
+    const q4 = nominal(best) === 8 ? gguf.find((r) => String(r.quant_type).toUpperCase() === "Q4_K_M") : null;
+    return { rec: best, cell, larger: bits(larger) > bits(best) ? larger : null, faster: q4 };
   }
   // Why nothing fits: too big, or no file in a format that device runs.
   function whyNot(tier) {
@@ -213,7 +207,7 @@
       const isRef = ref?.model_id === st.id;
       const score = s ? `<p><span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.max(0, Math.round(s.ns.value)))}%"></span></span><strong>${Math.round(s.ns.value)}%</strong> ${ev(s.ns.evidence_level)}</p>
         <p class="small muted">${isRef ? "This is the model the atlas compares others with for this task." : ref ? `of ${ref.reference_scope === "measured_edge" ? "the best small model measured here" : "the best open model"}, <a href="${esc(pageUrl(ref.model_id, st.hw))}">${esc(shortName(ref.model_id))}</a>.` : ""}
-        ${s.rec !== st.orig ? ` Score of the ${esc(fileLabel(s.rec))} file.` : ""}${t.proxy_of ? ` This score comes from ${esc(taskMeta(t.proxy_of).name.toLowerCase())} tests, not from a test of this task.` : ""}${s.ns.coverage < 1 && !t.proxy_of ? " Based on some of this task's benchmarks, not all." : ""}</p>`
+        ${s.rec !== st.orig ? ` Score of the ${esc(fileLabel(s.rec))} file.` : st.m.cells.length && pick(st.hw) && pick(st.hw).rec !== st.orig ? " Score of the original model; a compressed file can do a little worse." : ""}${t.proxy_of ? ` This score comes from ${esc(taskMeta(t.proxy_of).name.toLowerCase())} tests, not from a test of this task.` : ""}${s.ns.coverage < 1 && !t.proxy_of ? " Based on some of this task's benchmarks, not all." : ""}</p>`
         : `<p class="muted">${base ? "Not scored: this is a base model, meant to be trained further rather than used as it is." : "No score yet"}</p>`;
       return `<div class="m-task"><h3>${esc(t.name)}${i === 0 && ids.length > 1 ? ' <span class="small muted">main task</span>' : ""}</h3><p class="small">${esc(t.definition || "")}</p>${score}</div>`;
     };

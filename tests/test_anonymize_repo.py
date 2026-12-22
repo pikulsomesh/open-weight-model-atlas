@@ -73,3 +73,21 @@ def test_real_rules_load():
     r = ar.load_rules()
     assert r["branch"] and r["frozen"] in (True, False)
     assert all(p.pattern for p in r["compiled_forbid"])
+
+
+def test_real_rules_drop_author_notes_and_missing_folders():
+    r = ar.load_rules()
+    text = ("<h1>A</h1>\n  <!-- AUTHOR-REWRITE: a draft,\n  over two lines. -->\n<p>B</p>\n"
+            "| `submission/` | Anonymous copies |\n| `tools/` | Scripts |\n")
+    assert ar.scrub(text, r) == "<h1>A</h1>\n<p>B</p>\n| `tools/` | Scripts |\n"
+
+
+def test_every_author_name_in_the_citation_file_is_forbidden():
+    """A name added to a new file must stop the sync, not reach the anonymous copy."""
+    cff = ar.yaml.safe_load((ar.ROOT / "CITATION.cff").read_text())
+    r = ar.load_rules()
+    for a in cff["authors"]:
+        for name in (a["family-names"], a["given-names"]):
+            assert any(p.search(name) for p in r["compiled_forbid"]), "author name missing from the forbid list"
+            assert not any(p.search(ar.scrub(f"{a['given-names']} {a['family-names']}, {name}", r))
+                           for p in r["compiled_forbid"])

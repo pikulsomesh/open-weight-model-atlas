@@ -47,3 +47,5 @@ if [ "$ANON" = "--anonymous" ]; then
 fi
 # One plain page per task, for search engines and shared links.
 python3 tools/build_share.py "$OUT"
+# Draft-copy markers (<!-- AUTHOR-... -->) are notes to the author: keep them out of the published pages.
+find "$OUT" -name '*.html' -exec perl -0pi -e 's/[ \t]*<!--\s*AUTHOR-[A-Z]+:.*?-->\n?//gs' {} +

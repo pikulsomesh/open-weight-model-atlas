@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import live_not_added  # noqa: E402
 import update_watch as uw  # noqa: E402
 
+TUE = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
 SAT = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)
 
 
@@ -27,12 +28,23 @@ def test_workflow_matches_the_constants():
 
 def test_gate_live():
     pr = {"number": 7, "head": {"ref": "data-refresh/2026-12-26-1"}}
-    assert uw.gate_live([run(1, uw.LIVE_NAME, "in_progress")], [], "1", False) is None
+    assert uw.gate_live([run(1, uw.LIVE_NAME, "in_progress")], [], "1", False, TUE) is None
     for st in ("queued", "in_progress", "pending"):
-        assert "full rebuild" in uw.gate_live([run(2, uw.FULL_NAME, st)], [], "1", True)
-    assert "#7" in uw.gate_live([run(2, uw.FULL_NAME)], [pr], "1", False)
-    assert uw.gate_live([], [pr], "1", True) is None
-    assert uw.gate_live([], [{"number": 8, "head": {"ref": "claude/x"}}], "1", False) is None
+        assert "full rebuild" in uw.gate_live([run(2, uw.FULL_NAME, st)], [], "1", True, TUE)
+    assert "#7" in uw.gate_live([run(2, uw.FULL_NAME)], [pr], "1", False, TUE)
+    assert uw.gate_live([], [pr], "1", True, TUE) is None
+    assert uw.gate_live([], [{"number": 8, "head": {"ref": "claude/x"}}], "1", False, TUE) is None
+
+
+def test_no_daily_run_right_before_the_weekly_rebuild():
+    at = lambda *a: datetime(2026, 12, *a, tzinfo=timezone.utc)  # noqa: E731
+    gate = lambda now, runs=(), forced=False: uw.gate_live(list(runs), [], "1", forced, now)  # noqa: E731
+    assert gate(at(25, 6, 41)) is None
+    assert "weekly rebuild is due" in gate(at(25, 18, 41))
+    assert gate(at(25, 18, 41), forced=True) is None
+    assert "weekly rebuild is due" in gate(at(26, 9, 0))          # GitHub is late: keep waiting for it
+    assert gate(at(26, 18, 41), [run(2, uw.FULL_NAME)]) is None   # it ran at 06:00
+    assert gate(at(26, 18, 41)) is None                           # it never came: carry on
 
 
 def test_last_full_slot():

@@ -3,7 +3,7 @@
 **Status:** v0.2.0 adds the edge re-rank (2026-11-30); v0.3.0 extends it to families that fit 16 GB RAM (2026-12-01). First pass, made by Claude, not yet reviewed by the owner. Every tier needs the owner's sign-off before the site shows it as "curated".
 **Not legal advice.** Tiers summarize our reading of each license text and quote the clause behind each decision. Anyone deploying a model must read the license themselves and get legal advice for their situation.
 
-<!-- AUTHOR-VERIFY: all counts below come from curated/license_audit.yaml (generated 2026-11-30) and data/license_raw/run_meta.json. Re-run `python tools/build_license_audit.py` and recount after edits. -->
+*Note: all counts below come from curated/license_audit.yaml (generated 2026-11-30) and data/license_raw/run_meta.json. Re-run `python tools/build_license_audit.py` and recount after edits.*
 
 ## What was done
 
@@ -24,15 +24,13 @@
 | Image generation | 4 | 7 | 0 | 6 | 0 |
 | **All** | **124** | **20** | **3** | **14** | **5** |
 
-<!-- AUTHOR-VERIFY: weighted by 30-day downloads of the 166 families (1.45B downloads), A = 88.4 %, B = 5.9 %, D = 2.7 %, E = 2.6 %, C = 0.3 %. -->
+*Note: weighted by 30-day downloads of the 166 families (1.45B downloads), A = 88.4 %, B = 5.9 %, D = 2.7 %, E = 2.6 %, C = 0.3 %.*
 
 Condition counts across all 176 entries: attribution 144, acceptable-use 18, non-commercial 18, naming/"built with" 9, revenue or MAU cap 7, output-use restriction 7, model-as-a-service restriction 3, territory exclusion 3, copyleft 3. Fourteen entries are gated on the Hub.
 
 Confidence: 58 high (license file read and quoted), 111 medium (decided from the HF license tag because the repo root has no license file, or a text detail is still open), 7 low (tier E).
 
 ## Findings worth a closer look
-
-<!-- AUTHOR-DECIDE: which of these become the paper's "one real finding" on licensing? Option 1: image generation is the only area where most top families are not tier A (4 of 17). Option 2: the HF license tag is not enough; 27 of 166 families are tagged only "other" or not at all, and reading the text moved them to B, C, D or E. -->
 
 - **Image generation is the restrictive area.** Of the 17 image-generation families, only 4 are tier A (FLUX.1 [schnell], FLUX.2 [klein] 4B, Qwen-Image, Z-Image-Turbo). The rest are non-commercial (FLUX [dev] family, Qwen-Image-2.1 under the Qwen Research License) or capped by revenue (Stability Community, Krea 2 at US$1M; MiniMax at US$1M or no hosting). Every other area is at least 65 % tier A.
 - **Territory exclusions.** The MiniMax-H3 and MiniMax-H3-Image community licenses grant no rights in the EU, the UK, South Korea or the USA. Llama 3.2 Vision and Llama 4 give EU-based companies no rights to the multimodal models.
@@ -61,7 +59,7 @@ CC-BY-4.0 is treated as B\* (NVIDIA Parakeet, pyannote community-1). OpenRAIL-M 
 
 After the owner chose to focus the measured atlas on models of 4B parameters or fewer, `tools/license_fetch.py` gained `--edge-max-params` (default 4e9). It records each repo's parameter count, from safetensors metadata (PUBLISHED) or else the size token in the repo name. Selection now ranks only families with at least one member at or below 4B. The second run (2026-11-30 22:51 UTC) added 47 families: mostly rerankers, small embedders, SD 1.x/SDXL-class image models, ASR and classic vision. Older entries outside this selection stay in the file with `edge_member: null`, at lower priority.
 
-<!-- AUTHOR-VERIFY: counts from curated/license_audit.yaml, entries with edge_member: true (155 families). -->
+*Note: counts from curated/license_audit.yaml, entries with edge_member: true (155 families).*
 
 | Area (edge families, ≤4B member) | A | B | C | D | E |
 |---|---|---|---|---|---|
@@ -78,7 +76,7 @@ Image generation stays the outlier at the edge too. Small image models are mostl
 
 The atlas scope now covers everything that runs on a 4-core CPU with 16 GB RAM, which at 4-bit means models up to about 9B parameters. `tools/license_fetch.py` defaults to `--edge-max-params 9.5e9` and `--top 250`, and records a second flag, `fits_16gb_member`, next to `edge_member` (≤4B). The run of 2026-12-01 (`.github/workflows/license-fetch.yml`, run 46550786491) selected 273 families, 97 of them new. Two more size-specific entries split licenses inside a family: Qwen2.5-Omni 3B is research-only while 7B is Apache-2.0, and Gradium Phonon 31M-en is Apache-2.0 while the other Phonon models are CC-BY-NC-4.0.
 
-<!-- AUTHOR-VERIFY: counts from curated/license_audit.yaml (v0.3.0, 322 entries), families with fits_16gb_member: true (263, size-specific entries excluded). -->
+*Note: counts from curated/license_audit.yaml (v0.3.0, 322 entries), families with fits_16gb_member: true (263, size-specific entries excluded).*
 
 | Area (families with a ≤9.5B member) | A | B | C | D | E |
 |---|---|---|---|---|---|
@@ -89,7 +87,7 @@ The atlas scope now covers everything that runs on a 4-core CPU with 16 GB RAM, 
 | Image generation | 4 | 12 | 1 | 3 | 0 |
 | **All (263)** | **192** | **39** | **2** | **17** | **13** |
 
-<!-- AUTHOR-VERIFY: weighted by 30-day downloads of these 263 families, A = 90.3 %, B = 5.2 %, D = 2.6 %, E = 1.7 %, C = 0.2 %. Confidence: 57 high, 193 medium, 13 low. 17 families are gated on the Hub. -->
+*Note: weighted by 30-day downloads of these 263 families, A = 90.3 %, B = 5.2 %, D = 2.6 %, E = 1.7 %, C = 0.2 %. Confidence: 57 high, 193 medium, 13 low. 17 families are gated on the Hub.*
 
 Six new license texts were read and quoted, and one known text now covers more families:
 

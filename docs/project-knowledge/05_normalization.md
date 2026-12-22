@@ -88,7 +88,7 @@ For each sub-area, recompute scores under each alternative and report: Kendall Ï
 | S6 | Gap between overall and commercial frontier per sub-area (now a first-class column; summarized here) | How much quality the A/B restriction costs |
 | S7 | Previous month's reference | Temporal stability of scores |
 
-## 7. Top 5 reviewer objections and our answers
+## 7. Common questions about the method
 
 1. **"Ratio-to-best is arbitrary; why not z-scores or ranks?"** Ratio-to-best answers the user's question directly ("what fraction of the best open model do I get?"), keeps units interpretable, and is stable when weak models are added (z-scores move with population). We publish raw values and report rank-based and floor-adjusted alternatives (S2, S4) to show conclusions do not hinge on the choice.
 2. **"Ratios on saturated or chance-floored benchmarks compress differences."** True: on a 4-way multiple-choice benchmark a random-guessing model still scores 100 Ã— 0.25 / m_ref (about 31 if the best open model scores 0.80). We store `chance_floor`, report the floor-adjusted variant (S2), and prefer unsaturated, contamination-limited benchmarks when choosing primary metrics (`01_taxonomy.md`).
