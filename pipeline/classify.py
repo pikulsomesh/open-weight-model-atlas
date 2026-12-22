@@ -15,11 +15,13 @@ from __future__ import annotations
 import fnmatch
 import json
 import re
+from collections import Counter
 
 import pandas as pd
 
 from pipeline.common import (CURATED, RAW, edge_cfg, load_config, load_yaml, log, none_nan, size_band, slug,
                              sub_areas, write_json)
+from pipeline.variant_match import helper_file, plausible_size, same_model
 
 PRIMARY_BY_TAG = {
     "text-generation": "text.chat", "text2text-generation": "text.chat",
@@ -70,10 +72,55 @@ def name_params(model_id: str) -> float | None:
     """Largest size token in the repo name ("Hermes-4-14B" -> 1.4e10, "SmolLM2-360M" -> 3.6e8);
     MoE active-size tokens ("A3B") and "8x7B"-style products are ignored (None)."""
     name = model_id.split("/")[-1]
+    name = re.sub(r"(?<![A-Za-z0-9.])([01])_(\d+[BbMm])(?![A-Za-z0-9])", r"\1.\2", name)   # Qwen-1_8B = 1.8B
     if re.search(r"\d+x\d+(\.\d+)?[Bb]", name):
         return None
     vals = [float(n) * (1e9 if u in "Bb" else 1e6) for n, u in NAME_SIZE.findall(name)]
     return max(vals) if vals else None
+
+
+MAX_BYTES_PER_PARAM = 8.0   # fp32 is 4; twice that allows a second copy or a bundled encoder
+
+
+def settle_params(mid: str, published: float | None, wbytes: float | None) -> tuple[float | None, bool, str | None]:
+    """(parameters, predicted?, note). The Hub's safetensors count, unless the weight files or the name
+    contradict it; without a count, weight bytes / 2 (fp16), or the size in the name.
+
+    Hub counts can cover one small file of a repo (InternVL3_5-GPT-OSS-20B: 0.39B for 42 GB) or a packed
+    tensor format; file sizes can cover several checkpoints (rwkv-4-pile-7b: 502 GB). The name breaks the
+    tie only where it explains the files better; a name larger than the files is not trusted, because
+    drafts, adapters and distilled models carry the size of their base model."""
+    nb = name_params(mid)
+    if published:
+        if wbytes and wbytes / published > MAX_BYTES_PER_PARAM:
+            named = nb if nb and nb > 2 * published and 0.3 <= wbytes / nb <= MAX_BYTES_PER_PARAM else None
+            if named or wbytes / published > 1000:
+                return (named or wbytes / 2, True,
+                        f"Hub metadata reported {published:,.0f} parameters (implausible); PREDICTED from "
+                        + ("the size in the model name." if named else "weight-file bytes."))
+        elif not wbytes and nb and nb > 100 * published:
+            return nb, True, (f"Hub metadata reported {published:,.0f} parameters (implausible); "
+                              "PREDICTED from the size in the model name.")
+        return published, False, None
+    if wbytes:
+        est = wbytes / 2
+        # one fp32 copy is 2x the fp16 estimate; more means several checkpoints in one repo
+        if nb and 1.5 * nb < est <= 100 * nb:
+            return nb, True, ("Parameter count PREDICTED from the size in the model name "
+                              "(the weight files are larger: FP32 or several checkpoints).")
+        return est, True, None
+    if nb:
+        return nb, True, ("Parameter count PREDICTED from the size in the model name "
+                          "(no Hub count, no weight files).")
+    return None, False, None
+
+
+# The Hub stamped every repository that existed before it recorded creation times with this date.
+HUB_PLACEHOLDER_DATE = "2022-03-02"
+
+
+def release_date(created_at: str | None) -> str | None:
+    return None if created_at == HUB_PLACEHOLDER_DATE else created_at
 
 
 def family_of(model_id: str) -> str:
@@ -255,7 +302,9 @@ def main() -> int:
     mdf = none_nan(pd.read_parquet(RAW / "models.parquet"))
     vpath = RAW / "variants.parquet"
     vdf = none_nan(pd.read_parquet(vpath)) if vpath.exists() else pd.DataFrame()
-    records, dropped = [], {}
+    records, dropped, rejected = [], {}, []
+    # repos pinned by hand hold the model whatever they are called
+    pinned_repo = set((load_config("sources.yaml")["hf_inventory"]["variants"].get("gguf_repo_overrides") or {}))
 
     def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str) -> dict:
         out = {}
@@ -298,38 +347,12 @@ def main() -> int:
         is_base_ckpt = area == "text" and not chat_capable
         params = float(m["params_total"]) if pd.notna(m["params_total"]) else None
         wbytes = m["weights_bytes_files"] if pd.notna(m["weights_bytes_files"]) else m["weights_bytes_dtype"]
-        params_est = False
-        params_fix = None
-        if params:
-            # Sanity check of the Hub's safetensors parameter count (2026-12-04): packed or
-            # partial metadata can report e.g. 424,960 for a 14B model. Treated as broken when
-            # the weight files hold > 1000 bytes per reported parameter (fp32 is 4; repos with
-            # several checkpoints or bundled encoders stay well below 1000), or, without file
-            # sizes, when the name states a size > 100x larger. Names alone are not trusted
-            # otherwise: drafts, adapters and distills carry their base model's size.
-            # Then the count is PREDICTED from the files (bytes / 2) or from the name.
-            nb = name_params(mid)
-            wb = float(wbytes) if pd.notna(wbytes) and wbytes else None
-            if (wb and wb / params > 1000) or (not wb and nb and nb > 100 * params):
-                params_fix = f"Hub metadata reported {params:,.0f} parameters (implausible); "
-                params = wb / 2 if wb else nb
-                params_est = True
-                params_fix += ("PREDICTED from weight-file bytes." if wb else "PREDICTED from the size in the model name.")
-        if not params and pd.notna(wbytes) and wbytes:
-            # PREDICTED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
-            # errs toward "reference" (not benchmarked), never toward a false edge claim.
-            params, params_est = float(wbytes) / 2, True
+        params, params_est, params_fix = settle_params(
+            mid, params, float(wbytes) if pd.notna(wbytes) and wbytes else None)
         if not params and not ov.get("params_total"):
-            # 2026-12.1 fix: no Hub count and no weight files. Take the size stated in the repo
-            # name (PREDICTED); without one the size is unknown and the model is left out, so an
-            # unknown size can neither default to "reference" nor define a reference value.
-            nb = name_params(mid)
-            if nb:
-                params, params_est = nb, True
-                params_fix = "Parameter count PREDICTED from the size in the model name (no Hub count, no weight files)."
-            else:
-                dropped[mid] = "unknown size: no parameter count, no weight files and no size in the name"
-                continue
+            # 2026-12.1 fix: an unknown size can neither default to "reference" nor define a reference value
+            dropped[mid] = "unknown size: no parameter count, no weight files and no size in the name"
+            continue
         if ov.get("params_total"):
             # curated/model_overrides.yaml: a count taken from the model card (with its source)
             # replaces Hub metadata or a file-size estimate (e.g. repos holding fp32 + fp16 copies)
@@ -381,7 +404,7 @@ def main() -> int:
 
         base_rec = {
             "model_id": mid, "family": fam, "base_model": base, "area": area, "sub_area": sa,
-            "secondary_sub_areas": secondary, "release_date": m["created_at"],
+            "secondary_sub_areas": secondary, "release_date": release_date(m["created_at"]),
             "params_total": params, "params_active": act, "role": role, "size_band": band,
             "context_length": int(kv["context_length"]) if kv.get("context_length") else None,
             **{k: v for k, v in l.items() if k != "license_url"},
@@ -432,7 +455,7 @@ def main() -> int:
                             "disk_gb": "PUBLISHED" if wgb else None,
                             "min_mem_gb": "PREDICTED" if mgb else None,
                             "context_length": "PUBLISHED" if kv.get("context_length") else None,
-                            "release_date": "PUBLISHED" if m["created_at"] else None,
+                            "release_date": "PUBLISHED" if release_date(m["created_at"]) else None,
                             "license_tier": "PUBLISHED"}.items() if v},
                         "is_variant": False, "variant_license": None,
                         "notes": "; ".join(x for x in (
@@ -440,6 +463,8 @@ def main() -> int:
                             params_fix or ("Parameter count PREDICTED from weight-file bytes at 2 bytes/parameter."
                                            if params_est else None),
                             staged["note"] if staged else None,
+                            "On the Hub since before March 2022; the Hub does not record the exact date."
+                            if m["created_at"] == HUB_PLACEHOLDER_DATE else None,
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
         orig_idx = len(records) - 1
@@ -483,21 +508,31 @@ def main() -> int:
             qb = float(v["quant_bits"]) if pd.notna(v["quant_bits"]) else None
             if not qb:
                 continue
+            vfile = v["variant_file"] if pd.notna(v["variant_file"]) else None
+            bpw = vb * 8 / params if vb else None
+            why = ("another model" if mid not in pinned_repo and not same_model(mid, v["variant_repo_id"])
+                   else "helper file" if vfile and helper_file(vfile, mid)
+                   else "size does not match its label" if not params_est
+                   and not plausible_size(bpw, qb, area == "text") else None)
+            if why:
+                rejected.append({"model_id": mid, "variant_repo_id": v["variant_repo_id"], "file": vfile,
+                                 "quant_type": qt, "bits_per_weight": bpw and round(bpw, 2), "reason": why})
+                continue
             records.append({**base_rec, **{k: val for k, val in vl.items() if k != "license_url"},
                             "id": f"{mid}::{vslug}", "variant_repo_id": v["variant_repo_id"],
-                            "variant_file": v["variant_file"] if pd.notna(v["variant_file"]) else None,
+                            "variant_file": vfile,
                             "quant_method": qm_v, "native_low_bit": False, "quant_type": qt,
                             "quant_bits": qb,
-                            "bits_per_weight": round(vb * 8 / params, 2) if params and vb else None,
+                            "bits_per_weight": round(bpw, 2) if bpw and not params_est else None,
                             "format": vfmt, "disk_gb": round(vgb, 3) if vgb else None, "min_mem_gb": vm,
                             "compute_fit": fit_for(area, vm, vfmt, qm_v),
                             "evidence": {k: val for k, val in {
-                                "params_total": "PUBLISHED" if params else None,
-                                "params_active": ("PREDICTED" if mm else "PUBLISHED") if act else None,
+                                "params_total": "PREDICTED" if params_est else "PUBLISHED",
+                                "params_active": ("PREDICTED" if mm or params_est else "PUBLISHED") if act else None,
                                 "disk_gb": "PUBLISHED" if vgb else None,
                                 "min_mem_gb": "PREDICTED" if vm else None,
                                 "context_length": "PUBLISHED" if kv.get("context_length") else None,
-                                "release_date": "PUBLISHED" if m["created_at"] else None,
+                                "release_date": "PUBLISHED" if release_date(m["created_at"]) else None,
                                 "license_tier": "PUBLISHED"}.items() if val},
                             "is_variant": True, "variant_license": vlic, "variant_accessed": v["accessed"],
                             "notes": None})
@@ -530,6 +565,8 @@ def main() -> int:
         uniq.append(r)
     write_json(RAW / "records_base.json", uniq)
     write_json(RAW / "dropped_models.json", dropped)
+    write_json(RAW / "rejected_variants.json", rejected)
+    log(f"classify: left out {len(rejected)} quantized files: {dict(Counter(x['reason'] for x in rejected))}")
     by_area: dict[str, int] = {}
     for r in uniq:
         if not r["is_variant"]:

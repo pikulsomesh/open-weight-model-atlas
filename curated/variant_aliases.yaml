@@ -1,0 +1,32 @@
+# Quantized repositories whose name differs from the model's but that hold the same weights.
+# pipeline/variant_match.py rejects a quantized repo whose name points to another model; the
+# pairs below hold the same weights for the reason given (a renamed original, or a shortened name).
+version: 0.1.0
+aliases:
+  - model_id: microsoft/Phi-3-mini-4k-instruct
+    repos: [bartowski/Phi-3.1-mini-4k-instruct-GGUF]
+    reason: "Phi-3.1 is the uploader's label for the June 2024 update that Microsoft published in the same Phi-3 repository"
+  - model_id: microsoft/Phi-3-mini-128k-instruct
+    repos: [bartowski/Phi-3.1-mini-128k-instruct-GGUF]
+    reason: "Phi-3.1 is the uploader's label for the June 2024 update that Microsoft published in the same Phi-3 repository"
+  - model_id: ibm-granite/granite-3b-code-base-2k
+    repos: [mradermacher/granite-3b-code-base-i1-GGUF]
+    reason: "IBM renamed granite-3b-code-base to granite-3b-code-base-2k when the 128k version came out"
+  - model_id: ibm-granite/granite-3b-code-instruct-2k
+    repos: [mradermacher/granite-3b-code-instruct-i1-GGUF]
+    reason: "IBM renamed granite-3b-code-instruct to granite-3b-code-instruct-2k when the 128k version came out"
+  - model_id: ibm-granite/granite-8b-code-instruct-4k
+    repos: [mradermacher/granite-8b-code-instruct-i1-GGUF]
+    reason: "IBM renamed granite-8b-code-instruct to granite-8b-code-instruct-4k when the 128k version came out"
+  - model_id: nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct
+    repos: [bartowski/nvidia_Llama-3.1-8B-UltraLong-1M-Instruct-GGUF]
+    reason: "The uploader left out 'Nemotron'; publisher, size and context length agree"
+  - model_id: nvidia/Llama-3.1-Nemotron-8B-UltraLong-2M-Instruct
+    repos: [bartowski/nvidia_Llama-3.1-8B-UltraLong-2M-Instruct-GGUF]
+    reason: "The uploader left out 'Nemotron'; publisher, size and context length agree"
+  - model_id: nvidia/Llama-3.1-Nemotron-8B-UltraLong-4M-Instruct
+    repos: [bartowski/nvidia_Llama-3.1-8B-UltraLong-4M-Instruct-GGUF]
+    reason: "The uploader left out 'Nemotron'; publisher, size and context length agree"
+  - model_id: nvidia/Nemotron-Orchestrator-8B
+    repos: [bartowski/nvidia_Orchestrator-8B-GGUF]
+    reason: "The uploader left out 'Nemotron'; publisher and size agree"

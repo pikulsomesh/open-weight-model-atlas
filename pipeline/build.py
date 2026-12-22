@@ -56,6 +56,23 @@ def label_for(r: dict) -> str:
     return r.get("quant_type") or f"{r['quant_method']} {r['quant_bits']:g}-bit"
 
 
+def default_pick(v: dict, sid: str) -> tuple:
+    """Order of GGUF files that have no score of their own (site/guide.html): Q4_K_M, else the file
+    closest to it, and a 2- or 3-bit file only when nothing larger fits. Long reasoning loses the most at 4 bits,
+    so there an 8-bit file that fits comfortably comes first. Before 2026-12-22 the fastest file won,
+    which put 3-bit files on most 16 GB cells."""
+    if v["quant_method"] != "gguf":
+        return (0, 0)
+    label, bits = v.get("quant_type"), v.get("quant_bits") or 0
+    if sid == "text.reasoning" and label == "Q8_0":
+        return (4, 0)
+    if label == "Q4_K_M":
+        return (3, 0)
+    if bits < 4 or label.startswith(("Q2", "Q3", "IQ2", "IQ3")):
+        return (1, bits)
+    return (2, -abs(bits - 4.89))   # closest to Q4_K_M
+
+
 def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
     best = None
     for rc in recipes:
@@ -216,7 +233,7 @@ def main() -> int:
                                   "norm_score": None, "norm_score_commercial": None, "speed": None,
                                   "run": None, "alternatives": [], "evidence_level": None})
                     continue
-                feas.sort(key=lambda v: (ns(v), ev_rank(v), sp(v), v["quant_bits"]), reverse=True)
+                feas.sort(key=lambda v: (ns(v), ev_rank(v), default_pick(v, sid), sp(v), v["quant_bits"]), reverse=True)
                 best = feas[0]
                 bns = best["norm_score"].get(sid) or {}
                 spd = best["speed"].get(tid)

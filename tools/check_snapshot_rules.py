@@ -1,7 +1,7 @@
-"""Check that a released atlas snapshot obeys the atlas data rules (R1-R10).
+"""Check that a released atlas snapshot obeys the atlas data rules (R1-R15).
 
 Usage: python3 tools/check_snapshot_rules.py ATLAS_JSON [--json OUT]
-Exit code 1 if any of R1-R8 has violations; R9 and R10 are report-only (listed, never fail). Rules:
+Exit code 1 if a rule has violations; R9, R10 and R13 are report-only (listed, never fail). Rules:
   R1 load-time int8: no torch_dynamic record fits/tight on a tier where its original does not
   R2 unknown size: no record with params_total null; no reference defined by such a model
   R3 GPU speeds: no CPU-model (llama_cpp_cpu) speed on a GPU tier, in records or cells
@@ -18,18 +18,33 @@ Exit code 1 if any of R1-R8 has violations; R9 and R10 are report-only (listed, 
      that is not natively low-bit, at least 1 (less means an incomplete file list or a wrong parameter count)
   R10 precision-variant lineage (report only): a model named <original>-fp8 / -nvfp4 / -fp4 / -int8 / -int4 / -df11
      whose original is in the snapshot must link to it (base_model), or be cataloged as a file of that model
+  R11 file ownership: a quantized file's repository is named after the model (pipeline/variant_match.py; repos
+     that carry another name are listed in curated/variant_aliases.yaml or pinned in config/sources.yaml)
+  R12 helper files: no record points to a draft head, vision projector, decoder or similar part of a model
+  R13 file size against label (report only): a quantized file's bits per weight fits its quantization label
+  R14 placeholder dates: no release date is 2022-03-02, the date the Hub gave every repository older than that
+  R15 score scale: a score reported as a fraction, cosine, WER or IoU lies in 0-1, and in percent in 0-100
 """
 import argparse
 import collections
 import json
 import re
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from pipeline.common import load_config  # noqa: E402
+from pipeline.variant_match import helper_file, plausible_size, same_model  # noqa: E402
 
 MIN_BITS = 3.5
 MAX_BPW = 33.0
 MIN_BPW_ORIG = 1.0
 VARIANT_SUFFIX = re.compile(r"[-_](fp8|nvfp4|fp4|int8|int4|df11)$", re.I)
-REPORT_ONLY = {"R9_bits_per_weight_implausible", "R10_precision_variant_unlinked"}
+REPORT_ONLY = {"R9_bits_per_weight_implausible", "R10_precision_variant_unlinked",
+               "R13_file_size_label_mismatch"}
+BUILD_ERRORS = ("R11_file_of_another_model", "R12_helper_file_as_model", "R14_placeholder_release_date")
+UNIT_MAX = {"fraction": 1.0, "cosine": 1.0, "iou": 1.0, "ndcg": 1.0, "percent": 100.0, "points_0_1000": 1000.0}
 RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)
 
 
@@ -155,6 +170,26 @@ def check(d):
         if o is not None and bm != o and bm.split("/")[-1].lower() != o.split("/")[-1].lower():
             v.append(f"{mid} -> {o} (base_model: {r.get('base_model')})")
     out["R10_precision_variant_unlinked"] = v
+
+    pinned = set(load_config("sources.yaml")["hf_inventory"]["variants"].get("gguf_repo_overrides") or {})
+    owner, helper, size, scale = {}, [], [], []
+    for r in recs:
+        mid, repo = r["model_id"], r["variant_repo_id"]
+        if repo != mid and mid not in pinned and (mid, repo) not in owner:
+            owner[(mid, repo)] = same_model(mid, repo)
+        if repo != mid and r.get("variant_file") and helper_file(r["variant_file"], mid):
+            helper.append(f"{r['id']}: {r['variant_file']}")
+        if repo != mid and not plausible_size(r.get("bits_per_weight"), r.get("quant_bits"), r["area"] == "text"):
+            size.append(f"{r['id']}: {r['bits_per_weight']} bits/weight for {r.get('quant_type')}")
+        for m, sc in (r.get("raw_scores") or {}).items():
+            top = UNIT_MAX.get(sc.get("unit"))
+            if r["quant_method"] == "none" and top and not 0 <= sc["value"] <= top:
+                scale.append(f"{mid} {m} = {sc['value']} {sc['unit']}")
+    out["R11_file_of_another_model"] = [f"{a} -> {b}" for (a, b), ok in owner.items() if not ok]
+    out["R12_helper_file_as_model"] = helper
+    out["R13_file_size_label_mismatch"] = size
+    out["R14_placeholder_release_date"] = sorted({r["model_id"] for r in recs if r.get("release_date") == "2022-03-02"})
+    out["R15_score_out_of_scale"] = scale
     return out
 
 

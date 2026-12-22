@@ -1,0 +1,91 @@
+"""Causes of wrong records found in the 2026-12-22 audit, each kept from returning (no network)."""
+import pytest
+
+from pipeline.build import default_pick
+from pipeline.classify import name_params, release_date, settle_params
+from pipeline.ingest_hf import parse_gguf_files, weight_bytes, weight_bytes_by_component
+from pipeline.variant_match import helper_file, plausible_size, same_model
+
+
+def f(path, size):
+    return {"type": "file", "path": path, "size": size}
+
+
+def s(name, size=0):
+    return {"rfilename": name, "size": size}
+
+
+@pytest.mark.parametrize("model, repo", [
+    ("meta-llama/Llama-3.2-1B-Instruct", "bartowski/Llama-3.2-1B-Instruct-GGUF"),
+    ("google/gemma-3-1b-it", "bartowski/google_gemma-3-1b-it-GGUF"),
+    ("Qwen/Qwen3-8B", "Qwen/Qwen3-8B-AWQ"),
+    ("Qwen/Qwen3-8B", "mlx-community/Qwen3-8B-4bit"),
+])
+def test_same_model_accepts_repackaged_copies(model, repo):
+    assert same_model(model, repo)
+
+
+@pytest.mark.parametrize("model, repo", [
+    ("meta-llama/Llama-3.2-1B", "QuantFactory/Dolphin3.0-Llama3.2-1B-GGUF"),
+    ("NousResearch/Meta-Llama-3-8B", "NousResearch/Hermes-2-Pro-Llama-3-8B-GGUF"),
+    ("meta-llama/Llama-3.2-1B", "bartowski/Llama-3.2-1B-Instruct-GGUF"),    # chat model under its base
+    ("Qwen/Qwen3-8B", "Qwen/Qwen3-4B-GGUF"),
+])
+def test_same_model_rejects_other_models(model, repo):
+    assert not same_model(model, repo)
+
+
+def test_helper_files_are_not_the_model():
+    assert helper_file("MTP/mtp-gemma-4-E2B-it-Q8_0.gguf", "google/gemma-4-E2B-it")
+    assert not helper_file("gemma-4-E2B-it-Q8_0.gguf", "google/gemma-4-E2B-it")
+    assert not helper_file("ettin-encoder-150m-Q8_0.gguf", "jhu-clsp/ettin-encoder-150m")   # its own name
+
+
+def test_gguf_repo_with_helpers_and_several_sizes():
+    q = parse_gguf_files([f("MTP/mtp-Foo-1B-Q8_0.gguf", 5), f("Foo-1B-Q8_0.gguf", 100), f("Foo-7B-Q8_0.gguf", 700)],
+                         "org/Foo-1B")
+    assert q["Q8_0"]["file"] == "Foo-1B-Q8_0.gguf" and q["Q8_0"]["bytes"] == 100
+
+
+def test_file_size_must_match_its_label():
+    assert plausible_size(4.9, 4.89, True)
+    assert not plausible_size(0.001, 4.89, True)
+    assert not plausible_size(69, 4.89, True)
+    assert plausible_size(2.0, 4.89, False)      # the language part of a vision model
+
+
+def test_weight_bytes_count_one_copy():
+    assert weight_bytes([s("model.safetensors", 10), s("checkpoint-500/model.safetensors", 10),
+                         s("checkpoint-500/optimizer.pt", 20), s("training_args.bin", 1)]) == 10
+    assert weight_bytes([s("model-00001-of-00002.safetensors", 5), s("model-00002-of-00002.safetensors", 5),
+                         s("model.safetensors", 10)]) == 10
+    assert weight_bytes([s("model.safetensors", 100), s("hf/model.safetensors", 100)]) == 100
+    assert weight_bytes([s("model.safetensors", 100), s("speech_tokenizer/model.safetensors", 30)]) == 130
+    assert weight_bytes([s("pytorch_model.bin", 10), s("optimizer.pt", 20)]) == 10
+    # a Diffusers pipeline keeps its components
+    assert weight_bytes_by_component([s("model_index.json"), s("vae/a.safetensors", 1), s("unet/a.safetensors", 8),
+                                      s("unet/a.non_ema.safetensors", 8), s("whole.safetensors", 9)]) == {"vae": 1, "unet": 8}
+
+
+def test_parameter_counts():
+    assert name_params("Qwen/Qwen-1_8B") == 1.8e9 and name_params("stabilityai/stablelm-2-1_6b") == 1.6e9
+    assert settle_params("Qwen/Qwen3-8B", 8.2e9, 16.4e9) == (8.2e9, False, None)
+    assert settle_params("BlinkDL/rwkv-4-pile-7b", None, 502e9)[:2] == (7e9, True)
+    assert settle_params("OpenGVLab/InternVL3_5-GPT-OSS-20B", 0.392e9, 42e9)[:2] == (20e9, True)
+    assert settle_params("a/draft-for-70B", None, 1e9)[:2] == (0.5e9, True)      # files beat a larger name
+    assert settle_params("a/unknown", None, None) == (None, False, None)
+
+
+def test_hub_placeholder_date_is_not_a_release_date():
+    assert release_date("2022-03-02") is None and release_date("2022-03-03") == "2022-03-03"
+
+
+def test_unscored_pick_prefers_q4_k_m():
+    def v(q, b, m="gguf"):
+        return {"quant_method": m, "quant_type": q, "quant_bits": b}
+    files = [v("Q3_K_M", 3.91), v("Q5_K_M", 5.69), v("Q8_0", 8.5), v("Q4_K_M", 4.89), v("Q3_K_L", 4.27)]
+    best = lambda fs, sid="text.chat": max(fs, key=lambda x: default_pick(x, sid))["quant_type"]
+    assert best(files) == "Q4_K_M"
+    assert best([x for x in files if x["quant_type"] != "Q4_K_M"]) == "Q5_K_M"
+    assert best([v("Q3_K_M", 3.91), v("Q2_K", 3.16)]) == "Q3_K_M"
+    assert best(files, "text.reasoning") == "Q8_0"

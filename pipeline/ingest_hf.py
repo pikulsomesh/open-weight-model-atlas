@@ -26,6 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
+from pipeline.variant_match import helper_file, same_model
 from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today
 
 HF = "https://huggingface.co"
@@ -150,41 +151,56 @@ def weight_bytes(siblings: list[dict]) -> int | None:
     return sum(comp.values()) or None if comp else None
 
 
+# Folders and files that are not part of one running copy of the model: training checkpoints and
+# optimizer state, copies in another precision or for another runtime.
+COPY_DIR = re.compile(
+    r"(^|/)(checkpoints?([-_]\d+)?|(global_?)?(step|epoch|iter)s?[-_]?\d+(k|m|b)?|last-checkpoint|runs|logs|optimizer|training|"
+    r"original|metal|fp16|fp32|bf16|float16|int8|int4|[348]-?bit|quantized|onnx\w*|openvino\w*|coreml|tflite|gguf|"
+    r"mlx\w*|flax|tensorrt|ncnn|exl2|awq|gptq|unquantized)/", re.I)
+STATE_FILE = re.compile(r"(^|/)(optimizer|scheduler|scaler|rng_state\w*|training_args|trainer_state|random_states\w*)"
+                        r"[^/]*\.(bin|pt|pth|safetensors)$", re.I)
+
+
 def weight_bytes_by_component(siblings: list[dict]) -> dict[str, int]:
-    """Weight bytes per top-level folder (a Diffusers pipeline's components: text_encoder,
-    transformer/unet, vae, ...); "" for files at the repo root."""
+    """Weight bytes of ONE copy of the model, per top-level folder (a Diffusers pipeline's components:
+    text_encoder, transformer/unet, vae, ...); "" for files at the repo root.
+
+    Repos often hold more than one copy: training checkpoints in folders, .bin beside safetensors, a
+    single file beside its shards, a precision copy. Counting them all gave 196 originals more than
+    33 bits per weight (record audit, 2026-12-22)."""
     files = [(s["rfilename"], s.get("size") or 0) for s in siblings
-             if s["rfilename"].lower().endswith(WEIGHT_EXT)]
+             if s["rfilename"].lower().endswith(WEIGHT_EXT) and not STATE_FILE.search(s["rfilename"])]
     if not files:
         return {}
-    names = {f for f, _ in files}
-    diffusers = any(s["rfilename"] == "model_index.json" for s in siblings)
-    if diffusers:
-        files = [(f, sz) for f, sz in files if "/" in f]
-    # Prefer one serialization: safetensors over bin/pt; skip onnx/gguf/openvino copies.
-    has_st = any(f.endswith(".safetensors") for f, _ in files)
-    keep = []
+    if any(s["rfilename"] == "model_index.json" for s in siblings):
+        files = [(f, sz) for f, sz in files if "/" in f] or files
+    main = [(f, sz) for f, sz in files if not COPY_DIR.search(f)]
+    if main:
+        files = main
+    # Prefer one serialization: safetensors over bin/pt; skip onnx/gguf copies.
+    has_st = any(f.lower().endswith(".safetensors") for f, _ in files)
+    by_dir: dict[str, list[tuple[str, int]]] = defaultdict(list)
     for f, sz in files:
         low = f.lower()
-        if low.startswith(("onnx/", "openvino/", "coreml/", "tflite/")) or low.endswith((".onnx", ".gguf")):
+        if low.endswith((".onnx", ".gguf")) or (has_st and not low.endswith(".safetensors")):
             continue
-        if has_st and not low.endswith(".safetensors"):
-            continue
-        keep.append((f, sz))
-    # Diffusers repos often ship fp32 + fp16 copies per folder: keep fp16 when present.
-    by_dir: dict[str, list[tuple[str, int]]] = defaultdict(list)
-    for f, sz in keep:
         by_dir[f.rsplit("/", 1)[0] if "/" in f else ""].append((f, sz))
+    if not main:   # only copies: one of them is the model (the largest folder)
+        d = max(by_dir, key=lambda k: sum(sz for _, sz in by_dir[k]), default=None)
+        by_dir = {d: by_dir[d]} if d is not None else {}
     out: dict[str, int] = {}
     for d, fl in by_dir.items():
-        fp16 = [x for x in fl if ".fp16." in x[0]]
-        chosen = fp16 or [x for x in fl if ".fp32." not in x[0]] or fl
-        # Exclude duplicate "consolidated" and non-ema single files when shards exist.
+        # Diffusers repos often ship fp32 + fp16 (and EMA + non-EMA) copies per folder.
+        chosen = [x for x in fl if ".fp16." in x[0]] or [x for x in fl if ".fp32." not in x[0]] or fl
+        chosen = [x for x in chosen if "non_ema" not in x[0]] or chosen
+        # a single "consolidated" file beside its shards is the same model again
         if any("-of-" in f for f, _ in chosen):
-            chosen = [x for x in chosen if "-of-" in x[0] or "index" in x[0]]
+            chosen = [x for x in chosen if "-of-" in x[0]]
         top = d.split("/")[0] if d else ""
         out[top] = out.get(top, 0) + sum(sz for _, sz in chosen)
-    _ = names
+    # a folder as large as the root files is a second copy of them
+    if out.get(""):
+        out = {k: v for k, v in out.items() if not k or not 0.95 <= v / out[""] <= 1.05}
     return {k: v for k, v in out.items() if v}
 
 
@@ -228,15 +244,19 @@ def kv_inputs(cfg: dict | None) -> dict:
     }.items() if v is not None}
 
 
-def parse_gguf_files(tree: list[dict]) -> dict[str, dict]:
-    """quant label -> {file, bytes}; shards summed; label from file or folder name."""
-    out: dict[str, dict] = {}
+def parse_gguf_files(tree: list[dict], model_id: str | None = None) -> dict[str, dict]:
+    """quant label -> {file, bytes, shards}; shards summed; label from file or folder name.
+
+    One repo can hold several files with the same label: a draft head or decoder beside the model
+    (unsloth/gemma-4-E2B-it-qat-GGUF: MTP/mtp-...-Q8_0.gguf), or several model sizes
+    (gguf-org/fastvlm-gguf). Helper files are skipped; of the rest, a file named after the model
+    wins, then the largest. (Before 2026-12-22 the first file in the listing won.)"""
+    groups: dict[tuple[str, str], dict] = {}
     for f in tree:
         if f.get("type") != "file" or not f["path"].lower().endswith(".gguf"):
             continue
         path = f["path"]
-        low = path.lower()
-        if "mmproj" in low or "imatrix" in low:
+        if "mmproj" in path.lower() or "imatrix" in path.lower() or helper_file(path, model_id or ""):
             continue
         m = None
         for cand in GGUF_RE.finditer(path.upper()):
@@ -245,12 +265,19 @@ def parse_gguf_files(tree: list[dict]) -> dict[str, dict]:
             continue
         label = m.group(1).upper()
         size = (f.get("lfs") or {}).get("size") or f.get("size") or 0
-        e = out.setdefault(label, {"file": path, "bytes": 0, "shards": 0})
-        if SHARD_RE.search(path) or e["shards"] == 0:
-            e["bytes"] += size
-            e["shards"] += 1
-        if SHARD_RE.search(path) and path.endswith("-00001-of-" + SHARD_RE.search(path).group(2) + ".gguf"):
+        shard = SHARD_RE.search(path)
+        stem = path[: shard.start()] if shard else path
+        e = groups.setdefault((label, stem), {"file": path, "bytes": 0, "shards": 0})
+        e["bytes"] += size
+        e["shards"] += 1
+        if shard and int(shard.group(1)) == 1:
             e["file"] = path
+    out: dict[str, dict] = {}
+    rank = {}
+    for (label, stem), e in groups.items():
+        r = (bool(model_id) and same_model(model_id, stem + ".gguf"), e["bytes"])
+        if label not in out or r > rank[label]:
+            out[label], rank[label] = e, r
     return out
 
 
@@ -403,8 +430,19 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
         kids = http.get_json(f"{HF}/api/models", params={
             "filter": f"base_model:quantized:{mid}", "sort": "downloads", "direction": "-1",
             "limit": 50}) or []
+        # the declared relation is often wrong (a quantized fine-tune or chat model filed under its
+        # base): keep only repos named after this model (variant_match, record audit 2026-12-22)
+        own = [k for k in kids if same_model(mid, k["id"])]
+        if not any(is_quantized_repo(k) == "gguf" for k in own):
+            # popular bases have more mislabeled children than one page holds: ask by name too
+            seen_ids = {k["id"] for k in own}
+            found = http.get_json(f"{HF}/api/models", params={
+                "search": f"{mid.split('/')[-1]}-GGUF", "sort": "downloads", "direction": "-1", "limit": 30}) or []
+            own += [k for k in found if k["id"] not in seen_ids and same_model(mid, k["id"])
+                    and (k["id"].split("/")[0].lower() in prefer
+                         or mid in {b for ids in base_models(k).values() for b in ids})]
         best: dict[str, list[dict]] = defaultdict(list)
-        for k in kids:
+        for k in own:
             meth = is_quantized_repo(k) or "other"
             best[meth].append(k)
         # GGUF: one repo per model, all kept quant labels. Publishers with full quant ladders
@@ -414,7 +452,9 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
                                        if k["id"].split("/")[0].lower() in prefer else len(prefer),
                                        -(k.get("downloads") or 0)))
         # explicit pin, else the GGUF repo the published atlas used (its MEASURED rows join on it)
-        pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid) or prev_gguf.get(mid)
+        prev_repo = prev_gguf.get(mid)
+        pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid) or (
+            prev_repo if prev_repo and same_model(mid, prev_repo) else None)
         if mid in (vcfg.get("gguf_exclude") or {}):   # GGUF exists but loses the model's main ability
             gg = []
         elif pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
@@ -424,7 +464,7 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
             gg = [k for k in gg if k["id"] == pinned] or [pinned_info(http, pinned)]
         for k in gg[:1]:
             tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
-            for label, info in parse_gguf_files(tree).items():
+            for label, info in parse_gguf_files(tree, mid).items():
                 if label not in keep_labels:
                     continue
                 variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": "gguf",
