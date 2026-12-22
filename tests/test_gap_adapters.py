@@ -143,3 +143,28 @@ def test_roboflow_reads_the_newer_file_without_repeating_runs():
     assert [(r["source_model"], r["match_hint"], r["value"]) for r in out if r["match_hint"]] == [
         ("RT-DETRv2-M*", "p/r34", 0.499), ("RF-DETR-L", "r/large", 0.563)]
     assert len(out) == 5 and out[3]["settings"] == "c"
+
+
+def test_openvlm_adds_only_open_models_missing_from_the_old_table(monkeypatch):
+    src = {"id": "openvlm", "url": "old", "data_url": "d",
+           "feeds": [{"benchmark": "MMMU_VAL", "field": "Overall", "metric": "mmmu_val"},
+                     {"benchmark": "OCRBench", "field": "Final Score", "metric": "ocrbench"}],
+           "canonical_settings": {"mmmu_val": "c1", "ocrbench": "c2"},
+           "newer_table": {"url": "new", "index_url": "i", "index_body": {}, "files_url": "f/"}}
+    old = {"time": "20250917132916", "results": {"A-1": {"META": {"OpenSource": "Yes", "Method": ["A-1", "l/a"]}, "MMMU_VAL": {"Overall": 50.0}}}}
+
+    class Reply:
+        def __init__(self, body):
+            self.json, self.raise_for_status = (lambda: body), (lambda: None)
+    months = {"data": [{"updateTime": "2026-05-26", "fileName": "may"}, {"updateTime": "2026-09-03", "fileName": "sep"}]}
+    table = {"Main": [{"Method": ["a 1", "l/a"], "OpenSource": "Yes", "MMMU_VAL": 50.0},
+                      {"Method": ["B", "l/b"], "OpenSource": "Yes", "MMMU_VAL": 60.0, "OCRBench": 900},
+                      {"Method": ["C", "l/c"], "OpenSource": "No", "MMMU_VAL": 80.0}]}
+    monkeypatch.setattr(ib.requests, "post", lambda *a, **k: Reply(months))
+    monkeypatch.setattr(ib.requests, "get", lambda u, **k: Reply({"f/sep": table}[u]))
+    http = type("H", (), {"get_json": lambda self, u: old})()
+    got = [(r["source_model"], r["metric"], r["value"], r["as_of"], r["url"], r["settings"]) for r in ib.adapter_openvlm(http, src)]
+    assert got == [("A-1", "mmmu_val", 50.0, "2025-09-17", "old", "c1"), ("B", "mmmu_val", 60.0, "2026-09-03", "new", "c1"),
+                   ("B", "ocrbench", 900.0, "2026-09-03", "new", "c2")]
+    monkeypatch.setattr(ib.requests, "post", lambda *a, **k: (_ for _ in ()).throw(ib.requests.ConnectionError("down")))
+    assert len(ib.adapter_openvlm(http, src)) == 1
