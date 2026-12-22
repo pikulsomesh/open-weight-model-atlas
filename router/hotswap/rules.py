@@ -170,6 +170,7 @@ OWN_PICTURE = _rx(rf"\b(?:the|my|this|that)\ (?:\w+\ )?{PICTURE}\b")
 POINTS_BACK = _rx(r"\b(?:it|this|that|them|these|those|the\ (?:same|image|picture|photo|clip|video|text|answer|last|first|second|summary|result|translation|story|poem|transcript|description)|same|again|instead|version|another|one)\b")
 EDIT = _rx(r"""^\W*(?:(?:nah|no|nope|hmm+|ok(?:ay)?|now|and|but|please|can\ you|could\ you|great|nice|perfect|cool|actually|almost|good|lovely|wait|pls|maybe|yes|still)\b[\s,.!]*)*
     (?:make|change|add|remove|replace|put|lose|try|again|more|less|same|without|with|bigger|smaller|zoom|swap|give|too|use|another|one\ more|darker|brighter|turn|keep|move|drop|get\ rid|redo|do\ it|switch|in|not|different|a\ bit|i\ (?:want|wanted|prefer|meant|like)|it\ should|only|crop|fewer|take|erase|lighter|closer|the\ \w+\ (?:should|is|are|needs?|looks?))\b""")
+NO_FILE = _rx(r"^\W*(?:please\ |can\ you\ |could\ you\ )*transcribe\ (?:my|this|the)\b | \b(?:in|describe)\ (?:this|the\ attached|my)\ (?:photo|picture|image)\b")
 IS_QUESTION = _rx(r"^\W*(?:(?:and|so|but|ok(?:ay)?|hmm+)\W+)*(?:what|which|who|when|where|why|how|is|are|was|were|do|does|did|should|will)\b")
 LOOK_Q = _rx(r"\b(?:how\ many|count|is\ there|are\ there|what\ (?:colou?rs?|breed|kind|type|sort|animal|flower)|what(?:'s|\ is|s)\ (?:in|on|behind|happening)|describe|can\ you\ see|do\ you\ see|does\ it\ (?:look|show|have)|check\ (?:if|that|whether))\b")
 
@@ -328,6 +329,8 @@ def find_steps(text: str, attachments: list[str] | None = None, prev_route: str 
         steps = _with_attachment(first, steps, ask)
         if len(steps) > 1 and steps[0] == (first, ask):
             steps[0] = (first, _reading_instruction(first, clauses, ask))
+    if not steps and not att and NO_FILE.search(ask) and prev_route is None:
+        steps = [("speech.asr" if re.search(r"\btranscri", ask, I) else "vision.vqa", ask)]      # the engine then asks for the file
     if not steps:
         code = _search(CODE, CODE_NOT, f"{ask}\n{pasted}") is not None or re.search(r"[{};]\s*$|\bdef \w+\(|=>|</\w+>", pasted, re.MULTILINE)
         math = re.search(r"\d", ask) and NUMBER_Q.search(ask)

@@ -237,19 +237,38 @@ class EmbedPlanner:
         return Plan(_finish(rc, att), extract_facts(text), self.name, (time.perf_counter() - t0) * 1e3)
 
 
-LLM_SYSTEM = """You plan which local AI models handle a user's message. Split the message into the steps it asks for, in order. Each step has one route from this list:
+LLM_SYSTEM = """You plan which local AI models handle a user's message. List the steps needed to fulfil it, in order. Each step has one route from this list:
 {routes}
-Rules: use video.i2v when the user wants an existing or just-made image animated; imagegen.t2i when they want a new picture; speech.tts when they want something read aloud; vision.vqa when they ask about a photo they attached; speech.asr when they attached audio and want the words. Most messages are one step. Also list facts to remember for later turns: names, styles, preferences, constraints (short phrases). Answer with JSON only."""
+Rules:
+- Attached audio always starts with speech.asr. If the user wants more than the words, add the step that does it: a question or a reply is text.chat, a short version is text.summarization, a calculation is text.reasoning.
+- An attached image starts with vision.ocr_document when the useful part is writing (sign, receipt, letter, screenshot, menu), otherwise vision.vqa. Add a text step when the writing must be translated, explained, summarized, answered or calculated with.
+- Animating an attached or just-made picture is only video.i2v. A clip from a description is only video.t2v.
+- Something to be heard ends with speech.tts. If the words do not exist yet, a text step comes first.
+- A new version of the last picture ("make it darker") is imagegen.t2i again.
+- Words can mislead: "paint a picture of the economy" and "draw a conclusion" are text.chat.
+- Most messages need one step. Do not add steps for background information.
+Also list facts to remember for later turns: names, styles, preferences, constraints (short phrases). Answer with JSON only."""
+
+
+def _ex(text: str, steps: list[tuple[str, str]], facts: tuple[str, ...] = ()) -> tuple[str, dict]:
+    return text, {"steps": [{"route": r, "instruction": i} for r, i in steps], "facts": list(facts)}
+
 
 LLM_EXAMPLES = [
-    ("Describe this photo, then read the description aloud. [attached: image]",
-     {"steps": [{"route": "vision.vqa", "instruction": "Describe this photo"},
-                {"route": "speech.tts", "instruction": "read the description aloud"}], "facts": []}),
-    ("My cat is called Miso. Write a haiku about her, in a calm tone.",
-     {"steps": [{"route": "text.chat", "instruction": "Write a haiku about Miso the cat, in a calm tone"}],
-      "facts": ["the user's cat is named Miso", "calm tone"]}),
-    ("Great, now make that picture, and keep it in pixel-art style", {"steps": [
-        {"route": "imagegen.t2i", "instruction": "make that picture in pixel-art style"}], "facts": ["style: pixel-art"]}),
+    _ex("Describe this photo, then read the description aloud. [attached: image]",
+        [("vision.vqa", "Describe this photo"), ("speech.tts", "read the description aloud")]),
+    _ex("My cat is called Miso. Write a haiku about her, in a calm tone.",
+        [("text.chat", "Write a haiku about Miso the cat, in a calm tone")], ("the user's cat is named Miso", "calm tone")),
+    _ex("Great, now make that picture, and keep it in pixel-art style",
+        [("imagegen.t2i", "make that picture in pixel-art style")], ("style: pixel-art",)),
+    _ex("When is the plumber coming? [attached: audio]",
+        [("speech.asr", "transcribe the recording"), ("text.chat", "When is the plumber coming?")]),
+    _ex("this is the parking sign, can I stay here on sunday? [attached: image]",
+        [("vision.ocr_document", "read the parking sign"), ("text.chat", "Can I park here on Sunday?")]),
+    _ex("If 3 pens cost 4.20, what do 11 cost? Tell me out loud.",
+        [("text.reasoning", "If 3 pens cost 4.20, what do 11 cost?"), ("speech.tts", "say the answer")]),
+    _ex("a short clip of snow falling on a harbour", [("video.t2v", "snow falling on a harbour")]),
+    _ex("How do painters mix a natural skin tone?", [("text.chat", "How do painters mix a natural skin tone?")]),
 ]
 
 
@@ -279,15 +298,15 @@ class LLMPlanner:
         msgs = [{"role": "system", "content": self.system}]
         for u, a in LLM_EXAMPLES:
             msgs += [{"role": "user", "content": u}, {"role": "assistant", "content": json.dumps(a)}]
-        if session is not None and session.turns:
-            prev = session.turns[-1]
-            msgs.append({"role": "user", "content": f"(Context: the previous turn was routed to {prev.route or 'text.chat'}.)"})
-            msgs.append({"role": "assistant", "content": "OK."})
+        prev = last_route(session)
+        if prev:
+            msg = f"[previous answer came from: {prev}] {msg}"
         msgs.append({"role": "user", "content": msg})
         raw = None
         try:
             out = self.server.chat(msgs, max_tokens=256, stream=False,
-                                   response_format={"type": "json_object", "schema": self.schema})
+                                   response_format={"type": "json_object", "schema": self.schema},
+                                   chat_template_kwargs={"enable_thinking": False})
             raw = out["text"]
             d = json.loads(raw)
             rc = [(s["route"], s.get("instruction") or text) for s in d.get("steps", []) if s.get("route") in ROUTE_TEXT]

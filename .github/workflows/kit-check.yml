@@ -1,0 +1,108 @@
+# Local kit, for real: a clean install on Linux and macOS runners, then requests to real models.
+# Trigger: a push to claude/** with "[kit <jobs>]" in the head commit message, where <jobs> is any
+# of: files, mac, text, media, planner. Example: "[kit files mac text]". Or run it by hand.
+name: kit-check
+
+on:
+  push:
+    branches: ["claude/**"]
+  workflow_dispatch:
+    inputs:
+      jobs: {description: "files mac text media planner", default: "files mac text media"}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kit-check-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WANT: ${{ inputs.jobs || github.event.head_commit.message }}
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  GITHUB_TOKEN: ${{ github.token }}
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  files:
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'files') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'files')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q huggingface_hub pyyaml
+      - run: python kit/check_files.py kit/profiles/*.yaml --out checked_files.json
+
+  mac:
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'mac') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'mac')
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./kit/atlas-local doctor || true
+      - run: ./kit/atlas-local setup
+      - run: ./kit/atlas-local doctor
+      - name: Requests
+        run: |
+          ./kit/atlas-local up > kit.log 2>&1 &
+          kit/.venv/bin/python -m pip install -q pillow
+          kit/.venv/bin/python kit/smoke_test.py --tasks chat,code,maths,document || { tail -60 kit.log; exit 1; }
+          tail -5 kit.log
+
+  text:
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'text') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'text')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost; df -h / | tail -1
+      - run: ./kit/atlas-local setup && ./kit/atlas-local doctor
+      - name: Requests
+        run: |
+          ./kit/atlas-local up > kit.log 2>&1 &
+          kit/.venv/bin/python kit/smoke_test.py --tasks chat,summary,code,maths || { tail -80 kit.log; exit 1; }
+          tail -20 kit.log
+
+  media:
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'media') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'media')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost; df -h / | tail -1
+      - run: sudo apt-get install -y -qq espeak-ng > /dev/null && espeak-ng -w /tmp/memo.wav "The meeting moved to Thursday at four in the afternoon."
+      - run: ./kit/atlas-local setup
+      - run: ./kit/atlas-local add speech && ./kit/atlas-local add images && ./kit/atlas-local doctor
+      - name: Requests
+        run: |
+          ./kit/atlas-local up > kit.log 2>&1 &
+          kit/.venv/bin/python kit/smoke_test.py --audio /tmp/memo.wav --tasks photo,document,transcribe,recording,speak,image,chain || { tail -120 kit.log; exit 1; }
+          tail -20 kit.log
+
+  # Planner comparison: rules against a small and a mid-size resident model. The test halves print totals only.
+  planner:
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'planner') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'planner')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        planner: ["llm", "llm:qwen3_4b"]
+        set: [dev, dev2, test, test2, mms]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r kit/requirements.txt "datasets>=3" && python kit/install_llama.py --dest "$HOME/llama"
+      - name: Score
+        run: |
+          export LLAMA_SERVER=$(cat "$HOME/llama/server-path")
+          if [ "${{ matrix.set }}" = mms ]; then
+            python -m bench.hotswap.plan_eval --half test --planners rules "${{ matrix.planner }}" --out out/r.json
+          else
+            python -m bench.hotswap.blind_eval --half ${{ matrix.set }} --planners "${{ matrix.planner }}" --out out/r.json
+          fi
+          echo "RESULT ${{ matrix.planner }} ${{ matrix.set }}"

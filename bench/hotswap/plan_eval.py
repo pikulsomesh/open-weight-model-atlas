@@ -83,12 +83,12 @@ _EMBED = None
 
 
 def make_planner(name: str):
-    """(planner, close function) for rules | embed | llm."""
+    """(planner, close function) for rules | embed | llm | llm:<kit.yaml model key>."""
     global _EMBED
     from router.hotswap.planner import EmbedPlanner, LLMPlanner, RulePlanner
     if name == "rules":
         return RulePlanner(), lambda: None
-    if _EMBED is None:
+    if name == "embed" and _EMBED is None:
         from sentence_transformers import SentenceTransformer
         st = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
         _EMBED = lambda xs: st.encode(list(xs), normalize_embeddings=True).tolist()  # noqa: E731
@@ -97,9 +97,9 @@ def make_planner(name: str):
     from router.hotswap.kit import load_kit
     from router.hotswap.workers.llama import LlamaWorker
     kit = load_kit()
-    srv = LlamaWorker(kit.models[kit.planner_key])
+    srv = LlamaWorker(kit.models[name.partition(":")[2] or kit.planner_key])
     srv.start()
-    return LLMPlanner(srv, fallback=EmbedPlanner(_EMBED)), srv.stop
+    return LLMPlanner(srv, fallback=RulePlanner()), srv.stop
 
 
 def main():
