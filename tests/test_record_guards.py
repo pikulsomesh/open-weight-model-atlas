@@ -87,16 +87,20 @@ def test_file_pick_follows_the_guide():
                 "speed": {"pc": {"value": speed}} if speed else {}}
 
     def best(files, sid="text.chat"):
-        return pick_file(files, sid, "pc")[0]["quant_type"]
+        return pick_file(files, sid, "pc")[0][0]["quant_type"]
     files = [v("Q3_K_M", 3.91, speed=30), v("Q5_K_M", 5.69), v("Q8_0", 8.5), v("Q4_K_M", 4.89), v("Q3_K_L", 4.27)]
     assert best(files) == "Q4_K_M"                                       # not the fastest file
     assert best(files, "text.reasoning") == "Q8_0"
     assert best([f for f in files if f["quant_type"] != "Q4_K_M"]) == "Q5_K_M"
     assert best([v("Q3_K_M", 3.91), v("Q2_K", 3.16)]) == "Q3_K_M"
     assert best([v("Q4_K_M", 4.89, fit="tight"), v("IQ4_XS", 4.25), v("Q3_K_M", 3.91)]) == "IQ4_XS"
-    # a PREDICTED score does not decide, a real one does
-    assert best([v("IQ4_XS", 4.25, score=51, ev="PREDICTED"), v("Q4_K_M", 4.89, score=50, ev="PREDICTED")]) == "Q4_K_M"
-    assert best([v("Q8_0", 8.5, score=60, ev="MEASURED"), v("Q4_K_M", 4.89, score=50, ev="MEASURED")]) == "Q8_0"
-    assert best([v("bf16", 16, "none", score=60, ev="PUBLISHED"), v("Q4_K_M", 4.89)]) == "bf16"
+    # scores do not choose the file; a real score stays on the cell and names its file
+    q4, bf16 = v("Q4_K_M", 4.89, score=50, ev="PREDICTED"), v("bf16", 16, "none", score=60, ev="PUBLISHED")
+    iq4 = v("IQ4_XS", 4.25, score=51, ev="PREDICTED")
+    order, scored = pick_file([bf16, iq4, q4], "text.chat", "pc")
+    assert order[0] is q4 and scored is bf16
+    order, scored = pick_file([iq4, q4], "text.chat", "pc")
+    assert order[0] is q4 and scored is q4
+    assert pick_file([v("Q4_K_M", 4.89)], "text.chat", "pc")[1] is None
     # no GGUF files: score, then speed
     assert best([v("f32", 32, "none", speed=1), v("INT8", 8, "torch_dynamic", speed=2)]) == "INT8"

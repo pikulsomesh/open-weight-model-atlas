@@ -57,15 +57,15 @@ def label_for(r: dict) -> str:
     return r.get("quant_type") or f"{r['quant_method']} {r['quant_bits']:g}-bit"
 
 
-def pick_file(feas: list[dict], sid: str, tid: str) -> list[dict]:
-    """The files that run on a tier, the one to use first (the guide's rule, site/guide.html).
+def pick_file(feas: list[dict], sid: str, tid: str) -> tuple[list[dict], dict | None]:
+    """(files that run on a tier, the one to use first; the file whose score the cell shows).
 
-    A file with its own MEASURED or PUBLISHED score on the sub-area comes first (highest score), so a cell
-    never trades real evidence for a prediction. Otherwise, when GGUF files exist: Q4_K_M, else the smallest file named 4-bit or higher, Q8_0 first for long reasoning, a file
-    named 1- to 3-bit only when nothing larger runs, and one that fits over a tight one. PREDICTED file
-    scores come from a table by file type, not from the model, so they do not decide between files.
-    Without GGUF files (images, speech, retrieval): score, evidence, speed.
-    Until 2026-12-22 PREDICTED scores, then speed, decided for every model."""
+    File: where GGUF files exist, the guide's rule (site/guide.html): Q4_K_M, else the smallest file named
+    4-bit or higher, Q8_0 first for long reasoning, a file named 1- to 3-bit only when nothing larger runs,
+    and one that fits over a tight one. Without GGUF files (images, speech, retrieval): score, evidence, speed.
+    Score: the best MEASURED or PUBLISHED score of a file that runs on the tier, else the chosen file's own
+    PREDICTED score, else the best PREDICTED one; it can belong to another file than the chosen one.
+    Until 2026-12-22 PREDICTED file scores (a table by file type), then speed, chose the file."""
     def ns(v):
         n = v["norm_score"].get(sid) or {}
         return (-1.0 if n.get("value") is None else n["value"]), EV_ORDER.get(n.get("evidence_level"), -1)
@@ -73,11 +73,6 @@ def pick_file(feas: list[dict], sid: str, tid: str) -> list[dict]:
     def speed(v):
         s = v["speed"].get(tid)
         return s["value"] if s else -1.0
-
-    by_score = sorted(feas, key=lambda v: (*ns(v), speed(v), v["quant_bits"]), reverse=True)
-    real = [v for v in by_score if ns(v)[0] >= 0 and ns(v)[1] >= EV_ORDER["PUBLISHED"]]
-    if not any(v["quant_method"] == "gguf" for v in feas):
-        return by_score
 
     def guide(v):
         label, bits = v.get("quant_type") or "", v.get("quant_bits") or 0
@@ -89,7 +84,13 @@ def pick_file(feas: list[dict], sid: str, tid: str) -> list[dict]:
             return (0, fits, 0, bits)
         first = 2 if sid == "text.reasoning" and label == "Q8_0" and fits else 1 if label == "Q4_K_M" else 0
         return (2, fits, first, -bits)
-    return real + sorted((v for v in by_score if v not in real), key=guide, reverse=True)
+
+    by_score = sorted(feas, key=lambda v: (*ns(v), speed(v), v["quant_bits"]), reverse=True)
+    files = sorted(by_score, key=guide, reverse=True) if any(v["quant_method"] == "gguf" for v in feas) else by_score
+    scored = [v for v in by_score if ns(v)[0] >= 0]
+    real = [v for v in scored if ns(v)[1] >= EV_ORDER["PUBLISHED"]]
+    score = real[0] if real else files[0] if files[0] in scored else scored[0] if scored else None
+    return files, score
 
 
 def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
@@ -240,9 +241,9 @@ def main() -> int:
                                   "norm_score": None, "norm_score_commercial": None, "speed": None,
                                   "run": None, "alternatives": [], "evidence_level": None})
                     continue
-                feas = pick_file(feas, sid, tid)
+                feas, scored = pick_file(feas, sid, tid)
                 best = feas[0]
-                bns = best["norm_score"].get(sid) or {}
+                bns = (scored["norm_score"].get(sid) if scored else None) or {}
                 spd = best["speed"].get(tid)
                 levels = [x for x in (bns.get("evidence_level") if bns.get("value") is not None else None,
                                       spd["evidence_level"] if spd else None) if x]
@@ -251,6 +252,7 @@ def main() -> int:
                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),
                     "norm_score": bns.get("value"), "norm_score_commercial": bns.get("value_commercial"),
+                    "score_variant_id": scored["id"] if scored else None,
                     "speed": spd, "run": run_recipe(recipes, tier_class[tid], best),
                     "alternatives": [v["id"] for v in feas[1:]],
                     "evidence_level": min(["PREDICTED" if x == "ESTIMATED" else x for x in levels], key=lambda x: EV_ORDER[x]) if levels else None})

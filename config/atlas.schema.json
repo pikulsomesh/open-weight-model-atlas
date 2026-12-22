@@ -906,6 +906,13 @@
           ],
           "description": "Record id chosen by the cell rule; null when nothing fits."
         },
+        "score_variant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record id whose score norm_score is. It differs from best_variant_id when the published or measured score belongs to another file of the model (usually the original weights)."
+        },
         "quant_label": {
           "type": [
             "string",

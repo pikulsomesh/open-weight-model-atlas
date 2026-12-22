@@ -91,6 +91,7 @@ The atlas's main view, per sub-area, is a matrix: **rows = compute tiers** (with
 | `sub_area`, `model_id`, `compute_tier` | key | one cell per triple |
 | `feasibility` | `fits \| tight \| no \| unknown` | best fit among the model's variants on this tier |
 | `best_variant_id` | string\|null | record chosen by the cell rule (`04_compute_tiers.md`); null if nothing fits |
+| `score_variant_id` | string\|null | record whose score `norm_score` is; differs from `best_variant_id` when the PUBLISHED or MEASURED score belongs to another file (usually the original weights) |
 | `quant_label` | string\|null | e.g. `bf16`, `Q4_K_M`, `ternary 1.58-bit` |
 | `norm_score`, `norm_score_commercial` | number\|null | the chosen variant's scores vs the overall and commercial frontiers |
 | `speed` | speed entry\|null | the chosen variant's speed on this tier, with evidence level and machine |
