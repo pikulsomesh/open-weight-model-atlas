@@ -101,6 +101,8 @@ KandirResearch/CiSiMi-v0.1,,,,,https://huggingface.co/KandirResearch/CiSiMi-v0.1
 KBlueLeaf/MOSS-Image-heal,13600000000,"denoiser 5.1B, text encoder 8.4B, VAE 0.12B",16.8,0.25,https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base,counted,,2026-12-22
 KlingTeam/LivePortrait,,,,,https://huggingface.co/KlingTeam/LivePortrait,complete,the files hold every part,2026-12-22
 Kotajiro/yayoi_mix,,,,,https://huggingface.co/Kotajiro/yayoi_mix,complete,the files hold every part,2026-12-22
+Lightricks/LTX-2,33800000000,"denoiser 18.9B, Gemma-3-12B text encoder 12.2B, connectors 1.4B, VAE 1.2B, audio VAE and vocoder 0.1B",,,https://huggingface.co/Lightricks/LTX-2,counted,The text encoder folder holds the encoder twice,2026-12-22
+Lightricks/LTX-Video-0.9.8-13B-distilled,19100000000,"denoiser 13.0B, T5-XXL 4.8B, VAE 1.2B",,,https://huggingface.co/Lightricks/LTX-Video-0.9.7-distilled,counted,The VAE folder holds a second copy of the whole model,2026-12-22
 lightx2v/Qwen-Image-2.1-Lightning-v2-RL,16560000000,"denoiser 7.1B, text encoder 8.8B, VAE 0.68B",17.5,1.35,https://huggingface.co/Qwen/Qwen-Image-2.1,counted,,2026-12-22
 lucidml/gta,,,,,https://huggingface.co/lucidml/gta,unconfirmed,not confirmed,2026-12-22
 lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B,,,,,https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B,unconfirmed,two precisions of one file; VAE 0.08B not counted,2026-12-22

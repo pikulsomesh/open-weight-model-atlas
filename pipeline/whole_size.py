@@ -33,7 +33,7 @@ NOT_NEEDED = re.compile(r"safety_checker|guardrail|merges|_traced|_init$|_ode$|_
 # parameters (billions) of networks that many pipelines share. A folder of twice or four times this many
 # bytes is that network in FP16 or FP32, whatever precision the denoiser is stored in.
 SHARED = {"SD 1.x UNet": 0.8595, "SDXL UNet": 2.5675, "T5-XXL encoder": 4.762, "UMT5-XXL encoder": 5.681,
-          "Qwen2.5-VL-3B": 3.7546, "CLIP-L": 0.1231, "Gemma-2-2B encoder": 2.6143, "CLIP-bigG": 0.6947, "SD VAE": 0.0837, "Wan VAE": 0.1269}
+          "Qwen2.5-VL-3B": 3.7546, "Gemma-3-12B": 12.1875, "CLIP-L": 0.1231, "Gemma-2-2B encoder": 2.6143, "CLIP-bigG": 0.6947, "SD VAE": 0.0837, "Wan VAE": 0.1269}
 
 
 def is_pipeline_task(sub_area: str) -> bool:
