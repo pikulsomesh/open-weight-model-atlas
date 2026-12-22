@@ -382,22 +382,9 @@ jobs:
             --main refresh/main_atlas.json --ids refresh/watch/admitted.txt \
             --out refresh/locality.json --md refresh/locality.md
           python tools/live_not_added.py --ids refresh/watch/admitted.txt --atlas site/data/atlas.json --raw raw
-      - name: Models that would disappear (full)
+      - name: Models and scores that would disappear (full)
         if: needs.catalog.outputs.mode == 'full'
-        run: |
-          python - <<'PY'
-          import json, sys
-          sys.path.insert(0, "tools")
-          from live_locality import lost_models
-          lost = lost_models(json.load(open("refresh/main_atlas.json")), json.load(open("site/data/atlas.json")))
-          why = json.load(open("raw/dropped_models.json"))
-          with open("refresh/lost.md", "w") as fh:
-              fh.write(f"## Published models missing from this rebuild: {len(lost)}\n\n")
-              for m in lost:
-                  fh.write(f"- `{m}`: {why.get(m, 'the Hub returned no details, or a filter now rejects it')}\n")
-          if lost:
-              print(f"::warning::{len(lost)} published models are missing from this rebuild; check the list in the PR")
-          PY
+        run: python tools/weekly_losses.py --old refresh/main_atlas.json --new site/data/atlas.json --raw raw --md refresh/lost.md
       - name: Changelog
         id: log
         run: |
