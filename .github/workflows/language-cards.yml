@@ -1,0 +1,54 @@
+name: language-cards
+
+# Reads the model cards for the languages each model supports (tools/language_claims.py).
+# The daily and weekly updates read new cards themselves; this workflow is for a full re-read,
+# after the reading rules change. On a claude/** branch the result is committed to that branch;
+# started on main it opens nothing and only uploads the files.
+on:
+  workflow_dispatch:
+    inputs:
+      max_age_days: {description: 'Re-read cards last read this many or more days ago (0 = all)', default: '0'}
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/language-cards.yml", "tools/language_*.py", "config/languages.yaml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: language-cards-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  read:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[languages]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q tests/test_language_claims.py
+      - name: Read the cards
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python tools/language_claims.py --max-minutes 0 --max-age-days "${{ inputs.max_age_days || '0' }}"
+          if [ -f tools/language_review_sample.py ]; then python tools/language_review_sample.py; fi
+          cat docs/reports/languages.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: languages, path: "data/languages/\nsite/data/languages.json\ndocs/reports/languages.md\n", retention-days: 30}
+      - name: Commit to the feature branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/languages site/data/languages.json docs/reports/languages.md
+          git diff --cached --quiet && exit 0
+          git commit -q -m "data: languages read from model cards (run ${{ github.run_id }})"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

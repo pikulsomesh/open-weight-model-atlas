@@ -1,0 +1,36 @@
+# How the atlas reads the human languages a model supports (tools/language_claims.py).
+# Language codes and English names come from ISO 639 (pycountry); this file holds only the exceptions.
+
+# Codes publishers use that are not ISO 639, or mean something else there -> the intended code.
+code_fixes: {jp: ja, cn: zh, kr: ko, ua: uk, gr: el, cz: cs, vn: vi, iw: he, ji: yi, dk: da}
+
+# Individual codes folded into the language a visitor would pick (macrolanguage or standard form).
+fold: {arb: ar, cmn: zh, pes: fa, swh: sw, zsm: ms, ekk: et, lvs: lv, npi: ne, ory: or, uzn: uz, khk: mn,
+       als: sq, azj: az, plt: mg, nb: "no", nn: "no", nob: "no", nno: "no", ydd: yi, fil: tl, gug: gn,
+       pbt: ps, kmr: ku, dan: da}
+
+# Plain names shown instead of the ISO name.
+names: {el: Greek, "no": Norwegian, fa: Persian, tl: Filipino, sw: Swahili, ms: Malay, km: Khmer, ne: Nepali,
+        or: Odia, pa: Punjabi, ug: Uyghur, ky: Kyrgyz, ht: Haitian Creole, yue: Cantonese, si: Sinhala,
+        ps: Pashto, gd: Scottish Gaelic, ku: Kurdish, ia: Interlingua, oc: Occitan, st: Sotho,
+        ny: Chichewa, nan: Taiwanese Hokkien, to: Tongan}
+
+# Other names found in model cards -> code. Matched with this capitalization.
+aliases: {Mandarin: zh, Farsi: fa, Tagalog: tl, Oriya: or, Bangla: bn, Castilian: es, Flemish: nl, Bokmål: "no",
+          Nynorsk: "no", Hokkien: nan, Minnan: nan, Cantonese: yue, Taiwanese: nan, Moldovan: ro, Valencian: ca,
+          Kiswahili: sw, isiZulu: zu, isiXhosa: xh, Burmese: my, Myanmar: my, Lao: lo, Uighur: ug, Kirghiz: ky,
+          Brazilian: pt, Français: fr, Deutsch: de, Español: es, Português: pt, Italiano: it, Русский: ru,
+          中文: zh, 日本語: ja, 한국어: ko, 粤语: yue, 英文: en, 英语: en, 日语: ja, 韩语: ko}
+
+# ISO names that are too short or too ambiguous to read out of running text.
+not_in_text: [Ido, Pali, Twi, Afar, Akan, Ewe, Herero, Ndonga, Interlingue, Volapük, Latin, Avestan, Cree, Luba-Katanga]
+
+# Atlas scores whose test material is English. A model scored on one of these is TESTED in English;
+# the scores say nothing about its other languages. Mixed-language tests (LMArena, OCRBench) are left out.
+english_metrics: [ifeval, gpqa_diamond, aime, bigcodebench_complete, livecodebench, swebench_verified, 
+                  
+                  ruler_128k, librispeech_clean_wer, open_asr_wer, tts_intel_wer, clone_wer, mmmu_val, docvqa_anls,
+                  mteb_mean, rerank_ndcg10, mmau, voicebench]
+
+# Tasks where the language of the user hardly matters: left out of the language totals and the site filter.
+not_applicable: [vision.classification_detection, vision.segmentation]
