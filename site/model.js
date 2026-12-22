@@ -165,7 +165,7 @@
       const extra = r.min_mem_gb != null && r.disk_gb != null ? Math.max(0, r.min_mem_gb - r.disk_gb) : null;
       const q4 = r.area === "text" && extra != null && r.params_total ? r.params_total * Q4_BITS / 8 / 1e9 + extra : null;
       // A computer can spare about three quarters of its memory (config/compute_tiers.yaml: 12 of 16 GB).
-      const need = q4 && q4 < r.min_mem_gb ? q4 : r.min_mem_gb, ram = [32, 64, 128].find((x) => need <= 0.75 * x);
+      const need = q4 && q4 < r.min_mem_gb ? q4 : r.min_mem_gb, ram = [16, 32, 64, 128].find((x) => need <= 0.75 * x);
       body = r.min_mem_gb == null ? "<p>The atlas could not work out how much memory this model needs.</p>"
         : `<p>None of the ${st.meta.tiers.length} device types the atlas checks is known to run it. The original needs about <strong>${gb(r.min_mem_gb)}</strong> of memory${q4 && q4 < r.min_mem_gb ? `; a 4-bit file, if someone shares one, would need about <strong>${gb(q4)}</strong>` : ""} ${ev("PREDICTED")}. ${ram ? `Look for a computer with at least ${ram} GB of memory.` : "That takes a server, your own or a rented one."}</p>`;
     }
