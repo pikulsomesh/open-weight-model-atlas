@@ -33,6 +33,13 @@ def _wav16k_b64(path: str) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def _read_json(p: Path) -> dict:
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
 class LlamaWorker:
     def __init__(self, spec: ModelSpec, threads: int | None = None, token: str | None = None, **_):
         self.spec, self.threads = spec, threads or os.cpu_count()
@@ -42,13 +49,14 @@ class LlamaWorker:
         self.was_warm = None
 
     def resolve(self) -> tuple[Path, list[str]]:
-        """GGUF (+ projector) path. Uses the map written by bench/hotswap/fetch_models.py
-        (<models dir>/resolved.json) when present, so runs work with HF_HUB_OFFLINE=1."""
+        """GGUF (+ projector) path. Files found once are kept in <models dir>/resolved.json (also
+        written by bench/hotswap/fetch_models.py), so later starts need no internet connection."""
         from router.serve import MODELS_DIR, resolve_gguf, server_args
 
         m = MODELS_DIR / "resolved.json"
-        hit = json.loads(m.read_text()).get(self.spec.key) if m.exists() else None
-        if hit and Path(hit["model"]).exists():
+        known = _read_json(m)
+        hit = known.get(self.spec.key)
+        if hit and all(Path(f).exists() for f in (hit["model"], hit.get("mmproj")) if f):
             path = Path(hit["model"])
             extra = ["--mmproj", hit["mmproj"]] if hit.get("mmproj") else []
         else:
@@ -56,6 +64,10 @@ class LlamaWorker:
                 check_disk(MODELS_DIR, float(self.spec.opts.get("disk_gb") or 0), self.spec.name)
             path = resolve_gguf(self.spec.gguf, self.token)
             extra = server_args(self.spec.gguf, self.token)
+            entry = {"model": str(Path(path).resolve()), "mmproj": str(Path(extra[1]).resolve()) if extra else None}
+            tmp = m.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps({**_read_json(m), self.spec.key: entry}, indent=1))
+            tmp.replace(m)
         self._paths = [str(path)] + [extra[1]] if extra else [str(path)]
         return path, extra
 

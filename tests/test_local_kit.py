@@ -143,3 +143,21 @@ def test_thinking_stops_after_the_limit_and_the_answer_is_asked_for_directly(mon
     monkeypatch.setenv("HOTSWAP_THINK_S", "7")
     out = w.run({"messages": [{"role": "user", "content": "How long?"}], "think": True})
     assert out["text"] == "205" and calls[0]["first_text_s"] == 7 and "first_text_s" not in calls[1]
+
+
+def test_a_downloaded_model_starts_without_internet(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from router import serve
+    from router.hotswap.workers.llama import LlamaWorker
+    (tmp_path / "g/b").mkdir(parents=True)
+    (tmp_path / "g/b/b.gguf").write_text("x")
+    monkeypatch.setattr(serve, "MODELS_DIR", tmp_path)
+    monkeypatch.setattr(serve, "resolve_gguf", lambda *a, **k: tmp_path / "g/b/b.gguf")
+    spec = SimpleNamespace(key="b_q4", name="b", gguf={"repos": ["g/b"], "quant": ["b.gguf"], "mmproj": False}, opts={})
+    LlamaWorker(spec).resolve()
+
+    def offline(*a, **k):
+        raise ConnectionError("offline")
+    monkeypatch.setattr(serve, "resolve_gguf", offline)
+    assert LlamaWorker(spec).resolve()[0] == (tmp_path / "g/b/b.gguf").resolve()

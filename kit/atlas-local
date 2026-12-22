@@ -134,7 +134,7 @@ run_server() {
   ( # open the page once the kit answers
     for _ in $(seq 60); do
       if kit_running; then
-        if command -v open >/dev/null; then open "$url"; elif command -v xdg-open >/dev/null; then xdg-open "$url" >/dev/null 2>&1; fi
+        if command -v open >/dev/null; then open "$url" >/dev/null 2>&1; elif command -v xdg-open >/dev/null; then xdg-open "$url" >/dev/null 2>&1; fi
         exit 0
       fi
       sleep 0.5
