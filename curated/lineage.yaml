@@ -1,0 +1,10 @@
+# Decisions made by hand for tools/build_lineage.py, where the evidence alone gives a wrong or no answer.
+# models: kind and base for one model. sources: this repo is the original of its group of identical repos.
+# not_duplicates: pairs whose sampled weights agree although the models differ.
+models:
+  Supabase/gte-small:
+    kind: copy
+    base: thenlper/gte-small
+    reason: Model card says it is a fork of thenlper/gte-small with ONNX weights added.
+sources: {}
+not_duplicates: []

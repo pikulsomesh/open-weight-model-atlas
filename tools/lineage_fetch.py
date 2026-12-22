@@ -17,7 +17,8 @@ parameter count; two repos with the same name; and a model without a declared ba
 others of exactly the same size (oldest, most downloaded, oldest with the most common publisher).
 Up to K tensors present in both are picked by a hash of the tensor name (so the pick is the same in every
 repo), and N consecutive values from the middle of each are read with HTTP range requests. If all K
-agree, a second, larger sample is read before the pair is called equal.
+agree, every tensor (up to K2) is read before the pair is called equal, because an edit such as
+"abliteration" changes only a few tensors. Vectors (norms, biases) are skipped: they look alike in unrelated models.
 """
 from __future__ import annotations
 
@@ -44,7 +45,7 @@ from pipeline.common import USER_AGENT, log  # noqa: E402
 from pipeline.duplicates import main_files, weight_files  # noqa: E402
 
 HF = "https://huggingface.co"
-K1, K2, N = 10, 60, 2048              # tensors in the first and second sample, values per tensor
+K1, K2, N = 10, 3000, 2048            # tensors in the first sample and in the full check, values per tensor
 NP = {"F64": "<f8", "F32": "<f4", "F16": "<f2", "BF16": "<u2"}
 WIDTH = {"F64": 8, "F32": 4, "F16": 2, "BF16": 2}
 
@@ -318,7 +319,7 @@ def compare(x: Weights, y: Weights, k: int) -> dict:
     dt = set()
     for c in common[:k]:
         a, b = x.value(c), y.value(c)
-        if a is None or b is None:
+        if a is None or b is None or min(len(a[1]), len(b[1])) < 2:
             continue
         if a[1] != b[1]:
             n_shape += 1

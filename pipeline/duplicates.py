@@ -29,9 +29,9 @@ def weight_files(d: dict) -> list[list]:
 
 def main_files(row: dict) -> list[str]:
     """The safetensors files that hold the main network: root model files, else the Diffusers denoiser,
-    else the largest file."""
+    else the largest file with the other shards of its set."""
     st = [f for f in row.get("files") or [] if f[0].endswith(".safetensors") and "lora" not in f[0].lower()]
-    root = [f for f in st if re.fullmatch(r"(model|pytorch_model)(-\d+-of-\d+)?\.safetensors", f[0])]
+    root = [f for f in st if re.fullmatch(r"(model|pytorch_model|diffusion_pytorch_model)(-\d+-of-\d+)?\.safetensors", f[0])]
     if root:
         sharded = [f for f in root if "-of-" in f[0]]
         return [f[0] for f in (sharded or root)]
@@ -40,7 +40,10 @@ def main_files(row: dict) -> list[str]:
         if den:
             sharded = [f for f in den if "-of-" in f[0]]
             return [f[0] for f in (sharded or den)]
-    return [max(st, key=lambda f: f[1])[0]] if st else []
+    sets: dict[str, list] = {}
+    for f in st:
+        sets.setdefault(re.sub(r"-\d+-of-(\d+)", r"-of-\1", f[0]), []).append(f)
+    return [f[0] for f in max(sets.values(), key=lambda g: sum(f[1] for f in g))] if sets else []
 
 
 def file_set(row: dict) -> set[str]:
@@ -56,10 +59,21 @@ def main_hashes(row: dict) -> set[str]:
     return {f[2] for f in row.get("files") or [] if f[0].endswith("." + ext[0][0])} if ext else set()
 
 
+def standard_layout(row: dict) -> bool:
+    """main_files found the network under a standard name, not just the largest file."""
+    return any(re.search(r"^(model|pytorch_model|diffusion_pytorch_model|(transformer|unet)/diffusion_pytorch_model)[-.]", f) for f in main_files(row))
+
+
 def same_weights(a: dict, b: dict) -> bool:
-    """The main weight files of each repo are, byte for byte, files of the other."""
+    """The main weight files of each repo are, byte for byte, files of the other. In a repo with its own
+    file layout the shared files must also hold 95% of all weight bytes: two models can share a large
+    component (a text encoder, a VAE) and still be different models."""
     ma, mb = main_hashes(a), main_hashes(b)
-    return bool(ma and mb) and ma <= file_set(b) and mb <= file_set(a)
+    if not (ma and mb and ma <= file_set(b) and mb <= file_set(a)):
+        return False
+    shared = file_set(a) & file_set(b)
+    return all(standard_layout(r) or sum(f[1] for f in r["files"] if f[2] in shared) >= 0.95 * sum(f[1] for f in r["files"])
+               for r in (a, b))
 
 
 class KnownWeights:

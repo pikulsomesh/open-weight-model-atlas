@@ -25,7 +25,7 @@ def run(rows, pairs=(), curated=None, catalog=None):
 
 
 def pair(a, b, eq, n, cos, dt="BF16/BF16", ta=200, tb=200):
-    return {"a": a, "b": b, "tensors_a": ta, "tensors_b": tb, "tensors_common": 200, "sampled": n, "shape_differs": 0,
+    return {"a": a, "b": b, "tensors_a": ta, "tensors_b": tb, "tensors_common": min(ta, 60 if n > 10 else 200), "sampled": n, "shape_differs": 0,
             "equal": eq, "dtypes": [dt], "cos_median": cos, "cos_min": cos}
 
 
@@ -153,4 +153,4 @@ def test_compare_reads_the_same_tensors_in_both_repos():
     w = {m: lf.Weights(hub, row(m)) for m in ("o/base", "o/cast", "o/tuned", "o/other")}
     v = {m: bl.pair_verdict(lf.compare_pair(w[m], w["o/base"])) for m in ("o/cast", "o/tuned", "o/other")}
     assert v == {"o/cast": "recast", "o/tuned": "related", "o/other": "different"}
-    assert lf.compare_pair(w["o/cast"], w["o/base"])["sampled"] == 20      # the larger second sample
+    assert lf.compare_pair(w["o/cast"], w["o/base"])["sampled"] == 20      # all of them on the second pass
