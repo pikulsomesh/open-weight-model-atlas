@@ -112,9 +112,6 @@
   }
   const hasMeasuredSpeed = (r) => Object.values(r.speed || {}).some((s) => s.evidence_level === "MEASURED");
   const hasMeasuredQuality = (r) => Object.values(r.raw_scores || {}).some((s) => s.evidence_level === "MEASURED");
-  // "mean_chance_adjusted(hellaswag,winogrande,arc_challenge)" -> readable text.
-  const BENCH = { hellaswag: "HellaSwag", winogrande: "WinoGrande", arc_challenge: "ARC-Challenge", arc_easy: "ARC-Easy", mmlu: "MMLU", piqa: "PIQA" };
-  const metricText = (m) => { const x = /^mean_chance_adjusted\((.*)\)$/.exec(m || ""); return x ? "chance-adjusted mean accuracy on " + x[1].split(",").map((b) => BENCH[b] || b).join(", ") : m; };
   const fmtNum = (v) => (v == null ? "" : v === 0 ? "0" : v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
   // In-job spread of a MEASURED speed: "± std" over n repeats on one runner.
   const pm = (s) => (s && s.evidence_level === "MEASURED" && s.std != null ? ` ± ${fmtNum(s.std)}` : "");
@@ -122,6 +119,8 @@
   // (docs/project-knowledge/06_speed_protocol.md, replica run 46553878408).
   const HOST_SPREAD = { gh_ubuntu_x64_4c: "Between runners of this label (five CPU types), generation speed varied with a coefficient of variation of 17–27%, much more than the in-job ± shown here." };
   const fmtParams = (n) => (!n ? "?" : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B" : Math.round(n / 1e6) + "M");
+  // The model's own page (model.html), opened on the chosen task and device.
+  const modelPage = (mid) => `model.html?id=${encodeURIComponent(mid).replace(/%2F/g, "/")}${st.hw !== "all" ? "&hw=" + st.hw : ""}&task=${st.sub}`;
   const shortName = (mid) => mid.split("/").pop();
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
 
@@ -213,7 +212,6 @@
       $("filters-toggle").setAttribute("aria-expanded", String(open));
     };
     $("shortlist").onclick = (e) => {
-      const b = e.target.closest("[data-cell]"); if (b) { showDetail(+b.dataset.cell); return; }
       if (e.target.closest("[data-hw-all]")) { st.hw = "all"; syncControls(); render(); }
     };
     $("more").onclick = () => { st.limit += 40; draw(); };
@@ -379,7 +377,7 @@
     const shown = models.slice(0, st.limit);
     const head = `<thead><tr><th class="corner">${models.length} model${models.length === 1 ? "" : "s"}</th>${tiers.map((t) => `<th scope="col" title="${esc(t.representative || "")}">${esc(t.name)}</th>`).join("")}</tr></thead>`;
     const body = shown.map((m) => `<tr class="${m.large ? "large" : ""}"><th scope="row">
-        <a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
+        <a href="${esc(modelPage(m.id))}" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
         <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
         · ${LIC.badge(m.lic, m.rec.license_treatment_note)}${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
         ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
@@ -411,20 +409,20 @@
     if (!top.length) { box.innerHTML = `<h2>Top picks</h2><p class="muted">No model fits ${esc(tier.name)} with these filters. Try another device or license choice.</p>`; return; }
     // Three cards, three facts each (quality, speed, license). Everything else is one click away.
     const card = (m, k) => {
-      const c = hwCell(m.id), i = st._cells.indexOf(c);
+      const c = hwCell(m.id);
       const r = recById()[c.best_variant_id] || m.rec;
       const ns = r.norm_score?.[st.sub];
       const sp = c.speed ? `${fmtNum(c.speed.value)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}` : '<span class="muted">not measured yet</span>';
       return `<li class="pick">
         <div class="pick-head"><span class="pick-rank">${k + 1}</span>
-          <div><a class="pick-name" href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(shortName(m.id))}</a>
+          <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>
           <div class="small muted">${esc(m.fam)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` <span title="Mixture of experts: only part of the model works on each word. Counted as fitting only if the whole file fits; with expert offloading it can run on less memory, more slowly.">(${fmtParams(m.active)} active)</span>` : ""}${(c.need_gb ?? r.min_mem_gb) != null ? ` · needs ${esc((c.need_gb ?? r.min_mem_gb) >= 10 ? Math.round(c.need_gb ?? r.min_mem_gb) : (c.need_gb ?? r.min_mem_gb).toFixed(1))} GB` : ""}</div></div></div>
         <dl class="pick-facts">
           <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${sp}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
-        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<button type="button" class="link" data-cell="${i}">More details</button></div></li>`;
+        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<a href="${esc(modelPage(m.id))}">More details</a></div></li>`;
     };
     const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
     box.innerHTML = `<h2>Top 3 for ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
@@ -480,7 +478,7 @@
       <p>These models are too big to load whole, but only a few of their "experts" work on each word. Some runtimes (llama.cpp, for example) can keep the rest on the SSD and read them in as needed.
       The atlas does not count that as a fit and has not measured it. The list assumes the 4-bit file is at most twice the memory this device can spare, so at least half of it stays in memory.
       Expect them to run more slowly than a model that fits, by an amount that depends on the SSD and on how the experts are cached. Scores are for the full-size model, so a 4-bit file will be somewhat lower.</p>
-      <ul>${list.slice(0, 8).map((x) => `<li><a href="https://huggingface.co/${esc(x.m.id)}" target="_blank" rel="noopener">${esc(shortName(x.m.id))}</a>
+      <ul>${list.slice(0, 8).map((x) => `<li><a href="${esc(modelPage(x.m.id))}">${esc(shortName(x.m.id))}</a>
         · ${fmtParams(x.m.params)} (${fmtParams(x.m.active)} active) · 4-bit file about ${gb(x.q4)} GB
         · ${x.score != null ? `up to ${Math.round(x.score)}% ${ev(x.ev)}` : '<span class="muted">no score yet</span>'} · ${LIC.badge(x.m.lic, x.m.rec.license_treatment_note)}</li>`).join("")}</ul>
       ${list.length > 8 ? `<p class="muted">and ${list.length - 8} more.</p>` : ""}</details>`);
@@ -540,6 +538,7 @@
       <h2>${esc(c.model_id)} on ${esc(tier.name)}</h2>
       <p class="small muted">Variant <code>${esc(r.id)}</code>${r.variant_file ? `, file <code>${esc(r.variant_file)}</code>` : ""}.
         ${r.notes ? esc(r.notes) : ""}</p>
+      <p><a href="${esc(modelPage(c.model_id).replace(/&hw=[^&]*/, "") + "&hw=" + c.compute_tier)}">Everything about this model</a>: all devices, files, sources and family.</p>
       <div class="grid">
         <div><h3>Fit</h3><p>${esc(c.quant_label)} · ${esc(c.feasibility)} · disk ${esc(r.disk_gb)} GB · needs about ${esc(c.need_gb != null ? c.need_gb.toFixed(2) : r.min_mem_gb)} GB memory${c.need_gb != null ? ` at ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).label)} tokens${st.kvq8 ? ", 8-bit conversation memory" : ""}` : ""} ${ev(c.need_gb != null ? "PREDICTED" : r.evidence?.min_mem_gb)}</p>
           ${c.alternatives?.length ? `<p class="small">Other variants that fit: ${c.alternatives.map((a) => `<code>${esc(a.split("::")[1])}</code>`).join(", ")}</p>` : ""}
@@ -553,81 +552,12 @@
           <p class="small">${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
         <div class="lic-block"><h3>License</h3><div class="lic-card">${LIC.card(r, null)}</div></div>
       </div>
-      ${ladderHtml(c.model_id)}
       <p class="small muted">Last checked ${esc(r.last_checked)}. Sources: ${(r.sources || []).map((s) => link(s.id)).join(", ")}</p>`;
     $("detail").querySelector(".close").onclick = () => ($("detail").hidden = true);
     // Quoted clauses arrive with licenses.json (loaded once, on first use).
     LIC.load().then((L) => { const el = $("detail").querySelector(".lic-card"); if (L && el && st._detail === i) el.innerHTML = LIC.card(r, L); });
     st._detail = i;
     $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-
-  // ---------- quantization ladder (detail panel) ----------
-  // Every variant of one model: quality retained vs the model's own full-precision reference
-  // (panel A) and MEASURED speed on the 4-core / 16 GB CPU tier with its in-job std (panel B).
-  const LADDER_TIER = "cpu_4c_16g";
-  function ladderHtml(mid) {
-    let rows = (st._recsByModel.get(mid) || []).map((r) => ({
-      r, ret: r.quality_retained_pct && typeof r.quality_retained_pct === "object" ? r.quality_retained_pct : null,
-      sp: r.speed?.[LADDER_TIER]?.evidence_level === "MEASURED" ? r.speed[LADDER_TIER] : null,
-    }));
-    const anyRet = rows.some((x) => x.ret), anySp = rows.some((x) => x.sp);
-    if (!anyRet && !anySp) return "";
-    // The full-precision reference row only matters when there are retention values to compare.
-    rows = rows.filter((x) => x.ret || x.sp || (anyRet && x.r.quant_method === "none"))
-      .sort((a, b) => (b.r.bits_per_weight || 0) - (a.r.bits_per_weight || 0));
-    const lab = (r) => r.quant_type || r.id.split("::").pop();
-    const unit = rows.find((x) => x.sp)?.sp.metric;
-    const tbl = rows.map(({ r, ret, sp }) => `<tr><td><code>${esc(lab(r))}</code></td><td>${r.bits_per_weight ? esc(fmtNum(r.bits_per_weight)) : ""}</td><td>${r.disk_gb != null ? esc(fmtNum(r.disk_gb)) : ""}</td>
-      <td>${ret ? `${esc(fmtNum(ret.value))}% ${ev(ret.evidence_level)}` : r.quant_method === "none" ? "reference" : ""}</td>
-      <td>${sp ? `${esc(fmtNum(sp.value))}${pm(sp)} ${esc(UNIT[sp.metric] || sp.metric)} ${ev("MEASURED")}` : ""}</td></tr>`).join("");
-    const refNote = rows.find((x) => x.ret)?.ret;
-    return `<div class="ladder viz-root"><h3>Quantization ladder</h3>
-      <p class="small muted">${refNote ? `Quality retained = score of each variant as % of <code>${esc((refNote.vs || "").split("::").pop())}</code> on ${esc(metricText(refNote.metric) || "the task metric")}. ` : "No quality-retention value for this model yet. "}${anySp ? "Speed: MEASURED on the 4-core CPU with 16 GB tier, mean ± std of repeated runs in one job." : "No measured speed for this model yet."}</p>
-      <div class="viz-wrap ladder-chart">${ladderSvg(rows, lab, unit, anyRet, anySp)}</div>
-      <details><summary class="small">Table view</summary><div class="table-wrap"><table class="small"><thead><tr><th>Variant</th><th>Bits/weight</th><th>Disk GB</th><th>Quality retained</th><th>Speed</th></tr></thead><tbody>${tbl}</tbody></table></div></details></div>`;
-  }
-  // Round a tick step to 1, 2 or 5 times a power of ten.
-  const niceStep = (span, n) => { const raw = span / n, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
-  function ladderSvg(rows, lab, unit, anyRet, anySp) {
-    const both = anyRet && anySp;
-    const rh = 22, top = 30, W = both ? 640 : 380, H = top + rows.length * rh + 30, lw = 92, gap = 34;
-    const pw = both ? (W - lw - gap - 44) / 2 : W - lw - 44;
-    const ax = lw, bx = both ? lw + pw + gap : lw;
-    const rets = rows.filter((x) => x.ret).map((x) => x.ret.value);
-    const lo = rets.length ? Math.max(0, Math.floor(Math.min(...rets, 80) / 10) * 10) : 0;
-    const hi = Math.max(100, ...rets);
-    const xa = (v) => ax + ((v - lo) / (hi - lo)) * pw;
-    const smaxRaw = Math.max(1e-9, ...rows.filter((x) => x.sp).map((x) => x.sp.value + (x.sp.std || 0)));
-    const sstep = niceStep(smaxRaw, 4), smax = Math.ceil(smaxRaw / sstep) * sstep;
-    const xb = (v) => bx + (v / smax) * pw;
-    let g = "";
-    const letter = (L, x) => (both ? `<text class="panel" x="${x}" y="14">${L}</text>` : "");
-    if (anyRet) {
-      g += letter("A", 2) + `<text class="axis" x="${ax}" y="14">Quality retained (%)</text>`;
-      for (let v = lo; v <= hi + 1e-9; v += hi - lo > 30 ? 20 : 10) g += `<line class="grid" x1="${xa(v)}" x2="${xa(v)}" y1="${top - 6}" y2="${H - 26}"/><text class="tick" x="${xa(v)}" y="${H - 12}" text-anchor="middle">${v}</text>`;
-      g += `<line class="edge" x1="${xa(100)}" x2="${xa(100)}" y1="${top - 6}" y2="${H - 26}"/>`;
-    }
-    if (anySp) {
-      g += letter("B", bx - gap + 6) + `<text class="axis" x="${bx}" y="14">Speed${unit ? ", " + esc(UNIT[unit] || unit) : ""} (4-core CPU, 16 GB)</text>`;
-      for (let v = 0; v <= smax + 1e-9; v += sstep) g += `<line class="grid" x1="${xb(v)}" x2="${xb(v)}" y1="${top - 6}" y2="${H - 26}"/><text class="tick" x="${xb(v)}" y="${H - 12}" text-anchor="middle">${fmtNum(v) || 0}</text>`;
-    }
-    rows.forEach(({ r, ret, sp }, i) => {
-      const y = top + i * rh + rh / 2;
-      g += `<text class="tick" x="${lw - 8}" y="${y + 4}" text-anchor="end">${esc(lab(r))}</text>`;
-      if (ret && anyRet) {
-        const m = ret.evidence_level === "MEASURED";
-        g += `<line class="stem" x1="${xa(lo)}" x2="${xa(ret.value)}" y1="${y}" y2="${y}"/><circle class="dot ${m ? "m" : "e"}" cx="${xa(ret.value)}" cy="${y}" r="5"><title>${esc(lab(r))}: ${fmtNum(ret.value)}% retained (${ret.evidence_level})</title></circle>`;
-      }
-      if (sp) {
-        g += `<rect class="bar" x="${bx}" y="${y - 6}" width="${Math.max(1, xb(sp.value) - bx)}" height="12"><title>${esc(lab(r))}: ${fmtNum(sp.value)}${pm(sp)} ${esc(UNIT[sp.metric] || sp.metric)}</title></rect>`;
-        if (sp.std) g += `<line class="err" x1="${xb(sp.value - sp.std)}" x2="${xb(sp.value + sp.std)}" y1="${y}" y2="${y}"/><line class="err" x1="${xb(sp.value - sp.std)}" x2="${xb(sp.value - sp.std)}" y1="${y - 4}" y2="${y + 4}"/><line class="err" x1="${xb(sp.value + sp.std)}" x2="${xb(sp.value + sp.std)}" y1="${y - 4}" y2="${y + 4}"/>`;
-        g += `<text class="tick" x="${xb(sp.value + (sp.std || 0)) + 4}" y="${y + 4}">${fmtNum(sp.value)}</text>`;
-      }
-    });
-    const key = [anyRet ? "● MEASURED · ○ PREDICTED. Dashed line = 100% of the reference." : "", anySp ? "Whiskers = ± std." : ""].join(" ");
-    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Quality retained and measured speed per quantization variant">${g}</svg>
-      <p class="small muted">${key}</p>`;
   }
 
   init().catch((e) => {

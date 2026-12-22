@@ -15,6 +15,8 @@ if [ -f site/data/atlas.json ]; then
   if [ -f paper/analyses.py ]; then python3 tools/build_findings.py site/data/atlas.json "$OUT/data/catchup.json"; fi
   python3 tools/annotate_demo_models.py site/data/atlas.json "$OUT/data/demo_models.json"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
+  # Family links for the model pages (base, derived and sibling models).
+  python3 tools/build_model_links.py site/data/atlas.json "$OUT/data/links"
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
 fi
 # Hot-swap router results for the Findings page (newest complete bench/hotswap run; copies numbers only).

@@ -116,3 +116,14 @@ advice" wherever license tiers appear.
   `bench/hotswap/results/run*/` (summary.json, plans_mnms.json) plus `sim_measured.json` and
   `router/hotswap/measured_profile.json`; nothing recomputed. Caveats (XSB = rule planner's dev set,
   m&m's = held-out, short author-written sessions, mixed runner CPUs, small n) stay on the page.
+
+## Model pages (`site/model.html`)
+
+- One page per model, `model.html?id=<owner>/<name>`, with optional `&hw=<tier id>` and `&task=<task id>`.
+  Keep this address stable: the finder, search and comparison pages link to it, and people share it.
+- Reads one shard of `data/models/` (`tools/split_atlas.py`, through `site/modeldata.js`) and one of
+  `data/links/` (`tools/build_model_links.py`: base, derived and sibling models). Neither is committed.
+- The suggested file follows the rule in `guide.html#quant`: `Q4_K_M`, else the smallest file named 4-bit or
+  higher; `Q8_0` for reasoning when it fits; under 4 bits only when nothing else fits. Change both together.
+- Everything on the page comes from the snapshot. Missing values say so ("No score yet", "not measured yet");
+  they are never filled in on the page.
