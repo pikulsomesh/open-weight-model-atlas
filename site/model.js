@@ -6,7 +6,7 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const LIC = window.ATLAS_LIC, FAM = window.ATLAS_FAMILY, DEV = window.ATLAS_DEVICE, DATA = window.ATLAS_MODELS;
+  const LIC = window.ATLAS_LIC, FAM = window.ATLAS_FAMILY, DEV = window.ATLAS_DEVICE, DATA = window.ATLAS_MODELS, LAB = window.ATLAS_LABELS;
   const EV_HELP = {
     MEASURED: "Run by this project (or a community submitter) with the bench harness",
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
@@ -15,7 +15,6 @@
   const ev = (l) => (l ? `<span class="ev ${esc(l.toLowerCase())}" title="${esc(EV_HELP[l])}">${esc(l)}</span>` : "");
   const UNIT = { gen_tok_s: "tokens per second", rtfx: "× real time", rtf: "of the clip's length to process it", s_per_image: "seconds per image",
     s_per_video: "seconds per video", texts_s: "texts per second", images_s: "images per second", pairs_s: "pairs per second" };
-  const ENGINE = { llama_cpp_cpu: "llama.cpp on the processor", llama_cpp_metal: "llama.cpp on the Apple GPU", llama_cpp_cuda: "llama.cpp on the NVIDIA GPU" };
   const CONTEXT_METRICS = { livecodebench: "LiveCodeBench", docvqa_anls: "DocVQA (ANLS)", ifeval: "IFEval accuracy" };
 
   const num = (v) => (v == null ? "" : v === 0 ? "0" : v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : String(+v.toPrecision(2)));
@@ -119,11 +118,12 @@
         <dl class="m-facts">
           <div><dt>File to get</dt><dd>${ext(fileUrl(r), esc(fileLabel(r)))}<br><span class="small">${gb(r.disk_gb)} download</span></dd></div>
           <div><dt>Memory it needs</dt><dd>about ${gb(r.min_mem_gb)} ${ev(r.evidence?.min_mem_gb)}<br><span class="small">this device can spare about ${gb(t.usable_mem_gb)}</span></dd></div>
-          <div><dt>Speed</dt><dd>${s ? speedText(s) : '<span class="muted">not measured yet</span>'}${s?.evidence_level === "MEASURED" && s.hardware ? `<br><span class="small">on ${esc(s.hardware)}</span>` : ""}</dd></div>
+          <div><dt>Speed</dt><dd>${s ? `${LAB.speed(s.metric, s.value) ? `${esc(LAB.speed(s.metric, s.value))}<br>` : ""}<span class="small">${speedText(s)}</span>` : '<span class="muted">not measured yet</span>'}${s?.evidence_level === "MEASURED" && s.hardware ? `<br><span class="small">on ${esc(s.hardware)}</span>` : ""}</dd></div>
         </dl>
         ${p.larger ? `<p class="small">Have room to spare? The ${ext(fileUrl(p.larger), esc(fileLabel(p.larger)))} file (${gb(p.larger.disk_gb)}) also fits${p.larger.compute_fit[st.hw] === "tight" ? ", just," : ""} and stays closer to the original${p.larger.speed?.[st.hw] ? `, at ${speedText(p.larger.speed[st.hw])}` : ""}.</p>` : ""}
         ${p.faster ? `<p class="small">This is the 8-bit file, because step-by-step reasoning loses the most in smaller ones (<a href="guide.html#eight-bit">why</a>). Too slow? The ${ext(fileUrl(p.faster), esc(fileLabel(p.faster)))} file (${gb(p.faster.disk_gb)}) also fits${p.faster.speed?.[st.hw] ? `, at ${speedText(p.faster.speed[st.hw])}` : ""}.</p>` : ""}
-        ${cmd ? `<details class="small"><summary>How to run it</summary><p>After you download the file, with ${esc(p.cell.run.backend)}:</p><pre>${esc(cmd)}</pre></details>` : ""}`;
+        <details class="small m-run"><summary>How to run it</summary>${window.ATLAS_RUN.html(r, st.hw, st.task, st.hasDemo, false)}
+        ${cmd ? `<p>Or, with ${esc(p.cell.run.backend)}:</p><pre>${esc(cmd)}</pre>` : ""}</details>`;
     }
     return `<section class="m-device" id="device" aria-label="On your device"><label>Will it run on <select id="hw">${opts}</select></label>
       ${DEV?.example(t) ? `<p class="small muted">For example: ${esc(DEV.example(t))}</p>` : ""}${body}</section>`;
@@ -302,6 +302,7 @@
     const orig = m.records.find(isOriginal) || m.records[0];
     const known = (t) => t && meta.tiers.some((x) => x.id === t);
     const own = [orig.sub_area, ...(orig.secondary_sub_areas || [])];
+    LAB.apply(meta); // plain task and device names, as on the home page
     Object.assign(st, { id, m, orig, meta, index, task: own.includes(q.get("task")) ? q.get("task") : orig.sub_area,
       hw: [q.get("hw"), DEV?.saved(), DEV?.guess()?.tier, meta.edge?.fit_tiers?.[0]].find(known) || meta.tiers[0].id });
     document.title = `${shortName(id)}: fit, scores, speed and license · Open-Weight Model Atlas`;

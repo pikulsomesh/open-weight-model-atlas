@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="kit.css">
   <link rel="stylesheet" href="compare.css">
+  <link rel="stylesheet" href="flow.css">
+  <link rel="stylesheet" href="search.css">
 </head>
 <body class="wide">
   <header class="top">
@@ -21,10 +23,6 @@
   <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
   <aside id="filters" class="filters" aria-label="Filters">
     <!-- AUTHOR-REWRITE: sidebar headings and option labels are a draft. -->
-    <div class="f-group">
-      <label class="f-head" for="search">Search</label>
-      <input type="search" id="search" placeholder="Model or family name">
-    </div>
     <fieldset class="f-group">
       <legend class="f-head">What do you want to do?</legend>
       <ul id="areas" class="f-tree"></ul>
@@ -42,7 +40,7 @@
       </details>
     </fieldset>
     <fieldset class="f-group">
-      <legend class="f-head">Model family</legend>
+      <legend class="f-head">Model family or publisher</legend>
       <div id="fam" class="f-list"></div>
     </fieldset>
     <fieldset class="f-group" id="ctx-group" hidden>
@@ -53,6 +51,8 @@
     </fieldset>
     <details class="f-group f-more">
       <summary class="f-head">More options</summary>
+      <label class="f-sub">Model size <select id="size"></select></label>
+      <label class="f-sub">Released <select id="since"></select></label>
       <label class="opt"><input type="checkbox" id="fits-only"> Only models that fit some device</label>
       <label class="opt" title="Models over the edge bound are shown as reference ceilings"><input type="checkbox" id="show-large"> Show bigger models for comparison</label>
       <label class="f-sub">Where the numbers come from <select id="ev-filter">
@@ -72,13 +72,26 @@
     <!-- AUTHOR-REWRITE: headline and intro paragraph are a draft; rework in your own words. -->
     <h1>Find a small AI model that runs on your own device</h1>
     <p class="lede">
-      Choose what you want to do and your device in the filters. You get the best models that fit, with how good,
-      how fast and how free to use each one is. <a href="guide.html">New to this? Read the 2-minute guide.</a>
-      Already have a few in mind? <a href="compare.html">Compare them side by side.</a>
+      Choose a task and your device. You get the three best free-to-download models that fit, and how to run them.
+      <a href="guide.html">New to this? Start here.</a>
+      Have a few in mind? <a href="compare.html">Compare them side by side.</a>
     </p>
     <section id="device-check" class="device-check" hidden aria-live="polite"></section>
+    <div class="find-box" role="search">
+      <label for="search">Know its name? Search all models</label>
+      <input type="search" id="search" placeholder="A model or publisher, such as whisper or google" autocomplete="off" spellcheck="false">
+    </div>
+    <section id="search-results" class="search-results" aria-label="Search results" hidden></section>
     <section id="sub-info" class="info"></section>
+    <div id="result-bar" class="result-bar">
+      <span id="count" class="count" role="status"></span>
+      <label>Sort by <select id="sort"></select></label>
+      <button type="button" id="copy-link" class="link copy">Copy link to these results</button>
+    </div>
+    <div id="chips" class="chips" hidden></div>
     <section id="shortlist" class="shortlist" aria-live="polite"></section>
+    <section id="notes" class="shortlist notes" aria-label="Notes on these picks"></section>
+    <section id="score-info" class="notes"></section>
 
     <details id="all-models" class="all-models">
     <summary><h2 class="matrix-title" id="matrix-title">See all models</h2></summary>
@@ -92,7 +105,7 @@
 
     <section id="detail" class="detail" hidden aria-live="polite"></section>
 
-    <p class="small muted more-in-paper">How scores, speed, memory fit and license types are worked out is explained in the paper, linked from <a href="about.html#research">Research</a>. License types are guidance, not legal advice.</p>
+    <p class="small muted more-in-paper">Learn <a href="guide.html#scores">how to read a score</a>, <a href="guide.html#fit-rule">how fit is decided</a> and <a href="about.html#licenses">what the license types mean</a>. License types are guidance, not legal advice.</p>
   </main>
   </div>
   <footer id="footer">
@@ -106,6 +119,9 @@
   <script src="license.js"></script>
   <script src="families.js"></script>
   <script src="detect.js"></script>
+  <script src="labels.js"></script>
+  <script src="runhelp.js"></script>
+  <script src="search.js"></script>
   <script src="compare_tray.js"></script>
   <script src="app.js"></script>
 </body>

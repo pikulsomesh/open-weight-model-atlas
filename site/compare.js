@@ -5,7 +5,7 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const M = window.ATLAS_MODELS, RULES = window.ATLAS_RULES, LIC = window.ATLAS_LIC, FAM = window.ATLAS_FAMILY, TRAY = window.ATLAS_TRAY;
+  const M = window.ATLAS_MODELS, RULES = window.ATLAS_RULES, LIC = window.ATLAS_LIC, FAM = window.ATLAS_FAMILY, TRAY = window.ATLAS_TRAY, LAB = window.ATLAS_LABELS;
   const MAX = TRAY.MAX;
   const EV_HELP = {
     MEASURED: "Run by this project with its own test setup",
@@ -14,8 +14,8 @@
   };
   const ev = (l) => (l ? `<span class="ev ${l.toLowerCase()}" title="${esc(EV_HELP[l])}">${l}</span>` : "");
   const SPEED = {
-    gen_tok_s: ["tokens per second", "a token is about three quarters of an English word"], pp_tok_s: ["prompt tokens per second", ""],
-    rtfx: ["× real time", "2 means a minute of audio takes 30 seconds"], rtf: ["seconds per second of audio", "lower is faster"],
+    gen_tok_s: ["tokens per second", ""], pp_tok_s: ["prompt tokens per second", ""],
+    rtfx: ["× real time", ""], rtf: ["seconds per second of audio", "lower is faster"],
     s_per_image: ["seconds per image", "lower is faster"], s_per_video: ["seconds per video", "lower is faster"],
     images_s: ["images per second", ""], texts_s: ["texts per second", ""], pairs_s: ["question-and-text pairs per second", ""],
   };
@@ -179,7 +179,7 @@
       row("Speed", `${metric ? esc(`${SPEED[metric]?.[0] || metric}${SPEED[metric]?.[1] ? "; " + SPEED[metric][1] : ""}`) : ""}${sp.note ? ` <em>${esc(sp.note)}</em>` : ""}`, p.map((x, i) => {
         if (!runs[i]) return none(x.fit === "no" ? "does not fit" : "not known");
         if (!x.speed) return none("not measured yet");
-        return `<strong>${num(x.speed.value)}</strong>${x.speed.std != null ? ` ± ${num(x.speed.std)}` : ""} ${x.speed.metric !== metric ? esc(SPEED[x.speed.metric]?.[0] || x.speed.metric) : ""} ${TAG[sp.marks[i]]("fastest")}<span class="cmp-sub">${ev(x.speed.evidence_level)}</span>`;
+        return `<strong>${num(x.speed.value)}</strong>${x.speed.std != null ? ` ± ${num(x.speed.std)}` : ""} ${x.speed.metric !== metric ? esc(SPEED[x.speed.metric]?.[0] || x.speed.metric) : ""} ${TAG[sp.marks[i]]("fastest")}<span class="cmp-sub">${esc(LAB.speed(x.speed.metric, x.speed.value))}</span><span class="cmp-sub">${ev(x.speed.evidence_level)}</span>`;
       })),
     ];
     if (p.some((x) => x.rec?.quality_retained_pct?.value != null)) {
@@ -305,7 +305,7 @@
   function choose(i) { const r = hits[i]; if (!r) return; $("cmp-q").value = ""; hits = []; closeList(); add(r[0]); }
 
   async function init() {
-    st.meta = await M.meta();
+    st.meta = LAB.apply(await M.meta());
     if (window.ATLAS_CONFIG?.repoUrl) $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(window.ATLAS_CONFIG.repoUrl)}">Source code</a>.`);
     $("cmp-q").oninput = search;
     $("cmp-q").onfocus = () => { if ($("cmp-q").value) search(); };

@@ -58,7 +58,7 @@ try {
   await open("?id=acme/Tiny-1B&hw=cpu_4c_16g");
   await page.waitForSelector("#family");
   if (!/Tiny-1B/.test(await page.title())) fail("page title should name the model");
-  if (!/chat and instruction following, published by acme in May 2026/.test(await text(".m-sum"))) fail("summary sentence: " + await text(".m-sum"));
+  if (!/chat and writing, published by acme in May 2026/.test(await text(".m-sum"))) fail("summary sentence: " + await text(".m-sum"));
   // Suggested file: Q4_K_M, not the smaller Q3_K_M the speed-sorted cell names; the larger file is offered too.
   const box = await text("#device");
   if (!/Yes, it fits/.test(box) || !/File to getQ4_K_M/.test(box.replace(/\s+/g, " ").replace("get ", "get"))) fail("device box should suggest Q4_K_M: " + box);
