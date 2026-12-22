@@ -35,7 +35,7 @@ SKIP = {"config.js"}
 # The raw snapshot is not deployed: the pages build splits it (rewriting repo links) and
 # removes it, then runs this check on the built site, where the split files are covered.
 SKIP_PATHS = {"data/atlas.json"}
-TEXT = {".html", ".js", ".mjs", ".css", ".json", ".md", ".txt", ".svg"}
+TEXT = {".html", ".js", ".mjs", ".css", ".json", ".md", ".txt", ".svg", ".csv"}
 
 
 def main(root: str, strict: bool = False) -> int:
