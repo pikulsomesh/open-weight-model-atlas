@@ -34,7 +34,7 @@ handlers:
   jina_listwise: {pip: [transformers, einops], stay_online: true}
   # quantized files on llama.cpp / stable-diffusion.cpp (quality/gguf.py), for models too large for PyTorch on 16 GB
   gguf_qwen_reranker: {pip: [gguf]}
-  gguf_audio: {pip: []}
+  gguf_audio: {pip: [transformers, sentencepiece, safetensors]}
   sdcpp: {pip: [transformers]}
   human: {pip: []}
   kokoro: {pip: [kokoro, "misaki[en]"], apt: [espeak-ng], stay_online: true}
@@ -142,7 +142,7 @@ asr:
   - {id: voxtral-mini-3b, model_id: mistralai/Voxtral-Mini-3B-2507, handler: voxtral, record_id: ''}
   - {id: granite-speech-3-3-2b, model_id: ibm-granite/granite-speech-3.3-2b, handler: granite_speech, record_id: ''}
   # --- larger reference models as quantized files (2026-12-22); the row describes the file that ran
-  - {id: granite-speech-3-3-8b-q8, model_id: ibm-granite/granite-speech-3.3-8b, handler: gguf_audio, record_id: 'ibm-granite/granite-speech-3.3-8b::gguf-q8_0', item_shards: 3, opts: {"repo": "mradermacher/granite-speech-3.3-8b-GGUF", "file": "\\.Q8_0\\.gguf$", "mmproj": "mmproj-f16\\.gguf$", "prompt": "can you transcribe the speech into a written format?", "precision": "gguf-q8_0"}}
+  - {id: granite-speech-3-3-8b-q8, model_id: ibm-granite/granite-speech-3.3-8b, handler: gguf_audio, record_id: 'ibm-granite/granite-speech-3.3-8b::gguf-q8_0', item_shards: 3, opts: {"repo": "mradermacher/granite-speech-3.3-8b-GGUF", "file": "\\.Q8_0\\.gguf$", "mmproj": "mmproj-f16\\.gguf$", "peft_adapter": "ibm-granite/granite-speech-3.3-8b", "prompt": "can you transcribe the speech into a written format?", "precision": "gguf-q8_0"}}
   - {id: voxtral-small-24b-q3, model_id: mistralai/Voxtral-Small-24B-2507, handler: gguf_audio, record_id: 'mistralai/Voxtral-Small-24B-2507::gguf-q3_k_m', item_shards: 4, opts: {"repo": "bartowski/mistralai_Voxtral-Small-24B-2507-GGUF", "file": "-Q3_K_M\\.gguf$", "mmproj_repo": "stduhpf/Voxtral-Small-24B-2507-GGUF", "mmproj": "^mmproj-model\\.gguf$", "prompt": "Transcribe this audio in English. Output only the transcript.", "ctx": 2048, "precision": "gguf-q3_k_m"}}
 
 rerank:
