@@ -261,6 +261,11 @@
       $("filters-toggle").setAttribute("aria-expanded", String(open));
     };
     $("shortlist").onclick = (e) => {
+      if (e.target.closest("[data-newest]")) {
+        st.sort = "new"; st.limit = 40; render();
+        const box = $("all-models"); box.open = true; box.querySelector("summary").focus({ preventScroll: true }); box.scrollIntoView();
+        return;
+      }
       const run = e.target.closest("[data-run]"); if (run) { toggleRun(run); return; }
       drop(e);
     };
@@ -566,7 +571,7 @@
       return `<li class="pick">
         <div class="pick-head">${scored.length ? `<span class="pick-rank">${k + 1}</span>` : ""}
           <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
-          <div class="small muted">by ${esc(m.id.split("/")[0])}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
+          <div class="small muted">by ${esc(m.id.split("/")[0])}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
           <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
@@ -580,12 +585,18 @@
       : scored.length < 3 && fit.length > scored.length
         ? `Only ${scored.length} of the ${plural(fit.length, "model")} that fit ${scored.length === 1 ? "has" : "have"} a quality score for this task, so only ${scored.length === 1 ? "that one is" : "those are"} ranked.`
         : "";
+    // How current the first pick is. Most models get a score late or never, so an old leader often means
+    // that newer ones are untested, not that they are worse. Release dates are Hugging Face publication dates.
+    const lead = sort === "quality" && scored[0]?.rec.release_date ? scored[0] : null;
+    const newer = lead ? fit.filter((m) => (m.rec.release_date || "") > lead.rec.release_date && hwCell(m.id)?.norm_score == null).length : 0;
+    const current = newer ? `<p class="small untested"><strong>Is there something newer?</strong> ${esc(shortName(lead.id))} has been on Hugging Face since ${fmtDate(lead.rec.release_date)}, and no newer model with a score beats it here. But ${newer === 1 ? "1 newer model that fits has" : `${newer} newer models that fit have`} no score for this task yet, so a better one may be among them. <button type="button" class="link" data-newest>List them, newest first</button></p>` : "";
     box.innerHTML = `${note ? `<p class="small rank-note">${note}</p>` : ""}
       ${scored.length && SORT_TEXT[sort].note ? `<p class="small muted">${SORT_TEXT[sort].note}</p>` : ""}
       ${ctxOn() ? `<p class="small hint">Fit re-checked for ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).hint.replace(/;.*/, ""))}${st.kvq8 ? " with the conversation stored at 8 bits" : ""} ${ev("PREDICTED")}. Speeds are still measured at about 4,000 tokens, so expect slower replies.</p>` : ""}
       ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
       <ol class="picks">${top.map(card).join("")}</ol>
       <section id="run-panel" class="run-panel" aria-labelledby="run-h" hidden></section>
+      ${current}
       ${window.ATLAS_CLOSE.note(st.sub, scored.map((m) => m.id), modelPage)}
       <p class="next-links"><a href="kit.html#tier=${esc(st.hw)}&lic=${[...st.lic].some((t) => !"AB".includes(t)) ? "any" : "commercial"}">See the best model for every task on this device</a> · <a href="guide.html#own-test">How to test your favorites</a></p>`;
   }

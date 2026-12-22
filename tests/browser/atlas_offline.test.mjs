@@ -251,6 +251,20 @@ try {
     if (merrs.length) fail("measured page errors: " + merrs.join(" | "));
     await mp.close();
   }
+  // Under the picks: how many newer models are untested, on the real snapshot when there is one.
+  if (existsSync(path.join(root, "site/data/atlas.json"))) {
+    const np = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await np.goto(`http://localhost:${port}/#task=text.chat&hw=cpu_4c_16g`);
+    await np.waitForSelector("#shortlist .pick");
+    const t = await np.$(".untested") && await np.textContent(".untested");
+    if (t) {
+      if (!/on Hugging Face since [A-Z][a-z]{2} \d{4}/.test(t) || !/no score for this task yet/.test(t)) fail("the note should give the date and say the newer models are untested: " + t);
+      await np.click("[data-newest]");
+      if (!np.url().includes("sort=new") || !(await np.$eval("#all-models", (e) => e.open))) fail("the button should list the newest models first");
+      if (await np.$(".untested")) fail("the note belongs to the best-score order only");
+    } else fail("chat on a 16 GB PC should mention newer untested models");
+    await np.close();
+  }
   // Small models the test could not tell apart from the best one: badge, and a note that states the difference.
   {
     const cp = await browser.newPage({ viewport: { width: 1280, height: 900 } });

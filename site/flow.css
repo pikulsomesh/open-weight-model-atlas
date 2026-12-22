@@ -21,7 +21,7 @@
 .next-links { margin: 10px 0; }
 .notes > * { max-width: 900px; }
 .badge.close-call { color: var(--link, var(--blue)); white-space: nowrap; }
-.close-note { margin: 12px 0; }
+.close-note, .untested { margin: 12px 0; max-width: 900px; }
 /* Keep the first pick near the top: one-line search, fewer lines before the cards on phones. */
 .lede-links { white-space: nowrap; }
 .find-box { margin: 10px 0 4px; }
