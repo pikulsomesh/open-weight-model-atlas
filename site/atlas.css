@@ -72,9 +72,7 @@ table.compare tr.ours { background: var(--score-2); }
 .evidence li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 0.9em; }
 .evidence li strong { font-size: 1.15em; margin-right: 2px; }
 .evidence p { margin: 2px 0 8px; }
-/* Quantization ladder and measured-results charts */
-.ladder { grid-column: 1 / -1; margin-top: 8px; }
-.ladder-chart { overflow-x: auto; }
+/* Measured-results charts */
 .viz-root .panel { font-weight: 700; font-size: 13px; fill: var(--fg); }
 .viz-root .stem { stroke: var(--line); stroke-width: 2; }
 .viz-root .dot { stroke: var(--accent); stroke-width: 1.5; }

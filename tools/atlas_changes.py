@@ -350,6 +350,27 @@ def feed_xml(ws: list[dict], names: dict, site: str, now: datetime) -> str:
             + "\n".join(items) + "\n</channel></rss>\n")
 
 
+def plain_names(path: Path = ROOT / "site" / "labels.js") -> dict[str, dict]:
+    """The site's plain-language task and device names (site/labels.js), so page, feed and site agree."""
+    text = path.read_text() if path.exists() else ""
+
+    def block(name: str) -> str:
+        m = re.search(rf"const {name} = {{(.*?)\n  }};", text, re.S)
+        return m.group(1) if m else ""
+    return {"tasks": dict(re.findall(r'"([\w.]+)": "([^"]+)"', block("TASKS"))),
+            "devices": dict(re.findall(r'(\w+): {{ name: "([^"]+)"'.replace("{{", "{"), block("DEVICES")))}
+
+
+def mentioned(ws: list[dict]) -> set[str]:
+    """Every model the page links to; those no longer in the atlas have no page of their own."""
+    ids = set()
+    for w in ws:
+        ids |= {r["id"] for k in LONG_LISTS for r in w[k]}
+        ids |= {x[0] for k in ("picks", "picks_commercial") for p in w[k] for x in (p["now"], p["before"]) if x}
+        ids |= {m for r in w["references"] for m in (r["before"], r["after"])}
+    return ids
+
+
 def render(atlas: dict, meta: dict, now: datetime, ledger: Path = LEDGER, site: str = "") -> tuple[dict, str | None]:
     entries = load_entries(ledger)
     proxies = {s["id"]: s["proxy_of"] for a in meta["areas"] for s in a["sub_areas"] if s.get("proxy_of")}
@@ -359,9 +380,12 @@ def render(atlas: dict, meta: dict, now: datetime, ledger: Path = LEDGER, site: 
         entries.append(diff(state, new, "fix", new["generated_at"]))
     names = {"tasks": {s["id"]: s["name"] for a in meta["areas"] for s in a["sub_areas"]},
              "devices": {t["id"]: t["name"] for t in meta["tiers"]}}
+    plain = plain_names()
+    for k in names:
+        names[k].update({i: v for i, v in plain[k].items() if i in names[k]})
     ws = weeks(entries, proxies)
     data = {"built": new["generated_at"], "since": min((e["from"] for e in entries), default=new["generated_at"]),
-            "names": names, "feed": bool(site), "weeks": ws, "fresh_days": FRESH_DAYS}
+            "missing": sorted(mentioned(ws) - set(new["models"])), "names": names, "feed": bool(site), "weeks": ws, "fresh_days": FRESH_DAYS}
     return data, feed_xml(ws, names, site, now) if site else None
 
 

@@ -20,7 +20,11 @@
   const KIND = { live: ["daily update"], full: ["weekly rebuild"], fix: ["data correction"] };
   let D;
 
-  const model = (id) => `<a href="https://huggingface.co/${esc(id)}" target="_blank" rel="noopener" title="${esc(id)}">${esc(id.split("/").pop())}</a>`;
+  // The model's own page here; models that have since left the atlas link to Hugging Face.
+  const model = (id) => {
+    const at = D.missing.includes(id) ? `href="https://huggingface.co/${esc(id)}" target="_blank" rel="noopener"` : `href="model.html?id=${esc(encodeURIComponent(id).replace(/%2F/g, "/"))}"`;
+    return `<a ${at} title="${esc(id)}">${esc(id.split("/").pop())}</a>`;
+  };
   const org = (id) => `<div class="small muted">by ${esc(id.split("/")[0])}</div>`;
   const task = (id) => esc(D.names.tasks[id] || id);
   const table = (heads, rows) => `<table><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${

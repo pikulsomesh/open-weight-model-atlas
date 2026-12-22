@@ -79,3 +79,8 @@ def test_feed_waits_for_the_week_to_close(tmp_path):
     (it,) = items(datetime(2026, 12, 22, 1, tzinfo=timezone.utc))
     assert it.findtext("guid") == "atlas-week-2026-12-14"
     assert it.findtext("link") == "https://x.example/whats-new.html#week-2026-12-14"
+
+
+def test_plain_names_are_read_from_the_site():
+    names = ac.plain_names()
+    assert names["tasks"]["text.chat"] and names["devices"]["cpu_4c_16g"]

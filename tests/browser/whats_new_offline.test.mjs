@@ -49,7 +49,7 @@ try {
     await atlas.goto("about:blank");
     await atlas.goto(`http://localhost:${port}/index.html#task=${task}&hw=${dev}`);
     await atlas.waitForSelector("#shortlist .pick-name", { timeout: 60000 });
-    const got = await atlas.$$eval("#shortlist .pick-name", (a) => a.map((x) => x.getAttribute("href").replace("https://huggingface.co/", "")));
+    const got = await atlas.$$eval("#shortlist .pick-name", (a) => a.map((x) => decodeURIComponent(x.getAttribute("href")).replace(/^(https:\/\/huggingface\.co\/|model\.html\?id=)/, "").replace(/&.*/, "")));
     if (got.slice(0, want.length).join() !== want.map((p) => p[0]).join()) fail(`${task} on ${dev}: site shows ${got}, ledger has ${want.map((p) => p[0])}`);
     checked++;
   }
