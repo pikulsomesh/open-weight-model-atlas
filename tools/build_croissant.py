@@ -155,9 +155,9 @@ def field(rs: str, root: str, name: str, dtype: str, desc: str) -> dict:
     }
 
 
-def build(atlas_path: Path, version: str) -> dict:
+def build(atlas_path: Path, version: str, tax_path: Path | None = None) -> dict:
     atlas = json.loads(atlas_path.read_text())
-    tax = yaml.safe_load((ROOT / "config" / "taxonomy.yaml").read_text())
+    tax = yaml.safe_load((tax_path or ROOT / "config" / "taxonomy.yaml").read_text())
     subs = v1_subareas(tax)
     areas = [a["name"] for a in tax["areas"] if a.get("scope") == "v1"]
     n = summarize(atlas)
@@ -183,7 +183,8 @@ def build(atlas_path: Path, version: str) -> dict:
                          f"atlas.json (same file and checksum), read for the {rs} record set ($.{root}[*])."))
     distribution = []
     for fid, path, fmt, desc in files:
-        rel = path.resolve().relative_to(ROOT).as_posix()
+        rel = path.resolve()
+        rel = rel.relative_to(ROOT).as_posix() if rel.is_relative_to(ROOT) else rel.name
         distribution.append({
             "@type": "cr:FileObject", "@id": fid, "name": fid, "description": desc,
             "contentUrl": RAW + rel, "encodingFormat": fmt, "sha256": sha256(path),

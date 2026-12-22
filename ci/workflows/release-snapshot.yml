@@ -1,122 +1,161 @@
 name: release-snapshot
-# Builds the archive for a frozen atlas snapshot and, when asked, uploads it to a Zenodo DRAFT
-# with a reserved DOI. It never publishes: publishing (which makes the DOI permanent) is done by
-# hand in the Zenodo web page after the author has checked the draft.
+# Builds and checks the citable package of a frozen snapshot (tools/build_release.py, release/snapshots.yaml).
+# Pull requests that touch the release tools run the build and the checks only.
+# By hand (workflow_dispatch) it can also prepare two DRAFTS. Nothing here makes anything public:
+# the author publishes the GitHub draft release and the Zenodo draft in their web pages.
 #
-# Needs repository secret ZENODO_TOKEN (Zenodo > Applications > Personal access token,
-# scopes deposit:write and deposit:actions) only when upload_to_zenodo is true.
+# The Zenodo draft needs the repository secret ZENODO_TOKEN (Zenodo > Applications > Personal access token,
+# scope deposit:write), or ZENODO_SANDBOX_TOKEN from sandbox.zenodo.org for a trial.
 on:
+  pull_request:
+    paths:
+      - "ci/workflows/release-snapshot.yml"
+      - "release/**"
+      - "tools/build_release.py"
+      - "tools/build_downloads.py"
+      - "tools/check_release_rebuild.py"
+      - "tools/redistribution.py"
+      - "tests/test_release.py"
   workflow_dispatch:
     inputs:
       snapshot:
-        description: "Snapshot name"
-        default: "2026-12"
-      snapshot_commit:
-        description: "Commit holding site/data/atlas.json for this snapshot (must match SNAP_COMMIT in paper-dmlr/release_assets.py)"
-        default: "cd2fa04"
-      build_run:
-        description: "Data-build run whose raw/ artifact holds the ingest inputs"
-        default: "48736974820"
-      code_ref:
-        description: "Commit whose paper-dmlr/ code and numbers built the paper (the release tag points here)"
-        default: "5cf8bc44bde014688fc771308fd5993b73062ed5"
-      create_github_release:
-        description: "Create the public GitHub release atlas-<snapshot> with the snapshot files"
+        description: "Snapshot (an entry of release/snapshots.yaml)"
+        default: "2026-12.2"
+      github_draft:
+        description: "Prepare a draft GitHub release (not public until published by hand)"
         type: boolean
         default: false
-      upload_to_zenodo:
-        description: "Create a Zenodo draft with a reserved DOI (not published)"
-        type: boolean
-        default: false
-      zenodo_sandbox:
-        description: "Use sandbox.zenodo.org (for a dry run)"
-        type: boolean
-        default: true
+      zenodo:
+        description: "Prepare a Zenodo draft with a reserved DOI (not public until published by hand)"
+        type: choice
+        options: ["no", "sandbox", "zenodo.org"]
+        default: "no"
 permissions:
-  contents: write   # only used by the create_github_release step
+  contents: read
   actions: read
+concurrency:
+  group: release-snapshot-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  SNAP: ${{ inputs.snapshot || '2026-12.2' }}
 jobs:
-  archive:
+  package:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
+    outputs:
+      build_run: ${{ steps.spec.outputs.build_run }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          ref: ${{ inputs.code_ref }}
-          fetch-depth: 0
+          python-version: "3.11"
+      - run: pip install -q -e ".[dev]" mlcroissant
+      - run: python -m pytest -q tests/test_release.py
+      - id: spec
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, yaml
+          s = yaml.safe_load(open("release/snapshots.yaml"))[os.environ["SNAP"]]
+          for k in ("build_run", "build_commit", "build_date"):
+              print(f"{k}={s[k]}")
+          print("raw_artifact=" + s.get("raw_artifact", f"raw-{s['build_run']}"))
+          PY
+      - name: Fetch the commit that built the snapshot
+        run: git fetch -q --depth 1 origin "${{ steps.spec.outputs.build_commit }}"
       - uses: actions/download-artifact@v4
         with:
-          name: raw-${{ inputs.build_run }}
+          name: ${{ steps.spec.outputs.raw_artifact }}
           path: raw
-          run-id: ${{ inputs.build_run }}
+          run-id: ${{ steps.spec.outputs.build_run }}
           github-token: ${{ github.token }}
-      - name: Assemble archive
-        env:
-          SNAP: ${{ inputs.snapshot }}
-          SNAP_COMMIT: ${{ inputs.snapshot_commit }}
-          RUN: ${{ inputs.build_run }}
+      - name: Build the package
+        run: python tools/build_release.py --snapshot "$SNAP" --raw raw --out "dist/atlas-$SNAP"
+      - name: Checksums and Croissant record
         run: |
           set -euo pipefail
-          out="dist/atlas-$SNAP"; mkdir -p "$out"
-          sudo apt-get install -y -qq pandoc > /dev/null
-          # snapshot JSON, Croissant record and datasheet for this snapshot (checks the paper's checksum)
-          python3 paper-dmlr/release_assets.py "dist/release"
-          cp dist/release/* "$out/"
-          git archive --format=tar.gz --prefix="edge-atlas-$SNAP/" "$SNAP_COMMIT" > "$out/source-$SNAP.tar.gz"
-          tar -czf "$out/raw-inputs-$SNAP.tar.gz" -C raw .
-          for f in "docs/reports/raw_manifest_run$RUN.tsv" "docs/reports/offline_rebuild_run$RUN.json"; do
-            [ -f "$f" ] && cp "$f" "$out/"
-          done
-          cp CITATION.cff LICENSE DATA_LICENSE "$out/" 2>/dev/null || true
-          (cd "$out" && sha256sum $(ls | grep -v SHA256SUMS) > SHA256SUMS)
-          cat "$out/SHA256SUMS"
-      - name: GitHub release atlas-${{ inputs.snapshot }}
-        if: ${{ inputs.create_github_release }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SNAP: ${{ inputs.snapshot }}
-        run: |
-          set -euo pipefail
-          cat > /tmp/notes.md <<NOTES
-          Snapshot $SNAP of the Open-Weight Model Atlas, as analysed in the data paper "Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models".
-
-          - \`atlas-$SNAP.json\`: the snapshot, identical to \`site/data/atlas.json\` at commit ${{ inputs.snapshot_commit }}.
-          - \`croissant-$SNAP.json\`: Croissant 1.0 record with Responsible-AI fields.
-          - \`datasheet-$SNAP.md\`: datasheet answers for this snapshot.
-          - \`SHA256SUMS\`: checksums of the files above.
-
-          The tagged commit holds the code that regenerates every number in the paper (\`paper-dmlr/build_generated.sh\`). Data: CC BY 4.0. Code: MIT. License tiers are guidance, not legal advice. A Zenodo archive with a DOI will follow.
-          NOTES
-          sed -i 's/^          //' /tmp/notes.md
-          gh release create "atlas-$SNAP" dist/release/* --target "${{ inputs.code_ref }}" \
-            --title "Atlas snapshot $SNAP" --notes-file /tmp/notes.md
-          echo "Release: https://github.com/${{ github.repository }}/releases/tag/atlas-$SNAP" | tee -a "$GITHUB_STEP_SUMMARY"
+          cd "dist/atlas-$SNAP"
+          sha256sum -c SHA256SUMS
+          mlcroissant validate --jsonld "croissant-$SNAP.json"
+          cat README.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: atlas-${{ inputs.snapshot }}-archive
+          name: atlas-${{ env.SNAP }}-package
           path: dist/
           retention-days: 90
-      - name: Zenodo draft with reserved DOI (not published)
-        if: ${{ inputs.upload_to_zenodo }}
-        env:
-          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
-          ZENODO_HOST: ${{ inputs.zenodo_sandbox && 'sandbox.zenodo.org' || 'zenodo.org' }}
-          SNAP: ${{ inputs.snapshot }}
+      - name: Rebuild the snapshot from the package alone
         run: |
           set -euo pipefail
-          [ -n "${ZENODO_TOKEN:-}" ] || { echo "ZENODO_TOKEN secret is missing"; exit 1; }
-          api="https://$ZENODO_HOST/api/deposit/depositions"
-          meta=$(python3 tools/zenodo_metadata.py --snapshot "$SNAP")
-          dep=$(curl -sfS -H "Authorization: Bearer $ZENODO_TOKEN" -H "Content-Type: application/json" \
-                -X POST "$api" -d "$meta")
-          bucket=$(echo "$dep" | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"]["bucket"])')
-          doi=$(echo "$dep" | python3 -c 'import json,sys; print(json.load(sys.stdin)["metadata"]["prereserve_doi"]["doi"])')
-          # write the reserved DOI into the archived Croissant record, then refresh checksums
-          python3 tools/zenodo_metadata.py --snapshot "$SNAP" --croissant "dist/atlas-$SNAP/croissant-$SNAP.json" --doi "$doi"
-          (cd "dist/atlas-$SNAP" && sha256sum $(ls | grep -v SHA256SUMS) > SHA256SUMS)
-          for f in dist/atlas-$SNAP/*; do
-            curl -sfS -H "Authorization: Bearer $ZENODO_TOKEN" --upload-file "$f" "$bucket/$(basename "$f")" > /dev/null
-            echo "uploaded $(basename "$f")"
+          sudo apt-get install -y -qq faketime > /dev/null
+          pkg="$PWD/dist/atlas-$SNAP"; mkdir /tmp/rebuild; cd /tmp/rebuild
+          tar -xzf "$pkg/pipeline-$SNAP.tar.gz"; tar -xzf "$pkg/raw-inputs-$SNAP.tar.gz"
+          python -m venv /tmp/venv && /tmp/venv/bin/pip install -q -e .
+          /tmp/venv/bin/python tools/check_release_rebuild.py --atlas "$pkg/atlas-$SNAP.json" \
+            --date "${{ steps.spec.outputs.build_date }}" 2>&1 | tee /tmp/rebuild.txt
+          grep '^REBUILD' /tmp/rebuild.txt >> "$GITHUB_STEP_SUMMARY"
+
+  drafts:
+    needs: package
+    if: github.event_name == 'workflow_dispatch' && (inputs.github_draft || inputs.zenodo != 'no')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # for the draft release
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pyyaml
+      - uses: actions/download-artifact@v4
+        with:
+          name: atlas-${{ env.SNAP }}-package
+          path: dist
+      - name: Zenodo draft with a reserved DOI (not published)
+        if: inputs.zenodo != 'no'
+        env:
+          HOST: ${{ inputs.zenodo == 'sandbox' && 'sandbox.zenodo.org' || 'zenodo.org' }}
+          ZENODO_TOKEN: ${{ inputs.zenodo == 'sandbox' && secrets.ZENODO_SANDBOX_TOKEN || secrets.ZENODO_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -n "${ZENODO_TOKEN:-}" ] || { echo "::error::The Zenodo token secret is missing"; exit 1; }
+          auth="Authorization: Bearer $ZENODO_TOKEN"; pkg="dist/atlas-$SNAP"
+          python tools/zenodo_metadata.py --package "$pkg" --snapshot "$SNAP" > /tmp/meta.json
+          curl -sfS -H "$auth" -H "Content-Type: application/json" -X POST \
+            "https://$HOST/api/deposit/depositions" -d @/tmp/meta.json > /tmp/dep.json
+          read -r bucket doi page < <(python - <<'PY'
+          import json
+          d = json.load(open("/tmp/dep.json"))
+          print(d["links"]["bucket"], d["metadata"]["prereserve_doi"]["doi"], d["links"]["html"])
+          PY
+          )
+          python tools/build_release.py --snapshot "$SNAP" --out "$pkg" --set-doi "$doi"
+          for f in "$pkg"/*; do
+            curl -sfS -H "$auth" --upload-file "$f" "$bucket/$(basename "$f")" > /tmp/up.json
+            python - "$f" <<'PY'
+          import hashlib, json, sys
+          want = "md5:" + hashlib.md5(open(sys.argv[1], "rb").read()).hexdigest()
+          got = json.load(open("/tmp/up.json"))["checksum"]
+          assert got == want, (sys.argv[1], got, want)
+          print("uploaded and verified", sys.argv[1])
+          PY
           done
-          echo "$dep" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("Reserved DOI:", d["metadata"]["prereserve_doi"]["doi"]); print("Draft:", d["links"]["html"])' | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "Draft NOT published. Check it on Zenodo, then press Publish to make the DOI permanent." | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo "Reserved DOI: $doi"; echo "Zenodo draft (not public until you press Publish): $page"; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Draft GitHub release (not published)
+        if: inputs.github_draft && inputs.zenodo != 'sandbox'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="atlas-$SNAP"
+          state=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || echo none)
+          [ "$state" != "false" ] || { echo "::error::$tag is already published and is not changed"; exit 1; }
+          if [ "$state" = "none" ]; then
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Atlas snapshot $SNAP" \
+              --notes-file "dist/$tag/README.md"
+          else
+            gh release edit "$tag" --draft --target "$GITHUB_SHA" --notes-file "dist/$tag/README.md"
+          fi
+          gh release upload "$tag" "dist/$tag"/* --clobber
+          gh release view "$tag" --json url,isDraft,assets --jq '"draft=\(.isDraft) files=\(.assets|length) \(.url)"' | tee -a "$GITHUB_STEP_SUMMARY"

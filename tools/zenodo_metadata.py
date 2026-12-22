@@ -1,48 +1,38 @@
-"""Print the Zenodo deposition metadata for an atlas snapshot (JSON, with a reserved DOI)."""
+"""Print the Zenodo deposition metadata for a built release package (JSON, asks for a reserved DOI)."""
 import argparse
 import json
+from pathlib import Path
 
 p = argparse.ArgumentParser()
 p.add_argument("--snapshot", required=True)
-p.add_argument("--croissant", help="patch this Croissant file with the DOI and exit")
-p.add_argument("--doi")
+p.add_argument("--package", type=Path, required=True, help="folder made by tools/build_release.py")
 a = p.parse_args()
+n = json.loads((a.package / "release_stats.json").read_text())
 
-if a.croissant:
-    with open(a.croissant) as f:
-        cr = json.load(f)
-    cr["citeAs"] = (
-        f"@misc{{atlas{a.snapshot.replace('-', '')}, title={{Open-Weight Model Atlas, snapshot {a.snapshot}}}, "
-        f"author={{Mohapatra, the author}}, year={{{a.snapshot[:4]}}}, doi={{{a.doi}}}}}"
-    )
-    cr["identifier"] = f"https://doi.org/{a.doi}"
-    cr["version"] = a.snapshot
-    with open(a.croissant, "w") as f:
-        json.dump(cr, f, indent=1)
-    raise SystemExit(0)
-
-meta = {
+description = (
+    f"<p>A fixed snapshot ({a.snapshot}, collected {n['build_date']}) of the Open-Weight Model Atlas, a catalog of "
+    f"open-weight AI models across 24 tasks: {n['models']:,} models and {n['variants']:,} records of their original "
+    "and compressed files, with license tiers, memory needs per device, speed, and benchmark scores. Every value is "
+    "labelled MEASURED (run by this project), PUBLISHED (from a named source) or PREDICTED (calculated).</p>"
+    f"<p>{n['scores_shared']:,} benchmark scores are included. {n['scores_withheld']:,} scores from sources without "
+    "confirmed reuse terms are empty, with a link to the source.</p>"
+    "<p>The package holds the snapshot (JSON), the raw inputs that may be shared, the code and the project's own "
+    "measurements that built it, a Croissant record, a datasheet, a changelog and SHA-256 checksums. Atlas data: "
+    "CC BY 4.0. Code: MIT. Scores from other projects keep their own terms (SOURCES.csv). License tiers are "
+    "guidance, not legal advice.</p>")
+print(json.dumps({"metadata": {
     "upload_type": "dataset",
     "title": f"Open-Weight Model Atlas, snapshot {a.snapshot}",
     "creators": [{"name": "Mohapatra, the author", "affiliation": "Independent Researcher"}],
-    "description": (
-        f"Frozen {a.snapshot} snapshot of the Open-Weight Model Atlas: a catalog (rebuilt weekly, archived monthly) of "
-        "open-weight models that run on edge hardware (up to 16 GB of memory), with license tiers, "
-        "memory fit per device tier, measured and published scores and measured speed, each value "
-        "labelled by evidence level (MEASURED, PUBLISHED, PREDICTED). The archive holds the snapshot "
-        "JSON, the raw ingest inputs that rebuild it offline, the source code at the snapshot commit, "
-        "the Croissant record, the datasheet and SHA-256 checksums."
-    ),
+    "description": description,
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": ["open-weight models", "edge AI", "model catalog", "quantization", "licenses", "benchmarks"],
     "related_identifiers": [
-        {"identifier": "https://anonymous.4open.science/r/edge-atlas",
+        {"identifier": f"https://anonymous.4open.science/r/edge-atlas/tree/atlas-{a.snapshot}",
          "relation": "isSupplementTo", "scheme": "url"},
         {"identifier": "https://small-model-edge-atlas.github.io/atlas/",
-         "relation": "isDocumentedBy", "scheme": "url"},
-    ],
+         "relation": "isDocumentedBy", "scheme": "url"}],
     "version": a.snapshot,
     "prereserve_doi": True,
-}
-print(json.dumps({"metadata": meta}))
+}}))
