@@ -52,7 +52,7 @@ GGUF_RE = re.compile(r"(?<![A-Z0-9])(I?Q[1-8]_(?:K_[SMLX]+|K|[01]|XXS|XS|NL|S|M)
 SHARD_RE = re.compile(r"-(\d{5})-of-(\d{5})\.gguf$")
 DTYPE_BYTES = {"F64": 8, "F32": 4, "BF16": 2, "F16": 2, "F8_E4M3": 1, "F8_E5M2": 1, "I64": 8,
                "I32": 4, "I16": 2, "I8": 1, "U8": 1, "BOOL": 1}
-WEIGHT_EXT = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".gguf", ".onnx", ".npz")
+WEIGHT_EXT = (".safetensors", ".bin", ".pt", ".pth", ".pth.tar", ".ckpt", ".gguf", ".onnx", ".npz")
 
 
 def hf_list(http: Http, params: dict, max_items: int) -> list[dict]:
