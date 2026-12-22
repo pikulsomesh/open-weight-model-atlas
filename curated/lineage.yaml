@@ -1,0 +1,35 @@
+# Decisions made by hand for tools/build_lineage.py, where the evidence alone gives a wrong or no answer.
+# models: kind and base for one model. sources: this repo is the original of its group of identical repos.
+# not_duplicates: pairs whose sampled weights agree although the models differ.
+models:
+  Supabase/gte-small:
+    kind: copy
+    base: thenlper/gte-small
+    reason: Model card says it is a fork of thenlper/gte-small with ONNX weights added.
+  ivrit-ai/whisper-large-v3-ct2:
+    kind: finetune
+    base: openai/whisper-large-v3
+    reason: Hebrew fine-tune in CTranslate2 format; the publisher declares it as a fine-tune, not as a conversion.
+  ivrit-ai/whisper-large-v3-turbo-ct2:
+    kind: finetune
+    base: openai/whisper-large-v3-turbo
+    reason: Hebrew fine-tune in CTranslate2 format; the publisher declares it as a fine-tune, not as a conversion.
+  Systran/faster-distil-whisper-large-v2:
+    kind: copy
+    base: distil-whisper/distil-large-v2
+    reason: Conversion of the distilled model its name gives (faster-whisper or OpenVINO format).
+  Systran/faster-distil-whisper-large-v3:
+    kind: copy
+    base: distil-whisper/distil-large-v3
+    reason: Conversion of the distilled model its name gives (faster-whisper or OpenVINO format).
+  Systran/faster-distil-whisper-small.en:
+    kind: copy
+    base: distil-whisper/distil-small.en
+    reason: Conversion of the distilled model its name gives (faster-whisper or OpenVINO format).
+  OpenVINO/distil-whisper-large-v3-int8-ov:
+    kind: copy
+    base: distil-whisper/distil-large-v3
+    reason: Conversion of the distilled model its name gives (faster-whisper or OpenVINO format).
+sources:
+  Lightricks/LTX-Video-0.9.1: First-party release; a-r-r-o-w/LTX-Video-0.9.1-diffusers is an earlier-created conversion.
+not_duplicates: []

@@ -46,10 +46,12 @@ def main(argv: list[str]) -> int:
     subs = [s["id"] for a in meta["areas"] for s in a["sub_areas"] if s.get("scope") == "v1" and s["id"] not in ROUTABLE_SKIP]
     pfa.SUB_AREAS = subs
     cells = {(c["sub_area"], c["model_id"], c["compute_tier"]): c for c in atlas.get("cells", [])}
+    lp = atlas_p.with_name("lineage.json")
+    same_as = {m: e["same_as"] for m, e in json.loads(lp.read_text())["models"].items() if e["same_as"]} if lp.exists() else {}
     kits = {}
     for t in meta["tiers"]:
         for lic in ("commercial", "any"):
-            prof = pfa.build(atlas, t["id"], lic, 3)
+            prof = pfa.build(atlas, t["id"], lic, 3, same_as)
             routes = {k: [slim(c, cells.get((k, c["atlas_model_id"], t["id"]))) for c in v]
                       for k, v in prof["routes"].items()}
             best = [v[0]["s"] for v in routes.values()]

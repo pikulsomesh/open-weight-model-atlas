@@ -10,8 +10,8 @@
 (function () {
   "use strict";
   const MODEL = ["model_id", "role", "area", "sub_area", "family", "base_model", "release_date", "params_total",
-    "params_active", "license_tier", "license_id", "license_treatment_note", "gated_access", "context_length"];
-  const MODEL_TEXT = new Set(["role", "area", "sub_area", "family", "base_model", "release_date", "license_tier", "license_id", "license_treatment_note"]);
+    "params_active", "license_tier", "license_id", "license_treatment_note", "gated_access", "context_length", "same_as"];
+  const MODEL_TEXT = new Set(["role", "area", "sub_area", "family", "base_model", "release_date", "license_tier", "license_id", "license_treatment_note", "same_as"]);
   const FILE = ["quant_method", "quant_type", "bits_per_weight", "quant_bits", "disk_gb", "min_mem_gb", "format", "variant_repo_id", "variant_file"];
   const FILE_TEXT = new Set(["format", "quant_method", "quant_type", "variant_repo_id", "variant_file"]);
   const FEAS = ["no", "fits", "tight", "unknown"];
