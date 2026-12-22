@@ -2,10 +2,9 @@
 # which taxonomy metric it feeds, the setting a score must match to be normalized
 # (05_normalization.md §2.2), and its reuse terms.
 #
-#   redistributable: true  -> raw rows may be cached/mirrored in this repo or its releases.
-#   redistributable: false -> link out only: the atlas stores only the per-model value it
-#                             cites (with URL), never a mirror of the source's data.
-#   null                   -> terms not found; treated as false until verified.
+#   redistributable: true          -> scores may be shared in the repository, the downloads and the releases.
+#   redistributable: false or null -> not allowed, or no terms found. The repository keeps the score of each
+#                                     listed model with its link. Downloads and releases leave it empty.
 #
 #   terms_status: VERIFIED (terms text read on the date in verified_on, quoted in `terms`)
 #                 UNVERIFIED (no terms found / not yet read; treated as non-redistributable)

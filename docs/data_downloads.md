@@ -12,4 +12,6 @@ them from `site/data/atlas.json` on every deploy; they are not committed.
 - **Withheld scores.** Only sources marked `redistributable: true` in `config/sources.yaml` ship their scores
   (`tools/redistribution.py`). Atlas scores that rest on a withheld score are blank too, because the raw score
   can be worked out from them. To include a source, read its terms, quote them in `sources.yaml`, set the flag.
+- **Fetching withheld scores.** For a released snapshot, `tools/restore_scores.py` reads them from the original
+  sources and rebuilds the complete file. The addresses are in `release/restore/`, never the scores.
 - **Snapshots** are not offered: the page serves the current data only.

@@ -4,9 +4,9 @@ Columns: source, source_model, match_hint, metric, value, unit, higher_is_better
 settings, as_of, url, evidence_level, extra (JSON), license_hint.
 
 Adapters are listed in config/sources.yaml (`adapter:`). Each one only reads public,
-no-key endpoints. Sources whose terms are not verified are still read, but build.py
-stores only the per-model value with a link (redistributable false/null), never a
-mirror of the source's table.
+no-key endpoints. Sources whose terms are not verified are still read. build.py stores
+the score of each listed model with its link; downloads and releases leave it empty
+(tools/redistribution.py).
 
 Model names are NOT resolved here; match_models.py maps source_model -> HF id.
 """

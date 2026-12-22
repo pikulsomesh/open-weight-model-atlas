@@ -1,4 +1,4 @@
-"""Pick which recall-sweep finds join the catalog (reads docs/reports/recall_sweep.tsv + site/data/atlas.json).
+"""Pick which recall-sweep finds join the catalog (reads raw/recall_sweep.tsv from the same run + site/data/atlas.json).
 
 The sweep finds thousands of open repos that some leaderboard scored but the catalog lacks, mostly
 Open LLM Leaderboard fine-tunes and timm ImageNet checkpoints. Adding all of them would bury the
@@ -49,7 +49,11 @@ def scale(metric_unit: str, v: float) -> float:
 
 
 def main() -> int:
-    d = pd.read_csv(ROOT / "docs/reports/recall_sweep.tsv", sep="\t")
+    full = ROOT / "raw/recall_sweep.tsv"      # the committed report has no scores for some sources
+    if not full.exists():
+        print("raw/recall_sweep.tsv is missing (no sweep in this run); recall_selected.tsv stays as it is", file=sys.stderr)
+        return 0
+    d = pd.read_csv(full, sep="\t")
     atlas = json.load(open(ROOT / "site/data/atlas.json"))
     pool: dict[str, dict[str, tuple[float, str]]] = collections.defaultdict(dict)
     units: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
