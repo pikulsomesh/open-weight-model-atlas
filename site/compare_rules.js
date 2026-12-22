@@ -1,6 +1,9 @@
 // When may two numbers be compared? The rules behind compare.html, with no page code, so they can be tested alone.
 //  - Scores: same benchmark, same evidence level, same test settings. Self-reported results are never ranked.
-//  - A lead counts only when the 95% ranges do not overlap (where a range is known).
+//  - Our own tests ran every model on the same items: a lead counts when the item-by-item comparison
+//    (data/pair_tests.json, tools/pair_tests.py) excludes zero.
+//  - Otherwise a lead counts when the gap is larger than its own 95% margin of error. A smaller gap is "no clear
+//    lead", never a tie: without item-level results a real difference can hide in it.
 //  - Speeds: same unit and evidence level, and more than SPEED_NOISE apart.
 (function () {
   "use strict";
@@ -26,18 +29,22 @@
   // 95% range on the normalized scale, or null when nothing supports one.
   function range(s) {
     const { value: v, unit, scale } = normal(s), t = s.settings || "";
+    if (Array.isArray(s.ci95) && s.ci95.length === 2) return [s.ci95[0] * scale, s.ci95[1] * scale];
     const ci = /95% CI \[(-?[\d.]+), (-?[\d.]+)\]/.exec(t);
     if (ci) return [ci[1] * scale, ci[2] * scale];
     const se = /stderr ([\d.]+)/.exec(t);
     if (se && +se[1] > 0) return [v - 196 * se[1], v + 196 * se[1]]; // stderr is given as a share
+    // OCRBench: 1,000 questions, one point each.
+    if (unit === "points_0_1000") { const h = 1.96 * Math.sqrt(Math.max(0, (v * (1000 - v)) / 1000)); return [v - h, v + h]; }
     const n = N_ITEMS[s.metric];
     if (n && unit === "%") { const p = v / 100, h = 196 * Math.sqrt(Math.max(0, p * (1 - p)) / n); return [v - h, v + h]; }
     return null;
   }
 
   // scores: one raw score or null per model, all of one metric.
-  // -> { marks: ["best" | "level" | "", ...], note, ranged }
-  function judgeScores(scores) {
+  // pair(i, j) -> 95% interval of how much better model i is than model j on the same items, or null.
+  // -> { marks: ["best" | "level" | "", ...], note, unsure }  unsure = a lead with no margin of error to check it
+  function judgeScores(scores, pair = () => null) {
     const marks = scores.map(() => "");
     const have = scores.map((s, i) => ({ s, i })).filter((x) => x.s && x.s.value != null);
     if (have.length < 2) return { marks, note: "" };
@@ -48,10 +55,23 @@
     const up = have[0].s.higher_is_better !== false;
     const rows = have.map((x) => ({ i: x.i, v: normal(x.s).value, r: range(x.s) })).sort((a, b) => (up ? b.v - a.v : a.v - b.v));
     const top = rows[0];
-    const ties = rows.slice(1).filter((x) => x.v === top.v || (top.r && x.r && (up ? x.r[1] >= top.r[0] : x.r[0] <= top.r[1])));
-    if (ties.length) { [top, ...ties].forEach((x) => (marks[x.i] = "level")); return { marks, note: "Too close to call: the margins of error overlap." }; }
+    let paired = 0, unknown = 0;
+    // Is the leader clearly ahead of x? The side of each range that faces the other score is its margin.
+    const clear = (x) => {
+      if (x.v === top.v) return false;
+      const d = pair(top.i, x.i);
+      if (d) { paired++; return d[0] > 0; }
+      if (!top.r || !x.r) { unknown++; return true; }
+      const [hi, lo] = up ? [top, x] : [x, top];
+      return hi.v - lo.v > Math.hypot(hi.v - hi.r[0], lo.r[1] - lo.v);
+    };
+    const near = rows.slice(1).filter((x) => !clear(x));
+    if (near.length) {
+      [top, ...near].forEach((x) => (marks[x.i] = "level"));
+      return { marks, note: paired === rows.length - 1 ? "No clear lead: compared item by item, this test does not separate them." : "No clear lead: the gap is within the margin of error, so this test does not settle which is better." };
+    }
     marks[top.i] = "best";
-    return { marks, note: rows.every((x) => x.r) ? "" : "No margin of error is known for this test, so treat small gaps as a tie." };
+    return { marks, unsure: unknown > 0, note: unknown ? "No margin of error is known for this test, so a small gap may not be real." : "" };
   }
 
   const LOWER_SPEED = new Set(["rtf", "s_per_image", "s_per_video"]);

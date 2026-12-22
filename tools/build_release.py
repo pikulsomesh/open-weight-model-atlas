@@ -29,7 +29,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]  # build_croissant imports its sibling atlas_counts by name
 from tools import build_croissant, build_downloads  # noqa: E402
 from tools.redistribution import leaks, load_sources, redact  # noqa: E402
 

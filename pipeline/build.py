@@ -100,6 +100,16 @@ def anonymize_repo_urls(text: str) -> str:
     return text.replace(REPO_URL + "/", "repo:").replace(REPO_URL, "repo:")
 
 
+# Cell fields that are always written (the schema's required list). Every other cell field is left out when empty.
+CELL_REQUIRED = ("sub_area", "model_id", "compute_tier", "feasibility", "best_variant_id", "evidence_level")
+
+
+def compact_cell(c: dict) -> dict:
+    """The cell without its empty optional fields: a missing field means null (or an empty list for alternatives).
+    Two thirds of the cells have no score or speed, so writing those nulls cost about 4 MB of atlas.json."""
+    return {k: v for k, v in c.items() if k in CELL_REQUIRED or not (v is None or v == [] or v == {})}
+
+
 def is_original(r: dict) -> bool:
     """The original-weights record of a model (torch_dynamic variants share its repo id)."""
     return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
@@ -261,7 +271,7 @@ def main() -> int:
     atlas = {"schema_version": SCHEMA_VERSION, "atlas_version": dt.date.today().strftime("%Y-%m"),
              "generated_at": now_iso(),
              "references": [{k: v for k, v in x.items() if not k.startswith("_")} for x in references],
-             "records": out_records, "cells": cells}
+             "records": out_records, "cells": [compact_cell(c) for c in cells]}
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     (SITE_DATA / "atlas.json").write_text(anonymize_repo_urls(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"))))
 

@@ -46,7 +46,7 @@
     ["Speech to text", ["openai/whisper-large-v3-turbo", "openai/whisper-base", "nvidia/parakeet-tdt-0.6b-v3"]],
     ["Search your documents", ["Qwen/Qwen3-Embedding-0.6B", "google/embeddinggemma-300m", "intfloat/multilingual-e5-small"]],
   ];
-  const st = { ids: [], hw: "", task: "", file: "best", meta: null, models: [], more: false };
+  const st = { ids: [], hw: "", task: "", file: "best", meta: null, models: [], more: false, pairs: {} };
 
   const short = (id) => id.split("/").pop();
   const num = (v) => (v == null ? "" : v === 0 ? "0" : v >= 1000 ? Math.round(v).toLocaleString("en-US") : v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
@@ -101,7 +101,7 @@
   const tasksOf = (m) => [...new Set(m.records.flatMap((r) => [r.sub_area, ...(r.secondary_sub_areas || [])]))];
 
   // ---------- table ----------
-  const TAG = { best: (w) => `<span class="cmp-tag best">${w}</span>`, level: () => '<span class="cmp-tag">about level</span>', "": () => "" };
+  const TAG = { best: (w) => `<span class="cmp-tag best">${w}</span>`, level: (w) => `<span class="cmp-tag">${w === "fastest" ? "about level" : "no clear lead"}</span>`, "": () => "" };
   const row = (head, hint, cells, cls = "") => `<tr${cls ? ` class="${cls}"` : ""}><th scope="row">${head}${hint ? `<span class="cmp-hint">${hint}</span>` : ""}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
   const group = (title, hint) => `<tr class="cmp-group"><th colspan="${st.models.length + 1}" scope="colgroup"><span>${title}</span>${hint ? `<span class="cmp-hint">${hint}</span>` : ""}</th></tr>`;
   function sourceLink(s) {
@@ -111,8 +111,19 @@
     return u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(src.title || "")}">source</a>` : "";
   }
 
+  // Our own tests, compared item by item (tools/pair_tests.py). Full-precision results only.
+  function pairOf(key, ss) {
+    const t = st.pairs[key]; if (!t) return undefined;
+    const at = ss.map((s) => (s && s.evidence_level === "MEASURED" && s.rec.quant_method === "none" ? t.models.indexOf(s.rec.model_id) : -1));
+    return (i, j) => {
+      const a = at[i], b = at[j];
+      if (a < 0 || b < 0 || a === b) return null;
+      const d = a > b ? t.lead[a][b] : t.lead[b][a];
+      return a > b ? d : [-d[1], -d[0]];
+    };
+  }
   function scoreRow(key, all) {
-    const ss = all.map((x) => x[key] || null), j = RULES.judgeScores(ss), one = ss.find(Boolean);
+    const ss = all.map((x) => x[key] || null), j = RULES.judgeScores(ss, pairOf(key, ss)), one = ss.find(Boolean);
     const [name, what] = TESTS[key] || [key, ""];
     const low = one.higher_is_better === false;
     const cells = ss.map((s, i) => {
@@ -241,9 +252,9 @@
     const no = p.map((x, i) => (x.fit === "no" ? i : -1)).filter((i) => i >= 0);
     if (no.length) out.push(`${no.length === ms.length ? "None of these models fits" : join(no.map(nm)) + (no.length > 1 ? " do not fit" : " does not fit")} on this device.`);
     const best = rows.filter((r) => at(r.j.marks) >= 0);
-    for (const r of best) out.push(`${nm(at(r.j.marks))} scores best on ${esc(r.name)}${r.j.note ? ", though the margin of error is not known" : ""}.`);
+    for (const r of best) out.push(`${nm(at(r.j.marks))} scores best on ${esc(r.name)}${r.j.unsure ? ", though the margin of error is not known" : ""}.`);
     const close = rows.filter((r) => r.j.marks.includes("level"));
-    if (close.length) out.push(`On ${join(close.map((r) => esc(r.name)))}, ${ms.length > 2 ? "the top models are" : "they are"} too close to call.`);
+    if (close.length) out.push(`On ${join(close.map((r) => esc(r.name)))}, there is no clear lead${ms.length > 2 ? " among the top models" : ""}.`);
     if (!rows.length && nCommon) out.push(`There is no shared test for ${esc(taskName(st.task).toLowerCase())}, so quality cannot be compared yet.`);
     const f = at(d.sp.marks);
     if (f >= 0) out.push(`${nm(f)} is the fastest here, ${d.sp.ratio.toFixed(1)} times the speed of the next${p[f].speed.evidence_level === "PREDICTED" ? " (predicted)" : ""}.`);
@@ -306,6 +317,7 @@
 
   async function init() {
     st.meta = LAB.apply(await M.meta());
+    st.pairs = await fetch("data/pair_tests.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})); // built with the site; optional
     if (window.ATLAS_CONFIG?.repoUrl) $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(window.ATLAS_CONFIG.repoUrl)}">Source code</a>.`);
     $("cmp-q").oninput = search;
     $("cmp-q").onfocus = () => { if ($("cmp-q").value) search(); };

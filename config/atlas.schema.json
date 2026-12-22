@@ -40,7 +40,7 @@
     },
     "cells": {
       "type": "array",
-      "description": "Matrix cells: one per sub-area x model x compute tier (see 04_compute_tiers.md, cell rule).",
+      "description": "Matrix cells: one per sub-area x model x compute tier (see 04_compute_tiers.md, cell rule). Optional fields are left out when empty: a missing field means null, or an empty list for alternatives.",
       "items": {
         "$ref": "#/$defs/cell"
       }
@@ -202,6 +202,20 @@
             "null"
           ],
           "description": "e.g. fraction, percent, elo, wer_fraction."
+        },
+        "ci95": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "95% bootstrap interval [low, high] of value over the test items, in the unit of value. Only on MEASURED scores whose run recorded it. Two models scored on the same items can differ reliably even when their intervals overlap."
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of test items behind value and ci95."
         },
         "higher_is_better": {
           "type": "boolean"
