@@ -19,7 +19,8 @@
   const fitToc = () => { if (toc) toc.open = wide.matches; };
   fitToc(); wide.addEventListener?.("change", fitToc);
   const show = (scroll) => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* malformed link: show the first step */ }
     const target = id && document.getElementById(id);
     const sec = (target && secs.find((s) => s.contains(target))) || secs[0];
     secs.forEach((s) => s.classList.toggle("on", s === sec));

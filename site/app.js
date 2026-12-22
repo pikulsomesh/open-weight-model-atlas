@@ -138,7 +138,7 @@
   const HOST_SPREAD = { gh_ubuntu_x64_4c: "Between runners of this label (five CPU types), generation speed varied with a coefficient of variation of 17–27%, much more than the in-job ± shown here." };
   const fmtParams = (n) => (!n ? "?" : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B" : Math.round(n / 1e6) + "M");
   // The model's own page (model.html), opened on the chosen task and device.
-  const modelPage = (mid) => `model.html?id=${encodeURIComponent(mid).replace(/%2F/g, "/")}${st.hw !== "all" ? "&hw=" + st.hw : ""}&task=${st.sub}`;
+  const modelPage = (mid) => `model.html?id=${encodeURIComponent(mid).replace(/%2F/g, "/")}${st.hw !== "all" ? "&hw=" + st.hw : ""}&task=${st.sub}${st.lic.size < 5 ? "&lic=" + ([...st.lic].sort().join("") || "none") : ""}`;
   const cmpBtn = (mid) => window.ATLAS_TRAY?.button(mid) || ""; // "+ Compare" (compare_tray.js)
   const fmtDate = (d) => { const [y, m] = String(d).split("-"); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1] + " " + y; };
   const shortName = (mid) => mid.split("/").pop();

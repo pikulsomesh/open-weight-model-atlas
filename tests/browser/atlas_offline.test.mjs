@@ -38,6 +38,7 @@ try {
   if (await page.isVisible("#device-check")) fail("confirming should hide the device question");
   // A bare visit does not recommend models whose license nobody has checked, and says how to run a pick.
   if (await page.$eval("#lic-use input:checked", (i) => i.value) !== "research") fail("a bare visit should start on personal use or research");
+  if (!(await page.$$eval("#matrix th a[title]", (a) => a.every((x) => x.href.includes("&lic=ABCD"))))) fail("model links should carry the license choice");
   // Scored and unscored models are never ranked together.
   const quality = await page.$$eval("#shortlist .pick", (els) => els.map((e) => /%/.test(e.querySelector("dd").textContent)));
   if (new Set(quality).size > 1) fail("top picks mix scored and unscored models");

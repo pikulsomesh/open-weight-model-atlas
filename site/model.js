@@ -35,6 +35,9 @@
 
   const st = { id: null, m: null, orig: null, meta: null, index: null, hw: null, task: null };
 
+  // Back to the list with the same task, device and license choice.
+  const homeUrl = () => `index.html#task=${st.task}&hw=${st.hw}${st.lic ? "&lic=" + st.lic : ""}`;
+
   // ---------- which file to take ----------
   // The rule in guide.html#quant: Q4_K_M (else the smallest file of at least 4 bits); the 8-bit file for
   // step-by-step reasoning when it fits; under 4 bits only when nothing else fits. Models without GGUF
@@ -110,7 +113,7 @@
     const opts = st.meta.tiers.map((x) => `<option value="${esc(x.id)}"${x.id === st.hw ? " selected" : ""}>${esc(x.name)}</option>`).join("");
     let body;
     if (!p) body = `<p class="m-verdict"><strong>${{ unknown: "Not known", low: "Not recommended", format: "No" }[whyNot(st.hw).key] || "No"}.</strong> ${esc(whyNot(st.hw).text)}</p>
-      <p class="small"><a href="index.html#task=${esc(st.task)}&amp;hw=${esc(st.hw)}">See models for this task that do fit</a></p>`;
+      <p class="small"><a href="${esc(homeUrl())}">See models for this task that do fit</a></p>`;
     else {
       const r = p.rec, tight = r.compute_fit[st.hw] === "tight", s = r.speed?.[st.hw], cmd = command(p);
       const lowBits = !isOriginal(r) && !r.native_low_bit && r.quant_method === "gguf" && nominal(r) < 4;
@@ -265,7 +268,7 @@
   function render() {
     $("model").innerHTML = header() + deviceBox() + tasks() + basics() + devices() + scores() + files()
       + `<section id="license"><h2>License</h2><div class="lic-card">${LIC.card(st.orig, st.licenses)}</div></section>` + family(st.links) + sources();
-    $("back").href = `index.html#task=${st.task}&hw=${st.hw}`;
+    $("back").href = homeUrl();
     const hw = $("hw");
     if (hw) hw.onchange = () => {
       st.hw = hw.value; DEV?.save(st.hw);
@@ -303,7 +306,7 @@
     const known = (t) => t && meta.tiers.some((x) => x.id === t);
     const own = [orig.sub_area, ...(orig.secondary_sub_areas || [])];
     LAB.apply(meta); // plain task and device names, as on the home page
-    Object.assign(st, { id, m, orig, meta, index, task: own.includes(q.get("task")) ? q.get("task") : orig.sub_area,
+    Object.assign(st, { id, m, orig, meta, index, lic: /^([A-E]{1,5}|none)$/.exec(q.get("lic"))?.[0], task: own.includes(q.get("task")) ? q.get("task") : orig.sub_area,
       hw: [q.get("hw"), DEV?.saved(), DEV?.guess()?.tier, meta.edge?.fit_tiers?.[0]].find(known) || meta.tiers[0].id });
     document.title = `${shortName(id)}: fit, scores, speed and license · Open-Weight Model Atlas`;
     document.querySelector('meta[name="description"]').content = `${id}: which devices it fits, its scores with sources, speed, license, files and family.`;
