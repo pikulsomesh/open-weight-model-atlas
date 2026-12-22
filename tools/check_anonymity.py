@@ -31,7 +31,7 @@ def owner_patterns() -> list[str]:
 
 
 PATTERNS = GENERIC + owner_patterns()
-SKIP = {"config.js"}
+SKIP = {"config.js", "counter.js"}
 # The raw snapshot is not deployed: the pages build splits it (rewriting repo links) and
 # removes it, then runs this check on the built site, where the split files are covered.
 SKIP_PATHS = {"data/atlas.json"}
@@ -39,7 +39,7 @@ TEXT = {".html", ".js", ".mjs", ".css", ".json", ".md", ".txt", ".svg", ".csv"}
 
 
 def main(root: str, strict: bool = False) -> int:
-    """strict: also check config.js (use on a built anonymous site, where it was swapped)."""
+    """strict: also check config.js and counter.js (use on a built anonymous site, where both are replaced)."""
     bad = []
     skip = set() if strict else SKIP
     for p in sorted(Path(root).rglob("*")):
