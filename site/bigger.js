@@ -12,6 +12,8 @@
   const size = (n) => (!n ? "size unknown" : n >= 1e9 ? `${+(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)}B parameters` : `${Math.round(n / 1e6)}M parameters`);
   const EV = { PUBLISHED: "Published by others", MEASURED: "Measured by this project", PREDICTED: "Calculated by this project" };
   const ev = (l) => (EV[l] ? `<span class="ev ${l.toLowerCase()}" title="${EV[l]}">${l}</span>` : "");
+  // Every model here is in the atlas, so its name opens its own page.
+  const page = (id) => `model.html?id=${encodeURIComponent(id).replace(/%2F/g, "/")}`;
   const short = (id) => id.split("/").pop();
 
   // One model on the chosen machine: its file, and what its score refers to.
@@ -37,7 +39,7 @@
 
   function card(x, i) {
     return `<li class="pick"><div class="pick-head"><span class="pick-rank">${i + 1}</span>
-        <div><a class="pick-name" href="${esc(HF + x.id)}" target="_blank" rel="noopener">${esc(short(x.id))}</a>
+        <div><a class="pick-name" href="${esc(page(x.id))}">${esc(short(x.id))}</a>
         <div class="small muted">${esc(x.id.split("/")[0])} · ${size(x.m.params)}</div></div></div>
       <dl class="pick-facts"><dt>Score</dt><dd>${scoreText(x)}</dd><dt>File</dt><dd>${fileText(x)}</dd>
         <dt>Memory</dt><dd>${needText(x)}</dd><dt>License</dt><dd>${LIC.badge(x.m.license)}</dd></dl>
@@ -59,7 +61,7 @@
       <h2>All ${all.length} model${all.length === 1 ? "" : "s"} that fit</h2>
       <p class="small muted">${scored.length} with a score; ${big} need${big === 1 ? "s" : ""} more than a 16 GB PC. Small models without a score are left out here; they are on <a href="index.html#task=${encodeURIComponent(st.task)}">Find a model</a>.</p>
       <div class="table-wrap"><table class="x-list"><thead><tr><th>Model</th><th>Score</th><th class="x-wide">File</th><th class="num">Memory</th><th>License</th></tr></thead><tbody>
-      ${shown.map((x) => `<tr><td><a href="${esc(HF + x.id)}" target="_blank" rel="noopener">${esc(short(x.id))}</a><div class="small muted">${esc(x.id.split("/")[0])} · ${size(x.m.params)}</div></td>
+      ${shown.map((x) => `<tr><td><a href="${esc(page(x.id))}">${esc(short(x.id))}</a><div class="small muted">${esc(x.id.split("/")[0])} · ${size(x.m.params)}</div></td>
         <td>${scoreText(x)}</td><td class="x-wide"><a href="${esc(fileUrl(x))}" target="_blank" rel="noopener">${fileText(x)}</a></td><td class="num">${+x.v.need.toFixed(1)} GB${x.tight ? "<br><span class=\"small muted\">tight</span>" : ""}</td><td>${LIC.badge(x.m.license)}</td></tr>`).join("")}
       </tbody></table></div>
       ${all.length > shown.length ? `<button type="button" id="more" class="x-more">Show more (${all.length - shown.length} left)</button>` : ""}`;
