@@ -8,13 +8,13 @@ every model stays in the catalog.
 | Models listed | 5,520 | 4,212 | 1,308 |
 | Distinct models | 5,318 | 4,089 | 1,229 |
 | Duplicates of another listed model | 202 | 123 | 79 |
-| Kind: original | 2,697 | 2,103 | 594 |
-| Kind: finetune | 2,223 | 1,658 | 565 |
+| Kind: original | 2,705 | 2,107 | 598 |
+| Kind: finetune | 2,224 | 1,658 | 566 |
 | Kind: merge | 45 | 23 | 22 |
 | Kind: adapter | 114 | 111 | 3 |
 | Kind: copy | 117 | 50 | 67 |
 | Kind: reupload | 94 | 77 | 17 |
-| Kind: unknown | 230 | 190 | 40 |
+| Kind: unknown | 221 | 186 | 35 |
 | Fine-tunes by the base model's own publisher | 589 | 441 | 148 |
 | Fine-tunes with no base declared (found from weights) | 302 | 241 | 61 |
 
@@ -71,9 +71,9 @@ every model stays in the catalog.
 | Qwen/Qwen3-4B-Base | 27 |
 | mistralai/Mistral-7B-v0.1 | 27 |
 | stabilityai/stable-diffusion-xl-base-1.0 | 27 |
+| LiquidAI/LFM3-1.7B-Base | 23 |
 | Qwen/Qwen3-VL-8B-Instruct | 23 |
 | Qwen/Qwen2.5-0.5B | 22 |
 | Qwen/Qwen3-1.7B-Base | 22 |
 | CompVis/stable-diffusion-v1-4 | 21 |
 | Qwen/Qwen2.5-1.5B | 20 |
-| LiquidAI/LFM3-1.7B-Base | 19 |
