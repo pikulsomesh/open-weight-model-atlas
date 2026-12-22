@@ -40,6 +40,7 @@ def test_pick_file_prefers_q4_k_m_and_whole_shard_sets():
     two = ["q/a-Q4_K_M-00001-of-00002.gguf", "q/a-Q4_K_M-00002-of-00002.gguf"]
     assert layout.pick_file(two[::-1]) == ("Q4_K_M", two)
     assert layout.pick_file(["a-F16.gguf"]) is None
+    assert layout.pick_file(["MTP/dflash-a-Q4_K_M.gguf", "a-UD-Q4_K_XL.gguf"]) == ("UD-Q4_K_XL", ["a-UD-Q4_K_XL.gguf"])
 
 
 def test_site_file_keeps_only_readable_models():

@@ -1,0 +1,5266 @@
+{
+ "generated_at": "2026-12-22T03:33:26Z",
+ "evidence_level": "PUBLISHED",
+ "source": "GGUF file headers on the Hugging Face Hub",
+ "models": [
+  {
+   "model_id": "0xSero/Qwen4-35B-A3B-EXL3-MCG3",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "0xSero/deepseek-v4-flash-0731-spark",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "AEON-7/Ornith-1.0-35B-AEON-Ultimate-Uncensored-BF16",
+   "status": "ok",
+   "repo": "vcruz305/Ornith-1.0-35B-AEON-Ultimate-Uncensored-GGUF",
+   "revision": "51bdfae5d8ae12ceda6ed2ca19fbcb6f170f23ff",
+   "files": [
+    "ornith-aeon-35b-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166758720,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1663245120,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "ATH-MaaS/Parrot-7B",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Aleph-Alpha/Bienenelfe-1-BF16",
+   "status": "ok",
+   "repo": "mradermacher/Kolibri-1-BF16-i1-GGUF",
+   "revision": "31a3b26d1e083e57b9dad318e46d3e1919de3e61",
+   "files": [
+    "Kolibri-1-BF16.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "kolibri1",
+   "file_bytes": 47454114144,
+   "expert_bytes": 45711360000,
+   "other_bytes": 1742754144,
+   "expert_count": 384,
+   "expert_used": 6,
+   "layers": 50,
+   "largest_other": [
+    [
+     "output.weight",
+     268800000
+    ],
+    [
+     "token_embd.weight",
+     184320000
+    ],
+    [
+     "blk.9.attn_q.weight",
+     8847360
+    ],
+    [
+     "blk.9.attn_output.weight",
+     8847360
+    ]
+   ]
+  },
+  {
+   "model_id": "Aleph-Alpha/Bienenelfe-Mini-Base",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Alibaba-NLP/Tongyi-DeepResearch-30B-A3B",
+   "status": "ok",
+   "repo": "bartowski/Alibaba-NLP_Tongyi-DeepResearch-30B-A3B-GGUF",
+   "revision": "e928c87f67001f73d593f994b16caca487619908",
+   "files": [
+    "Alibaba-NLP_Tongyi-DeepResearch-30B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 18632183648,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1079021408,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_output.weight",
+     5767168
+    ],
+    [
+     "blk.8.attn_output.weight",
+     5767168
+    ]
+   ]
+  },
+  {
+   "model_id": "Blackfrost-AI/CYBER-FROST-3.8-BF16",
+   "status": "ok",
+   "repo": "Shaeh/CYBER-FROST-3.8-GGUF",
+   "revision": "2d5a10f4154cc21b315b9692ffa637f9862fefd1",
+   "files": [
+    "CYBER-FROST-3.8-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 111437317696,
+   "expert_bytes": 72980889600,
+   "other_bytes": 38456428096,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     35200168960
+    ],
+    [
+     "token_embd.weight",
+     521472000
+    ],
+    [
+     "output.weight",
+     521472000
+    ],
+    [
+     "blk.7.attn_q.weight",
+     17694720
+    ]
+   ]
+  },
+  {
+   "model_id": "Blackfrost-AI/Cyber-Frost-35B",
+   "status": "ok",
+   "repo": "freakyskittle/Cyber-Frost-35B-GGUF",
+   "revision": "a99be69a7d18c51a8feb7604ec278f17e1505434",
+   "files": [
+    "Q4_K_M/Cyber-Frost-35B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 33504618272,
+   "expert_bytes": 20025704448,
+   "other_bytes": 13478913824,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "ByteDance-Seed/academic-ds-9B",
+   "status": "ok",
+   "repo": "DevQuasar/ByteDance-Seed.academic-ds-9B-GGUF",
+   "revision": "a876a5ba2b5f88f211fc2e5b6868b3e32341151d",
+   "files": [
+    "ByteDance-Seed.academic-ds-9B.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek2",
+   "file_bytes": 6203432512,
+   "expert_bytes": 5501878272,
+   "other_bytes": 701554240,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 16,
+   "largest_other": [
+    [
+     "output.weight",
+     217190400
+    ],
+    [
+     "token_embd.weight",
+     148930560
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     23814144
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12607488
+    ]
+   ]
+  },
+  {
+   "model_id": "Cloudflare/clef-2",
+   "status": "ok",
+   "repo": "ggml-org/Clef-2-GGUF",
+   "revision": "0f829642292033e265c970c513f618e83ae95078",
+   "files": [
+    "Clef-2-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "clef2",
+   "file_bytes": 33014210912,
+   "expert_bytes": 18119393280,
+   "other_bytes": 14894817632,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     26738688
+    ]
+   ]
+  },
+  {
+   "model_id": "DavidAU/Inkling-2-Mini-26B-The-DECKARD-Heretic-Uncensored-Turbo-Brilliance-V2.0-50X",
+   "status": "ok",
+   "repo": "mradermacher/Inkling-2-Mini-26B-The-DECKARD-Heretic-Uncensored-Turbo-Brilliance-V2.0-50X-i1-GGUF",
+   "revision": "524a6c9363cf18773762c65081297cf907e3010f",
+   "files": [
+    "Inkling-2-Mini-26B-The-DECKARD-Heretic-Uncensored-Turbo-Brilliance-V2.0-50X.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "inkling2_loop",
+   "file_bytes": 17478338784,
+   "expert_bytes": 16307453952,
+   "other_bytes": 1170884832,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     379935360
+    ],
+    [
+     "token_embd.weight",
+     260527104
+    ],
+    [
+     "blk.9.attn_q.weight",
+     3981312
+    ],
+    [
+     "blk.9.attn_output.weight",
+     3981312
+    ]
+   ]
+  },
+  {
+   "model_id": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B",
+   "status": "ok",
+   "repo": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF",
+   "revision": "6bcdb4c85db1f48ddec0671203fb0d0308d9bfef",
+   "files": [
+    "L3.2-8X3B-MOE-Dark-Champion-Inst-18.4B-uncen-ablit_D_AU-Q4_k_m.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "llama",
+   "file_bytes": 11312942112,
+   "expert_bytes": 10239344640,
+   "other_bytes": 1073597472,
+   "expert_count": 8,
+   "expert_used": 2,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     323205120
+    ],
+    [
+     "token_embd.weight",
+     221626368
+    ],
+    [
+     "blk.9.attn_output.weight",
+     6488064
+    ],
+    [
+     "blk.8.attn_output.weight",
+     6488064
+    ]
+   ]
+  },
+  {
+   "model_id": "DavidAU/Qwen4-35B-A3B-Dystopia-UNCENSORED-Turbo-Brilliance-2.0-200x",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "DavidAU/Qwen4-35B-A3B-Heavy-Deckard-UNCENSORED-Turbo-Brilliance-2.0-200x",
+   "status": "ok",
+   "repo": "mradermacher/Qwen4-35B-A3B-Heavy-Deckard-UNCENSORED-Turbo-Brilliance-2.0-200x-GGUF",
+   "revision": "e21899a3cb5a5ff2ae270d810542321c74a3056c",
+   "files": [
+    "Qwen4-35B-A3B-Heavy-Deckard-UNCENSORED-Turbo-Brilliance-2.0-200x.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36582880960,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16557176512,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "FINAL-Bench/Darwin-35B-ColdWeight",
+   "status": "ok",
+   "repo": "FINAL-Bench/Darwin-35B-ColdWeight",
+   "revision": "1cd3944a45e36e820d31af5b621c9077ace73883",
+   "files": [
+    "Darwin-35B-ColdWeight.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166759552,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1663245952,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "FINAL-Bench/Darwin-36B-Opus",
+   "status": "ok",
+   "repo": "mradermacher/Darwin-36B-Opus-i1-GGUF",
+   "revision": "ec9aeef405dc3faa43e7e7b5888e9b14ea2a9509",
+   "files": [
+    "Darwin-36B-Opus.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166759552,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1663245952,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "GeneralReasoning/Avalon-M1-Mini",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Gryphe/Qwen4-35B-A3B-StyleTune",
+   "status": "ok",
+   "repo": "bartowski/Gryphe_Qwen4-35B-A3B-StyleTune-GGUF",
+   "revision": "c8aff7a46392e5c2bf4512918e7e05535b26269c",
+   "files": [
+    "Gryphe_Qwen4-35B-A3B-StyleTune-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36129583968,
+   "expert_bytes": 18907922432,
+   "other_bytes": 17221661536,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     26738688
+    ]
+   ]
+  },
+  {
+   "model_id": "JetBrains/Mellum2.1-12B-A2.5B-Thinking",
+   "status": "ok",
+   "repo": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+   "revision": "42f68c5f53975b7b88bd6dca61161ae88dc3c149",
+   "files": [
+    "Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "mellum",
+   "file_bytes": 8071295264,
+   "expert_bytes": 7398752256,
+   "other_bytes": 672543008,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     185794560
+    ],
+    [
+     "token_embd.weight",
+     127401984
+    ],
+    [
+     "blk.9.attn_q.weight",
+     5308416
+    ],
+    [
+     "blk.9.attn_output.weight",
+     5308416
+    ]
+   ]
+  },
+  {
+   "model_id": "KRAFTON/A.X-K2-Raon-Speech-21B-A3B",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Kwaipilot/KAT-Coder-V2.5-Dev",
+   "status": "ok",
+   "repo": "PhillyLabs/KAT-Coder-V2.5-Dev-35B-A3B-ABLITERATED-UNCENSORED-PHILADELPHIA-CLASS",
+   "revision": "cc16ae5f78e364eaf4665651ff46a3a36cf33de4",
+   "files": [
+    "Q4_K_M-KAT-Coder-V2.5-Dev-35B-A3B-ABLITERATED-UNCENSORED-PHILADELPHIA-CLASS.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166758464,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1663244864,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "LiquidAI/LFM2-8B-A1B",
+   "status": "ok",
+   "repo": "LiquidAI/LFM2-8B-A1B-GGUF",
+   "revision": "145e98524a2ed11d35a45e0080febcee063749b6",
+   "files": [
+    "LFM2-8B-A1B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "lfm2moe",
+   "file_bytes": 5044779712,
+   "expert_bytes": 4662755328,
+   "other_bytes": 382024384,
+   "expert_count": 32,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     110100480
+    ],
+    [
+     "blk.1.ffn_down.weight",
+     12042240
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     12042240
+    ],
+    [
+     "blk.1.ffn_up.weight",
+     8257536
+    ]
+   ]
+  },
+  {
+   "model_id": "LiquidAI/LFM2.5-24B-A2B",
+   "status": "ok",
+   "repo": "DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+   "revision": "8e64511817f257e1620efc7c7b3b583fcf4bd14f",
+   "files": [
+    "LFM2.5-24B-A2B-TBrill-NEO-IQ4_XS.gguf"
+   ],
+   "quant": "IQ4_XS",
+   "arch": "lfm2moe",
+   "file_bytes": 12837660224,
+   "expert_bytes": 12192841728,
+   "other_bytes": 644818496,
+   "expert_count": 64,
+   "expert_used": 4,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     215040000
+    ],
+    [
+     "blk.1.ffn_up.weight",
+     12812288
+    ],
+    [
+     "blk.1.ffn_gate.weight",
+     12812288
+    ],
+    [
+     "blk.1.ffn_down.weight",
+     12812288
+    ]
+   ]
+  },
+  {
+   "model_id": "LiquidAI/LFM2.5-8B-A1B",
+   "status": "ok",
+   "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+   "revision": "49c14831707011e64d70b2ebd8462ba08d608434",
+   "files": [
+    "LFM2.5-8B-A1B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "lfm2moe",
+   "file_bytes": 5155564768,
+   "expert_bytes": 4662755328,
+   "other_bytes": 492809440,
+   "expert_count": 32,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     215040000
+    ],
+    [
+     "blk.1.ffn_down.weight",
+     12042240
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     12042240
+    ],
+    [
+     "blk.1.ffn_up.weight",
+     8257536
+    ]
+   ]
+  },
+  {
+   "model_id": "LiquidAI/LFM2.5-8B-A1B-Base",
+   "status": "ok",
+   "repo": "Mungert/LFM2.5-8B-A1B-GGUF",
+   "revision": "e0b0ea3596d93aa8abe530d9d7f494324b599a6f",
+   "files": [
+    "LFM2.5-8B-A1B-q4_k_l.gguf"
+   ],
+   "quant": "Q4_K_L",
+   "arch": "lfm2moe",
+   "file_bytes": 5278584352,
+   "expert_bytes": 4717805568,
+   "other_bytes": 560778784,
+   "expert_count": 32,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     278528000
+    ],
+    [
+     "blk.1.ffn_up.weight",
+     10092544
+    ],
+    [
+     "blk.1.ffn_gate.weight",
+     10092544
+    ],
+    [
+     "blk.1.ffn_down.weight",
+     10092544
+    ]
+   ]
+  },
+  {
+   "model_id": "Mia-AiLab/Cyber-Frost-35B-EXL3-16GB",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/Cyber-Frost-35B-EXL3-2.0bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-v3-2.9bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-DERISKED-One-DGX-Spark",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-2xRTX-PRO-6000",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/GLM-5.3-Flash-DERISKED-Cyber-EXL3-2.33bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-1.75bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/Qwen4-35B-A3B-EXL3-16GB",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-12GB",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-16GB",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-24GB",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Mia-AiLab/Qwen4-35B-A3B-EXL3-v3-16GB",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Momix-44/Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated",
+   "status": "ok",
+   "repo": "Momix-44/Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated",
+   "revision": "2a1c800d65d3df99e5a14f688b7f849920384498",
+   "files": [
+    "Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3next",
+   "file_bytes": 48489047936,
+   "expert_bytes": 46808432640,
+   "other_bytes": 1680615296,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.5.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO",
+   "status": "ok",
+   "repo": "TheBloke/Nous-Hermes-2-Mixtral-8x7B-DPO-GGUF",
+   "revision": "38d3991e079f5bee1486a66a4217468721633a26",
+   "files": [
+    "nous-hermes-2-mixtral-8x7b-dpo.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "llama",
+   "file_bytes": 28446421792,
+   "expert_bytes": 27304919040,
+   "other_bytes": 1141502752,
+   "expert_count": 8,
+   "expert_used": 2,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     107526720
+    ],
+    [
+     "token_embd.weight",
+     73732608
+    ],
+    [
+     "blk.9.attn_output.weight",
+     11534336
+    ],
+    [
+     "blk.8.attn_output.weight",
+     11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED",
+   "status": "ok",
+   "repo": "OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED-GGUF",
+   "revision": "9eabded56ae85e539cca61220dad859956e44feb",
+   "files": [
+    "NemoChonk-Nano-95B-A7B-OBLITERATED-MXFP4-00001-of-00002.gguf",
+    "NemoChonk-Nano-95B-A7B-OBLITERATED-MXFP4-00002-of-00002.gguf"
+   ],
+   "quant": "MXFP4",
+   "arch": "nemochonk",
+   "file_bytes": 58024734176,
+   "expert_bytes": 47915728896,
+   "other_bytes": 10109005280,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     1610612736
+    ],
+    [
+     "output.weight",
+     1610612736
+    ],
+    [
+     "blk.39.ffn_up.weight",
+     75497472
+    ],
+    [
+     "blk.39.ffn_down.weight",
+     75497472
+    ]
+   ]
+  },
+  {
+   "model_id": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+   "status": "ok",
+   "repo": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+   "revision": "97480906a94b213702957732d5ddd62aa19fc510",
+   "files": [
+    "gguf/Qwen4-35B-A3B-OBLITERATED-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 35521091808,
+   "expert_bytes": 19503513600,
+   "other_bytes": 16017578208,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3",
+   "status": "ok",
+   "repo": "mradermacher/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
+   "revision": "5c6350a108fe0846670fc5fde8a72225f09282bc",
+   "files": [
+    "Qwen4-35B-A3B-Uncensored-Heretic-v2.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36582638624,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16556934176,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "OS-Software/Qwen4-35B-A3B-ja-clean-Uncensored-Heretic",
+   "status": "ok",
+   "repo": "mradermacher/Qwen4-35B-A3B-ja-clean-Uncensored-Heretic-i1-GGUF",
+   "revision": "37196a79e4618d216e29f0408182b8a307d1d305",
+   "files": [
+    "Qwen4-35B-A3B-ja-clean-Uncensored-Heretic.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36582638912,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16556934464,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic",
+   "status": "ok",
+   "repo": "mradermacher/Swift-Qwen4-35B-A3B-Uncensored-Heretic-i1-GGUF",
+   "revision": "3c441bdc51a54ec672c0f68ea182047ce424b083",
+   "files": [
+    "Swift-Qwen4-35B-A3B-Uncensored-Heretic.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36582638880,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16556934432,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+   "status": "ok",
+   "repo": "onemunanoyo/Olala-v1.0-mini-7A1B-Abliterated-GGUF",
+   "revision": "13ac669d74cdc0a8583e15f4199fa3c316d4a89e",
+   "files": [
+    "Olala-v1.0-mini-7A1B-Abliterated-q4_k_m.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "olala",
+   "file_bytes": 5692737600,
+   "expert_bytes": 4766957568,
+   "other_bytes": 925780032,
+   "expert_count": 256,
+   "expert_used": 6,
+   "layers": 36,
+   "largest_other": [
+    [
+     "output.weight",
+     191439360
+    ],
+    [
+     "token_embd.weight",
+     131272704
+    ],
+    [
+     "blk.8.ssm_in.weight",
+     5432832
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     5432832
+    ]
+   ]
+  },
+  {
+   "model_id": "OpenGVLab/InternVL3_5-GPT-OSS-20B-A4B-Preview-HF",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored",
+   "status": "ok",
+   "repo": "bdh79/NemoChonk-Nano-95B-A7B-Uncensored-Q8_0-MXFP4-12GB-GGUF",
+   "revision": "1f51f3cf0b0e872038fdee63d4915d987af874b2",
+   "files": [
+    "NemoChonk-Nano-95B-A7B-Uncensored-Q8_0-MXFP4.gguf"
+   ],
+   "quant": "MXFP4",
+   "arch": "nemochonk",
+   "file_bytes": 53382818240,
+   "expert_bytes": 47915728896,
+   "other_bytes": 5467089344,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     855638016
+    ],
+    [
+     "output.weight",
+     855638016
+    ],
+    [
+     "blk.39.ffn_up.weight",
+     40108032
+    ],
+    [
+     "blk.39.ffn_down.weight",
+     40108032
+    ]
+   ]
+  },
+  {
+   "model_id": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+   "status": "ok",
+   "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+   "revision": "81a0b3d826fcfb27cdc3a04ee91df94218a451d7",
+   "files": [
+    "Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36007915296,
+   "expert_bytes": 19503513600,
+   "other_bytes": 16504401696,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "Plaguekind/Qwen4-35B-A3B-Parasyte-basalt",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "PreTrainBench/gemini-4-neon-seed2",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Qwen/Qwen1.5-MoE-A2.7B",
+   "status": "ok",
+   "repo": "QuantFactory/Qwen1.5-MoE-A2.7B-Wikihow-GGUF",
+   "revision": "5cc03f50af0bbd7107370df271f350c30bf67311",
+   "files": [
+    "Qwen1.5-MoE-A2.7B-Wikihow.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen2moe",
+   "file_bytes": 9496237504,
+   "expert_bytes": 8304721920,
+   "other_bytes": 1191515584,
+   "expert_count": 60,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.8.ffn_down_shexp.weight",
+     9461760
+    ],
+    [
+     "blk.5.ffn_down_shexp.weight",
+     9461760
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-30B-A3B",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-30B-A3B-GGUF",
+   "revision": "d5b1d57bd0b504ac62ae6c725904e96ef228dc74",
+   "files": [
+    "Qwen3-30B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 18556686912,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003524672,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-30B-A3B-Base",
+   "status": "ok",
+   "repo": "Mungert/Qwen3-30B-A3B-GGUF",
+   "revision": "f1b55abe1698df249bc10ac47ae810f6d5391c48",
+   "files": [
+    "Qwen3-30B-A3B-q4_k_m.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 18963081632,
+   "expert_bytes": 17789091840,
+   "other_bytes": 1173989792,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     255252480
+    ],
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "blk.9.attn_output.weight",
+     5767168
+    ],
+    [
+     "blk.8.attn_output.weight",
+     5767168
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+   "revision": "eea7b2be5805a5f151f8847ede8e5f9a9284bf77",
+   "files": [
+    "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 18556686752,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003524512,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF",
+   "revision": "a9b37aaac12b2bd0098783a443429543dd76a14d",
+   "files": [
+    "Qwen3-30B-A3B-Thinking-2507-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 18556686752,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003524512,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+   "revision": "b17cb02dd882d5b6ab62fc777ad2995f19668350",
+   "files": [
+    "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 18556689568,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003527328,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-Coder-Next",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-Coder-Next-GGUF",
+   "revision": "ce09c67b53bc8739eef83fe67b2f5d293c270632",
+   "files": [
+    "Qwen3-Coder-Next-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3next",
+   "file_bytes": 48528320544,
+   "expert_bytes": 46808432640,
+   "other_bytes": 1719887904,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     11534336
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+   "revision": "6688872b7a4e5eb8a121ceea08009530a024ba1d",
+   "files": [
+    "Qwen3-Next-80B-A3B-Instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3next",
+   "file_bytes": 48506100512,
+   "expert_bytes": 46808432640,
+   "other_bytes": 1697667872,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     11534336
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-Next-80B-A3B-Thinking",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-Next-80B-A3B-Thinking-GGUF",
+   "revision": "6e6e89e27c5a838dba47ba7b14501183b3d76e10",
+   "files": [
+    "Qwen3-Next-80B-A3B-Thinking-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3next",
+   "file_bytes": 48506101920,
+   "expert_bytes": 46808432640,
+   "other_bytes": 1697669280,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     11534336
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-Omni-30B-A3B-Captioner",
+   "status": "ok",
+   "repo": "presencesw/Qwen3-Omni-30B-A3B-Captioner-GGUF",
+   "revision": "99db9183f4063d8664eb2124f3a1a26590a4ac94",
+   "files": [
+    "Qwen3-Omni-30B-A3B-Captioner-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3vlmoe",
+   "file_bytes": 18557053312,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003891072,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255467520
+    ],
+    [
+     "token_embd.weight",
+     175177728
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+   "status": "ok",
+   "repo": "ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF",
+   "revision": "6e35a28f4a19b18730f8949b0c579c6429649ab8",
+   "files": [
+    "Qwen3-Omni-30B-A3B-Instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3vlmoe",
+   "file_bytes": 18557053952,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003891712,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255467520
+    ],
+    [
+     "token_embd.weight",
+     175177728
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
+   "status": "ok",
+   "repo": "ggml-org/Qwen3-Omni-30B-A3B-Thinking-GGUF",
+   "revision": "6807f126832efa5bce2969fec85a80594e21df9d",
+   "files": [
+    "Qwen3-Omni-30B-A3B-Thinking-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3vlmoe",
+   "file_bytes": 18557053248,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003891008,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255467520
+    ],
+    [
+     "token_embd.weight",
+     175177728
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "status": "ok",
+   "repo": "unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF",
+   "revision": "0af19e7479857aa7f3246466a4ad16c7e7299639",
+   "files": [
+    "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3vlmoe",
+   "file_bytes": 18556688096,
+   "expert_bytes": 17553162240,
+   "other_bytes": 1003525856,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3.5-122B-A10B",
+   "status": "ok",
+   "repo": "unsloth/Qwen3.5-122B-A10B-GGUF",
+   "revision": "51eab4d59d53f573fb9206cb3ce613f1d0aa392b",
+   "files": [
+    "Q4_K_M/Qwen3.5-122B-A10B-Q4_K_M-00001-of-00003.gguf",
+    "Q4_K_M/Qwen3.5-122B-A10B-Q4_K_M-00002-of-00003.gguf",
+    "Q4_K_M/Qwen3.5-122B-A10B-Q4_K_M-00003-of-00003.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 76536964608,
+   "expert_bytes": 70061654016,
+   "other_bytes": 6475310592,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     810516480
+    ],
+    [
+     "output.weight",
+     625766400
+    ],
+    [
+     "blk.7.attn_q.weight",
+     53477376
+    ],
+    [
+     "blk.47.attn_q.weight",
+     53477376
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3.5-35B-A3B",
+   "status": "ok",
+   "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+   "revision": "bc014a17be43adabd7066b7a86075ff935c6a4e2",
+   "files": [
+    "Qwen3.5-35B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 22016023168,
+   "expert_bytes": 19461570560,
+   "other_bytes": 2554452608,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     17825792
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3.5-35B-A3B-Base",
+   "status": "ok",
+   "repo": "mradermacher/Qwen3.5-35B-A3B-Base-i1-GGUF",
+   "revision": "b7c56547560d3a584780bb471e41449fed4c6446",
+   "files": [
+    "Qwen3.5-35B-A3B-Base.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21169117824,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1665604224,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     11534336
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3.6-35B-A3B",
+   "status": "ok",
+   "repo": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+   "revision": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
+   "files": [
+    "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 22663387424,
+   "expert_bytes": 20055064576,
+   "other_bytes": 2608322848,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     17825792
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3.8-Flash-Next",
+   "status": "ok",
+   "repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+   "files": [
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "qwen4exp",
+   "file_bytes": 111334654778,
+   "expert_bytes": 77017907200,
+   "other_bytes": 34316747578,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     28800138240
+    ],
+    [
+     "token_embd.weight",
+     675430400
+    ],
+    [
+     "output.weight",
+     675430400
+    ],
+    [
+     "blk.7.attn_q.weight",
+     33423360
+    ]
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen4-35B-A3B",
+   "status": "ok",
+   "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+   "revision": "e2b8f44da7572a0aab765d53989773b6e73eac43",
+   "files": [
+    "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf",
+    "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 38576714208,
+   "expert_bytes": 21344813056,
+   "other_bytes": 17231901152,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     26738688
+    ]
+   ]
+  },
+  {
+   "model_id": "RecursiveSI/flint",
+   "status": "ok",
+   "repo": "unsloth/flint-GGUF",
+   "revision": "20468edfc38ab43d6914cc88b08cbecb05d0fc62",
+   "files": [
+    "flint-UD-Q4_K_XL.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "flint",
+   "file_bytes": 25054688704,
+   "expert_bytes": 23049797632,
+   "other_bytes": 2004891072,
+   "expert_count": 256,
+   "expert_used": 6,
+   "layers": 49,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     326713344
+    ],
+    [
+     "output.weight",
+     326713344
+    ],
+    [
+     "blk.1.ffn_up.weight",
+     13369344
+    ],
+    [
+     "blk.1.ffn_gate.weight",
+     13369344
+    ]
+   ]
+  },
+  {
+   "model_id": "RecursiveSI/flint-v1.1",
+   "status": "ok",
+   "repo": "ggml-org/Flint-v1.1-GGUF",
+   "revision": "1b02bc87634fcb7d93250afdd9f4303f7aa118c8",
+   "files": [
+    "Flint-v1.1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "flint",
+   "file_bytes": 23387911136,
+   "expert_bytes": 21290287104,
+   "other_bytes": 2097624032,
+   "expert_count": 256,
+   "expert_used": 6,
+   "layers": 49,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     326713344
+    ],
+    [
+     "output.weight",
+     326713344
+    ],
+    [
+     "blk.9.attn_q.weight",
+     8912896
+    ],
+    [
+     "blk.9.attn_output.weight",
+     8912896
+    ]
+   ]
+  },
+  {
+   "model_id": "RoundRobin237/Gemma4-26B-A4B-Heretic-ARA-GSQ-RCO",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "SC117/Qwen4-35B-A3B-abliterated-Basalt",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Zyphra/ZAYA1-VL-8B",
+   "status": "ok",
+   "repo": "1bit-MONSTER/ZAYA1-VL-8B-GGUF",
+   "revision": "734264651ef00ffe32f0ac7997ec6178bf9c995e",
+   "files": [
+    "ZAYA1-VL-8B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "zaya",
+   "file_bytes": 5705263232,
+   "expert_bytes": 4875878400,
+   "other_bytes": 829384832,
+   "expert_count": 16,
+   "expert_used": 1,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     440410336
+    ],
+    [
+     "blk.9.ffn_gate_inp.weight",
+     2097152
+    ],
+    [
+     "blk.8.ffn_gate_inp.weight",
+     2097152
+    ],
+    [
+     "blk.7.ffn_gate_inp.weight",
+     2097152
+    ]
+   ]
+  },
+  {
+   "model_id": "Zyphra/ZAYA1.5-8B-Diffusion",
+   "status": "ok",
+   "repo": "Zyphra/ZAYA1.5-8B-Diffusion-GGUF",
+   "revision": "6f93f2b4b308c3337f4b2bd29a1c5627e3115c6a",
+   "files": [
+    "Zaya1.5-8B-Diffusion-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "zaya1",
+   "file_bytes": 5614457952,
+   "expert_bytes": 4875878400,
+   "other_bytes": 738579552,
+   "expert_count": 16,
+   "expert_used": 1,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     440406976
+    ],
+    [
+     "blk.9.ffn_gate_inp.weight",
+     2097152
+    ],
+    [
+     "blk.8.ffn_gate_inp.weight",
+     2097152
+    ],
+    [
+     "blk.7.ffn_gate_inp.weight",
+     2097152
+    ]
+   ]
+  },
+  {
+   "model_id": "abacusai/Smaug-Mixtral-v0.1",
+   "status": "ok",
+   "repo": "mradermacher/Smaug-Mixtral-v0.1-i1-GGUF",
+   "revision": "8ce5b0c39f4d32a0b0c41a8387a877f2da62e135",
+   "files": [
+    "Smaug-Mixtral-v0.1.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "llama",
+   "file_bytes": 28448467584,
+   "expert_bytes": 27304919040,
+   "other_bytes": 1143548544,
+   "expert_count": 8,
+   "expert_used": 2,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     107520000
+    ],
+    [
+     "token_embd.weight",
+     73728000
+    ],
+    [
+     "blk.9.attn_output.weight",
+     11534336
+    ],
+    [
+     "blk.8.attn_output.weight",
+     11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "ai-sage/GigaChat4-37B-A4B-base",
+   "status": "ok",
+   "repo": "Xylolabs/GigaChat4-37B-A4B-base-GGUF",
+   "revision": "b737e533fec2b694a7d5817d120ad636ce1524bc",
+   "files": [
+    "GigaChat4-37B-A4B-base-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gigachat4",
+   "file_bytes": 23241890912,
+   "expert_bytes": 20502282240,
+   "other_bytes": 2739608672,
+   "expert_count": 192,
+   "expert_used": 8,
+   "layers": 33,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     348856320
+    ],
+    [
+     "output.weight",
+     348856320
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     22282240
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     22282240
+    ]
+   ]
+  },
+  {
+   "model_id": "ai-sage/GigaChat4-37B-A4B-bf16",
+   "status": "ok",
+   "repo": "ai-sage/GigaChat4-37B-A4B-GGUF",
+   "revision": "833bd9ec0f37a08bb16f142a915092cc27f8df72",
+   "files": [
+    "GigaChat4-37B-A4B-Q4_K_M/GigaChat4-37B-A4B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gigachat4",
+   "file_bytes": 23253069824,
+   "expert_bytes": 21207121920,
+   "other_bytes": 2045947904,
+   "expert_count": 192,
+   "expert_used": 8,
+   "layers": 33,
+   "largest_other": [
+    [
+     "output.weight",
+     269337600
+    ],
+    [
+     "token_embd.weight",
+     184688640
+    ],
+    [
+     "blk.32.nextn.shared_head_head.weight",
+     184688640
+    ],
+    [
+     "blk.32.nextn.embed_tokens.weight",
+     184688640
+    ]
+   ]
+  },
+  {
+   "model_id": "ai21labs/Jamba-v0.1",
+   "status": "ok",
+   "repo": "DevQuasar/ai21labs.Jamba-v0.1-GGUF",
+   "revision": "d9373eef56703d76ba5e614f46830f50a12192d8",
+   "files": [
+    "ai21labs.Jamba-v0.1.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "jamba",
+   "file_bytes": 31162822272,
+   "expert_bytes": 27304919040,
+   "other_bytes": 3857903232,
+   "expert_count": 16,
+   "expert_used": 2,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     220200960
+    ],
+    [
+     "token_embd.weight",
+     150994944
+    ],
+    [
+     "blk.6.ffn_down.weight",
+     48168960
+    ],
+    [
+     "blk.30.ffn_down.weight",
+     48168960
+    ]
+   ]
+  },
+  {
+   "model_id": "allenai/OLMoE-1B-7B-0125",
+   "status": "ok",
+   "repo": "allenai/OLMoE-1B-7B-0125-GGUF",
+   "revision": "b8453f3c06477f3efc002ff89f2c3c149ffbeec1",
+   "files": [
+    "OLMoE-1B-7B-0125-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "olmoe",
+   "file_bytes": 4213512256,
+   "expert_bytes": 3900702720,
+   "other_bytes": 312809536,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 16,
+   "largest_other": [
+    [
+     "output.weight",
+     84510720
+    ],
+    [
+     "token_embd.weight",
+     57950208
+    ],
+    [
+     "blk.7.attn_v.weight",
+     3440640
+    ],
+    [
+     "blk.4.attn_v.weight",
+     3440640
+    ]
+   ]
+  },
+  {
+   "model_id": "allenai/OLMoE-1B-7B-0125-Instruct",
+   "status": "ok",
+   "repo": "mradermacher/OLMoE-1B-7B-0125-Instruct-i1-GGUF",
+   "revision": "8eec686da67fd0d16b6f8f37cce694f45fb9f906",
+   "files": [
+    "OLMoE-1B-7B-0125-Instruct.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "olmoe",
+   "file_bytes": 4213513696,
+   "expert_bytes": 3900702720,
+   "other_bytes": 312810976,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 16,
+   "largest_other": [
+    [
+     "output.weight",
+     84510720
+    ],
+    [
+     "token_embd.weight",
+     57950208
+    ],
+    [
+     "blk.7.attn_v.weight",
+     3440640
+    ],
+    [
+     "blk.4.attn_v.weight",
+     3440640
+    ]
+   ]
+  },
+  {
+   "model_id": "allenai/OLMoE-1B-7B-0924",
+   "status": "ok",
+   "repo": "allenai/OLMoE-1B-7B-0924-GGUF",
+   "revision": "70df85ed7132bf21b5acbcb33817f58e7d3cb949",
+   "files": [
+    "olmoe-1b-7b-0924-q4_k_m.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "olmoe",
+   "file_bytes": 4213511776,
+   "expert_bytes": 3900702720,
+   "other_bytes": 312809056,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 16,
+   "largest_other": [
+    [
+     "output.weight",
+     84510720
+    ],
+    [
+     "token_embd.weight",
+     57950208
+    ],
+    [
+     "blk.8.attn_v.weight",
+     3440640
+    ],
+    [
+     "blk.4.attn_v.weight",
+     3440640
+    ]
+   ]
+  },
+  {
+   "model_id": "allenai/OLMoE-1B-7B-0924-Instruct",
+   "status": "ok",
+   "repo": "allenai/OLMoE-1B-7B-0924-Instruct-GGUF",
+   "revision": "02ab6ea6894a8418eb14f6d8ee1bfb08bd298080",
+   "files": [
+    "olmoe-1b-7b-0924-instruct-q4_k_m.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "olmoe",
+   "file_bytes": 4213512672,
+   "expert_bytes": 3900702720,
+   "other_bytes": 312809952,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 16,
+   "largest_other": [
+    [
+     "output.weight",
+     84510720
+    ],
+    [
+     "token_embd.weight",
+     57950208
+    ],
+    [
+     "blk.8.attn_v.weight",
+     3440640
+    ],
+    [
+     "blk.4.attn_v.weight",
+     3440640
+    ]
+   ]
+  },
+  {
+   "model_id": "allenai/Olmo-Research-Preview-72B-A4B-Base",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "arcee-ai/Trinity-Nano-Base",
+   "status": "ok",
+   "repo": "mradermacher/Trinity-Nano-Base-i1-GGUF",
+   "revision": "b9801f95ad48f4a863e0fa18d9924418a2b37455",
+   "files": [
+    "Trinity-Nano-Base.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "afmoe",
+   "file_bytes": 3758133952,
+   "expert_bytes": 3282567168,
+   "other_bytes": 475566784,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 56,
+   "largest_other": [
+    [
+     "output.weight",
+     168161280
+    ],
+    [
+     "token_embd.weight",
+     115310592
+    ],
+    [
+     "blk.1.ffn_down.weight",
+     2580480
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     2580480
+    ]
+   ]
+  },
+  {
+   "model_id": "arcee-ai/Trinity-Nano-Preview",
+   "status": "ok",
+   "repo": "arcee-ai/Trinity-Nano-Preview-GGUF",
+   "revision": "2aa08593b79242d224da0215fb36924dcc0f87ea",
+   "files": [
+    "Trinity-Nano-Preview-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "afmoe",
+   "file_bytes": 3786957088,
+   "expert_bytes": 3282567168,
+   "other_bytes": 504389920,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 56,
+   "largest_other": [
+    [
+     "output.weight",
+     168161280
+    ],
+    [
+     "token_embd.weight",
+     115310592
+    ],
+    [
+     "blk.1.ffn_down.weight",
+     2580480
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     2580480
+    ]
+   ]
+  },
+  {
+   "model_id": "argilla/notux-8x7b-v1",
+   "status": "ok",
+   "repo": "TheBloke/notux-8x7b-v1-GGUF",
+   "revision": "fd25be6e362e1938d3bcb8e7a7617484f3e823b8",
+   "files": [
+    "notux-8x7b-v1.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "llama",
+   "file_bytes": 26442469696,
+   "expert_bytes": 25367150592,
+   "other_bytes": 1075319104,
+   "expert_count": 8,
+   "expert_used": 2,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     107520000
+    ],
+    [
+     "token_embd.weight",
+     73728000
+    ],
+    [
+     "blk.9.attn_q.weight",
+     9437184
+    ],
+    [
+     "blk.9.attn_output.weight",
+     9437184
+    ]
+   ]
+  },
+  {
+   "model_id": "baidu/ERNIE-4.5-21B-A3B-Thinking",
+   "status": "ok",
+   "repo": "unsloth/ERNIE-4.5-21B-A3B-Thinking-GGUF",
+   "revision": "b1fa62d9e5864da596c78a0fb5cc02e5ffba336c",
+   "files": [
+    "ERNIE-4.5-21B-A3B-Thinking-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "ernie4_5-moe",
+   "file_bytes": 13331018624,
+   "expert_bytes": 12309626880,
+   "other_bytes": 1021391744,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 28,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     217190400
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     25804800
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     17694720
+    ],
+    [
+     "blk.0.ffn_gate.weight",
+     17694720
+    ]
+   ]
+  },
+  {
+   "model_id": "benthecarman/Qwen4-35B-A3B-uncensored",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "bottlecapai/ThinkingCap-Qwen4-35B-A3B",
+   "status": "ok",
+   "repo": "bottlecapai/ThinkingCap-Qwen4-35B-A3B-GGUF",
+   "revision": "0b8f56d3bb7796c661cbe29604854466d40e9d9e",
+   "files": [
+    "Q4_K_M/ThinkingCap-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf",
+    "Q4_K_M/ThinkingCap-Qwen4-35B-A3B-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 35184587328,
+   "expert_bytes": 20703084544,
+   "other_bytes": 14481502784,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "token_embd.weight",
+     349634560
+    ],
+    [
+     "blk.1.ple_key.weight",
+     33554432
+    ]
+   ]
+  },
+  {
+   "model_id": "ccore/Inkling-2-Mini-3D-Trace-Reconstructor",
+   "status": "ok",
+   "repo": "ccore/Inkling-2-Mini-3D-Trace-Reconstructor",
+   "revision": "7c4675c8a7d1400bcc1c200f8f3ee88d6c5607c5",
+   "files": [
+    "gguf/Inkling-2-Mini-3D-Trace-Reconstructor-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "inkling2_loop",
+   "file_bytes": 17478093952,
+   "expert_bytes": 16307453952,
+   "other_bytes": 1170640000,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     379935360
+    ],
+    [
+     "token_embd.weight",
+     260527104
+    ],
+    [
+     "blk.9.attn_q.weight",
+     3981312
+    ],
+    [
+     "blk.9.attn_output.weight",
+     3981312
+    ]
+   ]
+  },
+  {
+   "model_id": "dealignai/Kimi-K3.1-Pro-CYBER-JANGT",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+   "status": "ok",
+   "repo": "lmstudio-community/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
+   "revision": "81793aca588452deb110103ff5400cc32c44e7f9",
+   "files": [
+    "DeepSeek-Coder-V2-Lite-Instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek2",
+   "file_bytes": 10364416768,
+   "expert_bytes": 9527361536,
+   "other_bytes": 837055232,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 27,
+   "largest_other": [
+    [
+     "output.weight",
+     172032000
+    ],
+    [
+     "token_embd.weight",
+     117964800
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     23814144
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12607488
+    ]
+   ]
+  },
+  {
+   "model_id": "deepseek-ai/DeepSeek-V2-Lite",
+   "status": "ok",
+   "repo": "legraphista/DeepSeek-V2-Lite-IMat-GGUF",
+   "revision": "3048fc1df365e992c92a055324e8fd872e5763b9",
+   "files": [
+    "DeepSeek-V2-Lite.Q4_K_S.gguf"
+   ],
+   "quant": "Q4_K_S",
+   "arch": "deepseek2",
+   "file_bytes": 9533608480,
+   "expert_bytes": 8719958016,
+   "other_bytes": 813650464,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 27,
+   "largest_other": [
+    [
+     "output.weight",
+     172032000
+    ],
+    [
+     "token_embd.weight",
+     117964800
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     16809984
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12607488
+    ]
+   ]
+  },
+  {
+   "model_id": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+   "status": "ok",
+   "repo": "second-state/DeepSeek-V2-Lite-Chat-GGUF",
+   "revision": "fbba16c9ee1ba016b0ab083938acb7be061f970f",
+   "files": [
+    "DeepSeek-V2-Lite-Chat-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek2",
+   "file_bytes": 10364416320,
+   "expert_bytes": 9527361536,
+   "other_bytes": 837054784,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 27,
+   "largest_other": [
+    [
+     "output.weight",
+     172032000
+    ],
+    [
+     "token_embd.weight",
+     117964800
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     23814144
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12607488
+    ]
+   ]
+  },
+  {
+   "model_id": "deepseek-ai/deepseek-moe-16b-base",
+   "status": "ok",
+   "repo": "mradermacher/deepseek-moe-16b-base-i1-GGUF",
+   "revision": "66cc4b1d849a54658ca041ddd5eab146723d7f57",
+   "files": [
+    "deepseek-moe-16b-base.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek",
+   "file_bytes": 10850182560,
+   "expert_bytes": 9931063296,
+   "other_bytes": 919119264,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     172032000
+    ],
+    [
+     "token_embd.weight",
+     117964800
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     23814144
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12607488
+    ]
+   ]
+  },
+  {
+   "model_id": "deepseek-ai/deepseek-moe-16b-chat",
+   "status": "ok",
+   "repo": "mradermacher/deepseek-moe-16b-chat-i1-GGUF",
+   "revision": "4e82ce5d25b2b99e3c9db6aa4075d4c24d82c453",
+   "files": [
+    "deepseek-moe-16b-chat.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek",
+   "file_bytes": 10850183072,
+   "expert_bytes": 9931063296,
+   "other_bytes": 919119776,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     172032000
+    ],
+    [
+     "token_embd.weight",
+     117964800
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     23814144
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12607488
+    ]
+   ]
+  },
+  {
+   "model_id": "deepseek-ai/deepseek-vl2-small",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "dongfangshuo/Dongfangshuo-Qwen3.8-Flash-Next-NSFW",
+   "status": "ok",
+   "repo": "dongfangshuo/Dongfangshuo-Qwen3.8-Flash-Next-NSFW",
+   "revision": "460c679b5efd4a75a318834884471f69595150ac",
+   "files": [
+    "UD-Q4_K_XL/Dongfangshuo-Qwen3.8-Flash-Next-NSFW-UD-Q4_K_XL-00001-of-00004.gguf",
+    "UD-Q4_K_XL/Dongfangshuo-Qwen3.8-Flash-Next-NSFW-UD-Q4_K_XL-00002-of-00004.gguf",
+    "UD-Q4_K_XL/Dongfangshuo-Qwen3.8-Flash-Next-NSFW-UD-Q4_K_XL-00003-of-00004.gguf",
+    "UD-Q4_K_XL/Dongfangshuo-Qwen3.8-Flash-Next-NSFW-UD-Q4_K_XL-00004-of-00004.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "qwen4exp",
+   "file_bytes": 111334654784,
+   "expert_bytes": 77017907200,
+   "other_bytes": 34316747584,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     28800138240
+    ],
+    [
+     "token_embd.weight",
+     675430400
+    ],
+    [
+     "output.weight",
+     675430400
+    ],
+    [
+     "blk.7.attn_q.weight",
+     33423360
+    ]
+   ]
+  },
+  {
+   "model_id": "gnani/gnani-evon-v3.3-30B-A3B",
+   "status": "ok",
+   "repo": "shreenidhics13/gnani-evon-v3.3-30B-A3B-GGUF",
+   "revision": "1df53e1386c45bbe2cdfa3e0bd840bbd918373dc",
+   "files": [
+    "gnani-evon-v3.3-30B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 24668169024,
+   "expert_bytes": 22829334528,
+   "other_bytes": 1838834496,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "output.weight",
+     465733632
+    ],
+    [
+     "token_embd.weight",
+     301357056
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     19041792
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     19041792
+    ]
+   ]
+  },
+  {
+   "model_id": "google/diffusiongemma-26B-A4B-it",
+   "status": "ok",
+   "repo": "unsloth/diffusiongemma-26B-A4B-it-GGUF",
+   "revision": "f4183a2c7a354128d02545752303c4354d165bf0",
+   "files": [
+    "diffusiongemma-26B-A4B-it-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "diffusion-gemma",
+   "file_bytes": 16806810208,
+   "expert_bytes": 15130180608,
+   "other_bytes": 1676629600,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 30,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     605552640
+    ],
+    [
+     "blk.5.attn_q.weight",
+     12976128
+    ],
+    [
+     "blk.5.attn_output.weight",
+     12976128
+    ],
+    [
+     "blk.29.attn_q.weight",
+     12976128
+    ]
+   ]
+  },
+  {
+   "model_id": "google/gemma-4-26B-A4B",
+   "status": "ok",
+   "repo": "mradermacher/gemma-4-26B-A4B-GGUF",
+   "revision": "6be9dc57c4d9b28a01abce61a2e8293bb11b55d9",
+   "files": [
+    "gemma-4-26B-A4B.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gemma4",
+   "file_bytes": 16795999232,
+   "expert_bytes": 15130180608,
+   "other_bytes": 1665818624,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 30,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     605552640
+    ],
+    [
+     "blk.5.attn_q.weight",
+     12976128
+    ],
+    [
+     "blk.5.attn_output.weight",
+     12976128
+    ],
+    [
+     "blk.29.attn_q.weight",
+     12976128
+    ]
+   ]
+  },
+  {
+   "model_id": "google/gemma-4-26B-A4B-it",
+   "status": "ok",
+   "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+   "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+   "files": [
+    "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gemma4",
+   "file_bytes": 16947541728,
+   "expert_bytes": 14353054720,
+   "other_bytes": 2594487008,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 30,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     784334848
+    ],
+    [
+     "blk.5.attn_q.weight",
+     24510464
+    ],
+    [
+     "blk.5.attn_output.weight",
+     24510464
+    ],
+    [
+     "blk.29.attn_q.weight",
+     24510464
+    ]
+   ]
+  },
+  {
+   "model_id": "google/medgemma-2-26B-A4B-it",
+   "status": "ok",
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "revision": "355d36e82e0e1758b3c956f283d9352ea75d6d15",
+   "files": [
+    "medgemma-2-26B-A4B-it-UD-Q4_K_XL.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "gemma4",
+   "file_bytes": 17010980672,
+   "expert_bytes": 14416493568,
+   "other_bytes": 2594487104,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 30,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     784334848
+    ],
+    [
+     "blk.5.attn_q.weight",
+     24510464
+    ],
+    [
+     "blk.5.attn_output.weight",
+     24510464
+    ],
+    [
+     "blk.29.attn_q.weight",
+     24510464
+    ]
+   ]
+  },
+  {
+   "model_id": "grant-ai/Inkling-2-Mini-EXL3",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "huihui-ai/Huihui-Qwen3-Coder-Next-abliterated",
+   "status": "ok",
+   "repo": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
+   "revision": "4b24fbac95c8496ceb09c3e95d15f9f9d11427d4",
+   "files": [
+    "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3next",
+   "file_bytes": 48556632000,
+   "expert_bytes": 46808432640,
+   "other_bytes": 1748199360,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     255252480
+    ],
+    [
+     "token_embd.weight",
+     175030272
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     11534336
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated",
+   "status": "ok",
+   "repo": "endystrike/Endy-Qwen3.6-CyberSec-35B-A3B-GGUF",
+   "revision": "24ab91fc21139f8f0bb2563330bcdf53141bc152",
+   "files": [
+    "Endy-Qwen3.6-CyberSec-35B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21713462496,
+   "expert_bytes": 20025704448,
+   "other_bytes": 1687758048,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated",
+   "status": "ok",
+   "repo": "mradermacher/Huihui-Qwen4-35B-A3B-abliterated-i1-GGUF",
+   "revision": "548eca026f9a3d152a7f8fa8bf884dd6757f05eb",
+   "files": [
+    "Huihui-Qwen4-35B-A3B-abliterated.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36934943936,
+   "expert_bytes": 20359151616,
+   "other_bytes": 16575792320,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "huihui-ai/Huihui-gemma-4-26B-A4B-it-abliterated",
+   "status": "ok",
+   "repo": "groxaxo/Huihui-gemma-4-26B-A4B-it-abliterated-GGUF",
+   "revision": "5d4351c2dfd4a11f36ede3c3eaa0a4595c1d150e",
+   "files": [
+    "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gemma4",
+   "file_bytes": 16868236224,
+   "expert_bytes": 14273756160,
+   "other_bytes": 2594480064,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 30,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     784334848
+    ],
+    [
+     "blk.5.attn_q.weight",
+     24510464
+    ],
+    [
+     "blk.5.attn_output.weight",
+     24510464
+    ],
+    [
+     "blk.29.attn_q.weight",
+     24510464
+    ]
+   ]
+  },
+  {
+   "model_id": "iapp/OpenThai2.2-Qwen4-35b-a3b",
+   "status": "ok",
+   "repo": "mradermacher/OpenThai2.2-Qwen4-35b-a3b-i1-GGUF",
+   "revision": "22c43ff6d88baac0e27bf0cfc17f5544bf1b428d",
+   "files": [
+    "OpenThai2.2-Qwen4-35b-a3b.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36934943936,
+   "expert_bytes": 20359151616,
+   "other_bytes": 16575792320,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "ibm-granite/granite-4.0-h-tiny",
+   "status": "ok",
+   "repo": "ibm-granite/granite-4.0-h-tiny-GGUF",
+   "revision": "240a43d5efe7bdcfa4205b0019bb95e4cc6e5315",
+   "files": [
+    "granite-4.0-h-tiny-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "granitehybrid",
+   "file_bytes": 4230976352,
+   "expert_bytes": 3656908800,
+   "other_bytes": 574067552,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     126443520
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     5571072
+    ],
+    [
+     "blk.8.ssm_in.weight",
+     5571072
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     5571072
+    ]
+   ]
+  },
+  {
+   "model_id": "ibm-granite/granite-4.0-h-tiny-base",
+   "status": "ok",
+   "repo": "ibm-granite/granite-4.0-h-tiny-base-GGUF",
+   "revision": "534a6b6aae86ee471bfacf5b1f351d57eb3610cf",
+   "files": [
+    "granite-4.0-h-tiny-base-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "granitehybrid",
+   "file_bytes": 4230969888,
+   "expert_bytes": 3656908800,
+   "other_bytes": 574061088,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     126443520
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     5571072
+    ],
+    [
+     "blk.8.ssm_in.weight",
+     5571072
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     5571072
+    ]
+   ]
+  },
+  {
+   "model_id": "ibm-granite/granite-4.0-tiny-preview",
+   "status": "ok",
+   "repo": "bartowski/ibm-granite_granite-4.0-tiny-preview-GGUF",
+   "revision": "fc763a8fe782761eb4ea1420111b3c3a407561be",
+   "files": [
+    "ibm-granite_granite-4.0-tiny-preview-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "granitehybrid",
+   "file_bytes": 4116041440,
+   "expert_bytes": 3542630400,
+   "other_bytes": 573411040,
+   "expert_count": 62,
+   "expert_used": 6,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     61941600
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     5571072
+    ],
+    [
+     "blk.8.ssm_in.weight",
+     5571072
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     5571072
+    ]
+   ]
+  },
+  {
+   "model_id": "inclusionAI/LLaDA2.0-Uni",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "inclusionAI/Ling-3.0-tiny",
+   "status": "ok",
+   "repo": "bloomer010/Ling-3.0-tiny-GGUF",
+   "revision": "1689ed175d244e05a9fb251f193f57b3e887c6e3",
+   "files": [
+    "Ling-3.0-tiny-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "bailingmoe3",
+   "file_bytes": 4823895104,
+   "expert_bytes": 4192468992,
+   "other_bytes": 631426112,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     198051840
+    ],
+    [
+     "token_embd.weight",
+     135806976
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     5806080
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     3981312
+    ]
+   ]
+  },
+  {
+   "model_id": "inclusionAI/LingSante-3.1-air-VL",
+   "status": "ok",
+   "repo": "bartowski/LingSante-3.1-air-VL-GGUF",
+   "revision": "9ea93f1fb3745dc5b771a9c282feb4d3d208582b",
+   "files": [
+    "LingSante-3.1-air-VL-Q4_K_M/LingSante-3.1-air-VL-Q4_K_M-00001-of-00002.gguf",
+    "LingSante-3.1-air-VL-Q4_K_M/LingSante-3.1-air-VL-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "bailingmoe3",
+   "file_bytes": 78661520576,
+   "expert_bytes": 74640261120,
+   "other_bytes": 4021259456,
+   "expert_count": 512,
+   "expert_used": 8,
+   "layers": 42,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     427540480
+    ],
+    [
+     "output.weight",
+     427540480
+    ],
+    [
+     "blk.5.attn_q.weight",
+     16711680
+    ],
+    [
+     "blk.41.attn_q.weight",
+     16711680
+    ]
+   ]
+  },
+  {
+   "model_id": "inclusionAI/Ming-Lite-Omni",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "inclusionAI/Ming-Lite-Omni-1.5",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "inclusionAI/Ming-UniVision-16B-A3B",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "inclusionAI/Ming-flash-omni-2.0",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "inclusionAI/Ming-flash-omni-Preview",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "internlm/Sage-Evolve-35B",
+   "status": "ok",
+   "repo": "bartowski/Sage-Evolve-35B-GGUF",
+   "revision": "440032e9cbe4f65a32bf8d000e265329254ab32b",
+   "files": [
+    "Sage-Evolve-35B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21621065440,
+   "expert_bytes": 18907922432,
+   "other_bytes": 2713143008,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     17825792
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "internlm/Sage-Med-Preview",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "kaushikvira/Qwen4-35B-A3B-nvfp4-basalt",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "kitaniai/Qwen4-35B-A3B-Uncensored",
+   "status": "ok",
+   "repo": "kitaniai/Qwen4-35B-A3B-Uncensored-GGUF",
+   "revision": "4701ec8c1c1ed131546f1d7614e46fdf4d8f3a76",
+   "files": [
+    "Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36078191808,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16052487360,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic",
+   "status": "ok",
+   "repo": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+   "revision": "4ff143b5462280c505c5ffae6881802218ed94a0",
+   "files": [
+    "Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3next",
+   "file_bytes": 49766976928,
+   "expert_bytes": 46808432640,
+   "other_bytes": 2958544288,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     330612736
+    ],
+    [
+     "output.weight",
+     330612736
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     17825792
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "localhost-pl/Bocian-35B-A3B",
+   "status": "no expert tensors in the GGUF"
+  },
+  {
+   "model_id": "master-is-six/Qwen4-35B-A3B-RP-Uncensored",
+   "status": "ok",
+   "repo": "mradermacher/Qwen4-35B-A3B-RP-Uncensored-i1-GGUF",
+   "revision": "d8dadf13eb6374b90a25dad7c83fc23c51734d42",
+   "files": [
+    "Qwen4-35B-A3B-RP-Uncensored.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36007915968,
+   "expert_bytes": 19503513600,
+   "other_bytes": 16504402368,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "meituan-longcat/LongCat-Next",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+   "status": "ok",
+   "repo": "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+   "revision": "72a6853f56a66dc13a3a4b6bdc9cf7ee4c364b47",
+   "files": [
+    "Q4_K_M/Llama-4-Scout-17B-16E-Instruct-Q4_K_M-00001-of-00002.gguf",
+    "Q4_K_M/Llama-4-Scout-17B-16E-Instruct-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "llama4",
+   "file_bytes": 65359900352,
+   "expert_bytes": 58510540800,
+   "other_bytes": 6849359552,
+   "expert_count": 16,
+   "expert_used": 1,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     848601600
+    ],
+    [
+     "token_embd.weight",
+     581898240
+    ],
+    [
+     "blk.8.ffn_down_shexp.weight",
+     34406400
+    ],
+    [
+     "blk.5.ffn_down_shexp.weight",
+     34406400
+    ]
+   ]
+  },
+  {
+   "model_id": "microsoft/Phi-3.5-MoE-instruct",
+   "status": "ok",
+   "repo": "bartowski/Phi-3.5-MoE-instruct-GGUF",
+   "revision": "4b580329100cf44d7d041b6f63967b26869a6937",
+   "files": [
+    "Phi-3.5-MoE-instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "phimoe",
+   "file_bytes": 25345994592,
+   "expert_bytes": 24379392000,
+   "other_bytes": 966602592,
+   "expert_count": 16,
+   "expert_used": 2,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     107735040
+    ],
+    [
+     "token_embd.weight",
+     73875456
+    ],
+    [
+     "blk.9.attn_q.weight",
+     9437184
+    ],
+    [
+     "blk.9.attn_output.weight",
+     9437184
+    ]
+   ]
+  },
+  {
+   "model_id": "microsoft/Phi-mini-MoE-instruct",
+   "status": "ok",
+   "repo": "gabriellarson/Phi-mini-MoE-instruct-GGUF",
+   "revision": "2e34b40aac8bb6407b69ab55c55eca4dc5b5f83c",
+   "files": [
+    "Phi-mini-MoE-instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "phimoe",
+   "file_bytes": 4993133376,
+   "expert_bytes": 4026531840,
+   "other_bytes": 966601536,
+   "expert_count": 16,
+   "expert_used": 2,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     107735040
+    ],
+    [
+     "token_embd.weight",
+     73875456
+    ],
+    [
+     "blk.9.attn_q.weight",
+     9437184
+    ],
+    [
+     "blk.9.attn_output.weight",
+     9437184
+    ]
+   ]
+  },
+  {
+   "model_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "status": "ok",
+   "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "revision": "230bd63684ec5070de38c6feecec8ce2767de429",
+   "files": [
+    "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf",
+    "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "nemochonk",
+   "file_bytes": 53382844864,
+   "expert_bytes": 47915728896,
+   "other_bytes": 5467115968,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     855638016
+    ],
+    [
+     "output.weight",
+     855638016
+    ],
+    [
+     "blk.39.ffn_up.weight",
+     40108032
+    ],
+    [
+     "blk.39.ffn_down.weight",
+     40108032
+    ]
+   ]
+  },
+  {
+   "model_id": "moonshotai/Kimi-VL-A3B-Instruct",
+   "status": "ok",
+   "repo": "mradermacher/Kimi-VL-A3B-Instruct-GGUF",
+   "revision": "52ec8280832d20673c0f6de9e040fce5eaa9c005",
+   "files": [
+    "Kimi-VL-A3B-Instruct.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek2",
+   "file_bytes": 10540748320,
+   "expert_bytes": 9527361536,
+   "other_bytes": 1013386784,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 27,
+   "largest_other": [
+    [
+     "output.weight",
+     275251200
+    ],
+    [
+     "token_embd.weight",
+     188743680
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     18923520
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12976128
+    ]
+   ]
+  },
+  {
+   "model_id": "moonshotai/Kimi-VL-A3B-Thinking-2506",
+   "status": "ok",
+   "repo": "ggml-org/Kimi-VL-A3B-Thinking-2506-GGUF",
+   "revision": "e7dcd093335f922a057772febc7ab27eda985b40",
+   "files": [
+    "Kimi-VL-A3B-Thinking-2506-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek2",
+   "file_bytes": 10540747680,
+   "expert_bytes": 9527361536,
+   "other_bytes": 1013386144,
+   "expert_count": 64,
+   "expert_used": 6,
+   "layers": 27,
+   "largest_other": [
+    [
+     "output.weight",
+     275251200
+    ],
+    [
+     "token_embd.weight",
+     188743680
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     18923520
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     12976128
+    ]
+   ]
+  },
+  {
+   "model_id": "nokeepai/Qwen4-35B-A3B-Unbound",
+   "status": "ok",
+   "repo": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+   "revision": "b2ee9424ddd4a7fba9860d5cf76ce3efad6fba6a",
+   "files": [
+    "Q4_K_M-Paired/Qwen4-35B-A3B-Unbound-Q4_K_M-Paired-00001-of-00002.gguf",
+    "Q4_K_M-Paired/Qwen4-35B-A3B-Unbound-Q4_K_M-Paired-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 38065254848,
+   "expert_bytes": 20843593728,
+   "other_bytes": 17221661120,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     26738688
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/Ising-Calibration-1-35B-A3B",
+   "status": "ok",
+   "repo": "mradermacher/Ising-Calibration-1-35B-A3B-i1-GGUF",
+   "revision": "87e928d9ec4b426c6784af6b4f2bbbd9c67385af",
+   "files": [
+    "Ising-Calibration-1-35B-A3B.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166759008,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1663245408,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+   "status": "ok",
+   "repo": "unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
+   "revision": "9ad8b366c308f931b2a96b9306f0b41aef9cd405",
+   "files": [
+    "Nemotron-3-Nano-30B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 24574373664,
+   "expert_bytes": 22829334528,
+   "other_bytes": 1745039136,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "output.weight",
+     374341632
+    ],
+    [
+     "token_embd.weight",
+     242221056
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     19041792
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     19041792
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+   "status": "ok",
+   "repo": "DevQuasar/nvidia.NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16-GGUF",
+   "revision": "ee3b8b955cb67f8cdefa9158e033384e71d6b5d7",
+   "files": [
+    "nvidia.NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16.f16.gguf.Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 24515122080,
+   "expert_bytes": 22829334528,
+   "other_bytes": 1685787552,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "output.weight",
+     374341632
+    ],
+    [
+     "token_embd.weight",
+     242221056
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     19041792
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     19041792
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "status": "ok",
+   "repo": "unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF",
+   "revision": "036038fb30334a2d56a146c6f0d4871ab5edccbb",
+   "files": [
+    "UD-Q4_K_M/NVIDIA-Nemotron-3-Super-120B-A12B-UD-Q4_K_M-00001-of-00003.gguf",
+    "UD-Q4_K_M/NVIDIA-Nemotron-3-Super-120B-A12B-UD-Q4_K_M-00002-of-00003.gguf",
+    "UD-Q4_K_M/NVIDIA-Nemotron-3-Super-120B-A12B-UD-Q4_K_M-00003-of-00003.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 82541168480,
+   "expert_bytes": 73987522560,
+   "other_bytes": 8553645920,
+   "expert_count": 512,
+   "expert_used": 22,
+   "layers": 88,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     570425344
+    ],
+    [
+     "output.weight",
+     440401920
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     80773120
+    ],
+    [
+     "blk.86.ssm_in.weight",
+     80773120
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "status": "ok",
+   "repo": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+   "revision": "75d8aba6a80eb9481ae3802f39ed8abb06d6e2e0",
+   "files": [
+    "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf"
+   ],
+   "quant": "Q4_0",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 18898091616,
+   "expert_bytes": 16523329536,
+   "other_bytes": 2374762080,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     374341632
+    ],
+    [
+     "output.weight",
+     374341632
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     29428224
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     29428224
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "status": "ok",
+   "repo": "ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF",
+   "revision": "03fd362d2386de0887ed9755f9ea61c8e2b41e81",
+   "files": [
+    "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_0.gguf"
+   ],
+   "quant": "Q4_0",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 72101548000,
+   "expert_bytes": 63417876480,
+   "other_bytes": 8683671520,
+   "expert_count": 512,
+   "expert_used": 22,
+   "layers": 88,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     570425344
+    ],
+    [
+     "output.weight",
+     570425344
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     80773120
+    ],
+    [
+     "blk.86.ssm_in.weight",
+     80773120
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Tennis",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+   "status": "ok",
+   "repo": "unsloth/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF",
+   "revision": "571758804835f56154718683f5c0e388b7d0fef9",
+   "files": [
+    "NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 23887023552,
+   "expert_bytes": 21512257536,
+   "other_bytes": 2374766016,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     374341632
+    ],
+    [
+     "output.weight",
+     374341632
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     29428224
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     29428224
+    ]
+   ]
+  },
+  {
+   "model_id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "status": "ok",
+   "repo": "Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "revision": "9f05e941b64ea074ffef4bc4db71739ec5228a4d",
+   "files": [
+    "cascade-3-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 24515129760,
+   "expert_bytes": 22829334528,
+   "other_bytes": 1685795232,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "output.weight",
+     374341632
+    ],
+    [
+     "token_embd.weight",
+     242221056
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     19041792
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     19041792
+    ]
+   ]
+  },
+  {
+   "model_id": "openai/gpt-oss-20b",
+   "status": "ok",
+   "repo": "ggml-org/gpt-oss-20b-GGUF",
+   "revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+   "files": [
+    "gpt-oss-20b-MXFP4.gguf"
+   ],
+   "quant": "MXFP4",
+   "arch": "gpt-oss",
+   "file_bytes": 12109566624,
+   "expert_bytes": 10178887680,
+   "other_bytes": 1930678944,
+   "expert_count": 32,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     615329280
+    ],
+    [
+     "output.weight",
+     615329280
+    ],
+    [
+     "blk.9.attn_q.weight",
+     12533760
+    ],
+    [
+     "blk.9.attn_output.weight",
+     12533760
+    ]
+   ]
+  },
+  {
+   "model_id": "openbmb/MiniCPM-V-4.7-35B-A3B",
+   "status": "ok",
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "revision": "adc779c0f3c4936016d7124395ccf260ec696567",
+   "files": [
+    "MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166255008,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1662741408,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     416881920
+    ],
+    [
+     "token_embd.weight",
+     285861888
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "openbmb/MiniCPM5-15B-A2.5B",
+   "status": "ok",
+   "repo": "bartowski/MiniCPM5-15B-A2.5B-GGUF",
+   "revision": "8af4eab0f09d09d81cfcaaa5b6e6b85be3ee128a",
+   "files": [
+    "MiniCPM5-15B-A2.5B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "minicpm5_moe",
+   "file_bytes": 9775936800,
+   "expert_bytes": 8243118080,
+   "other_bytes": 1532818720,
+   "expert_count": 160,
+   "expert_used": 16,
+   "layers": 28,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     284098560
+    ],
+    [
+     "output.weight",
+     284098560
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     17825792
+    ],
+    [
+     "blk.0.ffn_gate.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "openbmb/MiniCPM5-15B-A2.5B-Base",
+   "status": "ok",
+   "repo": "mradermacher/MiniCPM5-15B-A2.5B-Base-i1-GGUF",
+   "revision": "980709934d228c1db999facf739c1908f3376730",
+   "files": [
+    "MiniCPM5-15B-A2.5B-Base.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "minicpm5_moe",
+   "file_bytes": 9115883264,
+   "expert_bytes": 8206417920,
+   "other_bytes": 909465344,
+   "expert_count": 160,
+   "expert_used": 16,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     219340800
+    ],
+    [
+     "token_embd.weight",
+     150405120
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     13762560
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     9437184
+    ]
+   ]
+  },
+  {
+   "model_id": "openbmb/MiniCPM5-15B-A2.5B-LiteRT",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "openbmb/MiniCPM5-15B-A2.5B-SFT",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "orcarouter/Flint-v1.1-abliterated",
+   "status": "ok",
+   "repo": "mradermacher/Flint-v1.1-abliterated-i1-GGUF",
+   "revision": "94c81074173ee50eaa586e4d3ad533c58b7e491f",
+   "files": [
+    "Flint-v1.1-abliterated.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "flint",
+   "file_bytes": 24166842592,
+   "expert_bytes": 22882025472,
+   "other_bytes": 1284817120,
+   "expert_count": 256,
+   "expert_used": 6,
+   "layers": 49,
+   "largest_other": [
+    [
+     "output.weight",
+     252241920
+    ],
+    [
+     "token_embd.weight",
+     172965888
+    ],
+    [
+     "blk.1.ffn_down.weight",
+     10321920
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     10321920
+    ]
+   ]
+  },
+  {
+   "model_id": "orcarouter/GigaChat4-37B-A4B-abliterated",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "orcarouter/Qwen4-35B-A3B-abliterated",
+   "status": "ok",
+   "repo": "yue-neg-613/Qwen4-35B-A3B-abliterated-Ja-GGUF",
+   "revision": "9926aef52f060b55c6165706c58b24a735c45d3b",
+   "files": [
+    "Qwen4-35B-A3B-abliterated-NoZhLeak-UD-IQ4_XS.gguf"
+   ],
+   "quant": "IQ4_XS",
+   "arch": "qwen4exp",
+   "file_bytes": 30969957248,
+   "expert_bytes": 17540579328,
+   "other_bytes": 13429377920,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     270172160
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     17301504
+    ]
+   ]
+  },
+  {
+   "model_id": "ornith-ai/Ornith-1.0-35B",
+   "status": "ok",
+   "repo": "unsloth/Ornith-1.0-35B-GGUF",
+   "revision": "78e1321ef86b69126dc991f481bb0cdc37614ed0",
+   "files": [
+    "Ornith-1.0-35B-UD-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 22134528416,
+   "expert_bytes": 19568525312,
+   "other_bytes": 2566003104,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     17825792
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "ornith-ai/Ornith-1.5-122B",
+   "status": "ok",
+   "repo": "unsloth/Ornith-1.5-122B-GGUF",
+   "revision": "745bd742473a6cdddb1c6f78fb9a3b3a9293bd41",
+   "files": [
+    "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00001-of-00003.gguf",
+    "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00002-of-00003.gguf",
+    "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00003-of-00003.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "qwen35moe",
+   "file_bytes": 79713771665,
+   "expert_bytes": 72936849408,
+   "other_bytes": 6776922257,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 49,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     810516480
+    ],
+    [
+     "output.weight",
+     810516480
+    ],
+    [
+     "blk.7.attn_q.weight",
+     53477376
+    ],
+    [
+     "blk.48.attn_q.weight",
+     53477376
+    ]
+   ]
+  },
+  {
+   "model_id": "ornith-ai/Ornith-1.5-35B-A3B",
+   "status": "ok",
+   "repo": "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF",
+   "revision": "dd9b8f8be29bd939afe0fb5c712f09ed1ff87bb6",
+   "files": [
+    "Tiel-Coder-35B-A3B-UD-Q4_K_XL.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "qwen35moe",
+   "file_bytes": 22360478080,
+   "expert_bytes": 19671285760,
+   "other_bytes": 2689192320,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     17825792
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "oyildirim/CyberStrike-OffSec-35B",
+   "status": "ok",
+   "repo": "ahmedandaloes/CyberStrike-OffSec-35B-GGUF",
+   "revision": "41758b7b1428ee5bd7582d8c4f83e93d9985f68a",
+   "files": [
+    "CyberStrike-OffSec-35B-Q4_K_M-00001-of-00005.gguf",
+    "CyberStrike-OffSec-35B-Q4_K_M-00002-of-00005.gguf",
+    "CyberStrike-OffSec-35B-Q4_K_M-00003-of-00005.gguf",
+    "CyberStrike-OffSec-35B-Q4_K_M-00004-of-00005.gguf",
+    "CyberStrike-OffSec-35B-Q4_K_M-00005-of-00005.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21713458304,
+   "expert_bytes": 20025704448,
+   "other_bytes": 1687753856,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "pbomaster/Qwen4-35B-A3B-Heretic-v3-KO-Gate",
+   "status": "ok",
+   "repo": "pbomaster/Qwen4-35B-A3B-Heretic-v3-KO-Gate-GGUF",
+   "revision": "0a618902cc16112fa952527440ae8ef6bcbfd71d",
+   "files": [
+    "Qwen4-35B-A3B-Heretic-v3-KO-Gate-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36078192352,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16052487904,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "pbomaster/Qwen4-35B-A3B-KO-Gate",
+   "status": "ok",
+   "repo": "pbomaster/Qwen4-35B-A3B-KO-Gate-GGUF",
+   "revision": "0f9a0f5ee1ad5c2a809578be926c42c589dbf1e4",
+   "files": [
+    "Qwen4-35B-A3B-KO-Gate-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36078192288,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16052487840,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "poolside/Laguna-S-2.1",
+   "status": "ok",
+   "repo": "bartowski/Laguna-S-2.1-GGUF",
+   "revision": "66e90acc3ff8d007a084c0360ae6ffcd3ede66e7",
+   "files": [
+    "Laguna-S-2.1-Q4_K_M/Laguna-S-2.1-Q4_K_M-00001-of-00002.gguf",
+    "Laguna-S-2.1-Q4_K_M/Laguna-S-2.1-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "laguna",
+   "file_bytes": 71759147168,
+   "expert_bytes": 68646076416,
+   "other_bytes": 3113070752,
+   "expert_count": 256,
+   "expert_used": 10,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     252887040
+    ],
+    [
+     "token_embd.weight",
+     173408256
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     30965760
+    ],
+    [
+     "blk.5.attn_q.weight",
+     23224320
+    ]
+   ]
+  },
+  {
+   "model_id": "poolside/Laguna-XS-2.1",
+   "status": "ok",
+   "repo": "poolside/Laguna-XS-2.1-GGUF",
+   "revision": "1a37c0a5fb8c7a18e6106decb6be6327d1b63fa6",
+   "files": [
+    "Laguna-XS-2.1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "laguna",
+   "file_bytes": 20274300032,
+   "expert_bytes": 18981322752,
+   "other_bytes": 1292977280,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     168591360
+    ],
+    [
+     "token_embd.weight",
+     115605504
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     13762560
+    ],
+    [
+     "blk.9.attn_q.weight",
+     9437184
+    ]
+   ]
+  },
+  {
+   "model_id": "poolside/Laguna-XS.2",
+   "status": "ok",
+   "repo": "Lucebox/Laguna-XS.2-GGUF",
+   "revision": "d0be991dc6857beb4ea04051db998cc539c49d99",
+   "files": [
+    "laguna-xs2-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "laguna",
+   "file_bytes": 20274296256,
+   "expert_bytes": 18981322752,
+   "other_bytes": 1292973504,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     168591360
+    ],
+    [
+     "token_embd.weight",
+     115605504
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     13762560
+    ],
+    [
+     "blk.9.attn_q.weight",
+     9437184
+    ]
+   ]
+  },
+  {
+   "model_id": "rwb-ai/BerryLM-OS",
+   "status": "ok",
+   "repo": "rwb-ai/BerryLM-OS-GGUF",
+   "revision": "b375364b280060eecdc43730e2d591128e917faf",
+   "files": [
+    "BerryLM-OS-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "berrylm",
+   "file_bytes": 11270590048,
+   "expert_bytes": 9751756800,
+   "other_bytes": 1518833248,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     302776320
+    ],
+    [
+     "token_embd.weight",
+     207618048
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "sarvamai/sarvam-105b-1711-bf16",
+   "status": "ok",
+   "repo": "Do0rMaMu/sarvam-105b-1711-GGUF",
+   "revision": "fae8df4c12e8acb539ff175f7c8a692f31574e27",
+   "files": [
+    "Q4_K_M/sarvam-105b-1711-Q4_K_M-00001-of-00002.gguf",
+    "Q4_K_M/sarvam-105b-1711-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek2",
+   "file_bytes": 64210459616,
+   "expert_bytes": 60322480128,
+   "other_bytes": 3887979488,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     880803840
+    ],
+    [
+     "token_embd.weight",
+     603979776
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     55050240
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     37748736
+    ]
+   ]
+  },
+  {
+   "model_id": "satost112/Qwen4-35B-A3B-ja-clean",
+   "status": "ok",
+   "repo": "OS-Software/Qwen4-35B-A3B-ja-clean-Uncensored-Heretic-GGUF",
+   "revision": "5b46f119a7b94776c573ffb653e52d9ab84964c9",
+   "files": [
+    "Qwen4-35B-A3B-ja-clean-Uncensored-Heretic-UD-Q4_K_XL-00001-of-00002.gguf",
+    "Qwen4-35B-A3B-ja-clean-Uncensored-Heretic-UD-Q4_K_XL-00002-of-00002.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "qwen4exp",
+   "file_bytes": 36239364384,
+   "expert_bytes": 21944598528,
+   "other_bytes": 14294765856,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.1.ple_key.weight",
+     33554432
+    ]
+   ]
+  },
+  {
+   "model_id": "sergiogmn/Qwen4-35B-A3B-Cyber",
+   "status": "ok",
+   "repo": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+   "revision": "4a7254bd60caa6093cab3ca59bed1d59dae09bb0",
+   "files": [
+    "Qwen4-35B-A3B-Cyber-Q4_K_M-00001-of-00002.gguf",
+    "Qwen4-35B-A3B-Cyber-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 32891809824,
+   "expert_bytes": 18119393280,
+   "other_bytes": 14772416544,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     26738688
+    ]
+   ]
+  },
+  {
+   "model_id": "soketlabs/EKA-1",
+   "status": "ok",
+   "repo": "Harsha001/EKA-1-GGUF",
+   "revision": "d345c343b79f04dc707bf66771b2fd92206f02c5",
+   "files": [
+    "EKA-1-IQ4_NL.gguf"
+   ],
+   "quant": "IQ4_NL",
+   "arch": "eka",
+   "file_bytes": 15524683872,
+   "expert_bytes": 12392497152,
+   "other_bytes": 3132186720,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "output.weight",
+     731136000
+    ],
+    [
+     "token_embd.weight",
+     387072000
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     29428224
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     29428224
+    ]
+   ]
+  },
+  {
+   "model_id": "soyaakinohara/Qwen4-35B-A3B-Uncensored-ja-fixed",
+   "status": "ok",
+   "repo": "carbonblack/Qwen4-35B-A3B-Uncensored-ja-GGUF",
+   "revision": "ea5be1f55928dae1c94110848e5f59b1f7842e81",
+   "files": [
+    "Qwen4-35B-A3B-Uncensored-ja-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 33518136320,
+   "expert_bytes": 20025704448,
+   "other_bytes": 13492431872,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "spellbreak/Qwen4-35B-A3B-uncensored",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "spiritbuun/Qwen4-35B-A3B-EXL3-KFC-3.25bpw",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "squ11z1/gpt-oss-nano",
+   "status": "ok",
+   "repo": "squ11z1/gpt-oss-nano",
+   "revision": "938c6d2e49fabda586468cd39ce23eb28ee82583",
+   "files": [
+    "gpt-oss-9b-q4_k_m.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gpt-oss",
+   "file_bytes": 6825064608,
+   "expert_bytes": 5384724480,
+   "other_bytes": 1440340128,
+   "expert_count": 12,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     615329280
+    ],
+    [
+     "token_embd.weight",
+     398154240
+    ],
+    [
+     "blk.9.attn_q.weight",
+     8110080
+    ],
+    [
+     "blk.8.attn_q.weight",
+     8110080
+    ]
+   ]
+  },
+  {
+   "model_id": "synthetic0x/Qwen4-35B-A3B-Heretic",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "tekosML/Qwen4-35B-A3B-EXL3-16GB",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "tencent/Hunyuan-A13B-Instruct",
+   "status": "ok",
+   "repo": "unsloth/Hunyuan-A13B-Instruct-GGUF",
+   "revision": "62a00b68c1deb5fe630fe71b5db5530509b651fc",
+   "files": [
+    "Hunyuan-A13B-Instruct-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "hunyuan-moe",
+   "file_bytes": 48782258560,
+   "expert_bytes": 46808432640,
+   "other_bytes": 1973825920,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 32,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     430641120
+    ],
+    [
+     "blk.9.ffn_down_shexp.weight",
+     10321920
+    ],
+    [
+     "blk.6.ffn_down_shexp.weight",
+     10321920
+    ],
+    [
+     "blk.31.ffn_down_shexp.weight",
+     10321920
+    ]
+   ]
+  },
+  {
+   "model_id": "tencent/WeMM-Decision-35B-A3B",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "tencent/WeMM-Ecom-35B-A3B",
+   "status": "ok",
+   "repo": "bartowski/WeMM-Ecom-35B-A3B-GGUF",
+   "revision": "eb598cb718ec992a53c8e041f02d7c770291248d",
+   "files": [
+    "WeMM-Ecom-35B-A3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 22318513088,
+   "expert_bytes": 19629342720,
+   "other_bytes": 2689170368,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.9.attn_qkv.weight",
+     17825792
+    ],
+    [
+     "blk.8.attn_qkv.weight",
+     17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "thinkingmachines/Inkling-2-Mini",
+   "status": "ok",
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+   "files": [
+    "Inkling-2-Mini-UD-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "inkling2_loop",
+   "file_bytes": 16610544608,
+   "expert_bytes": 14778650624,
+   "other_bytes": 1831893984,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     492106752
+    ],
+    [
+     "output.weight",
+     492106752
+    ],
+    [
+     "blk.9.attn_q.weight",
+     7520256
+    ],
+    [
+     "blk.9.attn_output.weight",
+     7520256
+    ]
+   ]
+  },
+  {
+   "model_id": "thinkingmachines/Inkling-2-Mini-Base",
+   "status": "ok",
+   "repo": "AtomicChat/Inkling-2-Mini-Base-GGUF",
+   "revision": "3f64fa6e5ab265913703699394d0cc60b1a1fadb",
+   "files": [
+    "Inkling-2-Mini-Base-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "inkling2_loop",
+   "file_bytes": 17478087264,
+   "expert_bytes": 16307453952,
+   "other_bytes": 1170633312,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     379935360
+    ],
+    [
+     "token_embd.weight",
+     260527104
+    ],
+    [
+     "blk.9.attn_q.weight",
+     3981312
+    ],
+    [
+     "blk.9.attn_output.weight",
+     3981312
+    ]
+   ]
+  },
+  {
+   "model_id": "third-intelligence/edama-petit-0.1-31b-a3b",
+   "status": "ok",
+   "repo": "third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+   "revision": "94af62071b3388c436c80df9ebef0b1c6d6541c2",
+   "files": [
+    "edama-petit-0.1-31b-a3b-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "nemotron_h_moe",
+   "file_bytes": 24200616384,
+   "expert_bytes": 22829334528,
+   "other_bytes": 1371281856,
+   "expert_count": 128,
+   "expert_used": 6,
+   "layers": 52,
+   "largest_other": [
+    [
+     "output.weight",
+     186439680
+    ],
+    [
+     "token_embd.weight",
+     120637440
+    ],
+    [
+     "blk.9.ssm_in.weight",
+     19041792
+    ],
+    [
+     "blk.7.ssm_in.weight",
+     19041792
+    ]
+   ]
+  },
+  {
+   "model_id": "ukisai/Swift-Inkling-2-Mini",
+   "status": "ok",
+   "repo": "ukisai/Swift-Inkling-2-Mini-GGUF",
+   "revision": "e5ebfb571e094cf85b17a3be3831eea33d1d5679",
+   "files": [
+    "Swift-Inkling-2-Mini-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "inkling2_loop",
+   "file_bytes": 18658095936,
+   "expert_bytes": 16822370304,
+   "other_bytes": 1835725632,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     492106752
+    ],
+    [
+     "output.weight",
+     492106752
+    ],
+    [
+     "blk.9.attn_q.weight",
+     7520256
+    ],
+    [
+     "blk.9.attn_output.weight",
+     7520256
+    ]
+   ]
+  },
+  {
+   "model_id": "ukisai/Swift-Qwen4-35B-A3B",
+   "status": "ok",
+   "repo": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+   "revision": "13978aa0c053a7fc10fd10b8e68daf6bb4627f10",
+   "files": [
+    "Q4_K_M/Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf",
+    "Q4_K_M/Swift-Qwen4-35B-A3B-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 35184586912,
+   "expert_bytes": 20703084544,
+   "other_bytes": 14481502368,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "token_embd.weight",
+     349634560
+    ],
+    [
+     "blk.1.ple_key.weight",
+     33554432
+    ]
+   ]
+  },
+  {
+   "model_id": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "unsloth/Qwen4-35B-A3B",
+   "status": "ok",
+   "repo": "Duckets/Qwen4-hemp-agri-v2",
+   "revision": "fa4249bf7517952cb84f1abd66ce19642c21508a",
+   "files": [
+    "hemp-agri-qwen4-v2-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36078191840,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16052487392,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "unsloth/Qwen4-35B-A3B-GGUF",
+   "status": "ok",
+   "repo": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+   "revision": "f0341d188c5a9b7b1189705216afc071a94646c7",
+   "files": [
+    "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+    "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 35184587040,
+   "expert_bytes": 20703084544,
+   "other_bytes": 14481502496,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "token_embd.weight",
+     349634560
+    ],
+    [
+     "blk.1.ple_key.weight",
+     33554432
+    ]
+   ]
+  },
+  {
+   "model_id": "unsloth/gpt-oss-20b-BF16",
+   "status": "ok",
+   "repo": "huihui-ai/Huihui-gpt-oss-20b-BF16-abliterated",
+   "revision": "b73ec897fe872d5e3fea830d516520537decdde6",
+   "files": [
+    "GGUF/ggml-model-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gpt-oss",
+   "file_bytes": 15805135200,
+   "expert_bytes": 14359265280,
+   "other_bytes": 1445869920,
+   "expert_count": 32,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     615329280
+    ],
+    [
+     "token_embd.weight",
+     398154240
+    ],
+    [
+     "blk.9.attn_q.weight",
+     8110080
+    ],
+    [
+     "blk.8.attn_q.weight",
+     8110080
+    ]
+   ]
+  },
+  {
+   "model_id": "webbrain-one/WebBrain-LingLoop-2-8B-A1.3B",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "webbrain-one/WebBrain-LingLoop-8B-A1.3B",
+   "status": "ok",
+   "repo": "webbrain-one/WebBrain-LingLoop-8B-A1.3B-GGUF",
+   "revision": "1d56be8549f9b8f171637a48dec11f20f1825dc2",
+   "files": [
+    "WebBrain-LingLoop-8B-A1.3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "bailingmoe3_loop",
+   "file_bytes": 5615963232,
+   "expert_bytes": 4166516736,
+   "other_bytes": 1449446496,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     965738496
+    ],
+    [
+     "token_embd.weight",
+     135806976
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     5806080
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     3981312
+    ]
+   ]
+  },
+  {
+   "model_id": "webmp3/MiniCPM5-15B-A2.5B-Uncensored",
+   "status": "ok",
+   "repo": "webmp3/Sakura-MiniCPM5-15B-A2.5B-Uncensored-GGUF",
+   "revision": "561c64969fc5e62084473fdf7c97df4bef6c6cf2",
+   "files": [
+    "Sakura-MiniCPM5-15B-A2.5B-Uncensored-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "minicpm5_moe",
+   "file_bytes": 9115875072,
+   "expert_bytes": 8206417920,
+   "other_bytes": 909457152,
+   "expert_count": 160,
+   "expert_used": 16,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     219340800
+    ],
+    [
+     "token_embd.weight",
+     150405120
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     13762560
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     9437184
+    ]
+   ]
+  },
+  {
+   "model_id": "yanauto/Qwen4-35B-A3B-Heretic",
+   "status": "ok",
+   "repo": "yanauto/Qwen4-35B-A3B-Heretic",
+   "revision": "dbf507377795c4c67242b4b1b5aa64e34f2c9688",
+   "files": [
+    "Qwen4-35B-A3B-Heretic-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 36582638240,
+   "expert_bytes": 20025704448,
+   "other_bytes": 16556933792,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "zai-org/GLM-4.5-Air",
+   "status": "ok",
+   "repo": "unsloth/GLM-4.5-Air-GGUF",
+   "revision": "506d64aa8c5cfe9dbbf00bc7a15739438f83204d",
+   "files": [
+    "Q4_K_M/GLM-4.5-Air-Q4_K_M-00001-of-00002.gguf",
+    "Q4_K_M/GLM-4.5-Air-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "glm4moe",
+   "file_bytes": 72975748384,
+   "expert_bytes": 67637346304,
+   "other_bytes": 5338402080,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 47,
+   "largest_other": [
+    [
+     "output.weight",
+     509214720
+    ],
+    [
+     "token_embd.weight",
+     349175808
+    ],
+    [
+     "blk.46.nextn.shared_head_head.weight",
+     349175808
+    ],
+    [
+     "blk.46.nextn.embed_tokens.weight",
+     349175808
+    ]
+   ]
+  },
+  {
+   "model_id": "zai-org/GLM-4.7-Flash",
+   "status": "ok",
+   "repo": "unsloth/GLM-4.7-Flash-GGUF",
+   "revision": "0d32489ecb9db6d2a4fc93bd27ef01519f95474d",
+   "files": [
+    "GLM-4.7-Flash-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "deepseek2",
+   "file_bytes": 18312339808,
+   "expert_bytes": 16769875968,
+   "other_bytes": 1542463840,
+   "expert_count": 64,
+   "expert_used": 4,
+   "layers": 47,
+   "largest_other": [
+    [
+     "output.weight",
+     260198400
+    ],
+    [
+     "token_embd.weight",
+     178421760
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     17203200
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     11796480
+    ]
+   ]
+  }
+ ]
+}

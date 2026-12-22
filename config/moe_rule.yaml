@@ -4,6 +4,9 @@ fits_fraction: 0.9          # ASSUMPTION: same headroom as compute_tiers.yaml fi
 ram_options: [16, 32, 64]   # main memory a visitor with a graphics card can choose, GB
 ram_reserved_gb: 4          # ASSUMPTION: same as the CPU tiers (16 GB computer -> 12 GB usable)
 min_cached_share: 0.5       # ASSUMPTION: experts kept in memory in the SSD mode; to check against bench/moe results
-# Speed inputs, [slow, fast]. null = no speed shown. Filled in from bench/moe/results, never from guesses.
-gpu_speed: null             # {ram_gb_s: [,], vram_gb_s: [,]}
+# Speed inputs, [slow, fast], as effective GB/s. null = no speed shown.
+# Graphics card mode: free runners have no card, so these come from other people's published timings
+# (docs/moe_partial_memory.md, "Speed"), not from this project's tests.
+gpu_speed: {ram_gb_s: [18, 72], vram_gb_s: [100, 270]}
+# SSD mode: filled in from bench/moe/results.
 disk_speed: null            # {ram_gb_s: [,], ssd_gb_s: [,], miss_factor: [,]}

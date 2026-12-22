@@ -6,7 +6,8 @@ experts), find a 4-bit GGUF file on the Hub and read only its header with ranged
 the exact bytes of the expert tensors, the bytes of everything else, and how many experts each token uses.
 Those are the inputs of the partial-memory fit rule (docs/moe_partial_memory.md). No weights are downloaded.
 
-Usage: python bench/moe/layout.py site/data/atlas.json bench/moe/layout.json [--only id,id]
+Usage: python bench/moe/layout.py site/data/atlas.json bench/moe/layout.json [--only id,id] [--reuse bench/moe/layout.json]
+--reuse keeps the sizes already read, so a routine refresh only asks the Hub about new models.
 """
 from __future__ import annotations
 
@@ -126,7 +127,7 @@ def read_header(f) -> tuple[dict, list[tuple[str, int]]]:
 
 def pick_file(files: list[str]) -> tuple[str, list[str]] | None:
     """(4-bit label, shard names) of the preferred 4-bit file in a repository listing."""
-    g = [f for f in files if f.lower().endswith(".gguf") and not re.search(r"mmproj|imatrix|draft|mtp[-_.]", f, re.I)]
+    g = [f for f in files if f.lower().endswith(".gguf") and not re.search(r"mmproj|imatrix|draft|dflash|eagle|mtp[-_./]|-ple-", f, re.I)]
     for p in PREFS:
         if p == "F16" and not any("gpt-oss" in f.lower() for f in g):
             continue   # gpt-oss "F16" files keep the native 4-bit experts
@@ -206,10 +207,14 @@ def main():
     ap.add_argument("atlas")
     ap.add_argument("out")
     ap.add_argument("--only", default="")
+    ap.add_argument("--reuse", default="")
     a = ap.parse_args()
+    known = {r["model_id"]: r for r in json.load(open(a.reuse))["models"] if r["status"] == "ok"} if a.reuse else {}
     ids = [i for i in a.only.split(",") if i] or candidates(json.load(open(a.atlas)))
 
     def one(mid):
+        if mid in known:
+            return known[mid]
         try:
             return layout(mid)
         except Exception as e:  # one unreadable repository must not lose the rest
