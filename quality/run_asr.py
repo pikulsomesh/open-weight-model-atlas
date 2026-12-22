@@ -7,10 +7,12 @@ model's catalog record has one). Whisper English normalizer on both sides.
 from __future__ import annotations
 
 import argparse
+import json
 import time
 from pathlib import Path
 
-from quality.common import Result, bootstrap_ci, env_versions, int8_dynamic, load_manifest, torch_setup
+from quality.common import Result, quant_extra, env_versions, int8_dynamic, load_manifest, torch_setup
+from quality.shards import finish, item_shard
 from quality.textnorm import corpus_wer, word_errors
 
 CANON = "librispeech_test_clean;n={n};seed={seed};greedy;whisper_en_norm"
@@ -27,7 +29,11 @@ def load_audio(p: Path):
     return np.ascontiguousarray(a)
 
 
-def transcriber(handler: str, model_id: str, int8: bool, english_only: bool):
+def transcriber(handler: str, model_id: str, int8: bool, english_only: bool, opts: dict | None = None):
+    if handler == "gguf_audio":
+        from quality.gguf import audio_transcriber
+
+        return audio_transcriber(opts or {})
     torch = torch_setup()
     if handler in ("hf_whisper", "hf_ctc"):
         from transformers import pipeline
@@ -130,9 +136,13 @@ def main() -> int:
     ap.add_argument("--record-ids", default="", help="comma list matching --variants")
     ap.add_argument("--english-only", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="smoke test: first N items only (not a valid row)")
+    ap.add_argument("--opts", default="{}")
+    ap.add_argument("--item-shard", default="", help="k/n: score only every n-th utterance from k-1")
     a = ap.parse_args()
+    opts, shard = json.loads(a.opts), item_shard(a.item_shard)
     man = load_manifest(Path(a.data) / "asr")
-    items = man["items"][: a.limit or None]
+    every = man["items"][: a.limit or None]
+    items = every[shard[0] - 1::shard[1]]
     canon = CANON.format(**man["spec"])
     res = Result(a.out, "asr", a.model_id)
     res.data["env"] = env_versions(["torch", "transformers", "faster-whisper", "ctranslate2", "qwen-asr"])
@@ -142,7 +152,7 @@ def main() -> int:
     for v, rid in zip(variants, rids):
         try:
             t0 = time.time()
-            fn = transcriber(a.handler, a.model_id, v == "int8dyn", a.english_only)
+            fn = transcriber(a.handler, a.model_id, v == "int8dyn", a.english_only, opts)
             load_s = time.time() - t0
             pairs, hyps, t1 = [], [], time.time()
             for k, it in enumerate(items):
@@ -152,23 +162,24 @@ def main() -> int:
                 if k % 50 == 0:
                     print(f"[{v}] {k}/{len(items)} running WER={corpus_wer(pairs):.4f}", flush=True)
             wall = time.time() - t1
-            wer = corpus_wer(pairs)
-            ci = bootstrap_ci(len(pairs), lambda idx: corpus_wer(pairs, idx))
-            prec = "int8dyn" if v == "int8dyn" else "fp32"
-            res.add(model_id=a.model_id, metric="librispeech_clean_wer", value=wer, unit="fraction",
+            prec = "int8dyn" if v == "int8dyn" else opts.get("precision", "fp32")
+            row = dict(
+                    model_id=a.model_id, metric="librispeech_clean_wer", unit="fraction",
                     higher_is_better=False, settings=f"{canon};{prec}" + (f";limit={a.limit}" if a.limit else ""),
-                    n=len(pairs), ci95=ci, record_id=rid, precision=prec,
+                    record_id=rid, precision=prec,
                     extra={"handler": a.handler, "load_s": round(load_s, 1), "eval_wall_s": round(wall, 1),
-                           "ref_words": sum(p[1] for p in pairs)},
-                    items=[{"id": it["id"], "errors": p[0], "words": p[1], "hyp": h}
-                           for it, p, h in zip(items, pairs, hyps)])
+                           "ref_words": sum(word_errors(it["text"], "")[1] for it in every)} | quant_extra(fn, prec))
+            finish(res, agg="corpus_wer", n_total=len(every), shard=shard, row=row,
+                   per_item=[{"id": it["id"], "idx": shard[0] - 1 + i * shard[1], "errors": p[0], "words": p[1], "hyp": h}
+                             for i, (it, p, h) in enumerate(zip(items, pairs, hyps))])
+            getattr(fn, "close", lambda: None)()
             del fn
             import gc
 
             gc.collect()
         except Exception as e:  # noqa: BLE001 - record and continue with the next variant
             res.error(f"{a.model_id}:{v}", e)
-    return 0 if res.data["rows"] else 1
+    return 0 if res.data["rows"] or res.data.get("partials") else 1
 
 
 if __name__ == "__main__":

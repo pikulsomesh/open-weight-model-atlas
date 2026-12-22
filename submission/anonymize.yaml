@@ -21,9 +21,6 @@ exclude:
   - CITATION.cff
   - .zenodo.json
   # Planning notes and manuscript drafts: the paper PDF is submitted on its own.
-  - docs/venue_plan.md
-  - docs/anonymity.md
-  - docs/writing_guide.md
   - docs/changelog/*
   - paper/pdf/*
   - paper/review/*

@@ -18,6 +18,8 @@ from pathlib import Path
 
 import yaml
 
+from atlas_counts import is_original
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/pikulsomesh/open-weight-model-atlas"
 RAW = REPO + "/raw/main/"
@@ -134,6 +136,8 @@ def summarize(atlas: dict) -> dict:
                                                   for e in (r.get("speed") or {}).values()))
     return {
         "variants": len(recs),
+        "quantized_files": sum(r["quant_method"] != "torch_dynamic" and not is_original(r) for r in recs),
+        "int8_settings": sum(r["quant_method"] == "torch_dynamic" for r in recs),
         "models": len(model_role),
         "edge_models": role.get("edge", 0),
         "reference_models": role.get("reference", 0),
@@ -151,9 +155,9 @@ def field(rs: str, root: str, name: str, dtype: str, desc: str) -> dict:
     }
 
 
-def build(atlas_path: Path, version: str) -> dict:
+def build(atlas_path: Path, version: str, tax_path: Path | None = None) -> dict:
     atlas = json.loads(atlas_path.read_text())
-    tax = yaml.safe_load((ROOT / "config" / "taxonomy.yaml").read_text())
+    tax = yaml.safe_load((tax_path or ROOT / "config" / "taxonomy.yaml").read_text())
     subs = v1_subareas(tax)
     areas = [a["name"] for a in tax["areas"] if a.get("scope") == "v1"]
     n = summarize(atlas)
@@ -179,7 +183,8 @@ def build(atlas_path: Path, version: str) -> dict:
                          f"atlas.json (same file and checksum), read for the {rs} record set ($.{root}[*])."))
     distribution = []
     for fid, path, fmt, desc in files:
-        rel = path.resolve().relative_to(ROOT).as_posix()
+        rel = path.resolve()
+        rel = rel.relative_to(ROOT).as_posix() if rel.is_relative_to(ROOT) else rel.name
         distribution.append({
             "@type": "cr:FileObject", "@id": fid, "name": fid, "description": desc,
             "contentUrl": RAW + rel, "encodingFormat": fmt, "sha256": sha256(path),
@@ -199,14 +204,14 @@ def build(atlas_path: Path, version: str) -> dict:
         f"A versioned atlas, rebuilt weekly, of open-weight AI models that run on a 4-core CPU with 16 GB RAM, "
         f"compared with the best open-weight models in their sub-area. It covers {len(subs)} sub-areas "
         f"({', '.join(areas)}). Snapshot {atlas['atlas_version']}: {n['models']:,} models "
-        f"({n['edge_models']:,} edge, {n['reference_models']:,} larger reference models) and {n['variants']:,} "
-        f"model x quantization variants, {n['cells']:,} compute-tier x model cells and {n['references']:,} reference entries. "
+        f"({n['edge_models']:,} edge, {n['reference_models']:,} larger reference models), {n['quantized_files']:,} "
+        f"quantized files and {n['int8_settings']:,} load-time 8-bit settings ({n['variants']:,} records in total), {n['cells']:,} compute-tier x model cells and {n['references']:,} reference entries. "
         "Each variant carries a normalized score per sub-area (against the best open-weight model overall and among "
         "commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after "
         "quantization, memory fit and speed per compute tier. Every number carries an evidence level: "
         f"MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: "
         + ", ".join(f"{k} {v:,}" for k, v in sorted(ev.items()) if k)
-        + f"; variants with a MEASURED speed: {n['variants_with_measured_speed']:,}). "
+        + f"; records with a MEASURED speed: {n['variants_with_measured_speed']:,}). "
         "Not legal advice; scores compare models within a sub-area only."
     )
     return {
