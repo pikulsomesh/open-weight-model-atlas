@@ -169,6 +169,12 @@ def make_row(*, model_id: str, metric: str, value: float, unit: str, higher_is_b
             "extra": json.dumps(ex, sort_keys=True), "license_hint": None}
 
 
+def quant_extra(fn, precision: str) -> dict:
+    """Row extras of a quantized-file backend (quality/gguf.py): which files ran. Empty for PyTorch handlers."""
+    files = getattr(fn, "files", None)
+    return {"weights_quant": precision, "weight_files": files, **getattr(fn, "stats", {})} if files else {}
+
+
 def load_manifest(data_dir: Path) -> dict:
     return json.loads((Path(data_dir) / "manifest.json").read_text())
 
