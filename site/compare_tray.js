@@ -38,7 +38,7 @@
     const h = new URLSearchParams(location.hash.slice(1)), hw = h.get("hw");
     const href = url(ids, { hw: hw && hw !== "all" ? hw : "", task: h.get("task") });
     bar.hidden = false; document.body.classList.add("has-tray");
-    bar.innerHTML = `<span class="cmp-tray-names">${ids.map((id) => `<span class="chip">${esc(id.split("/").pop())} <button type="button" data-drop="${esc(id)}" aria-label="Remove ${esc(id)}">×</button></span>`).join("")}</span>
+    bar.innerHTML = `<span class="cmp-tray-names">${ids.map((id) => `<span class="cmp-chip">${esc(id.split("/").pop())} <button type="button" data-drop="${esc(id)}" aria-label="Remove ${esc(id)}">×</button></span>`).join("")}</span>
       <span class="cmp-tray-act"><span class="small" role="status">${note || (ids.length < 2 ? "Pick one more to compare" : "")}</span>
       ${ids.length > 1 ? `<a class="btn-primary" href="${esc(href)}">Compare ${ids.length} models</a>` : ""}
       <button type="button" class="link" data-clear>Clear</button></span>`;
