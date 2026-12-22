@@ -30,7 +30,7 @@
   // the average bits per number can be well above the name's; the guide's rule goes by the name.
   const nominal = (r) => { const x = /Q(\d)/i.exec(r.quant_type || ""); return x ? +x[1] : bits(r); };
   const isOriginal = (r) => r.quant_method === "none";
-  const speedText = (s) => (s ? `${num(s.value)}${s.evidence_level === "MEASURED" && s.std != null ? ` ± ${num(s.std)}` : ""} ${esc(UNIT[s.metric] || s.metric)} ${ev(s.evidence_level)}` : "");
+  const speedText = (s) => (s ? `${s.low != null ? s.value : num(s.value)}${s.evidence_level === "MEASURED" && s.std != null ? ` ± ${num(s.std)}` : s.low != null ? ` (${s.low} to ${s.high})` : ""} ${esc(UNIT[s.metric] || s.metric)} ${ev(s.evidence_level)}` : "");
   const fits = (f) => f === "fits" || f === "tight";
 
   const st = { id: null, m: null, orig: null, meta: null, index: null, hw: null, task: null };
