@@ -230,12 +230,38 @@ fallback for requests no rule matches.
 (n=30); code executes and returns the planted value 10/10; DocVQA ANLS 0.25 (n=8, InternVL3-2B);
 video turns produced 22/22.
 
-## 8. Threats to validity
+## 8. Planning on requests it was not tuned on (2026-12-22)
+
+XSB cannot test the rule planner, because the rules were tuned on it until they got 240/240. So 540
+new requests with gold step lists were written blind: by separate model sessions that did not see this
+repository, in two batches (240, then 300). Each batch was split into a half for tuning (`dev`, `dev2`)
+and a half kept aside (`test`, `test2`), for which the scorer prints totals only. About a fifth are
+deliberately misleading. A plan counts only if every step is right and in order.
+
+| Rule planner | test (120) | test2 (150) | both (270) | XSB (240, tuned on) |
+|---|---|---|---|---|
+| v1, before this work | 31 (25.8%) | 31 (20.7%) | 62 (23.0%) | 240 |
+| v2, tuned on `dev` | 74 (61.7%) | 89 (59.3%) | 163 (60.4%) | not recorded |
+| v3, tuned on `dev` + `dev2` | 81 (67.5%; 95% CI 58.7–75.2) | 93 (62.0%; 54.0–69.4) | 174 (64.4%) | 240 |
+
+- v2 had seen nothing of batch 2 when it was scored on it: 187/300 (62.3%), against 64/300 for v1.
+- v3 gets 97.5% and 98% on the halves it was tuned on. The gap to 64% is overfitting, and it is why only
+  the kept-aside numbers are quoted.
+- The second round of tuning gained 11 of 270, so more rules of this kind will bring little.
+- By number of steps (v3, both test halves): one step 103/147, two steps 52/78, three steps 19/45.
+
+Limits. Each batch has one author (a language model) and no second annotator, and all requests are
+English. The kept-aside halves were scored twice with totals visible (v2, v3), so v3 is slightly less
+blind than v2. After v3 two small rules were added (asking for a file that was not attached; "write
+the function, then summarize it") and the test halves were not scored again. The m&m's plan errors
+of the old planner were looked at early in this work, so m&m's is no longer held out for v2 and later.
+
+## 9. Threats to validity
 
 Template sessions are author-written and short; probes check recall of planted facts, not open
 conversation quality. CLIP-based checks are proxies. Shared runners mix CPU SKUs (BF16 video on
 CPUs without AVX-512 BF16 is ~100× slower; dtype is chosen from CPU flags and logged). Single
 kit configuration; a second kit (smaller models, 8 GB) tests whether conclusions hold.
 XSB was used to develop the rule planner (240/240 routes), so its routing numbers are not a
-generalization claim; m&m's is the held-out test. Per-check n is small (8–30), and each
+generalization claim; see §8 for requests it was not tuned on. Per-check n is small (8–30), and each
 configuration ran once over 60 sessions, split across three runners that may differ in CPU.

@@ -140,7 +140,7 @@ function renderChoices() {
   // Composer: force one model for this message.
   const sel = $("route-mode");
   const keep = sel.value;
-  sel.innerHTML = '<option value="auto">Auto (router decides)</option>' + state.catalog.filter((m) => !m.hidden).map((m) => `<option value="${esc(m.id)}" ${m.requires_webgpu && !state.hasWebGPU ? "disabled" : ""}>${esc(label(m))}</option>`).join("");
+  sel.innerHTML = '<option value="auto">Picked for you</option>' + state.catalog.filter((m) => !m.hidden).map((m) => `<option value="${esc(m.id)}" ${m.requires_webgpu && !state.hasWebGPU ? "disabled" : ""}>${esc(label(m))}</option>`).join("");
   if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
 }
 
@@ -571,7 +571,9 @@ async function init() {
   await Promise.all(state.catalog.filter((m) => m !== state.routerModel).map((m) => engine.fetchSize(m, estimateMb)));
   renderChoices(); renderEngine();
 
-  $("examples").innerHTML = "Try: " + SCENARIOS.map((s, i) => `<button type="button" class="chip${s.chain ? " chain" : ""}" data-scn="${i}">${esc(s.label)}</button>`).join("");
+  const chip = (s, i) => `<button type="button" class="chip" data-scn="${i}">${esc(s.label)}</button>`;
+  const chips = (chain) => SCENARIOS.map((s, i) => (!!s.chain === chain ? chip(s, i) : "")).join("");
+  $("examples").innerHTML = `<div>Try: ${chips(false)}</div><div>Several steps: ${chips(true)}</div>`;
   document.addEventListener("click", async (e) => {
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.scn) { const s = SCENARIOS[+t.dataset.scn]; $("prompt").value = s.prompt; if (s.needs === "image" && state.attach?.kind !== "image") $("attach").textContent = "Attach a photo for this one."; $("prompt").focus(); }

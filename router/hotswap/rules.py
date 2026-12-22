@@ -353,6 +353,9 @@ def _tidy(steps: list[tuple[str, str]], ask: str) -> list[tuple[str, str]]:
             if p != "text.chat" and r == "text.chat" and LETTER.search(f"and {c}"):
                 out.append((r, c))
                 continue
+            if p == "text.coding" and r == "text.summarization" and POINTS_BACK.search(c):
+                out.append((r, c))                              # "write the function, then summarize it"
+                continue
             if p == "text.chat" or (p == "text.coding" and r != "text.coding") or not chained and p != "text.reasoning":
                 keep = r if p == "text.chat" else p
                 out[-1] = (keep, f"{out[-1][1]}. {c}")
