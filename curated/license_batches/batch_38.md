@@ -2,451 +2,695 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `andro-flock/lustify-sdxl-nsfw-checkpoint-v2-0-inpainting`
+## Family `facebook/sapiens2-matting`
 
-- Representative repo: https://huggingface.co/andro-flock/LUSTIFY-SDXL-NSFW-checkpoint-v2-0-INPAINTING (44,405 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `efederici/e5`
-
-- Representative repo: https://huggingface.co/efederici/e5-base-multilingual-4096 (43,938 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `xenova/llama2.c-stories15m`
-
-- Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (43,930 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `qwen/qwen1.5-moe`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B (43,725 downloads)
+- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (7,366 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B/blob/main/LICENSE
+- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
+```
+
+## Family `annawegmann/style-embedding`
+
+- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (7,351 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ebanlee/kobart-summary-v3`
+
+- Representative repo: https://huggingface.co/EbanLee/kobart-summary-v3 (7,317 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `audarai/audar-tts-v1-flash`
+
+- Representative repo: https://huggingface.co/audarai/Audar-TTS-V1-Flash (7,274 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.audarai.com/license/audarai-open-license-v1.0/
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B/blob/main/LICENSE
+Source: https://huggingface.co/audarai/Audar-TTS-V1-Flash/blob/main/LICENSE
 
 ```text
-Tongyi Qianwen LICENSE AGREEMENT
+AudarAI Open License, Version 1.0
 
-Tongyi Qianwen Release Date: August 3, 2023
+Copyright (c) 2026 AUDARAI PTE. LTD. All rights reserved except as licensed below.
 
-By clicking to agree or by using or distributing any portion or element of the Tongyi Qianwen Materials, you will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
+This AudarAI Open License, Version 1.0, is a legal agreement between AUDARAI PTE. LTD., a
+company incorporated in Singapore with Unique Entity Number 202320529M and registered office at
+160 ROBINSON ROAD, #14-04, SINGAPORE BUSINESS FEDERATION CENTER, SINGAPORE 068914 ("AudarAI,"
+"Licensor," "we," or "us") and the individual or entity exercising rights under this License
+("You" or "Licensee").
+
+This License may be applied to a GitHub project, software repository, package, model repository,
+release archive, documentation set, source-code file, object-code artifact, model artifact, or
+other material by including this License or an express notice that the material is released under
+the AudarAI Open License, Version 1.0.
+
+By downloading, accessing, copying, cloning, forking, compiling, running, using, modifying,
+distributing, hosting, or otherwise exercising rights in the Licensed Materials, You agree to this
+License. If You do not agree, You must not access or use the Licensed Materials.
+
+Contents
+1. Definitions
+2. License Grant
+3. Patent License
+4. Ownership, Outputs, and Data
+5. Redistribution Conditions
+6. Contributions
+7. GitHub and Repository Notices
+8. Trademarks and Branding
+9. Compliance With Law
+10. Third-Party Components
+11. No Support or Maintenance
+12. No Warranty
+13. Limitation of Liability
+14. Indemnity by Licensee
+15. Termination
+16. Versioning
+17. Governing Law and Venue
+18. Miscellaneous
+Schedule A - Repository Notice Template
 
 1. Definitions
-    a. This Tongyi Qianwen LICENSE AGREEMENT (this "Agreement") shall mean the terms and conditions for use, reproduction, distribution and modification of the Materials as defined by this Agreement.
-    b. "We"(or "Us") shall mean Alibaba Cloud.
-    c. "You" (or "Your") shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Materials for any purpose and in any field of use.
-    d. "Third Parties" shall mean individuals or legal entities that are not under common control with Us or You.
-    e. "Tongyi Qianwen" shall mean the large language models (including Qwen model and Qwen-Chat model), and software and algorithms, consisting of trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by Us.
-    f. "Materials" shall mean, collectively, Alibaba Cloud's proprietary Tongyi Qianwen and Documentation (and any portion thereof) made available under this Agreement.
-    g. "Source" form shall mean the preferred form for making modifications, including but not limited to model source code, documentation source, and configuration files.
-    h. "Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation,
- and conversions to other media types.
 
-2. Grant of Rights
-You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Alibaba Cloud's intellectual property or other rights owned by Us embodied in the Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Materials.
+1.1 Licensed Materials. means the Software Materials, Model Materials, Documentation, examples,
+configuration files, test files, evaluation files, release files, package metadata, repository
+files, and other materials that AudarAI expressly releases under this License. Licensed Materials
+do not include third-party components except to the extent AudarAI has rights to license them
+under this License.
 
-3. Redistribution
-You may reproduce and distribute copies of the Materials or derivative works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
-    a. You shall give any other recipients of the Materials or derivative works a copy of this Agreement;
-    b. You shall cause any modified files to carry prominent notices stating that You changed the files;
-    c. You shall retain in all copies of the Materials that You distribute the following attribution notices within a "Notice" text file distributed as a part of such copies: "Tongyi Qianwen is licensed under the Tongyi Qianwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved."; and
-    d. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such derivative works as a whole, provided Your use, reproduction, and distribution of the work otherwise complies with the terms and conditions of this Agreement.
+1.2 Software Materials. means source code, object code, executable code, libraries, application
+programming interfaces, software development kits, command-line tools, scripts, notebooks,
+examples, templates, tests, build files, package manifests, Dockerfiles, container files,
+deployment files, continuous-integration files, configuration files, and other software or code
+artifacts released by AudarAI under this License.
 
-4. Restrictions
-If you are commercially using the Materials, and your product or service has more than 100 million monthly active users, You shall request a license from Us. You cannot exercise your rights under this Agreement without our express authorization.
+1.3 Model Materials. means model weights, parameters, checkpoints, tensors, tokenizers,
+vocabulary files, model configuration files, model cards, inference configuration files, adapter
+files, evaluation files, and other machine-learning model artifacts released by AudarAI under
+this License.
 
-5. Rules of use
-    a. The Materials may be subject to export controls or restrictions in China, the United States or other countries or regions. You shall comply with applicable laws and regulations in your use of the Materials.
-    b. You can not use the Materials or any output therefrom to improve any other large language model (excluding Tongyi Qianwen or derivative works thereof).
+1.4 Documentation. means README files, manuals, comments, specifications, model cards, data
+cards, governance notes, examples, technical notes, release notes, and other explanatory
+materials included with or referenced by the Licensed Materials.
 
-6. Intellectual Property
-    a. We retain ownership of all intellectual property rights in and to the Materials and derivatives made by or for Us. Conditioned upon compliance with the terms and conditions of this Agreement, with respect to any derivative works and modifications of the Materials that are made by you, you are and will be the owner of such derivative works and modifications.
-    b. No trademark license is granted to use the trade names, trademarks, service marks, or product names of Us, except as required to fulfill notice requirements under this Agreement or as required for reasonable and customary use in describing and redistributing the Materials.
-    c. If you commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against Us or any entity alleging that the Materials or any output therefrom, or any part of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licences granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is commenced or brought.
+1.5 Modified Materials. means any modification, adaptation, derivative work, improvement,
+translation, port, fork, patch, compiled version, linked version, customized version, fine-tune,
+quantization, pruning, merge, adapter, low-rank adaptation, delta, distillation, conversion,
+optimization, or other modified version of the Licensed Materials created by or for You.
 
-7. Disclaimer of Warranty and Limitation of Liability
+1.6 Integrated Product. means any software, service, application, platform, device, workflow,
+dataset, package, repository, product, or service that incorporates, calls, embeds, links to,
+hosts, deploys, or otherwise uses the Licensed Materials or Modified Materials.
 
-    a. We are not obligated to support, update, provide training for, or develop any further version of the Tongyi Qianwen Materials or to grant any license thereto.
-    b. THE MATERIALS ARE PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTY OF ANY KIND INCLUDING WARRANTIES OF MERCHANTABILITY, NONINFRINGEMENT, OR FITNESS FOR A PARTICULAR PURPOSE. WE MAKE NO WARRANTY AND ASSUME NO RESPONSIBILITY FOR THE SAFETY OR STABILITY OF THE MATERIALS AND ANY OUTPUT THEREFROM.
-    c. IN NO EVENT SHALL WE BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE MATERIALS OR ANY OUTPUT OF IT, NO MATTER HOW IT’S CAUSED.
-    d. You will defend, indemnify and hold harmless Us from and against any claim by any third party arising out of or related to your use or distribution of the Materials.
+1.7 Output. means text, audio, image, video, code, embeddings, classifications, predictions,
+recommendations, analyses, or other content generated by use of the Licensed Materials, Modified
+Materials, or an Integrated Product.
 
-8. Survival and Termination.
-    a. The term of this Agreement shall commence upon your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
-    b. We may terminate this Agreement if you breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, you must delete and cease use of the Materials. Sections 7 and 9 shall survive the termination of this Agreement.
+1.8 Repository. means a GitHub repository, GitLab repository, package registry, model hub,
+container registry, code archive, release page, or other public or private distribution location
+where Licensed Materials are made available.
 
-9. Governing Law and Jurisdiction.
-    a. This Agreement and any dispute arising out of or relating to it will be governed by the laws of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
-    b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
+1.9 Redistribution. means making Licensed Materials or Modified Materials available to any third
+party, including by download, publication, public repository, private transfer, fork, mirror,
+package registry, model hub, marketplace, container image, bundled software, hosted copy, or
+other distribution method.
+
+1.10 Contribution. means any code, model artifact, patch, pull request, issue content,
+documentation, test, evaluation, dataset metadata, comment, suggestion, or other material
+intentionally submitted to AudarAI for inclusion in, improvement of, or evaluation of the
+Licensed Materials.
+
+1.11 Affiliate. means any entity that controls, is controlled by, or is under common control
+with a party, where "control" means ownership of more than fifty percent of voting power or the
+power to direct management.
+
+2. License Grant
+
+Subject to Your compliance with this License, AudarAI grants You a worldwide, royalty-free,
+non-exclusive, perpetual, irrevocable except as stated in Section 15, sublicensable as permitted
+in this License, and transferable only as part of a lawful Redistribution, license to exercise
+the rights below in the Licensed Materials.
+
+2.1 Software Rights. Use, reproduce, copy, clone, fork, compile, build, link, execute, display,
+perform, host, deploy, test, benchmark, modify, prepare derivative works of, and distribute
+Software Materials in source-code, object-code, executable, package, container, or other form.
+
+2.2 Model Rights. Use, reproduce, load, run, host, deploy, evaluate, benchmark, modify,
+fine-tune, quantize, prune, merge, adapt, distill, optimize, and distribute Model Materials and
+Modified Materials.
+
+2.3 Commercial Rights. Use the Licensed Materials, Modified Materials, Outputs, and Integrated
+Products for commercial or non-commercial purposes, including paid products, hosted services,
+internal business use, consulting, enterprise deployment, embedded products, revenue-generating
+applications, and resale of Integrated Products.
+
+2.4 Distribution Rights. Redistribute Licensed Materials and Modified Materials, alone or as part
+of an Integrated Product, subject to Section 5.
+
+2.5 Development Rights. Use the Licensed Materials, Modified Materials, Outputs, and related
+technical information to train, fine-tune, distill, evaluate, benchmark, improve, or develop
+other models, software, products, systems, or services.
+
+2.6 No Commercial Cap. No revenue cap, user cap, field-of-use restriction, royalty, or reporting
+obligation applies under this License.
+
+2.7 Reservation of Rights. All rights not expressly granted in this License are reserved by
+AudarAI and its licensors.
+
+3. Patent License
+
+Subject to Your compliance with this License, AudarAI grants You a worldwide, royalty-free,
+non-exclusive patent license under patent claims owned or controlled by AudarAI that are
+necessarily infringed by Your authorized use, reproduction, modification, distribution, or
+operation of the unmodified Licensed Materials as released by AudarAI.
+
+This patent license does not include claims infringed only by:
+(a) Your modifications;
+(b) combinations of the Licensed Materials with other technology;
+(c) hardware, infrastructure, deployment environments, prompts, datasets, applications,
+    dependencies, or services not provided by AudarAI; or
+(d) any implementation not necessarily required to use the Licensed Materials as released.
+
+If You initiate a patent infringement claim alleging that the Licensed Materials or any use
+authorized by this License infringes a patent, then any patent license granted to You under this
+License terminates as of the date such claim is filed.
+
+4. Ownership, Outputs, and Data
+
+4.1 AudarAI Ownership. AudarAI and its licensors retain all right, title, and interest in and to
+the Licensed Materials, including all copyrights, patent rights, trade secret rights, database
+rights, know-how, model rights, software rights, and other intellectual property rights not
+expressly granted in this License.
+
+4.2 Your Materials. Subject to AudarAI's ownership of the underlying Licensed Materials, You
+retain ownership of Your pre-existing materials and any independent intellectual property rights
+You create in Your prompts, datasets, code, applications, workflows, business logic,
+modifications, and Integrated Products.
+
+4.3 Modified Materials. Modified Materials remain subject to this License to the extent they
+include, are based on, or are derived from the Licensed Materials. You may not use Modified
+Materials to avoid the obligations, restrictions, or upgrade requirements of this License.
+
+4.4 Outputs. As between You and AudarAI, AudarAI does not claim ownership of Outputs generated by
+Your permitted use of the Licensed Materials or Modified Materials. You are responsible for
+determining whether Outputs are protectable, usable, accurate, non-infringing, and compliant with
+applicable law. Similar or identical Outputs may be generated for other users, and no exclusive
+rights in Outputs are granted by AudarAI.
+
+4.5 No Training Data Rights. This License does not grant rights in any training data, evaluation
+data, third-party datasets, third-party content, or data sources used to develop any model unless
+such materials are expressly included in the Licensed Materials and released under this License.
+
+5. Redistribution Conditions
+
+You may Redistribute Licensed Materials or Modified Materials only if You comply with all of the
+following conditions.
+
+5.1 License Copy. You must provide a copy of this License with any Redistribution of Licensed
+Materials or Modified Materials, including in any repository, package, container image, model
+archive, or distributed source-code or object-code bundle.
+
+5.2 Notices. You must retain copyright, attribution, license, disclaimer, patent, trademark,
+safety, provenance, and notice files included with the Licensed Materials, including LICENSE,
+NOTICE, README, model card, data card, and third-party notices where present.
+
+5.3 Modification Notice. If You Redistribute Modified Materials, You must include a reasonable
+notice stating that You modified the Licensed Materials. The notice must not imply that AudarAI
+created, approved, certified, endorsed, or maintains Your Modified Materials unless AudarAI has
+expressly agreed in writing.
+
+5.4 No Misrepresentation. You must not represent Modified Materials, forks, packages, containers,
+model artifacts, or Integrated Products as official AudarAI releases, products, services,
+certifications, or endorsements unless authorized in writing.
+
+5.5 Additional Terms. You may apply additional terms to Your Modified Materials or Integrated
+Products, including commercial terms, provided those terms do not restrict any recipient's rights
+to the original unmodified Licensed Materials under this License.
+
+5.6 Recipient Rights. Recipients of the unmodified Licensed Materials receive rights under this
+License directly from AudarAI. Your additional terms may govern only Your independent
+contributions, Modified Materials, Integrated Products, services, and commercial relationship
+with the recipient.
+
+5.7 Object Code and Containers. If You distribute Software Materials in object-code, executable,
+minified, packaged, or containerized form, You must include this License and any required notices
+in a location reasonably accessible to recipients, such as a LICENSE file, NOTICE file,
+documentation page, about box, or package metadata.
+
+6. Contributions
+
+Unless You and AudarAI have signed a separate contributor license agreement, by intentionally
+submitting a Contribution to AudarAI, You represent that You have the right to submit it and You
+grant AudarAI and recipients of the Licensed Materials a worldwide, perpetual, irrevocable,
+non-exclusive, sublicensable, transferable, royalty-free license to use, reproduce, modify,
+display, perform, distribute, make, sell, import, and otherwise exploit the Contribution as part
+of AudarAI products, services, repositories, model materials, documentation, and related
+offerings.
+
+Your Contribution may be used by AudarAI under this License, under future versions of this
+License, or under other AudarAI licensing programs, including commercial and enterprise programs.
+You are not entitled to compensation, attribution beyond ordinary repository history or notices,
+or approval rights unless AudarAI separately agrees in writing.
+
+To the extent Your Contribution would necessarily infringe patent claims You own or control, You
+grant AudarAI and recipients a worldwide, royalty-free, non-exclusive patent license to exercise
+the rights granted in this Section for that Contribution.
+
+7. GitHub and Repository Notices
+
+A repository, package, file header, release note, model card, or NOTICE file may specify that
+this License applies to all Licensed Materials in that location or only to identified components.
+If a component-specific license notice conflicts with a general repository notice, the
+component-specific notice controls for that component.
+
+Forking, mirroring, packaging, or publishing a repository is permitted under this License,
+provided You keep required notices, identify modifications, and do not imply official AudarAI
+status.
+
+8. Trademarks and Branding
+
+This License does not grant any rights to use the names, marks, logos, trade dress, product
+names, domain names, or branding of AudarAI or its Affiliates.
+
+You may use the name "AudarAI" or the applicable repository, package, or model name solely to
+make accurate, non-misleading factual statements such as "based on AudarAI materials," "compatible
+with AudarAI software," or "evaluated against an AudarAI model," provided You do not imply
+sponsorship, endorsement, certification, partnership, official status, or maintenance by AudarAI
+unless AudarAI has expressly agreed in writing.
+
+All goodwill arising from use of AudarAI marks belongs to AudarAI.
+
+9. Compliance With Law
+
+You are solely responsible for using the Licensed Materials, Modified Materials, Integrated
+Products, and Outputs in compliance with all applicable laws and regulations, including laws
+relating to privacy, data protection, intellectual property, consumer protection, export
+controls, sanctions, cybersecurity, biometrics, employment, healthcare, financial services,
+education, housing, insurance, criminal justice, anti-discrimination, and artificial intelligence.
+
+You must not use, export, re-export, transfer, or make available the Licensed Materials in
+violation of applicable sanctions, export-control, import-control, or trade-control laws.
+
+You are responsible for all prompts, inputs, datasets, personal data, confidential information,
+regulated data, and other information You process using the Licensed Materials or Modified
+Materials.
+
+10. Third-Party Components
+
+The Licensed Materials may reference, include, interoperate with, or depend on third-party
+software, open-source packages, models, datasets, fonts, libraries, APIs, or other components.
+Third-party components are licensed by their respective owners under their own terms. This License
+does not override, supersede, or grant rights inconsistent with those third-party terms.
+
+You are responsible for reviewing package manifests, notices, dependency files, container layers,
+model cards, data cards, and other documentation to identify third-party obligations that may
+apply to Your use, modification, or distribution.
+
+11. No Support or Maintenance
+
+AudarAI has no obligation under this License to provide support, maintenance, updates, security
+patches, hosting, training, documentation, indemnity, professional services, or continued
+availability of any Licensed Materials unless a separate written agreement states otherwise.
+
+12. No Warranty
+
+THE LICENSED MATERIALS ARE PROVIDED "AS IS," "WITH ALL FAULTS," AND "AS AVAILABLE." TO THE MAXIMUM
+EXTENT PERMITTED BY LAW, AUDARAI DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR
+OTHERWISE, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE,
+NON-INFRINGEMENT, ACCURACY, SECURITY, RELIABILITY, AVAILABILITY, PERFORMANCE, AND THAT OUTPUTS
+WILL BE SAFE, LAWFUL, ACCURATE, COMPLETE, OR ERROR-FREE.
+
+You acknowledge that software may contain bugs, vulnerabilities, dependency issues, or
+compatibility problems, and that machine-learning models may generate inaccurate, biased,
+offensive, unsafe, unlawful, or unexpected Outputs. You are solely responsible for testing,
+validating, monitoring, securing, and supervising Your use.
+
+13. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, AUDARAI WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+SPECIAL, CONSEQUENTIAL, EXEMPLARY, PUNITIVE, OR ENHANCED DAMAGES, OR FOR LOST PROFITS, LOST
+REVENUE, LOST DATA, BUSINESS INTERRUPTION, GOODWILL LOSS, SECURITY INCIDENTS, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES, OR CLAIMS ARISING FROM OUTPUTS, EVEN IF AUDARAI HAS BEEN ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGES.
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, AUDARAI'S TOTAL LIABILITY ARISING OUT OF OR RELATING TO
+THIS LICENSE OR THE LICENSED MATERIALS WILL NOT EXCEED USD $100, UNLESS A SEPARATE WRITTEN
+AGREEMENT EXPRESSLY STATES OTHERWISE.
+
+14. Indemnity by Licensee
+
+You will defend, indemnify, and hold harmless AudarAI, its Affiliates, and their officers,
+directors, employees, contractors, licensors, and agents from and against any claims, damages,
+liabilities, losses, costs, and expenses, including reasonable attorneys' fees, arising out of or
+relating to:
+(a) Your use, modification, distribution, deployment, or commercialization of the Licensed
+    Materials, Modified Materials, Integrated Products, or Outputs;
+(b) Your violation of this License;
+(c) Your violation of applicable law or third-party rights;
+(d) Your data, prompts, instructions, modifications, fine-tunes, applications, services,
+    products, security practices, or business practices; or
+(e) any representation, warranty, guarantee, or commitment You make to any third party regarding
+    the Licensed Materials, Modified Materials, Integrated Products, or Outputs.
+
+15. Termination
+
+This License is effective until terminated. Your rights under this License terminate automatically
+if You materially breach this License and fail to cure the breach within thirty days after
+becoming aware of it or receiving written notice from AudarAI.
+
+Upon termination, You must stop using and distributing the Licensed Materials and any Modified
+Materials to the extent they depend on the licensed rights granted by this License. Sections
+intended to survive, including ownership, disclaimers, limitations of liability, indemnity,
+termination consequences, governing law, and miscellaneous provisions, survive termination.
+
+Recipients who received the Licensed Materials or Modified Materials from You in compliance with
+this License before termination may continue to use them under this License.
+
+16. Versioning
+
+AudarAI may publish new versions of this License. Each release of Licensed Materials will identify
+the applicable license version. AudarAI will not retroactively change the license terms applicable
+to Licensed Materials already released under this License, except where required by law or where
+You separately agree.
+
+17. Governing Law and Venue
+
+This License is governed by the laws of Singapore, excluding its conflict-of-laws rules. Any
+dispute arising out of or relating to this License will be brought exclusively in the courts of
+Singapore, and the parties consent to personal jurisdiction and venue there.
+
+18. Miscellaneous
+
+This License is the entire agreement between You and AudarAI regarding the Licensed Materials
+released under it. If any provision is held unenforceable, the remaining provisions remain in
+effect. Failure to enforce a provision is not a waiver. You may not assign this License except in
+connection with a merger, acquisition, corporate reorganization, or sale of substantially all
+assets, provided the assignee agrees to this License. AudarAI may assign this License without
+restriction.
+
+Schedule A - Repository Notice Template
+
+The following optional notice may be placed in a LICENSE, README, NOTICE, package metadata, model
+card, or repository root. Tailor it for each repository before publication.
+
+  This repository and the files in it are licensed under the AudarAI Open License, Version 1.0,
+  except for third-party components or files that include a different license notice.
+  Copyright (c) 2026 AUDARAI PTE. LTD. All rights reserved except as licensed under the AudarAI
+  Open License, Version 1.0.
+
+Copyright © 2026 AUDARAI PTE. LTD.
+AudarAI Open License, Version 1.0
+Last updated: 2026-07-01
 
 ```
 
-## Family `comfy-org/hunyuan-image-2.1`
+## Family `tencent/hunyuanimage-3.0`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Hunyuan-Image-2.1 (43,691 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/tencent/HunyuanImage-3.0 (3,920 downloads)
+- Other repos: tencent/HunyuanImage-3.0-Instruct, tencent/HunyuanImage-3.0-Instruct-Distil
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Tencent-Hunyuan/HunyuanImage-2.1/blob/master/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/t5gemma-2`
-
-- Representative repo: https://huggingface.co/google/t5gemma-2-1b-1b (29,161 downloads)
-- Other repos: google/t5gemma-2-270m-270m, google/t5gemma-2-4b-4b
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `upstage/solar-open2`
-
-- Representative repo: https://huggingface.co/upstage/Solar-Open2-250B (42,896 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Current atlas tier (pre-audit): B, E
+- Card license_link: https://huggingface.co/tencent/HunyuanOCR/blob/main/LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/upstage/Solar-Open2-250B/blob/main/LICENSE
+Source: https://huggingface.co/tencent/HunyuanImage-3.0/blob/main/LICENSE
 
 ```text
-# Upstage Solar License
+TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT
+Tencent Hunyuan Image 3.0 Release Date: September 28, 2025
+THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA AND IS EXPRESSLY LIMITED TO THE TERRITORY, AS DEFINED BELOW.
+By clicking to agree or by using, reproducing, modifying, distributing, performing or displaying any portion or element of the Tencent Hunyuan Works, including via any Hosted Service, You will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
+1.	DEFINITIONS.
+a.	“Acceptable Use Policy” shall mean the policy made available by Tencent as set forth in the Exhibit A.
+b.	“Agreement” shall mean the terms and conditions for use, reproduction, distribution, modification, performance and displaying of Tencent Hunyuan Works or any portion or element thereof set forth herein.
+c.	“Documentation” shall mean the specifications, manuals and documentation for Tencent Hunyuan made publicly available by Tencent.
+d.	“Hosted Service” shall mean a hosted service offered via an application programming interface (API), web access, or any other electronic or remote means.
+e.	“Licensee,” “You” or “Your” shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Tencent Hunyuan Works for any purpose and in any field of use.
+f.	“Materials” shall mean, collectively, Tencent’s proprietary Tencent Hunyuan and Documentation (and any portion thereof) as made available by Tencent under this Agreement.
+g.	“Model Derivatives” shall mean all: (i) modifications to Tencent Hunyuan or any Model Derivative of Tencent Hunyuan; (ii) works based on Tencent Hunyuan or any Model Derivative of Tencent Hunyuan; or (iii) any other machine learning model which is created by transfer of patterns of the weights, parameters, operations, or Output of Tencent Hunyuan or any Model Derivative of Tencent Hunyuan, to that model in order to cause that model to perform similarly to Tencent Hunyuan or a Model Derivative of Tencent Hunyuan, including distillation methods, methods that use intermediate data representations, or methods based on the generation of synthetic data Outputs by Tencent Hunyuan or a Model Derivative of Tencent Hunyuan for training that model. For clarity, Outputs by themselves are not deemed Model Derivatives.
+h.	“Output” shall mean the information and/or content output of Tencent Hunyuan or a Model Derivative that results from operating or otherwise using Tencent Hunyuan or a Model Derivative, including via a Hosted Service.
+i.	“Tencent,” “We” or “Us” shall mean the applicable entity or entities in the Tencent corporate family that own(s) intellectual property or other rights embodied in or utilized by the Materials.
+j.	“Tencent Hunyuan” shall mean the large language models, text/image/video/audio/3D generation models, and multimodal large language models and their software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing made publicly available by Us, including, without limitation to, Tencent Hunyuan Image 2.1 released at [
+https://github.com/Tencent-Hunyuan/HunyuanImage-3.0;https://huggingface.co/tencent/HunyuanImage-3.0;https://huggingface.co/tencent/HunyuanImage-3.0-Instruct;https://modelscope.cn/models/Tencent-Hunyuan HunyuanImage-3.0/;https://ai.gitcode.com/tencent_hunyuan/HunyuanImage-3.0].
+k.	“Tencent Hunyuan Works” shall mean: (i) the Materials; (ii) Model Derivatives; and (iii) all derivative works thereof.
+l.	“Territory” shall mean the worldwide territory, excluding the territory of the European Union, United Kingdom and South Korea. 
+m.	“Third Party” or “Third Parties” shall mean individuals or legal entities that are not under common control with Us or You.
+n.	“including” shall mean including but not limited to.
+2.	GRANT OF RIGHTS.
+We grant You, for the Territory only, a non-exclusive, non-transferable and royalty-free limited license under Tencent’s intellectual property or other rights owned by Us embodied in or utilized by the Materials to use, reproduce, distribute, create derivative works of (including Model Derivatives), and make modifications to the Materials, only in accordance with the terms of this Agreement and the Acceptable Use Policy, and You must not violate (or encourage or permit anyone else to violate) any term of this Agreement or the Acceptable Use Policy.
+3.	DISTRIBUTION.
+You may, subject to Your compliance with this Agreement, distribute or make available to Third Parties the Tencent Hunyuan Works, exclusively in the Territory, provided that You meet all of the following conditions:
+a.	You must provide all such Third Party recipients of the Tencent Hunyuan Works or products or services using them a copy of this Agreement;
+b.	You must cause any modified files to carry prominent notices stating that You changed the files;
+c.	You are encouraged to: (i) publish at least one technology introduction blogpost or one public statement expressing Your experience of using the Tencent Hunyuan Works; and (ii) mark the products or services developed by using the Tencent Hunyuan Works to indicate that the product/service is “Powered by Tencent Hunyuan”; and
+d.	All distributions to Third Parties (other than through a Hosted Service) must be accompanied by a “Notice” text file that contains the following notice: “Tencent Hunyuan is licensed under the Tencent Hunyuan Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.”
+You may add Your own copyright statement to Your modifications and, except as set forth in this Section and in Section 5, may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Model Derivatives as a whole, provided Your use, reproduction, modification, distribution, performance and display of the work otherwise complies with the terms and conditions of this Agreement (including as regards the Territory). If You receive Tencent Hunyuan Works from a Licensee as part of an integrated end user product, then this Section 3 of this Agreement will not apply to You.
+e.  In the event that You use, integrate, implement, or otherwise deploy the Tencent Hunyuan Works, in whole or in part, to provide, enable, or support any service, product, or functionality to third parties, You shall clearly, accurately, and prominently disclose to all end users the full legal name and entity of the actual provider of such service, product, or functionality. You shall expressly and conspicuously state that Tencent is not affiliated with, associated with, sponsoring, or endorsing any such service, product, or functionality. You shall not use or display any name, logo, trademark, trade name, or other indicia of Tencent in any manner that could be construed as, or be likely to create, confusion, deception, or a false impression regarding any relationship, affiliation, sponsorship, or endorsement by Tencent. 
 
-# Preamble
+4.	ADDITIONAL COMMERCIAL TERMS.
+If, on the Tencent Hunyuan version release date, the monthly active users of all products or services made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar month, You must request a license from Tencent, which Tencent may grant to You in its sole discretion, and You are not authorized to exercise any of the rights under this Agreement unless or until Tencent otherwise expressly grants You such rights.
+5.	RULES OF USE.
+a.	Your use of the Tencent Hunyuan Works must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Tencent Hunyuan Works, which is hereby incorporated by reference into this Agreement. You must include the use restrictions referenced in these Sections 5(a) and 5(b) as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of Tencent Hunyuan Works and You must provide notice to subsequent users to whom You distribute that Tencent Hunyuan Works are subject to the use restrictions in these Sections 5(a) and 5(b).
+b.	You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to improve any other AI model (other than Tencent Hunyuan or Model Derivatives thereof).
+c.	You must not use, reproduce, modify, distribute, or display the Tencent Hunyuan Works, Output or results of the Tencent Hunyuan Works outside the Territory. Any such use outside the Territory is unlicensed and unauthorized under this Agreement.
+6.	INTELLECTUAL PROPERTY.
+a.	Subject to Tencent’s ownership of Tencent Hunyuan Works made by or for Tencent and intellectual property rights therein, conditioned upon Your compliance with the terms and conditions of this Agreement, as between You and Tencent, You will be the owner of any derivative works and modifications of the Materials and any Model Derivatives that are made by or for You.
+b.	No trademark licenses are granted under this Agreement, and in connection with the Tencent Hunyuan Works, Licensee may not use any name or mark owned by or associated with Tencent or any of its affiliates, except as required for reasonable and customary use in describing and distributing the Tencent Hunyuan Works. Tencent hereby grants You a license to use “Tencent Hunyuan” (the “Mark”) in the Territory solely as required to comply with the provisions of Section 3(c), provided that You comply with any applicable laws related to trademark protection. All goodwill arising out of Your use of the Mark will inure to the benefit of Tencent.
+c.	If You commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against Us or any person or entity alleging that the Materials or any Output, or any portion of any of the foregoing, infringe any intellectual property or other right owned or licensable by You, then all licenses granted to You under this Agreement shall terminate as of the date such lawsuit or other proceeding is filed. You will defend, indemnify and hold harmless Us from and against any claim by any Third Party arising out of or related to Your or the Third Party’s use or distribution of the Tencent Hunyuan Works.
+d.	Tencent claims no rights in Outputs You generate. You and Your users are solely responsible for Outputs and their subsequent uses.
+7.	DISCLAIMERS OF WARRANTY AND LIMITATIONS OF LIABILITY.
+a.	We are not obligated to support, update, provide training for, or develop any further version of the Tencent Hunyuan Works or to grant any license thereto.
+b.	UNLESS AND ONLY TO THE EXTENT REQUIRED BY APPLICABLE LAW, THE TENCENT HUNYUAN WORKS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED “AS IS” WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES OF ANY KIND INCLUDING ANY WARRANTIES OF TITLE, MERCHANTABILITY, NONINFRINGEMENT, COURSE OF DEALING, USAGE OF TRADE, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR OR A THIRD PARTY’S USE OR DISTRIBUTION OF ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
+c.	TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL TENCENT OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, FOR ANY DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS, EVEN IF TENCENT OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+8.	SURVIVAL AND TERMINATION.
+a.	The term of this Agreement shall commence upon Your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+b.	We may terminate this Agreement if You breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, You must promptly delete and cease use of the Tencent Hunyuan Works. Sections 6(a), 6(c), 7 and 9 shall survive the termination of this Agreement.
+9.	GOVERNING LAW AND JURISDICTION.
+a.	This Agreement and any dispute arising out of or relating to it will be governed by the laws of the Hong Kong Special Administrative Region of the People’s Republic of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+b.	Exclusive jurisdiction and venue for any dispute arising out of or relating to this Agreement will be a court of competent jurisdiction in the Hong Kong Special Administrative Region of the People’s Republic of China, and Tencent and Licensee consent to the exclusive jurisdiction of such court with respect to any such dispute.
+ 
+EXHIBIT A
+ACCEPTABLE USE POLICY
 
-The 'Upstage Solar License' (hereinafter referred to as "this License") was established by Upstage Co., Ltd., incorporated under the laws of the Republic of Korea, to encourage the development of open-source software using Solar AI models, and is not affiliated with the Apache Software Foundation.
+Tencent reserves the right to update this Acceptable Use Policy from time to time.
+Last modified: November 5, 2024
 
-This License basically adopts all provisions of the Apache License, Version 2.0 (hereinafter referred to as "Apache License 2.0"), including the principle of allowing commercial use, but prescribes minimum strategic conditions for the global expansion of AI technology and the sustainable development of the AI ecosystem.
-
-The key additional condition, as specified in Section 4(e), is that if you distribute a "Derivative AI Model" based on the "Work", you must specify the 'Solar' brand. This applies as an exception to Section 6 (Trademarks) of the Apache License 2.0.
-
-# TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-1\. Definitions.
-
-"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
-
-"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
-
-"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
-
-"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
-
-"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
-
-"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
-
-"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
-
-"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
-
-"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
-
-"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
-
-2\. Grant of Copyright License.  
-Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
-
-3\. Grant of Patent License.  
-Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
-
-4\. Redistribution.  
-You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
-
-(a) You must give any other recipients of the Work or Derivative Works a copy of this License; and  
-(b) You must cause any modified files to carry prominent notices stating that You changed the files; and  
-(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and  
-(d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.  
-(e) If You distribute or make available a Derivative Work that is an artificial intelligence model created, trained, fine-tuned, or otherwise improved using the Work (the "Derivative AI Model"), You must adhere to the following conditions:  
-(i) The name of such Derivative AI Model must begin with "Solar" (e.g., "Solar-MyModel-v1"); and  
-(ii) You must prominently display the phrase "Built with Solar" in any related websites, user interfaces, or documentation associated with the Derivative AI Model; and  
-(iii) You must provide a copy of this License, including the original copyright notice and NOTICE file as included in the distribution of the Works, alongside the Derivative AI Model.
-
-You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
-
-5\. Submission of Contributions.  
-Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
-
-6\. Trademarks.  
-This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work, reproducing the content of the NOTICE file, and as explicitly required for attribution in Section 4(e) of this License.  
-Any use of the “Solar” name under this License must not imply any sponsorship, endorsement, certification, or official relationship with the Licensor, nor mislead users into believing that a Derivative AI Model is an official product of the Licensor.
-
-7\. Disclaimer of Warranty.  
-Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
-
-8\. Limitation of Liability.  
-In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
-
-9\. Accepting Warranty or Additional Liability.  
-While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
-
-END OF TERMS AND CONDITIONS
-
-# APPENDIX: How to apply the Upstage Solar License to your work.
-
-To apply the Upstage Solar License to your work, attach the following boilerplate notice, with the fields enclosed by brackets replaced with your own identifying information. (Don't include the brackets\!) The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same "printed page" as the copyright notice for easier identification within third-party archives.
-
-Copyright \[yyyy\] \[Upstage AI (or other copyright owner)\]
-
-Licensed under the Upstage Solar License (the "License");  
-you may not use this file except in compliance with the License.  
-You may obtain a copy of the License at
-
-   https://huggingface.co/Upstage/Solar-Open-100B/blob/main/LICENSE
-
-Unless required by applicable law or agreed to in writing, software  
-distributed under the License is distributed on an "AS IS" BASIS,  
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  
-See the License for the specific language governing permissions and  
-limitations under the License.
-
-This work is based on or derived from materials licensed under the  
-Upstage Solar License.  
-If you distribute or make available a Derivative AI Model (as defined  
-in Section 4(e) of the License), your model name must begin with "Solar"  
-and you must prominently display "Built with Solar" in associated  
-documentation or interfaces.  
+Tencent endeavors to promote safe and fair use of its tools and features, including Tencent Hunyuan. You agree not to use Tencent Hunyuan or Model Derivatives:
+1.	Outside the Territory;
+2.	In any way that violates any applicable national, federal, state, local, international or any other law or regulation;
+3.	To harm Yourself or others;
+4.	To repurpose or distribute output from Tencent Hunyuan or any Model Derivatives to harm Yourself or others; 
+5.	To override or circumvent the safety guardrails and safeguards We have put in place;
+6.	For the purpose of exploiting, harming or attempting to exploit or harm minors in any way;
+7.	To generate or disseminate verifiably false information and/or content with the purpose of harming others or influencing elections;
+8.	To generate or facilitate false online engagement, including fake reviews and other means of fake online engagement;
+9.	To intentionally defame, disparage or otherwise harass others;
+10.	To generate and/or disseminate malware (including ransomware) or any other content to be used for the purpose of harming electronic systems;
+11.	To generate or disseminate personal identifiable information with the purpose of harming others;
+12.	To generate or disseminate information (including images, code, posts, articles), and place the information in any public context (including –through the use of bot generated tweets), without expressly and conspicuously identifying that the information and/or content is machine generated;
+13.	To impersonate another individual without consent, authorization, or legal right;
+14.	To make high-stakes automated decisions in domains that affect an individual’s safety, rights or wellbeing (e.g., law enforcement, migration, medicine/health, management of critical infrastructure, safety components of products, essential services, credit, employment, housing, education, social scoring, or insurance);
+15.	In a manner that violates or disrespects the social ethics and moral standards of other countries or regions;
+16.	To perform, facilitate, threaten, incite, plan, promote or encourage violent extremism or terrorism;
+17.	For any use intended to discriminate against or harm individuals or groups based on protected characteristics or categories, online or offline social behavior or known or predicted personal or personality characteristics;
+18.	To intentionally exploit any of the vulnerabilities of a specific group of persons based on their age, social, physical or mental characteristics, in order to materially distort the behavior of a person pertaining to that group in a manner that causes or is likely to cause that person or another person physical or psychological harm;
+19.	For military purposes;
+20.	To engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or other professional practices.
 
 ```
 
-### Model card: License section (verbatim)
+## Family `kkonjeong/wav2vec2`
 
-```text
-Solar Open 2 is distributed under the [**Upstage Solar License**](https://huggingface.co/upstage/Solar-Open2-250B/blob/main/LICENSE).
-
-**Key requirements for Derivative AI Models** (create / train / fine-tune / distill / improve using Solar Open 2):
-
-- **Naming:** prefix your model name with "Solar" (e.g., `Solar-MyModel-v1`).
-
-- **Attribution:** prominently display "Built with Solar" in related public-facing materials.
-
-- **Notice:** include a copy of the Upstage Solar License with your derivative model.
-
----
-```
-
-## Family `bosonai/higgs-tts-3`
-
-- Representative repo: https://huggingface.co/bosonai/higgs-tts-3-4b (41,146 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim, truncated)
-Source: https://huggingface.co/bosonai/higgs-tts-3-4b/blob/main/LICENSE
-
-```text
-BOSON HIGGS TTS 3 RESEARCH AND NON-COMMERCIAL LICENSE AGREEMENT
-
-Last Updated: July 8, 2026
-
-I. INTRODUCTION
-
-This License Agreement (the "Agreement") is entered into by and between Licensee (as defined below) and Boson AI USA, Inc. ("Boson", "we", or "us"). This Agreement governs Your use, reproduction, distribution, and modification of the Higgs Materials.
-
-This Agreement is intended to allow Research and Non-Commercial use of the Higgs Materials free of charge. Any Commercial use of the Higgs Materials requires a separate written license from Boson. As a limited exception, Boson also grants digital creators a free, royalty-free license to create and publish creative content using the Higgs Materials, including monetized creative content, subject to an attribution requirement, as set forth in Section II-A (Creator Use Grant). For clarity, this Agreement is a research and non-commercial source-available model license and is not an open source license.
-
-The Higgs Materials may incorporate third-party components made available under their own open source licenses. Your obligations under those third-party licenses (including, where applicable, the retention of upstream copyright, patent, trademark, and attribution notices) are addressed in a separate "NOTICE" file accompanying the Higgs Materials and are in addition to Your obligations under this Agreement. This Agreement governs the Higgs Materials and any Derivative Work as a whole.
-
-By clicking "I Accept", or by accessing, using, or distributing any portion or element of the Higgs Materials or any Derivative Work, You agree that You have read, understood, and are bound by the terms of this Agreement. If You are acting on behalf of an entity, You represent that You are authorized to bind that entity, and "You" includes both you and that entity.
-
-II. RESEARCH AND NON-COMMERCIAL USE LICENSE
-
-Subject to the terms of this Agreement, Boson grants You a non-exclusive, worldwide, non-transferable, non-sublicensable, royalty-free, limited license (terminable as set forth in Section IV(h)) under Boson's intellectual property rights embodied in the Higgs Materials to use, reproduce, distribute, copy, create Derivative Works of, and make modifications to the Higgs Materials solely for a Research Purpose or a Non-Commercial Purpose.
-
-"Research Purpose" means academic or scientific advancement that is not primarily intended for commercial advantage or monetary compensation to You or others, including peer-reviewed publication, benchmarking, and reproducibility studies. For clarity, Research Purpose may include non-production benchmarking, evaluation, security testing, and red-teaming by commercial entities, in each case to the extent expressly permitted in Section III.
-
-"Non-Commercial Purpose" means any purpose other than a Research Purpose that is not primarily intended for commercial advantage or monetary compensation, such as personal use (i.e., hobbyist projects) or short-term evaluation and testing.
-
-II-A. CREATOR USE GRANT (FREE FOR DIGITAL CREATORS)
-
-In addition to the license in Section II, and notwithstanding Section III, Boson grants Digital Creators a non-exclusive, worldwide, non-transferable, non-sublicensable, royalty-free, limited license (terminable as set forth in Section IV(h)) under Boson's intellectual property rights embodied in the Higgs Materials to use the Higgs Materials to create, reproduce, publish, distribute, and monetize Creator Content, subject to the terms of this Agreement (including the Use Restrictions in Section IV(b) and the Acceptable Use Policy) and to the Creator Acknowledgment requirement in Section II-A(b).
-
-  a. What is covered. This grant covers using the Higgs Materials to generate audio for creative works — including podcasts, videos, audiobooks, social media posts, and similar creative content — and publishing and monetizing that content on channels You own or control, whether personal or commercial, including ad-supported, sponsored, subscription, or otherwise monetized creator channels.
-
-  b. Creator Acknowledgment (the one requirement). For any Creator Content You publish under this grant, You must acknowledge Boson AI's Higgs Audio in at least one of the following ways:
-
-     (i)  In the audio itself — for example, "This audio was created with Boson AI's Higgs Audio."; or
-
-     (ii) In the accompanying text, displayed prominently together with the content — such as the post body, video description, episode description, or show notes. The acknowledgment must be clearly visible to the audience and must not be hidden or buried at the bottom of the credits or annotations.
-
-     A suggested acknowledgment string is:
-
-        "This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio"
-
-     For Creator Content published under this grant, providing this Creator Acknowledgment satisfies Your attribution obligations under Section IV(a) with respect to that Creator Content. The naming and no-endorsement limitations in Sections IV(a)(iv) and IV(d)(i) continue to apply.
-
-  c. What this grant does not cover. This grant covers creating and publishing Creator Content. It does not cover, and a separate written commercial license from Boson is required for, each of the following:
-
-     (i)   hosting, serving, or otherwise making the Higgs Materials available to others, whether via an API, SaaS offering, plug-in, hosted tool, or end-user application;
-
-     (ii)  redistributing, reselling, sublicensing, or otherwise distributing the Higgs Materials or any Derivative Work, or fine-tuning, distilling, or otherwise creating a Derivative Work for resale or distribution; and
-
-     (iii) embedding or integrating the Higgs Materials in a product, application, or service made available to third parties (including a text-to-speech, voice-generation, dubbing, or content-creation product or service).
-
-     For these uses, please contact Boson at https://boson.ai or contact@boson.ai for a commercial license.
-
-  d. Relationship to other terms. This grant is a limited exception to Section III and does not otherwise expand Your rights. All other terms of this Agreement apply to Your use of the Higgs Materials and Your Creator Content, including the Use Restrictions in Section IV(b) (for example, the prohibitions on non-consensual voice cloning and impersonation, deceptive or fraudulent use, and undisclosed synthetic content where disclosure is required), the representations and warranties in Section IV(c), and the disclaimers and limitations of liability in Sections IV(f) and IV(g). Nothing in this grant relieves You of any consent, disclosure, or labeling obligation under Section IV(b) or applicable law. If any Creator Content or related use falls outside the scope of this grant, it remains subject to Section III and may require a separate commercial license.
-
-III. COMMERCIAL USE
-
-Except as expressly permitted under Section II-A (Creator Use Grant), any use of the Higgs Materials, Derivative Works, or any output generated using the foregoing for a Commercial Purpose requires a separate written license agreement from Boson. No commercial rights are granted under this Agreement except as expressly set forth in Section II-A.
-
-"Commercial Purpose" means any purpose that is primarily intended for or directed toward commercial advantage or monetary compensation to You or others, including but not limited to: (i) production use, hosted use (including via an API, SaaS offering, plug-in, or end-user application), or any use made available to end users outside Your organization; (ii) any use in connection with a product or service for which You charge a fee, sell advertising, or otherwise generate revenue, whether directly or indirectly; (iii) Your or Your Affiliate's internal business or organizational operations beyond limited evaluation as permitted below; and (iv) any use described in Section IV(b)(i) (model training, fine-tuning, distillation, or improvement of non-Boson models), which is independently prohibited by that section absent a separate written agreement with Boson. Notwithstanding the foregoing, the creation, publication, and monetization of Creator Content by a Digital Creator is permitted without a separate commercial license to the extent expressly authorized by, and in compliance with, Section II-A.
-
-For clarity, limited internal evaluation, benchmarking, security testing, or red-teaming of the Higgs Materials by a for-profit entity is permitted as a Research Purpose or Non-Commercial Purpose, provided that such use is (a) not deployed in production, (b) not made available to end users or customers, (c) not used to generate revenue, and (d) not used to train, fine-tune, distill, or improve any non-Boson model. Your status as a for-profit entity (including the amount of funding You have raised or revenue You have generated) does not, by itself, make Your use a Commercial Purpose.
-
-For further clarity, the publication of research results, benchmark outputs, illustrative samples, or non-commercial demonstrations in academic papers, research reports, conference talks, blog posts, public model cards, or non-commercial repositories is not a Commercial Purpose solely because such materials are made publicly accessible, provided that such use (a) is not monetized, (b) is not used to provide a product or service, and (c) complies with the Acceptable Use Policy and the Use Restrictions in Section IV(b). Outputs generated solely for permitted evaluation, benchmarking, academic research, security testing, red-teaming, or non-commercial demonstration may be retained, displayed, and distributed as part of such permitted activity, provided they are not monetized, used in a product or service, or used to train, fine-tune, distill, or improve non-Boson models.
-
-To obtain a commercial license, contact Boson at:
-
-  Website: https://boson.ai
-  Email:   contact@boson.ai
-
-IV. GENERAL TERMS
-
-Your license under this Agreement is subject to the following terms.
-
-a. Distribution and Attribution.
-
-If You distribute or make available the Higgs Materials or any Derivative Work to a third party, or make available any permitted non-commercial application, demonstration, repository, or service that uses any portion of the foregoing, You shall:
-
-  (i)   provide a copy of this Agreement to that third party, together with any NOTICE file that accompanies the Higgs Materials;
-
-  (ii)  retain the following attribution notice within a "NOTICE" text file distributed as part of such copies:
-
-        "Boson Higgs TTS 3 is licensed under the Boson Higgs TTS 3 Research and Non-Commercial License, Copyright (c) Boson AI USA, Inc. All Rights Reserved.";
-
-  (iii) for public-facing applications or demonstrations, make a reasonable attribution such as:
-
-        "Built with Higgs TTS 3 licensed from Boson AI USA, Inc.";
-
-        For repositories, model cards, papers, reports, or technical documentation, attribution in the README, model card, NOTICE file, or equivalent documentation is sufficient; and
-
-  (iv)  if You create, modify, fine-tune, distill, or otherwise improve any AI model or software using the Higgs Materials and distribute or make it available, You shall state in the model card, documentation, repository description, and distribution page that the model or software is "Derived from Higgs TTS 3, licensed from Boson AI USA, Inc." You shall not use "Higgs TTS 3" (or any confusingly similar name, including without limitation "Higgs TTS 4", "Higgs Pro", or "Boson TTS") as the leading or primary element of Your model or software name, or otherwise in a manner that suggests official status, endorsement by, affiliation with, or successor status to Boson.
-
-For clarity, a Digital Creator publishing Creator Content under Section II-A satisfies its attribution obligations by providing the Creator Acknowledgment described in Section II-A(b), and is not required to reproduce the NOTICE file or Agreement alongside individual items of published Creator Content.
-
-If You create a Derivative Work, You may add Your own attribution notices to the "NOTICE" text file, provided You clearly indicate which attributions apply to the Higgs Materials and state that You changed the Higgs Materials and how You modified them.
-
-b. Use Restrictions.
-
-Your use of the Higgs Materials and any Derivative Work, including any output or results thereof, must comply with all applicable laws and regulations (including Trade Control Laws) and must adhere to the Acceptable Use Policy, which is incorporated by reference into this Agreement. Updates to the Acceptable Use Policy apply prospectively and will not retroactively terminate rights for prior compliant use, except where reasonably necessary to address legal compliance, security, fraud, abuse, or safety risks.
-
-You will not, and will not permit any third party to:
-
-  (i)    use the Higgs Materials, Derivative Works, or any output or results thereof to create, train, fine-tune, distill, or improve any foundational generative AI model, large language model, audio model, speech model, or other machine-learning model that is intended to generate, synthesize, clone, transform, or materially improve speech, audio, language, or multimodal generation capabilities (excluding Higgs TTS 3 itself and Derivative Works thereof for permitted purposes), unless expressly authorized in a separate written agreement with Boson. For clarity, this restriction does not prohibit the creation or use of non-generative classifiers, evaluators, safety filters, watermark or provenance detectors, or benchmark tools solely for permitted Research or Non-Commercial Purposes, provided that (a) they are not used, directly or indirectly, to train, fine-tune, distill, or improve any non-Boson generative model, and (b) they are not designed or intended to enable, accelerate, or contribute to the development of any audio, speech, language, or multimodal generation system by You or any third party;
-
-  (ii)   use the Higgs Materials or any output to generate audio that impersonates, clones, simulates, or imitates any real person (including their voice, name, likeness, or persona) without that person's explicit, verifiable consent, which may include written or legally valid electronic consent. You may not submit or use reference audio, speaker embeddings, voice prompts, or other materials for voice cloning or voice adaptation unless You have all necessary rights, licenses, and consents for such use. For public-facing, commercial, telephony, political, endorsement, or other high-risk uses, You must maintain records sufficient to demonstrate such consent and produce them on Boson's reasonable request;
-
-  (iii)  use the Higgs Materials or any output to create content intended to defraud, harass, stalk, threaten, defame, or deceive any person;
-
-  (iv)   use the Higgs Materials or any output to generate audio depicting any minor in any sexual, exploitative, or otherwise harmful context;
-
-  (v)    use the Higgs Materials or any output for (A) deceptive political persuasion, election-related deception, campaign impersonation, voter suppression, or synthetic robocalls; or (B) generating audio that falsely depicts, simulates, or attributes statements to any political candidate, elected official, government official, party representative, or other public figure, unless You have that person's explicit prior authorization and provide all legally required disclosures (including, where applicable, clear and conspicuous labeling that the content is synthetic). For the avoidance of doubt, subsection (B) is not intended to prohibit bona fide journalism, commentary, education, scholarship, parody, or satire that does not falsely present synthetic content as authentic;
-
-  (vi)   use the Higgs Materials, Derivative Works, or any output or results thereof to identify, verify, authenticate, track, surveil, or profile any person based on voice or other biometric characteristics, except with a lawful basis and the explicit consent required by applicable law;
-
-  (vii)  make public-facing synthetic audio, telephony, advertising, political, endorsement, or other high-risk content without clear and conspicuous disclosure that the content is AI-generated or synthetic where required by law or where a reasonable person would otherwise be misled;
-
-  (viii) remove, obscure, alter, or fail to reproduce any copyright, trademark, attribution, watermark, provenance signal, or other proprietary notice included in or output by the Higgs Materials;
-
-  (ix)   reverse engineer, decompile, or otherwise attempt to extract non-public components, training data, source data, trade secrets, or proprietary information from the Higgs Materials, except to the extent such restriction is prohibited by applicable law. For the avoidance of doubt, this restriction does not prohibit ordinary inspection, loading, conversion, quantization, fine-tuning, or other use of the model weights as made available by Boson under this Agreement; or
-
-  (x)    bring any legal action, claim, charge, or demand challenging Boson's ownership of, or rights in, the Higgs Materials.
-
-No Third-Party Rights Granted. This Agreement does not grant You any rights to use, reproduce, clone, simulate, imitate, or otherwise exploit any third-party voice, likeness, name, image, persona, performance, recording, copyrighted work, or other protected content. You are solely responsible for obtaining all rights, licenses, consents, and permissions required for any reference audio, speaker embedding, prompt, input, output, and any downstream use thereof. Nothing in the Higgs Materials or any output thereof shall be construed as a representation or warranty that any voice, likeness, recording, copyrighted work, or other content embedded in or generated by the Higgs Materials is cleared for Your intended use. This paragraph applies to Creator Content published under Section II-A to the same extent as to any other use.
-
-c. Representations and Warranties.
-
-You represent and warrant that: (i) You are of the age required by applicable law to enter into this Agreement and, if acting on behalf of an entity, are authorized to bind that entity; (ii) neither You nor any party that owns or controls You is listed on any U.S. or other applicable government list of prohibited or restricted parties, and You are not located in, organized under the laws of, or ordinarily resident in any country or territory subject to comprehensive U.S. trade sanctions; (iii) You will not knowingly make the Higgs Materials or any Derivative Work available to any party listed on any U.S. or other applicable government list of prohibited or restricted parties, and will use commercially reasonable measures to prevent such access by parties You know or reasonably should know to be so listed; (iv) You will not use the Higgs Materials in connection with the design, development, production, or use of nuclear, chemical, or biological weapons, or missile technology; and (v) all information You provide to Boson in connection with this Agreement is true, accurate, and complete.
-
-d. Intellectual Property.
-
-  (i)   Trademark License. No trademark licenses are granted under this Agreement. Neither Boson nor Licensee may use any name or mark owned by, or associated with, the other party or any of its Affiliates, except as required to comply with Section IV(a) or as expressly permitted for the Creator Acknowledgment in Section II-A(b). Boson hereby grants You a limited, non-exclusive, non-transferable license to use "Higgs TTS 3" and "Boson AI's Higgs Audio" (the "Mark") solely as a descriptive reference required to comply with the attribution and notice obligations in Sections IV(a)(ii)-(iv) and the Creator Acknowledgment in Section II-A(b), and not as the leading or primary name of any product, model, or service. All goodwill arising out of Your use of the Mark inures to the benefit of Boson.
-
-  (ii)  Ownership of Derivative Works. Subject to Boson's ownership of the Higgs Materials and any Derivative Works made by or for Boson, and subject to the restrictions in this Agreement, as between You and Boson, You are the owner of any Derivative Works You create.
-
-  (iii) Ownership of Outputs. As between You and Boson, You own the outputs generated from the Higgs Materials or Derivative Works to the extent permitted by applicable law, provided that Boson grants no rights in any output generated in violation of this Agreement. Boson makes no representation that any output is non-infringing or fit for any purpose, and You are solely responsible for Your use of any output.
-
-  (iv)  Disputes. If You or Your Affiliate institutes litigation or other proceedings against Boson or any of Boson's licensees, customers, or end users (including a cross-claim or counterclaim in a lawsuit) alleging that the Higgs Materials, Derivative Works, or any output or results thereof, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement shall terminate automatically as of the date such litigation or claim is filed or instituted. You will indemnify, defend, and hold harmless Boson and its Affiliates, officers, directors, employees, and agents from and against any claim, charge, demand, loss, or cause of action by any third party arising out of or related to Your use or distribution of the Higgs Materials or Derivative Works, Your outputs, or Your breach of this Agreement.
-
-  (v)   Feedback. From time to time, You may provide Boson with verbal or written suggestions, comments, ideas, or other feedback related to Boson's existing or prospective technology, products, or services (collectively, "Feedback"). You are not obligated to provide Feedback, but to the extent You do, You hereby grant Boson a perpetual, irrevocable, royalty-free, fully paid-up, sublicensable, transferable, non-exclusive, worldwide right and license to use, reproduce, distribute, modify, and otherwise exploit the Feedback in any manner without restriction. All Feedback is provided "AS IS" and You make no warranties regarding any Feedback.
-
-e. Audit and Reporting.
-
-This Section IV(e) applies only to Licensees that (i) distribute or make available the Higgs Materials or any Derivative Work to third parties, (ii) make the Higgs Materials or any Derivative Work available as part of a hosted demonstration, service, or product, or (iii) Boson reasonably believes are using the Higgs Materials for a Commercial Purpose without a commercial license. It does not apply to individual hobbyist or personal Non-Commercial use, or to a Digital Creator's creation and publication of Creator Content within the scope of Section II-A.
-
-For Licensees within the scope above, Boson reserves the right, no more than once per calendar year and upon reasonable prior written notice, to request a written report describing Your use of the Higgs Materials and Derivative Works, including the purposes of such use and the approximate number of users or end users (if any). You shall respond to any such request within thirty (30) days. If, following such request, Boson reasonably believes You are using the Higgs Materials for a Commercial Purpose without a commercial license, Boson may require You to either (i) cease such use, or (ii) enter into a commercial license on then-current terms.
-
-f. Disclaimer of Warranty.
-
-UNLESS REQUIRED BY APPLICABLE LAW, THE HIGGS MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITH ALL FAULTS, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR ARISING FROM COURSE OF DEALING OR USAGE OF TRADE. BOSON DISCLAIMS ALL WARRANTIES, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, AND ANY WARRANTY THAT THE HIGGS MATERIALS WILL BE UNINTERRUPTED OR ERROR-FREE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS AND LAWFULNESS OF USING OR REDISTRIBUTING THE HIGGS MATERIALS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH SUCH USE.
-
-g. Limitation of Liability.
-
-IN NO EVENT WILL BOSON OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF OR RELATING TO THIS AGREEMENT OR THE HIGGS MATERIALS, FOR ANY LOST PROFITS, LOST REVENUE, LOSS OF DATA, COST OF SUBSTITUTE GOODS, OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY, OR PUNITIVE DAMAGES, EVEN IF BOSON OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING. IN ANY EVENT, BOSON'S AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT SHALL NOT EXCEED ONE HUNDRED U.S. DOLLARS (US$100).
-
-h. Term and Termination.
-
-The term of this Agreement commences upon Your acceptance of this Agreement or first access to the Higgs Material
-```
-
-### Model card: License section (verbatim)
-
-```text
-Boson Higgs TTS 3 Research and Non-Commercial License — see [LICENSE](./LICENSE). Includes a **Creator Use Grant** (free monetized creator use with attribution; see [Creator Use](#creator-use-free-for-digital-creators) above).
-
-Have a use case that isn’t covered by the current license? We’d still love to hear from you. Reach out to [contact@boson.ai](mailto:contact@boson.ai) — we’re open to discussing your use case and alternative licensing arrangements.
-```
-
-## Family `baichuan-inc/baichuan2`
-
-- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (41,033 downloads)
+- Representative repo: https://huggingface.co/Kkonjeong/wav2vec2-base-korean (7,173 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/Community%20License%20for%20Baichuan2%20Model.pdf
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `unsloth/embeddinggemma`
+## Family `cartesia/azzurra-voice`
 
-- Representative repo: https://huggingface.co/unsloth/embeddinggemma-300m (40,829 downloads)
+- Representative repo: https://huggingface.co/cartesia/azzurra-voice (7,078 downloads)
 - Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: cc
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**.
+
+This means:
+
+  * **You are free to:**
+      * **Share** — copy and redistribute the material in any medium or format.
+      * **Adapt** — remix, transform, and build upon the material.
+  * **Under the following terms:**
+      * **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+      * **NonCommercial** — You may not use the material for commercial purposes.
+      * **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+
+For the full license text, please visit: [https://creativecommons.org/licenses/by-nc-sa/4.0/](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+```
+
+## Family `sarvamai/sarvam-1`
+
+- Representative repo: https://huggingface.co/sarvamai/sarvam-1 (7,046 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/sarvamai/sarvam-1/blob/main/LICENSE.md
+
+```text
+# Sarvam AI Research License
+
+If You want to use a Sarvam Model, a Derivative or an Output for any purpose that is not expressly authorized under this Agreement, You must request a license from Sarvam AI, which Sarvam AI may grant to You in Sarvam AI's sole discretion. To discuss such a license, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
+
+## 1. Scope and acceptance
+
+**1.1. Scope of the Agreement.** This Agreement applies to any use, modification, or Distribution of any Sarvam Model by You, regardless of the source You obtained a copy of such Sarvam Model. 
+
+**1.2. Acceptance.** By accessing, using, modifying, Distributing a Sarvam Model, or by creating, using or distributing a Derivative of the Sarvam Model, You agree to be bound by this Agreement. 
+
+**1.3. Acceptance on behalf of a third-party.** If You accept this Agreement on behalf of Your employer or another person or entity, You warrant and represent that You have the authority to act and accept this Agreement on their behalf. In such a case, the word "You" in this Agreement will refer to Your employer or such other person or entity.
+
+## 2. License 
+
+**2.1. Grant of rights**.  Subject to Section 3 below, Sarvam AI hereby grants You a non-exclusive, royalty-free, worldwide, non-sublicensable, non-transferable, limited license to use, copy, modify, and Distribute under the conditions provided in Section 2.2 below, the Sarvam Model and any Derivatives made by or for Sarvam AI and to create Derivatives of the Sarvam Model for non-commercial and research purposes only.
+
+**2.2. Distribution of Sarvam Model and Derivatives made by or for Sarvam AI.** Subject to Section 3 below, You may Distribute copies of the Sarvam Model and/or Derivatives made by or for Sarvam AI, under the following conditions: 
+You must make available a copy of this Agreement to third-party recipients of the Sarvam Models and/or Derivatives made by or for Sarvam AI you Distribute, it being specified that any rights to use the Sarvam Models and/or Derivatives made by or for Sarvam AI shall be directly granted by Sarvam AI to said third-party recipients pursuant to the Sarvam AI Research License agreement executed between these parties;  
+You must retain in all copies of the Sarvam Models the following attribution notice within a "Notice" text file distributed as part of such copies: "Licensed by Sarvam AI under the Sarvam AI Research License".  
+
+**2.3. Distribution of Derivatives made by or for You.** Subject to Section 3 below, You may Distribute any Derivatives made by or for You under additional or different terms and conditions, provided that:
+In any event, the use and modification of Sarvam Model and/or Derivatives made by or for Sarvam AI shall remain governed by the terms and conditions of this Agreement;
+You include in any such Derivatives made by or for You prominent notices stating that You modified the concerned Sarvam Model; and
+Any terms and conditions You impose on any third-party recipients relating to Derivatives made by or for You shall neither limit such third-party recipients' use of the Sarvam Model or any Derivatives made by or for Sarvam AI in accordance with the Sarvam AI Research License nor conflict with any of its terms and conditions.
+
+**2.4. Commercial Use.**Any use of the Sarvam Model, Derivatives, or Outputs for commercial purposes requires explicit written permission from Sarvam AI. To request such permission, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
+
+## 3. Limitations
+
+**3.1. Misrepresentation.** You must not misrepresent or imply, through any means, that the Derivatives made by or for You and/or any modified version of the Sarvam Model You Distribute under your name and responsibility is an official product of Sarvam AI or has been endorsed, approved or validated by Sarvam AI, unless You are authorized by Us to do so in writing. 
+
+**3.2. Usage Limitation.** You shall only use the Sarvam Models, Derivatives (whether or not created by Sarvam AI) and Outputs for non-commercial and Research Purposes, unless you have obtained explicit written permission from Sarvam AI for commercial use.
+
+## 4. Intellectual Property
+
+**4.1. Trademarks.** No trademark licenses are granted under this Agreement, and in connection with the Sarvam Models, You may not use any name or mark owned by or associated with Sarvam AI or any of its affiliates, except (i) as required for reasonable and customary use in describing and Distributing the Sarvam Models and Derivatives made by or for Sarvam AI and (ii) for attribution purposes as required by this Agreement.
+
+**4.2. Outputs.** We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs You generate and their subsequent uses in accordance with this Agreement. Any Outputs shall be subject to the restrictions set out in Section 3 of this Agreement.
+
+**4.3. Derivatives.** By entering into this Agreement, You accept that any Derivatives that You may create or that may be created for You shall be subject to the restrictions set out in Section 3 of this Agreement. 
+
+## 5. Liability
+
+**5.1. Limitation of liability.** In no event, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall Sarvam AI be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this Agreement or out of the use or inability to use the Sarvam Models and Derivatives (including but not limited to damages for loss of data, loss of goodwill, loss of expected profit or savings, work stoppage, computer failure or malfunction, or any damage caused by malware or security breaches), even if  Sarvam AI has been advised of the possibility of such damages. 
+
+**5.2. Indemnification.** You agree to indemnify and hold harmless Sarvam AI from and against any claims, damages, or losses arising out of or related to Your use or Distribution of the Sarvam Models and Derivatives.
+
+## 6. Warranty
+
+**6.1. Disclaimer.** Unless required by applicable law or prior agreed to by Sarvam AI in writing, Sarvam AI provides the Sarvam Models and Derivatives on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. Sarvam AI does not represent nor warrant that the Sarvam Models and Derivatives will be error-free, meet Your or any third party's requirements, be secure or will allow You or any third party to achieve any kind of result or generate any kind of content. You are solely responsible for determining the appropriateness of using or Distributing the Sarvam Models and Derivatives and assume any risks associated with Your exercise of rights under this Agreement.
+
+## 7. Termination
+
+**7.1. Term.** This Agreement is effective as of the date of your acceptance of this Agreement or access to the concerned Sarvam Models or Derivatives and will continue until terminated in accordance with the following terms. 
+
+**7.2. Termination.** Sarvam AI may terminate this Agreement at any time if You are in breach of this Agreement. Upon termination of this Agreement, You must cease to use all Sarvam Models and Derivatives and shall permanently delete any copy thereof. The following provisions, in their relevant parts, will survive any termination or expiration of this Agreement, each for the duration necessary to achieve its own intended purpose (e.g. the liability provision will survive until the end of the applicable limitation period):Sections 5 (Liability), 6(Warranty), 7 (Termination) and 8 (General Provisions). 
+
+**7.3. Litigation.** If You initiate any legal action or proceedings against Us or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the Model or a Derivative, or any part thereof, infringe upon intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement will immediately terminate as of the date such legal action or claim is filed or initiated.
+
+## 8. General provisions
+
+**8.1. Governing laws.** This Agreement will be governed by the laws of India, without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. 
+
+**8.2. Competent jurisdiction.** The courts of Karnataka, Bangalore, India shall have exclusive jurisdiction of any dispute arising out of this Agreement.
+
+**8.3. Severability.** If any provision of this Agreement is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+## 9. Definitions 
+
+"Agreement": means this Sarvam AI Research License agreement governing the access, use, and Distribution of the Sarvam Models, Derivatives and Outputs. 
+
+"Derivative": means any (i) modified version of the Sarvam Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the Sarvam Model, or (iii) any other derivative work thereof. 
+
+"Distribution", "Distributing", "Distribute" or "Distributed": means supplying, providing or making available, by any means, a copy of the Sarvam Models and/or the Derivatives as the case may be, subject to Section 3 of this Agreement. 
+
+"Sarvam AI", "We" or "Us": means Sarvam AI, a Private Limited registered under the Indian Companies Act, 1956 having it's registered office at Sarvam AI, 2nd Floor, 732 Urban Vault, CMH Road, Bangalore 560036. 
+
+"Sarvam Model": means the foundational large language model(s), and its elements which include algorithms, software, instructed checkpoints, parameters, source code (inference code, evaluation code and, if applicable, fine-tuning code) and any other elements associated thereto made available by Sarvam AI under this Agreement, including, if any, the technical documentation, manuals and instructions for the use and operation thereof. 
+
+"Research Purposes": means any use of a Sarvam Model, Derivative, or Output that is solely for (a) personal, scientific or academic research, and (b) for non-profit and non-commercial purposes. For illustration purposes, Research Purposes does not include (1) any usage of the Sarvam Model, Derivative or Output by individuals or contractors employed in or engaged by companies in the context of (a) their daily tasks, or (b) any activity (including but not limited to any testing or proof-of-concept) that is intended to generate revenue, nor (2) any Distribution by a commercial entity of the Sarvam Model, Derivative or Output whether in return for payment or free of charge, in any medium or form, including but not limited to through a hosted or managed service (e.g. SaaS, cloud instances, etc.), or behind a software layer. Any such commercial use requires explicit written permission from Sarvam AI.
+
+"Outputs": means any content generated by the operation of the Sarvam Models or the Derivatives from  a prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of a Sarvam Models, such as any fine-tuned versions of the Sarvam Models, the weights, or parameters. 
+
+"You": means the individual or entity entering into this Agreement with Sarvam AI.
+```
+
+### Model card: License section (verbatim)
+
+```text
+Sarvam non-commercial license: See the [LICENSE](LICENSE.md) file
+```
+
+## Family `bigcode/santacoder`
+
+- Representative repo: https://huggingface.co/bigcode/santacoder (6,770 downloads)
+- Other repos: none
+- HF license tags in family: bigcode-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
+```
+
+## Family `facebook/mask2former-swin-tiny-ade-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic (6,722 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -4,7 +4,7 @@
 
 ## Family `sentence-transformers/all-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (145,032,501 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (141,025,352 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `argmaxinc/whisperkit-coreml`
 
-- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (103,205,316 downloads)
+- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (102,922,411 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507 (16,637,822 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507 (12,470,054 downloads)
 - Other repos: Qwen/Qwen3-14B, Qwen/Qwen3-0.6B, Qwen/Qwen3-8B, Qwen/Qwen3-32B, Qwen/Qwen3-4B, Qwen/Qwen3-1.7B, Qwen/Qwen3-8B-Base, Qwen/Qwen3-30B-A3B, Qwen/Qwen3-4B-Base, Qwen/Qwen3-1.7B-Base, Qwen/Qwen3-30B-A3B-Instruct-2507
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cross-encoder/ms-marco-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (48,638,872 downloads)
+- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (47,768,718 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -46,9 +46,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `unsloth/qwen4`
+
+- Representative repo: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (40,032,138 downloads)
+- Other repos: unsloth/Qwen4-35B-A3B
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/LICENSE
+
 ## Family `baai/bge-small-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (38,228,396 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (37,556,908 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -63,20 +74,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
 ```
 
-## Family `unsloth/qwen4`
-
-- Representative repo: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (36,286,946 downloads)
-- Other repos: unsloth/Qwen4-35B-A3B
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/LICENSE
-
 ## Family `baai/bge-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-m3 (32,931,338 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-m3 (30,793,118 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -87,7 +87,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openai-community/gpt2`
 
-- Representative repo: https://huggingface.co/openai-community/gpt2 (29,981,623 downloads)
+- Representative repo: https://huggingface.co/openai-community/gpt2 (28,398,828 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -98,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/paraphrase-multilingual-minilm-l12-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (23,396,841 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (22,959,365 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -107,20 +107,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `baai/bge-large-en-v1.5`
+## Family `comfy-org/wan-2.2`
 
-- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (17,816,104 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Wan-2.2 (18,400,602 downloads)
 - Other repos: none
-- HF license tags in family: mit
+- HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
-```
 
