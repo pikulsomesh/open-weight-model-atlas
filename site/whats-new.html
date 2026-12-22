@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's new · Open-Weight Model Atlas</title>
+  <meta name="description" content="Week by week: new small AI models that run on your own device, new best picks per task and device, and license changes.">
+  <link rel="alternate" type="application/rss+xml" title="Open-Weight Model Atlas: what's new" href="feed.xml">
+  <script src="theme.js"></script>
+  <script src="counter.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="whats-new.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="whats-new.html" aria-current="page">What's new</a> <a href="about.html">Research</a></nav>
+  </header>
+  <main class="prose wide">
+    <!-- AUTHOR-REWRITE: headline, intro and section labels are a draft; rework in your own words. -->
+    <h1>What's new</h1>
+    <p class="lede">
+      New models, new best picks and license changes, week by week. The atlas looks for new models every day
+      and rebuilds all its scores once a week.
+    </p>
+    <p id="follow" class="follow" hidden><a class="btn-follow" href="feed.xml">Follow by RSS</a>
+      <span class="small muted">One summary a week. Paste this link into any feed reader app.</span></p>
+    <div id="weeks" aria-live="polite"><p class="muted">Loading…</p></div>
+    <p class="small muted" id="since"></p>
+  </main>
+  <footer id="footer">
+    <span id="built"></span>
+    Scores are relative to the best open-weight model for each task, not absolute quality.
+    License types are guidance, not legal advice. Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="license.js"></script>
+  <script src="whats-new.js"></script>
+</body>
+</html>

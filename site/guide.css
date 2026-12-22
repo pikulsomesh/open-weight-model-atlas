@@ -43,7 +43,7 @@ a.pill:hover { border-color: var(--link); }
 .doc-nav a { display: flex; align-items: center; gap: 8px; padding: 6px 12px; margin-left: -1px; border-left: 3px solid transparent;
   color: var(--fg); text-decoration: none; font-size: 0.95em; }
 .doc-nav a:hover { color: var(--accent); }
-.doc-nav a[aria-current="true"] { border-left-color: var(--accent); font-weight: 650; color: var(--accent); }
+.doc-nav a[aria-current="true"] { border-left-color: var(--accent); font-weight: 650; color: var(--accent-text); }
 .doc-nav a span { display: inline-flex; align-items: center; justify-content: center; width: 1.45em; height: 1.45em; border-radius: 50%;
   border: 1px solid var(--line); font-size: 0.78em; font-weight: 700; color: var(--muted); }
 .doc-nav a[aria-current="true"] span { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
