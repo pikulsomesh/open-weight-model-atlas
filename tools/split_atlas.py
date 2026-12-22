@@ -2,8 +2,10 @@
 
 The full snapshot is ~20 MB; a visitor only needs one task at a time.
 Writes site/data/atlas/index.json (versions, references, task list, one
-compact row per model for the coverage chart) and site/data/atlas/<task>.json
+compact row per model for the coverage chart and model pickers) and site/data/atlas/<task>.json
 (that task's cells plus every record those cells or its models refer to).
+Also writes site/data/models/<shard>.json (next to the atlas folder), so a page about one
+model downloads one small file: {model_id: {records, cells}}, read by site/modeldata.js.
 Run by the pages workflow before deploying; the output is not committed.
     python tools/split_atlas.py [site/data/atlas.json] [site/data/atlas]
 """
@@ -17,6 +19,34 @@ from pathlib import Path
 # Links into this repository become "repo:<path>" and the page resolves them with
 # config.js, so an anonymous build carries no owner name in its data files.
 REPO_URL = re.compile(r"https://github\.com/[^/\"]+/open-weight-model-atlas/?")
+
+
+N_MODEL_SHARDS = 256  # keep in step with N_SHARDS in site/modeldata.js
+
+
+def shard_of(model_id: str) -> str:
+    """FNV-1a (32-bit) of the UTF-8 id, modulo the shard count, as two hex digits."""
+    h = 0x811C9DC5
+    for b in model_id.encode():
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return f"{h % N_MODEL_SHARDS:02x}"
+
+
+def write_model_shards(recs_by_model: dict, cells: list, out: Path) -> int:
+    """One file per shard, every shard present so that a 404 always means a broken build."""
+    out.mkdir(parents=True, exist_ok=True)
+    cells_by_model = defaultdict(list)
+    for c in cells:
+        cells_by_model[c["model_id"]].append(c)
+    shards = {f"{i:02x}": {} for i in range(N_MODEL_SHARDS)}
+    for mid in sorted(recs_by_model):
+        shards[shard_of(mid)][mid] = {"records": recs_by_model[mid], "cells": cells_by_model[mid]}
+    sizes = []
+    for name, body in shards.items():
+        p = out / f"{name}.json"
+        p.write_text(json.dumps(body, separators=(",", ":")))
+        sizes.append(p.stat().st_size)
+    return max(sizes)
 
 
 def main(src: str = "site/data/atlas.json", out: str = "site/data/atlas") -> None:
@@ -38,12 +68,11 @@ def main(src: str = "site/data/atlas.json", out: str = "site/data/atlas") -> Non
         fname = sub.replace(".", "__") + ".json"
         (outdir / fname).write_text(json.dumps({"sub_area": sub, "records": records, "cells": cells}, separators=(",", ":")))
         index_subs[sub] = {"file": fname, "models": len(model_ids), "cells": len(cells), "records": len(records)}
-    seen, models = set(), []
-    for r in atlas["records"]:
-        if r["model_id"] in seen:
-            continue
-        seen.add(r["model_id"])
-        models.append([r["model_id"], r["area"], r.get("params_total"), r.get("role")])
+    # Positional rows; new columns go at the end (coverage.js reads the first four).
+    models = [[m, rs[0]["area"], rs[0].get("params_total"), rs[0].get("role"), rs[0]["sub_area"],
+               int(any(r.get("raw_scores") for r in rs))] for m, rs in recs_by_model.items()]
+    largest = write_model_shards(recs_by_model, atlas["cells"], outdir.parent / "models")
+    print(f"model shards: {len(recs_by_model)} models in {N_MODEL_SHARDS} files, largest {largest / 1e3:.0f} kB")
     (outdir / "measured.json").write_text(json.dumps(measured_extract(atlas), separators=(",", ":")))
     index = {k: atlas[k] for k in ("schema_version", "atlas_version", "generated_at", "references")}
     index.update(sub_areas=index_subs, models=models)
