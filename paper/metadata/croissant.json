@@ -49,7 +49,7 @@
  "@type": "sc:Dataset",
  "conformsTo": "http://mlcommons.org/croissant/1.0",
  "name": "edge-atlas",
- "description": "A versioned atlas, rebuilt weekly, of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 5,520 models (4,212 edge, 1,308 larger reference models), 10,454 quantized files and 1,687 load-time 8-bit settings (17,661 records in total), 60,640 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,411; records with a MEASURED speed: 3,016). Not legal advice; scores compare models within a sub-area only.",
+ "description": "A versioned atlas, rebuilt weekly, of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 6,010 models (4,303 edge, 1,707 larger reference models), 10,891 quantized files and 1,772 load-time 8-bit settings (18,673 records in total), 63,460 compute-tier x model cells and 98 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 248, PUBLISHED 1,822; records with a MEASURED speed: 2,891). Not legal advice; scores compare models within a sub-area only.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "url": "https://anonymous.4open.science/r/edge-atlas",
  "version": "0.9.0-dev",
@@ -76,10 +76,10 @@
    "@type": "cr:FileObject",
    "@id": "atlas.json",
    "name": "atlas.json",
-   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-22T03:39:18Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
+   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-22T13:23:42Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "0a8104d20a65d56bc0ed7d5dee6e03cee3ec6e116e6d4a663d23be04683fc91f"
+   "sha256": "6215daa8e21f85b5a52fe49927155e808542ff7b1ed373005fa0d2c8fccabebf"
   },
   {
    "@type": "cr:FileObject",
@@ -88,7 +88,7 @@
    "description": "atlas.json (same file and checksum), read for the references record set ($.references[*]).",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "0a8104d20a65d56bc0ed7d5dee6e03cee3ec6e116e6d4a663d23be04683fc91f"
+   "sha256": "6215daa8e21f85b5a52fe49927155e808542ff7b1ed373005fa0d2c8fccabebf"
   },
   {
    "@type": "cr:FileObject",
@@ -97,7 +97,7 @@
    "description": "atlas.json (same file and checksum), read for the cells record set ($.cells[*]).",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "0a8104d20a65d56bc0ed7d5dee6e03cee3ec6e116e6d4a663d23be04683fc91f"
+   "sha256": "6215daa8e21f85b5a52fe49927155e808542ff7b1ed373005fa0d2c8fccabebf"
   },
   {
    "@type": "cr:FileObject",
@@ -106,7 +106,7 @@
    "description": "atlas.json (same file and checksum), read for the records record set ($.records[*]).",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "0a8104d20a65d56bc0ed7d5dee6e03cee3ec6e116e6d4a663d23be04683fc91f"
+   "sha256": "6215daa8e21f85b5a52fe49927155e808542ff7b1ed373005fa0d2c8fccabebf"
   },
   {
    "@type": "cr:FileObject",
@@ -124,7 +124,7 @@
    "description": "JSON Schema for atlas.json; every field's meaning and allowed values.",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/atlas.schema.json",
    "encodingFormat": "application/schema+json",
-   "sha256": "44e6105fe6516061a2ec5557d63e841b781f6a5385e03738db830be93847dd43"
+   "sha256": "342ed80b9fc25e78336f54434819f68baf51f57716486ca4d081bfcf2f68e1a6"
   },
   {
    "@type": "cr:FileObject",
@@ -133,7 +133,7 @@
    "description": "Areas, sub-areas, metrics, benchmark sources and inclusion rules.",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/taxonomy.yaml",
    "encodingFormat": "application/x-yaml",
-   "sha256": "edf5a18b8774e80304f26ccafb1b61f1a491924304bde15b7aad911e0c0faa40"
+   "sha256": "fead861755486763912595de1dcfaffefde51139bc587beff62ff308333077b6"
   },
   {
    "@type": "cr:FileObject",
@@ -525,51 +525,6 @@
     },
     {
      "@type": "cr:Field",
-     "@id": "cells/quant_label",
-     "name": "quant_label",
-     "description": "Quantization label of that variant.",
-     "dataType": "sc:Text",
-     "source": {
-      "fileObject": {
-       "@id": "atlas-cells"
-      },
-      "extract": {
-       "jsonPath": "$.cells[*].quant_label"
-      }
-     }
-    },
-    {
-     "@type": "cr:Field",
-     "@id": "cells/norm_score",
-     "name": "norm_score",
-     "description": "Normalized score against the best open-weight model in the sub-area (overall frontier).",
-     "dataType": "sc:Float",
-     "source": {
-      "fileObject": {
-       "@id": "atlas-cells"
-      },
-      "extract": {
-       "jsonPath": "$.cells[*].norm_score"
-      }
-     }
-    },
-    {
-     "@type": "cr:Field",
-     "@id": "cells/norm_score_commercial",
-     "name": "norm_score_commercial",
-     "description": "Normalized score against the best commercially usable (tier A or B) model.",
-     "dataType": "sc:Float",
-     "source": {
-      "fileObject": {
-       "@id": "atlas-cells"
-      },
-      "extract": {
-       "jsonPath": "$.cells[*].norm_score_commercial"
-      }
-     }
-    },
-    {
-     "@type": "cr:Field",
      "@id": "cells/evidence_level",
      "name": "evidence_level",
      "description": "MEASURED, PUBLISHED or PREDICTED.",
@@ -691,7 +646,7 @@
   "Manual Human Curation",
   "Experiments"
  ],
- "rai:dataCollectionTimeframe": "Weekly full refreshes, monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-22T03:39:18Z.",
+ "rai:dataCollectionTimeframe": "Weekly full refreshes, monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-22T13:23:42Z.",
  "rai:dataCollectionMissingData": "Missing benchmark values are never imputed. Scores with coverage below 0.5 are null. Sub-areas without a credible benchmark use a documented proxy metric. Speed for variants without a measurement is PREDICTED from a bandwidth model fitted on measured runs only, or null.",
  "rai:dataCollectionRawData": "Raw measurement rows (all repeats, machine spec, runtime version) are in data/measured/ and bench/ results; raw ingested source files are kept per run as CI artifacts.",
  "rai:dataPreprocessingProtocol": "Matching of benchmark entries to Hub repositories (auto-accept above a confidence threshold, human review below; precision audited on a 50-item sample), unit normalization, ratio-to-best normalization per sub-area and metric against the overall and commercial references, memory and fit estimates. Evidence levels propagate as the weakest input.",

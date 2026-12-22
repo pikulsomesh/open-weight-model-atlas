@@ -2,524 +2,297 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `sulphurai/sulphur-2`
+## Family `ai-forever/rugpt3small-based-on-gpt2`
 
-- Representative repo: https://huggingface.co/SulphurAI/Sulphur-2-base (78,158 downloads)
+- Representative repo: https://huggingface.co/ai-forever/rugpt3small_based_on_gpt2 (16,682 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-                         LTX-2 Community License Agreement
-                           License date: January 5, 2026
+## Family `facebook/mask2former-swin-large-coco-instance`
 
-
-By using or distributing any portion or element of LTX-2, you agree
-to be bound by this Agreement.
-
-   1. Definitions.
-
-      "Agreement" means the terms and conditions for the license, use,
-      reproduction, and distribution of LTX-2 and the Complementary
-      Materials, as specified in this document.
-
-      "Control" means the direct or indirect ownership of more than
-      fifty percent (50%) of the voting securities or other ownership
-      interests, or the power to direct the management and policies of
-      such Entity through voting rights, contract, or otherwise.
-
-      "Data" means a collection of information and/or content extracted
-      from the dataset used with LTX-2, including to train, pretrain,
-      or otherwise evaluate LTX-2. The Data is not licensed under this
-      Agreement.
-
-      "Derivatives of LTX-2" means all modifications to LTX-2, works
-      based on LTX-2, or any other model which is created or initialized
-      by transfer of patterns of the weights, parameters, activations or
-      output of LTX-2, to the other model, in order to cause the other
-      model to perform similarly to LTX-2, including – but not limited
-      to - distillation methods entailing the use of intermediate data
-      representations or methods based on the generation of synthetic
-      data by LTX-2 for training the other model. For clarity, Derivatives
-      of LTX-2 include: (i) any fine-tuned or adapted weights, parameters,
-      or checkpoints derived from LTX-2; (ii) derivative model architectures
-      that incorporate or are based upon LTX-2's architecture; and
-      (iii) any modified or extended versions of the Complementary
-      Materials. All intellectual property rights in Derivatives of LTX-2
-      shall be subject to the terms of this Agreement, and you may not
-      claim exclusive ownership rights in any Derivatives of LTX-2 that
-      would restrict the rights granted herein.
-
-      "Entity" means any individual, corporation, partnership, limited
-      liability company, or other legal entity. For purposes of this
-      Agreement, an Entity shall be deemed to include, on an aggregative
-      basis, all subsidiaries, affiliates, and other companies under
-      common Control with such Entity. When determining whether an Entity
-      meets any threshold under this Agreement (including revenue
-      thresholds), all subsidiaries, affiliates, and companies under
-      common Control shall be considered collectively.
-
-      "Harm" includes but is not limited to physical, mental,
-      psychological, financial and reputational damage, pain, or loss.
-
-      "Licensor" or "Lightricks" means the owner that is granting the
-      license under this Agreement. For the purposes of this Agreement,
-      the Licensor is Lightricks Ltd.
-
-      "LTX-2" means the large language models, text/image/video/audio/3D
-      generation models, and multimodal large language models and their
-      software and algorithms, including trained model weights, parameters
-      (including optimizer states), machine-learning model code,
-      inference-enabling code, training-enabling code, fine-tuning
-      enabling code, accompanying source code, scripts, documentation,
-      tutorials, examples, and all other elements of the foregoing
-      distributed and made publicly available by Lightricks (including,
-      for example, at https://github.com/Lightricks/LTX-2) for the LTX-2
-      model released on January 5, 2026. This license is applicable to
-      all LTX-2 versions released since January 5, 2026, and all future
-      releases of LTX-2 under this license.
-
-      "Output" means the results of operating LTX-2 as embodied in
-      informational content resulting therefrom.
-
-      "you" (or "your") means an individual or legal Entity licensing
-      LTX-2 in accordance with this Agreement and/or making use of LTX-2
-      for whichever purpose and in any field of use, including usage of
-      LTX-2 in an end-use application - e.g. chatbot, translator, image
-      generator.
-
-   2. Grant of License. Subject to the terms and conditions of this
-      Agreement, you are granted a non-exclusive, worldwide,
-      non-transferable and royalty-free limited license under Licensor's
-      intellectual property or other rights owned by Licensor embodied
-      in LTX-2 to use, reproduce, prepare, distribute, publicly display,
-      publicly perform, sublicense, copy, create derivative works of,
-      and make modifications to LTX-2, for any purpose, subject to the
-      restrictions set forth in Attachment A; provided however, that
-      Entities with annual revenues of at least $10,000,000 (the
-      "Commercial Entities") are required to obtain a paid commercial
-      use license in order to use LTX-2 and Derivatives of LTX-2,
-      subject to the terms and provisions of a different license (the
-      "Commercial Use Agreement"), as will be provided by the Licensor.
-      Commercial Entities interested in such a commercial license are
-      required to [contact Licensor](https://ltx.io/model/licensing).
-      Any commercial use of LTX-2 or Derivatives of LTX-2 by the
-      Commercial Entities not in accordance with this Agreement and/or
-      the Commercial Use Agreement is strictly prohibited and shall be
-      deemed a material breach of this Agreement. Such material breach
-      will be subject, in addition to any license fees owed to Licensor
-      for the period such Commercial Entity used LTX-2 (as will be
-      determined by Licensor), to liquidated damages, which will be paid
-      to Licensor immediately upon demand, in an amount equal to double
-      the amount that would otherwise have been paid by you for the
-      relevant period of time. Such amount reflects a reasonable estimation
-      of the losses and administrative costs incurred due to such breach.
-      You agree and understand that this remedy does not limit the Licensor's
-      right to pursue other remedies available at law or equity.
-
-   3. Distribution and Redistribution. You may host for third parties
-      remote access purposes (e.g. software-as-a-service), reproduce
-      and distribute copies of LTX-2 or Derivatives of LTX-2 thereof in
-      any medium, with or without modifications, provided that you meet
-      the following conditions:
-
-      (a) Use-based restrictions as referenced in paragraph 4 and all
-          provisions of Attachment A MUST be included as an enforceable
-          provision by you in any type of legal agreement (e.g. a
-          license) governing the use and/or distribution of LTX-2 or
-          Derivatives of LTX-2, and you shall give notice to subsequent
-          users you distribute to, that LTX-2 or Derivatives of LTX-2
-          are subject to paragraph 4 and Attachment A in their entirety,
-          including all use restrictions and acceptable use policies;
-
-      (b) You must provide any third party recipients of LTX-2 or
-          Derivatives of LTX-2 a copy of this Agreement, including all
-          attachments and use policies. Any Derivative of LTX-2 (as
-          defined in Section 1, including but not limited to fine-tuned
-          weights, modified training code, models trained on Outputs, or
-          any other derivative) must be distributed exclusively under
-          the terms of this Agreement with a complete copy of this
-          license included;
-
-      (c) You must cause any modified files to carry prominent notices
-          stating that you changed the files;
-
-      (d) You must retain all copyright, patent, trademark, and
-          attribution notices excluding those notices that do not
-          pertain to any part of LTX-2, Derivatives of LTX-2.
-
-      You may add your own copyright statement to your modifications and
-      may provide additional or different license terms and conditions -
-      respecting paragraph 3(a) - for use, reproduction, or distribution
-      of your modifications, or for any such Derivatives of LTX-2 as a
-      whole, provided your use, reproduction, and distribution of LTX-2
-      otherwise complies with the conditions stated in this Agreement,
-      and you provide a complete copy of this Agreement with any such
-      use, reproduction and distribution of LTX-2 and any Derivatives
-      thereof.
-
-   4. Use-based restrictions. The restrictions set forth in Attachment A
-      are considered Use-based restrictions. Therefore, you cannot use
-      LTX-2 and the Derivatives of LTX-2 in violation of the specified
-      restricted uses. You may use LTX-2 subject to this Agreement,
-      including only for lawful purposes and in accordance with the
-      Agreement. "Use" may include creating any content with, fine-tuning,
-      updating, running, training, evaluating and/or re-parametrizing
-      LTX-2. You shall require all of your users who use LTX-2 or a
-      Derivative of LTX-2 to comply with the terms of this paragraph 4.
-
-   5. The Output You Generate. Except as set forth herein, Licensor
-      claims no rights in the Output you generate using LTX-2. You are
-      accountable for input you insert into LTX-2, the Output you
-      generate and its subsequent uses. No use of the Output can
-      contravene any provision as stated in the Agreement.
-
-   6. Updates and Runtime Restrictions. To the maximum extent permitted
-      by law, Licensor reserves the right to restrict (remotely or
-      otherwise) usage of LTX-2 in violation of this Agreement, update
-      LTX-2 through electronic means, or modify the Output of LTX-2
-      based on updates. You shall undertake reasonable efforts to use
-      the latest version of LTX-2. Any use of the non-current version
-      of LTX-2 is done solely at your risk.
-
-   7. Export Controls and Sanctions Compliance. You acknowledge that
-      LTX-2, Derivatives of LTX-2 may be subject to export control laws
-      and regulations, including but not limited to the U.S. Export
-      Administration Regulations and sanctions programs administered by
-      the Office of Foreign Assets Control (OFAC). You represent and
-      warrant that you and any users of LTX-2 are not (i) located in,
-      organized under the laws of, or ordinarily resident in any country
-      or territory subject to comprehensive sanctions; (ii) identified
-      on any U.S. government restricted party list, including the
-      Specially Designated Nationals and Blocked Persons List; or
-      (iii) otherwise prohibited from receiving LTX-2 under applicable
-      law. You shall not export, re-export, or transfer LTX-2, directly
-      or indirectly, in violation of any applicable export control or
-      sanctions laws or regulations. You agree to comply with all
-      applicable trade control laws and shall indemnify and hold
-      Licensor harmless from any claims arising from your failure to
-      comply with such laws.
-
-   8. Trademarks and related. Nothing in this Agreement permits you to
-      make use of Licensor's trademarks, trade names, logos or to
-      otherwise suggest endorsement or misrepresent the relationship
-      between the parties; and any rights not expressly granted herein
-      are reserved by the Licensor.
-
-   9. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides LTX-2 on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or
-      conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS
-      FOR A PARTICULAR PURPOSE. You are solely responsible for
-      determining the appropriateness of using or redistributing LTX-2
-      and Derivatives of LTX-2 and assume any risks associated with
-      your exercise of permissions under this Agreement.
-
-   10. Limitation of Liability. In no event and under no legal theory,
-       whether in tort (including negligence), contract, or otherwise,
-       unless required by applicable law (such as deliberate and grossly
-       negligent acts) or agreed to in writing, shall Licensor be liable
-       to you for damages, including any direct, indirect, special,
-       incidental, or consequential damages of any character arising as
-       a result of this Agreement or out of the use or inability to use
-       LTX-2 (including but not limited to damages for loss of goodwill,
-       work stoppage, computer failure or malfunction, or any and all
-       other commercial damages or losses), even if Licensor has been
-       advised of the possibility of such damages.
-
-   11. Accepting Warranty or Additional Liability. While redistributing
-       LTX-2 and Derivatives of LTX-2, you may, provided you do not
-       violate the terms of this Agreement, choose to offer and charge
-       a fee for, acceptance of support, warranty, indemnity, or other
-       liability obligations. However, in accepting such obligations,
-       you may act only on your own behalf and on your sole
-       responsibility, not on behalf of Licensor, and only if you agree
-       to indemnify, defend, and hold Licensor harmless for any liability
-       incurred by, or claims asserted against Licensor, by reason of
-       your accepting any such warranty or additional liability.
-
-   12. Governing Law. This Agreement and all relations, disputes, claims
-       and other matters arising hereunder (including non-contractual
-       disputes or claims) will be governed exclusively by, and construed
-       exclusively in accordance with, the laws of the State of New York.
-       To the extent permitted by law, choice of laws rules and the
-       United Nations Convention on Contracts for the International Sale
-       of Goods will not apply. For the purposes of adjudicating any
-       action or proceeding to enforce the terms of this Agreement, you
-       hereby irrevocably consent to the exclusive jurisdiction of, and
-       venue in, the federal and state courts located in the County of
-       New York within the State of New York. The prevailing party in
-       any claim or dispute between the parties under this Agreement
-       will be entitled to reimbursement of its reasonable attorneys'
-       fees and costs. You hereby waive the right to a trial by jury,
-       to participate in a class or representative action (including in
-       arbitration), or to combine individual proceedings in court or
-       in arbitration without the consent of all parties.
-
-   13. Term and Termination. This Agreement is effective upon your
-       acceptance and continues until terminated. Licensor may terminate
-       this Agreement immediately upon written notice to you if you
-       breach any provision of this Agreement, including but not limited
-       to violations of the use restrictions in Attachment A or
-       unauthorized commercial use. Upon termination: (a) all rights
-       granted to you under this Agreement will immediately cease;
-       (b) you must immediately cease all use of LTX-2 and Derivatives
-       of LTX-2; (c) you must delete or destroy all copies of LTX-2
-       and Derivatives of LTX-2 in your possession or control; and
-       (d) you must notify any third parties to whom you distributed
-       LTX-2 or Derivatives of LTX-2 of the termination. Sections 8-13,
-       and Section 15 shall survive termination of this Agreement.
-       Termination does not relieve you of any obligations incurred
-       prior to termination, including payment obligations under
-       Section 2. In addition, if You commence a lawsuit or other
-       proceedings (including a cross-claim or counterclaim in a lawsuit)
-       against Licensor or any person or entity alleging that LTX-2 or
-       any Output, or any portion of any of the foregoing, infringe any
-       intellectual property or other right owned or licensable by you,
-       then all licenses granted to you under this Agreement shall
-       terminate as of the date such lawsuit or other proceeding is filed.
-
-   14. Disputes and Arbitration. All disputes arising in connection with
-       this Agreement shall be finally settled by arbitration under the
-       Rules of Arbitration of the International Chamber of Commerce
-       ("ICC Rules"), by one (1) arbitrator appointed in accordance with
-       the ICC Rules. The seat of arbitration shall be New York, NY, USA,
-       and the proceedings shall be conducted in English. The arbitrator
-       shall be empowered to grant any relief that a court could grant.
-       Judgment on the arbitration award may be entered by any court
-       having jurisdiction thereof. Each party waives its right to a
-       trial by jury and to participate in any class or representative
-       action.
-
-   15. If any provision of this Agreement is held to be
-       invalid, illegal
-       or unenforceable, the remaining provisions shall be unaffected
-       thereby and remain valid as if such provision had not been set
-       forth herein.
-
-   END OF TERMS AND CONDITIONS
-
-   ATTACHMENT A: Use Restrictions
-
-      When using the Outputs, LTX-2 and any Derivatives thereof, you
-      will comply with the Acceptable Use Policy. In addition, you
-      agree not to use the Outputs, LTX-2 or its Derivatives in any
-      of the following ways:
-
-      1. In any way that violates any applicable national, federal,
-         state, local or international law or regulation;
-
-      2. For the purpose of exploiting, Harming or attempting to
-         exploit or Harm minors in any way;
-
-      3. To generate or disseminate false information and/or content
-         with the purpose of Harming others;
-
-      4. To generate or disseminate personal identifiable information
-         that can be used to Harm an individual;
-
-      5. To generate or disseminate information and/or content (e.g.
-         images, code, posts, articles), and place the information
-         and/or content in any context (e.g. bot generating tweets)
-         without expressly and intelligibly disclaiming that the
-         information and/or content is machine generated;
-
-      6. To defame, disparage or otherwise harass others;
-
-      7. To impersonate or attempt to impersonate (e.g. deepfakes)
-         others without their consent;
-
-      8. For fully automated decision making that adversely impacts an
-         individual's legal rights or otherwise creates or modifies a
-         binding, enforceable obligation;
-
-      9. For any use intended to or which has the effect of
-         discriminating against or Harming individuals or groups based
-         on online or offline social behavior or known or predicted
-         personal or personality characteristics;
-
-      10. To exploit any of the vulnerabilities of a specific group of
-          persons based on their age, social, physical or mental
-          characteristics, in order to materially distort the behavior
-          of a person pertaining to that group in a manner that causes
-          or is likely to cause that person or another person physical
-          or psychological Harm;
-
-      11. For any use intended to or which has the effect of
-          discriminating against individuals or groups based on legally
-          protected characteristics or categories;
-
-      12. To provide medical advice and medical results interpretation;
-
-      13. To generate or disseminate information for the purpose to be
-          used for administration of justice, law enforcement,
-          immigration or asylum processes, such as predicting an
-          individual will commit fraud/crime commitment (e.g. by text
-          profiling, drawing causal relationships between assertions
-          made in documents, indiscriminate and arbitrarily-targeted use);
-
-      14. To generate and/or disseminate malware (including – but not
-          limited to – ransomware) or any other content to be used for
-          the purpose of harming electronic systems;
-
-      15. To engage in, promote, incite, or facilitate discrimination
-          or other unlawful or harmful conduct in the provision of
-          employment, employment benefits, credit, housing, or other
-          essential goods and services;
-
-      16. To engage in, promote, incite, or facilitate the harassment,
-          abuse, threatening, or bullying of individuals or groups of
-          individuals;
-
-      17. For military, warfare, nuclear industries or applications,
-          weapons development, or any use in connection with activities
-          that may cause death, personal injury, or severe physical or
-          environmental damage;
-
-      18. For commercial use only: To train, improve, or fine-tune any
-          other machine learning model, artificial intelligence system,
-          or competing model, except for Derivatives of LTX-2 as
-          expressly permitted under this Agreement;
-
-      19. To circumvent, disable, or interfere with any technical
-          limitations, safety features, content filters, or use
-          restrictions implemented in LTX-2 by Licensor;
-
-      20. To use LTX-2 or Derivatives of LTX-2 in any product, service,
-          or application that directly competes with Licensor's
-          commercial products or services, or is designed to replace or
-          substitute Licensor's offerings in the market, without
-          obtaining a separate commercial license from Licensor.
-
-```
-
-## Family `nvidia/nvidia-nemotron-3.5-super-vl`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 (77,570 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (16,607 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `retro-diffusion/rd-flow-64`
+
+- Representative repo: https://huggingface.co/Retro-Diffusion/rd-flow-64 (16,357 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/Retro-Diffusion/rd-flow-64/blob/main/LICENSE.md
+
+```text
+# RD Flow 64 Model License
+
+Version 1.0, November 25, 2026
+Copyright (c) 2026 Astropulse, LLC (Retro Diffusion)
+
+This license covers the RD Flow 64 model. In short: the model is free for non-commercial use, and the images you make
+with it are yours, to use however you like, commercially included. The model itself, access to it, and anything made
+from it may not be sold or used commercially, and the images may not be used to train other models. For commercial
+use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+By downloading, using, copying, modifying or distributing the Model, you agree to this license.
+
+## 1. Definitions
+
+- **"Model"** means the RD Flow 64 model weights, configuration and any other files Astropulse publishes with them
+  (including on Hugging Face at Retro-Diffusion/rd-flow-64), except the prompt reader described in section 8.
+- **"Derivative"** means any model or set of weights created from, based on or including any part of the Model:
+  fine-tunes, merges, adapters and LoRAs trained on or for it, quantized or converted copies, and models distilled
+  from it.
+- **"Outputs"** means the images you generate with the Model or a Derivative.
+- **"Commercial Use"** means any use intended for, or directed toward, commercial advantage or monetary compensation,
+  directly or indirectly, including the uses listed in section 3.
+- **"You"** means the person or organization exercising rights under this license.
+
+## 2. What you may do
+
+Astropulse grants you a worldwide, royalty-free, non-exclusive, non-transferable, non-sublicensable license to use,
+copy, modify, create Derivatives of, and distribute the Model and Derivatives, for non-commercial purposes only, under
+the terms of this license. Personal projects, hobby use, education and research are non-commercial uses.
+
+## 3. What you may not do with the Model, access to it, or Derivatives
+
+You may not, without a separate written license from Astropulse:
+
+1. Sell, rent, lease, license, sublicense, trade or otherwise transfer the Model or a Derivative for any payment or
+   other consideration.
+2. Provide access to the Model or a Derivative to others in exchange for payment, a subscription, advertising revenue
+   or any other consideration, for example through a website, an app, a bot or an API.
+3. Include, embed or bundle the Model or a Derivative in any commercial product or service, or have a commercial
+   product or service call the Model or a Derivative, for example a game that ships the Model or generates images with
+   it while it runs.
+4. Use the Model or a Derivative to provide services to others for payment, for example a paid image-generation or
+   commission service, or an advertising or marketing service that produces material for clients.
+5. Use the Model or a Derivative in any other Commercial Use.
+
+These limits apply to the Model and Derivatives. They do not limit what you do with your Outputs, except as stated in
+section 4.
+
+## 4. No training on Outputs
+
+You may not use Outputs, in whole or in part, to train, fine-tune, distill or otherwise create or improve any machine
+learning model, including a Derivative, and you may not allow or help anyone else to do so.
+
+## 5. Your Outputs are yours
+
+As between you and Astropulse, you own the Outputs you generate. Astropulse claims no ownership of, and no rights in,
+your Outputs. Subject only to section 4 and applicable law, you may use your Outputs for any purpose, commercial uses
+included. For example, you may:
+
+- generate images in advance and include them in a game, app or other product as assets;
+- use them on your website, in your publications and in advertising for your own products and services;
+- sell them directly, or sell products that include them.
+
+You are responsible for your Outputs and for how you use them. Whether an Output can be protected by copyright depends
+on the law where you are, and Astropulse makes no promise about it.
+
+## 6. Redistribution and attribution
+
+If you distribute the Model or a Derivative, you must:
+
+1. include a copy of this license, and distribute the Model or Derivative under this same license only;
+2. keep the copyright notice above, and state any changes you made;
+3. credit the Model as "RD Flow 64 by Retro Diffusion" with a link to https://retrodiffusion.ai.
+
+## 7. Acceptable use
+
+You may not use the Model, a Derivative or Outputs to break any law, or to create sexual content involving minors,
+content that harasses or threatens real people, or content that infringes the rights of others.
+
+## 8. The prompt reader
+
+The prompt reader in the `text_encoder/` folder is part of Qwen3-VL-4B-Instruct by the Qwen team. It is licensed by
+its authors under the Apache License 2.0 (see `text_encoder/LICENSE` and `text_encoder/NOTICE`), and this license does
+not change its terms.
+
+## 9. Termination
+
+Your rights under this license end automatically if you break any of its terms. When they end, you must stop using
+and distributing the Model and all Derivatives. Sections 4, 5, 10 and 11 continue to apply.
+
+## 10. No warranty
+
+THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT OUTPUTS WILL BE FREE OF THIRD
+PARTY RIGHTS.
+
+## 11. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ASTROPULSE, LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL, DERIVATIVES OR OUTPUTS,
+OR THEIR USE.
+
+## 12. Commercial licensing
+
+For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+```
 
 ### Model card: License section (verbatim)
 
 ```text
-**Governing Download Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://openmdw.ai/license/1-1/).
+The RD Flow 64 weights are licensed under the [RD Flow 64 Model License](LICENSE.md). In short:
+
+- **The model is non-commercial.** The model, access to it and anything made from it (fine-tunes, merges, LoRAs,
+  distillations) may not be sold, traded or used commercially: no games that ship it or call it, no paid or
+  ad-supported sites, apps or APIs offering it, no paid services built on it.
+- **Your images are yours.** You own the images you make and can use them for anything, commercially included:
+  assets in a game, images on your website or in your ads, or selling them directly.
+- **No training on outputs.** Images made with RD Flow 64 may not be used to train or improve any AI model.
+
+The prompt reader in `text_encoder/` is part of Qwen3-VL-4B-Instruct by the Qwen team and stays under the Apache 2.0
+license. For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai). The inference code on GitHub
+is MIT licensed.
 ```
 
-## Family `gsdf/counterfeit-v2.5`
+## Family `princeton-nlp/sheared-llama`
 
-- Representative repo: https://huggingface.co/gsdf/Counterfeit-V2.5 (76,869 downloads)
+- Representative repo: https://huggingface.co/princeton-nlp/Sheared-LLaMA-1.3B (16,056 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lykon/dreamshaper-xl-lightning`
+## Family `redis/langcache-embed-v2`
 
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-lightning (76,459 downloads)
+- Representative repo: https://huggingface.co/redis/langcache-embed-v2 (15,542 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `deepseek-ai/deepseek-r1-distill-llama`
+## Family `mihuai/turkish-stt`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B (61,200 downloads)
-- Other repos: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/blob/main/LICENSE
-
-## Family `moonshotai/kimi-k2.7-code`
-
-- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.7-Code (76,003 downloads)
+- Representative repo: https://huggingface.co/mihuai/turkish-stt-66m-v2 (15,407 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/moonshotai/Kimi-K2.7-Code/blob/main/LICENSE
+Source: https://huggingface.co/mihuai/turkish-stt-66m-v2/blob/main/LICENSE
 
 ```text
-Modified MIT License
+mihu Community License
+Version 1.0
 
-Copyright (c) 2026 Moonshot AI
+These terms govern all use of the turkish-stt and turkish-stt-66m-v2 materials released by mihu
+("mihu", "Licensor"). By downloading, accessing, or otherwise using the Materials, you
+("Licensee") accept and agree to be bound by this License.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the “Software”), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. DEFINITIONS
+   1.1 "Materials" — the turkish-stt and turkish-stt-66m-v2 model weights, model card, and any
+       accompanying code, documentation, or related artifacts released under this License.
+   1.2 "Outputs" — anything produced by running the Materials.
+   1.3 "Derivative" — any work created from, adapted from, or built upon the Materials.
+   1.4 "Annual Revenue" — the combined worldwide gross revenue of Licensee together with
+       its affiliates over the preceding twelve months.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. COMMUNITY GRANT
+   Provided Licensee's Annual Revenue stays below USD 500,000, and subject to every term
+   below, Licensor grants Licensee a worldwide, non-exclusive, non-transferable,
+   royalty-free, no-cost right to use, reproduce, and make Derivatives of the Materials.
+   This covers, without limitation:
+     (a) research and academic work;
+     (b) personal and other non-commercial use;
+     (c) commercial use within the revenue limit above, once any commercial-use
+         registration that Licensor requires has been completed.
 
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. ABOVE THE THRESHOLD
+   Once Licensee's Annual Revenue reaches USD 500,000 or more, no use is permitted under
+   the Community Grant. Licensee must first secure a separate commercial agreement from
+   mihu. Write to support@mihu.ai to arrange terms.
 
-Our only modification part is that, if the Software (or any derivative works
-thereof) is used for any of your commercial products or services that have
-more than 100 million monthly active users, or more than 20 million US dollars
-(or equivalent in other currencies) in monthly revenue, you shall prominently
-display "Kimi K2.7 Code" on the user interface of such product or service.
+4. ATTRIBUTION
+   Licensee shall (a) keep this License intact, together with any copyright or attribution
+   notices, in a "NOTICE" file shipped alongside the Materials or any Derivative, and
+   (b) show "Powered by mihu" clearly in any product, service, interface, or documentation
+   that builds on the Materials or their Outputs.
+
+5. RESTRICTIONS
+   Licensee shall not:
+     (a) use the Materials or Outputs to train, build, or refine any competing speech,
+         foundational, or general-purpose AI model;
+     (b) strip, hide, or modify any attribution or proprietary notice;
+     (c) use the mihu name, logo, or marks beyond the attribution required in Section 4
+         (no trademark rights are granted here);
+     (d) use the Materials unlawfully or contrary to any Acceptable Use Policy that
+         Licensor may publish;
+     (e) sublicense, sell, or redistribute the Materials except where this License
+         expressly allows it.
+
+6. OWNERSHIP
+   Between the parties, Licensor keeps all right, title, and interest in the Materials.
+   Licensee holds the Derivatives it lawfully makes and the Outputs it generates, always
+   subject to Licensor's rights in the underlying Materials. Nothing beyond the rights
+   stated here is granted, by implication or otherwise.
+
+7. NO WARRANTY
+   THE MATERIALS ARE SUPPLIED "AS IS", WITH NO WARRANTY OF ANY KIND, WHETHER EXPRESS OR
+   IMPLIED, INCLUDING ANY IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE, OR NON-INFRINGEMENT.
+
+8. LIMITATION OF LIABILITY
+   TO THE FULLEST EXTENT THE LAW ALLOWS, LICENSOR IS NOT LIABLE FOR ANY INDIRECT,
+   INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES CONNECTED TO THE MATERIALS OR
+   THIS LICENSE.
+
+9. TERMINATION
+   This License ends automatically if (a) Licensee's Annual Revenue reaches or passes
+   USD 500,000 without a commercial agreement in place, (b) Licensee breaches any term, or
+   (c) Licensee brings litigation or a patent claim against Licensor over the Materials.
+   On termination, Licensee must stop all use and delete every copy of the Materials. To
+   keep using them, arrange a commercial agreement via support@mihu.ai.
+
+10. GENERAL
+   This License is the complete agreement covering the Materials. It is governed by the
+   laws of Licensor's principal place of business, disregarding conflict-of-law rules.
+
+© mihu. All rights reserved.
+
+turkish-stt, turkish-stt-66m-v2 and the mihu Community License are provided by Hunters AI, operating
+under the mihu brand. "mihu" is a trademark of Hunters AI.
 
 ```
 
-## Family `jhgan/ko-sbert-sts`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/jhgan/ko-sbert-sts (75,985 downloads)
+```text
+**mihu Community License** — see [`LICENSE`](LICENSE) for full terms.
+
+---
+```
+
+## Family `minthy/rouwei-0.8`
+
+- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (15,161 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `classla/wav2vec2-xls-r-parlaspeech-hr`
-
-- Representative repo: https://huggingface.co/classla/wav2vec2-xls-r-parlaspeech-hr (75,748 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kblueleaf/tipo`
-
-- Representative repo: https://huggingface.co/KBlueLeaf/TIPO-500M-ft (60,199 downloads)
-- Other repos: KBlueLeaf/TIPO-200M-ft2, KBlueLeaf/TIPO-500M, KBlueLeaf/TIPO-200M, KBlueLeaf/TIPO-100M
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, E
 - Card license_link: none
 - Gated: no
 
@@ -528,32 +301,187 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-This model is released under [Kohaku License 1.0](https://kblueleaf.net/documents/kohaku-license/?[Your%20Organization/Name]=KohakuBlueLeaf&[Year]=2024) <br>
-You can check the above provided URL or check the LICENSE file in this repo.
-
-### Citation
-
-ʼʼʼbibtex
-@misc{yeh2024tipotextimagetext,
-      title={TIPO: Text to Image with Text Presampling for Prompt Optimization}, 
-      author={Shih-Ying Yeh and Sang-Hyun Park and Giyeong Oh and Min Song and Youngjae Yu},
-      year={2024},
-      eprint={2411.08127},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2411.08127}, 
-}
-ʼʼʼ
+Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
 ```
 
-## Family `rizvandwiki/gender-classification-2`
+## Family `stepfun-ai/step-5`
 
-- Representative repo: https://huggingface.co/rizvandwiki/gender-classification-2 (74,205 downloads)
+- Representative repo: https://huggingface.co/stepfun-ai/Step-5-Preview (15,082 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt
+- Gated: no
+
+### `LICENSE-CN.txt` (verbatim)
+Source: https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE-CN.txt
+
+```text
+StepFun模型许可证1.0版
+
+版权所有 (c) 2026 StepFun AI
+1.权利的授予
+受限于本许可证的条款和条件，StepFun AI特此授予您一项永久的（受第5节约束）、全球性的、非排他的、免交易费的、免许可费的许可，以使用、复制、分发和分许可模型卡（“模型卡”）中所标识的StepFun模型，包括其权重、参数、配置、分词器、模型专用代码及文档（合称“本模型”），并修改本模型及制作其衍生成果。
+
+StepFun AI及每个贡献者特此授予您一项永久的（受第5节约束）、全球性的、非排他的、免交易费的、免许可费的专利许可，以制造、委托制造、使用、许诺销售、销售、进口及以其他方式转移本模型和衍生成果，该许可仅及于StepFun AI或贡献者各自有权许可、且为StepFun AI或贡献者所提供形式的本模型或衍生成果所必然侵犯的专利权利要求。如果您对任何实体提起专利诉讼（包括在诉讼中提起交叉诉讼或反诉），主张按照StepFun AI或贡献者所提供形式的本模型或衍生成果构成专利的直接侵权或帮助侵权，则本专利许可自该诉讼提起之日起终止。
+
+“衍生成果”系指经微调、蒸馏、合并、量化、剪枝、持续预训练或以其他方式修改而成的、复制或包含本模型实质部分的模型。仅通过API调用本模型的独立应用程序，并不构成衍生成果。在实质程度上基于本模型输出训练而成的模型，视为复制或包含了本模型的实质部分。“贡献者”系指制作衍生成果并在本许可证下分发或以其他方式提供该衍生成果的任何个人或法人实体。
+2.条件
+（a）再分发。当您分发本模型或衍生成果时，您必须提供本许可证的副本，保留所有版权、专利、商标和权属声明，以显著的声明标明您所作的修改，包含随本模型提供的任何NOTICE文件，并提供模型卡或其链接。NOTICE文件中的内容仅为提供信息，并不修改本许可证。您可以在您分发的衍生成果中添加您自己的权属声明，与本模型的NOTICE文本并列或作为其附件，只要该声明不被解释为修改本许可证。
+
+（b）署名。如果在任何自然月内，您或您关联方提供的、使用或包含本模型或衍生成果的任何商业产品或服务的活跃用户超过100,000,000人，或产生的收入超过20,000,000美元（或其他货币的等值金额），则您此后必须在该产品或服务的用户界面（包括“关于”页面）及其用户协议或产品文档中显著展示“Powered by StepFun AI”（或StepFun AI书面指定的模型名称），其显著程度不得低于任何其他第三方组件声明，并在相关文档中保留模型名称及许可证声明。
+
+（c）商业许可。在您或您关联方实施下列行为之前，您必须与StepFun AI另行签订商业许可协议：（i）作为向终端用户供应硬件设备（包括但不限于手机、车辆、智能眼镜、可穿戴设备、机器人或智能家居设备）的制造商或品牌所有者，首次将本模型或任何衍生成果的能力作为该等设备或其配套服务的功能进行商业化提供，无论直接提供或通过代表您或您关联方行事的第三方提供，无论部署于设备上、远程部署或部署于随设备供应的基础设施上，亦无论在出厂时交付或此后通过激活、下载或更新交付；或（ii）在您或您任何关联方经营MaaS业务期间，将本模型或任何衍生成果用于任何商业目的，且您及您关联方在任何连续十二个月期间内所有业务的合并收入超过20,000,000美元（或其他货币的等值金额）。
+本第2（c）节不适用于不向任何第三方提供本模型或衍生成果、或其输出或底层能力的内部使用，亦不适用于通过StepFun AI认证的分发渠道获取的本模型或任何衍生成果在该认证范围内的使用。
+“模型即服务”（MaaS）系指向第三方提供对本模型或衍生成果的推理或微调访问（包括通过API），且该第三方对输入、参数或训练数据拥有实质性控制。将本模型的能力嵌入特定终端用户功能而不向第三方提供该等控制，或仅将请求转发至其他提供方的模型，均不构成MaaS。
+3.合规与商标
+您应自行负责遵守所有适用的法律法规，包括关于数据、隐私、网络安全、安全、出口管制、制裁、消费者保护及特定行业合规的法律法规，并在您使用、修改或分发本模型或任何衍生成果的过程中尊重第三方权利。本许可证不授予使用StepFun AI的商号、商标、服务标志或产品名称的许可，但在描述本模型来源时的合理和习惯用法以及第2（b）节所要求的有限展示除外。您不得声明或暗示StepFun AI为您或您的产品或服务背书。
+4.免责声明与责任限制
+除非所适用法律要求或经书面同意：（A）本模型及任何衍生成果均“按原样”提供，没有任何明示或默示的保证或条件，包括关于所有权、不侵权、适销性或特定目的适用性的任何保证或条件，以及关于任何输出的准确性、可靠性或质量的任何保证或条件，您自行负责确认使用或再分发本模型或任何衍生成果的适当性，并承担与您行使本许可证下所授许可相关的任何风险；（B）在任何情况和任何法律理论下，无论在侵权（包括过失）、合同或其他方面，StepFun AI、其关联方或任何贡献者均不对您的损失承担责任，包括因本许可证或因使用或无法使用本模型、任何衍生成果或任何输出而导致的任何直接的、间接的、特殊的、偶然的或继发性的损失。
+5.终止
+对本许可证的任何重大违反，将终止本许可证项下授予您的权利。如您在StepFun AI发出书面通知后三十（30）日内纠正该违反行为，或StepFun AI书面确认恢复，则您的权利将得以恢复。终止后，您必须立即停止使用并销毁您所持有的本模型及任何衍生成果的所有副本，但在终止前合法获取副本的合规接收者可继续行使其在本许可证下的权利。
+6.其他
+本许可证的英文版本优先于任何译本。如对本许可证有任何疑问，请联系license@stepfun.ai。
+条款和条件结束
+
+```
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt
+
+```text
+StepFun Model License 1.0
+
+Copyright (c) 2026 StepFun AI
+
+1. Grant of Rights
+
+Subject to the terms and conditions of this License, StepFun AI hereby grants You a perpetual (subject to Section 5), worldwide, non-exclusive, no-charge, royalty-free license to use, copy, distribute, and sublicense the StepFun model identified in the model card (the "Model Card"), including its weights, parameters, configuration, tokenizer, model-specific code, and documentation (collectively, the "Model"), and to modify the Model and create Derivative Works thereof.
+
+StepFun AI and each Contributor hereby grant You a perpetual (subject to Section 5), worldwide, non-exclusive, no-charge, royalty-free patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Model and Derivative Works, where such license applies only to those patent claims licensable by StepFun AI or such Contributor, respectively, that are necessarily infringed by the Model or a Derivative Work, in each case in the form provided by StepFun AI or such Contributor. This patent license terminates as of the date You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model or a Derivative Work in the form provided by StepFun AI or such Contributor constitutes direct or contributory patent infringement.
+
+"Derivative Work" means a fine-tuned, distilled, merged, quantized, pruned, continually pre-trained, or otherwise modified model that reproduces or contains a substantial part of the Model. A separate application that only calls the Model through an API is not a Derivative Work solely for that reason. A model trained to a material extent on outputs of the Model is deemed to reproduce or contain a substantial part of the Model. "Contributor" means any individual or legal entity that creates a Derivative Work and distributes or otherwise makes it available under this License.
+
+2. Conditions
+
+(a) Redistribution. When You distribute the Model or a Derivative Work, You must provide a copy of this License, retain all copyright, patent, trademark, and attribution notices, identify Your modifications with prominent notices, include any NOTICE file supplied with the Model, and provide the Model Card or a link to it. The contents of any NOTICE file are for informational purposes only and do not modify this License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Model, provided that such notices cannot be construed as modifying this License.
+
+(b) Attribution. If, in any calendar month, any commercial product or service provided by You or Your affiliates that uses or incorporates the Model or a Derivative Work has more than 100,000,000 active users or generates revenue exceeding US$20,000,000 (or the equivalent in another currency), You must thereafter prominently display "Powered by StepFun AI" (or such Model name as StepFun AI designates in writing) on the user interface of that product or service (including the "About" page) and in its user agreement or product documentation with prominence at least equal to that of any other third-party component notice, and retain the Model name and license notices in related documentation.
+
+(c) Commercial License. You must enter into a separate commercial license agreement with StepFun AI before You or Your affiliates: (i) acting as a manufacturer or brand owner of hardware devices (including, without limitation, phones, vehicles, smart glasses, wearables, robots, or smart-home devices) supplied to end users, first make the capabilities of the Model or any Derivative Work commercially available as a feature of those devices or their accompanying services, whether directly or through third parties acting on Your or their behalf, whether deployed on the device, remotely, or on infrastructure supplied with the device, and whether delivered at shipment or later by activation, download, or update; or (ii) use the Model or any Derivative Work for any commercial purpose while You or any of Your affiliates operate a MaaS business, if the combined revenue of You and Your affiliates from all sources exceeds US$20,000,000 (or the equivalent in another currency) over any consecutive twelve-month period.
+
+This Section 2(c) does not apply to internal use that does not make the Model or a Derivative Work, or the outputs or underlying capabilities thereof, available to any third party, or to use of the Model or any Derivative Work obtained through a distribution channel certified by StepFun AI, within the scope of such certification.
+
+"Model as a Service" (MaaS) means giving a third party inference or fine-tuning access to the Model or a Derivative Work, including through an API, where the third party has meaningful control over inputs, parameters, or training data. Neither embedding the Model's capabilities in a specific end-user feature without giving that control to a third party, nor merely relaying requests to another provider's model, constitutes MaaS.
+
+3. Compliance and Trademarks
+
+You are solely responsible for complying with all applicable laws and regulations, including those relating to data, privacy, security, safety, export control, sanctions, consumer protection, and sector-specific compliance, and for respecting third-party rights in connection with Your use, modification, or distribution of the Model or any Derivative Work. This License does not grant permission to use the trade names, trademarks, service marks, or product names of StepFun AI, except for reasonable and customary use in describing the origin of the Model and the limited display required by Section 2(b). You must not state or imply that StepFun AI endorses You or Your products or services.
+
+4. Disclaimer and Liability
+
+UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING: (A) THE MODEL AND ANY DERIVATIVE WORK ARE PROVIDED "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR REGARDING THE ACCURACY, RELIABILITY, OR QUALITY OF ANY OUTPUT, AND YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE MODEL OR ANY DERIVATIVE WORK, AND FOR ASSUMING ANY RISKS ASSOCIATED WITH YOUR EXERCISE OF PERMISSIONS UNDER THIS LICENSE; AND (B) IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE, SHALL STEPFUN AI, ITS AFFILIATES, OR ANY CONTRIBUTOR BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER ARISING AS A RESULT OF THIS LICENSE OR OUT OF THE USE OR INABILITY TO USE THE MODEL, ANY DERIVATIVE WORK, OR ANY OUTPUT.
+
+5. Termination
+
+Any material breach of this License terminates the rights granted to You hereunder. Your rights will be reinstated if the breach is cured within thirty (30) days after written notice from StepFun AI, or if StepFun AI confirms such reinstatement in writing. Upon termination, You must immediately cease all use of, and destroy all copies of, the Model and any Derivative Work in Your possession, except that compliant recipients who lawfully acquired copies thereof prior to termination may continue to exercise their rights under this License.
+
+6. Miscellaneous
+
+The English version of this License shall prevail over any translation. For any questions regarding this License, please contact license@stepfun.ai.
+
+END OF TERMS AND CONDITIONS
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+This model, including its weights, parameters, configuration, tokenizer, model-specific code, and documentation, is licensed under the StepFun Model License 1.0. The full text of the License is available in the [LICENSE.txt](https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt) file in this repository. The StepFun Model License 1.0 is an Apache-2.0-Style license, with additional attribution and commercial-license conditions specific to model use, modification and distribution.
+
+Where accompanying materials in this repository, including sample code, datasets, third-party components and other documentation, are separately marked as subject to a different license, such materials are licensed under that license.
+```
+
+## Family `facebook/mask2former-swin-small-ade-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-ade-semantic (14,677 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `silveroxides/flux.2-dev`
+
+- Representative repo: https://huggingface.co/silveroxides/FLUX.2-dev-fp8_scaled (14,562 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/silveroxides/FLUX.2-dev-fp8_scaled/blob/main/LICENSE.txt
+
+```text
+FLUX [dev] Non-Commercial License v2.0
+
+Black Forest Labs Inc. (“we” or “our” or “Company”) is pleased to make the weights, parameters, and inference code for the FLUX [dev] Models (as defined below) freely available for your non-commercial and non-production use as set forth in this FLUX [dev] Non-Commercial License (“License”).  “Models” includes the models denoted as FLUX.x [dev], where “.x” denotes the FLUX model version number, including but not limited to FLUX.1 [dev], FLUX.1 Fill [dev], FLUX.1 Depth [dev], FLUX.1 Canny [dev], FLUX.1 Redux [dev], FLUX.1 Canny [dev] LoRA, FLUX.1 Depth [dev] LoRA, FLUX.1 Kontext [dev], FLUX.1 Krea [dev], and FLUX.2 [dev], and their elements which includes algorithms, software, checkpoints, parameters, source code (inference code, evaluation code, and if applicable, fine-tuning code) and any other materials associated with the FLUX [dev] AI models made available by Company under this License, including if any, the technical documentation, manuals, and instructions for the use and operation thereof (individually and collectively, the “FLUX [dev] Models”). Note that we may also make available certain elements of what is included in the definition of “FLUX [dev] Model” under a separate license, such as the inference code, and nothing in this License will be deemed to restrict or limit any other licenses granted by us in such elements.
+
+By downloading, accessing, using, Distributing (as defined below), or creating a Derivative (as defined below) of the FLUX [dev] Model, you agree to the terms of this License. If you do not agree to this License, then you do not have any rights to access, use, Distribute or create a Derivative of the FLUX [dev] Model and you must immediately cease using the FLUX [dev] Model. If you are agreeing to be bound by the terms of this License on behalf of your employer or other entity, you represent and warrant to us that you have full legal authority to bind your employer or such entity to this License. If you do not have the requisite authority, you may not accept the License or access the FLUX [dev] Model on behalf of your employer or other entity.
+
+    1. Definitions.
+        a. “Derivative”  means any (i) modified version of the FLUX [dev] Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the FLUX [dev] Model, or (iii) any other derivative work thereof. For the avoidance of doubt, Outputs are not considered Derivatives under this License. 
+        b. “Distribution” or “Distribute” or “Distributing” means providing or making available, by any means, a copy of the FLUX [dev] Models and/or the Derivatives as the case may be. 
+        c. “Non-Commercial Purpose” means any of the following uses, but only so far as you do not receive any direct or indirect payment arising from the use of the FLUX [dev] Model, Derivatives, or Content Filters (as defined below): (i) personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, or otherwise not directly or indirectly connected to any commercial activities, business operations, or employment responsibilities; (ii) use by commercial or for-profit entities for testing, evaluation, or non-commercial research and development in a non-production environment; and (iii) use by any charitable organization for charitable purposes, or for testing or evaluation. For clarity, use (a) for revenue-generating activity, (b) in direct interactions with or that has impact on end users, or (c) to train, fine tune, or distill other models for commercial use, in each case, is not a Non-Commercial Purpose.
+        d. “Outputs” means any content generated by the operation of the FLUX [dev] Models or Derivatives from an input (such as an image input) or prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of the FLUX [dev] Models, such as any fine-tuned versions of the FLUX [dev] Models, the weights, or parameters. 
+        e.   “you” or “your” means the individual or entity entering into this License with Company.
+
+    2. License Grant.
+        a. License. Subject to your compliance with this License, Company grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free, and limited license to access, use, create Derivatives of, and Distribute the FLUX [dev] Models and Derivatives solely for your Non-Commercial Purposes. The foregoing license is personal to you, and you may not assign or sublicense this License or any other rights or obligations under this License without Company’s prior written consent; any such assignment or sublicense will be void and will automatically and immediately terminate this License.  Any restrictions set forth herein regarding the FLUX [dev] Model also apply to any Derivative you create or that are created on your behalf.
+        b. Non-Commercial Use Only.  You may only access, use, Distribute, or create Derivatives of the FLUX [dev] Model or Derivatives for Non-Commercial Purposes.  If you want to use a FLUX [dev] Model or a Derivative for any purpose that is not expressly authorized under this License, such as for a commercial activity, you must request a license from Company, which Company may grant to you in Company’s sole discretion and which additional use may be subject to a fee, royalty or other revenue share. Please see www.bfl.ai if you would like a commercial license. 
+        c. Reserved Rights. The grant of rights expressly set forth in this License are the complete grant of rights to you in the FLUX [dev] Model, and no other licenses are granted, whether by waiver, estoppel, implication, equity, or otherwise. Company and its licensors reserve all rights not expressly granted by this License. 
+        d. Outputs. We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs you generate and their subsequent uses in accordance with this License. You may use Output for any purpose (including for commercial purposes), except as expressly prohibited herein. You may not use the Output to train, fine-tune, or distill a model that is competitive with a FLUX [dev] Model.
+        e. You may access, use, Distribute, or create Output of the FLUX [dev] Model or Derivatives if you: (i) (A) implement and maintain content filtering measures (“Content Filters”) for your use of the FLUX [dev] Model or Derivatives to prevent the creation, display, transmission, generation, or dissemination of unlawful or infringing content, which may include Content Filters that we may make available for use with the FLUX [dev] Model (“Provided Content Filters”), or (B) ensure Output undergoes review for unlawful or infringing content before public or non-public distribution, display, transmission or dissemination; and (ii) ensure Output includes disclosure (or other indication) that the Output was generated or modified using artificial intelligence technologies to the extent required under applicable law.
+
+    3. Distribution. Subject to this License, you may Distribute copies of the FLUX [dev] Model and/or Derivatives made by you, under the following conditions: 
+        a. you must make available a copy of this License to third-party recipients of the FLUX [dev] Models and/or Derivatives you Distribute, and specify that any rights to use the FLUX [dev] Models and/or Derivatives shall be directly granted by Company to said third-party recipients pursuant to this License; 
+        b. you must prominently display the following notice alongside the Distribution of the FLUX [dev] Model or Derivative (such as via a “Notice” text file distributed as part of such FLUX [dev] Model or Derivative) (the “Attribution Notice”): 
+
+
+“The FLUX [dev] Model is licensed by Black Forest Labs Inc. under the FLUX [dev] Non-Commercial License. Copyright Black Forest Labs Inc. 
+IN NO EVENT SHALL BLACK FOREST LABS INC. BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.”
+
+
+        c. in the case of Distribution of Derivatives made by you: (i) you must also include in the Attribution Notice a statement that you have modified the applicable FLUX [dev] Model; (ii) any terms and conditions you impose on any third-party recipients relating to Derivatives made by or for you shall neither limit such third-party recipients’ use of the FLUX [dev] Model or any Derivatives made by or for Company in accordance with this License nor conflict with any of its terms and conditions and must include disclaimer of warranties and limitation of liability provisions that are at least as protective of Company as those set forth herein; and (iii) you must not misrepresent or imply, through any means, that the Derivatives made by or for you and/or any modified version of the FLUX [dev] Model you Distribute under your name and responsibility is an official product of the Company or has been endorsed, approved or validated by the Company, unless you are authorized by Company to do so in writing.
+
+    4. Restrictions.  You will not, and will not permit, assist or cause any third party to 
+        a. use, modify, copy, reproduce, create Derivatives of, or Distribute the FLUX [dev] Model (or any Derivative thereof, or any data produced by the FLUX [dev] Model), in whole or in part, (i) for any commercial or production purposes, (ii) military purposes, (iii) purposes of surveillance, including any research or development relating to surveillance, (iv) biometric processing, (v) in any manner that infringes, misappropriates, or otherwise violates (or is likely to infringe, misappropriate, or otherwise violate) any third party’s legal rights, including rights of publicity or “digital replica” rights, (vi) in any unlawful, fraudulent, defamatory, or abusive activity, (vii) to generate unlawful content, including child sexual abuse material, or non-consensual intimate images; or (viii) in any manner that violates any applicable law and any privacy or security laws, rules, regulations, directives, or governmental requirements (including the General Data Privacy Regulation (Regulation (EU) 2016/679), the California Consumer Privacy Act, any and all laws governing the processing of biometric information, and the EU Artificial Intelligence Act (Regulation (EU) 2024/1689), as well as all amendments and successor laws to any of the foregoing);
+        b. alter or remove copyright and other proprietary notices which appear on or in any portion of the FLUX [dev] Model;
+        c. utilize any equipment, device, software, or other means to circumvent or remove any security or protection used by Company in connection with the FLUX [dev] Model, or to circumvent or remove any usage restrictions, or to enable functionality disabled by FLUX [dev] Model; 
+        d. offer or impose any terms on the FLUX [dev] Model that alter, restrict, or are inconsistent with the terms of this License;
+        e. violate any applicable U.S. and non-U.S. export control and trade sanctions laws (“Export Laws”) in connection with your use or Distribution of any FLUX [dev] Model;
+        f. directly or indirectly Distribute, export, or otherwise transfer FLUX [dev] Model (i) to any individual, entity, or country prohibited by Export Laws; (ii) to anyone on U.S. or non-U.S. government restricted parties lists; (iii) for any purpose prohibited by Export Laws, including nuclear, chemical or biological weapons, or missile technology applications; (iv) use or download FLUX [dev] Model if you or they are (a) located in a comprehensively sanctioned jurisdiction, (b) currently listed on any U.S. or non-U.S. restricted parties list, or (c) for any purpose prohibited by Export Laws; and (v) will not disguise your location through IP proxying or other methods.
+
+    5. DISCLAIMERS.  THE FLUX [DEV] MODEL AND PROVIDED CONTENT FILTERS ARE PROVIDED “AS IS” AND “WITH ALL FAULTS” WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. COMPANY EXPRESSLY DISCLAIMS ALL REPRESENTATIONS AND WARRANTIES, EXPRESS OR IMPLIED, WHETHER BY STATUTE, CUSTOM, USAGE OR OTHERWISE AS TO ANY MATTERS RELATED TO THE FLUX [DEV] MODEL AND PROVIDED CONTENT FILTERS, INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, SATISFACTORY QUALITY, OR NON-INFRINGEMENT. COMPANY MAKES NO WARRANTIES OR REPRESENTATIONS THAT THE FLUX [DEV] MODEL AND PROVIDED CONTENT FILTERS WILL BE ERROR FREE OR FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS, OR PRODUCE ANY PARTICULAR RESULTS.
+
+    6. LIMITATION OF LIABILITY.  TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL COMPANY BE LIABLE TO YOU OR YOUR EMPLOYEES, AFFILIATES, USERS, OFFICERS OR DIRECTORS (A) UNDER ANY THEORY OF LIABILITY, WHETHER BASED IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, WARRANTY, OR OTHERWISE UNDER THIS LICENSE, OR (B) FOR ANY INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, PUNITIVE OR SPECIAL DAMAGES OR LOST PROFITS, EVEN IF COMPANY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. THE FLUX [DEV] MODEL, ITS CONSTITUENT COMPONENTS, PROVIDED CONTENT FILTERS, AND ANY OUTPUT (COLLECTIVELY, “MODEL MATERIALS”) ARE NOT DESIGNED OR INTENDED FOR USE IN ANY APPLICATION OR SITUATION WHERE FAILURE OR FAULT OF THE MODEL MATERIALS COULD REASONABLY BE ANTICIPATED TO LEAD TO SERIOUS INJURY OF ANY PERSON, INCLUDING POTENTIAL DISCRIMINATION OR VIOLATION OF AN INDIVIDUAL’S PRIVACY RIGHTS, OR TO SEVERE PHYSICAL, PROPERTY, OR ENVIRONMENTAL DAMAGE (EACH, A “HIGH-RISK USE”). IF YOU ELECT TO USE ANY OF THE MODEL MATERIALS FOR A HIGH-RISK USE, YOU DO SO AT YOUR OWN RISK. YOU AGREE TO DESIGN AND IMPLEMENT APPROPRIATE DECISION-MAKING AND RISK-MITIGATION PROCEDURES AND POLICIES IN CONNECTION WITH A HIGH-RISK USE SUCH THAT EVEN IF THERE IS A FAILURE OR FAULT IN ANY OF THE MODEL MATERIALS, THE SAFETY OF PERSONS OR PROPERTY AFFECTED BY THE ACTIVITY STAYS AT A LEVEL THAT IS REASONABLE, APPROPRIATE, AND LAWFUL FOR THE FIELD OF THE HIGH-RISK USE.
+
+    7. INDEMNIFICATION. You will indemnify, defend and hold harmless Company and our subsidiaries and affiliates, and each of our respective shareholders, directors, officers, employees, agents, successors, and assigns (collectively, the “Company Parties”) from and against any losses, liabilities, damages, fines, penalties, and expenses (including reasonable attorneys’ fees) incurred by any Company Party in connection with any claim, demand, allegation, lawsuit, proceeding, or investigation (collectively, “Claims”) arising out of or related to  (a) your access to or use of the FLUX [dev] Model (including in connection with any Output, results or data generated from such access or use, or from your access or use of any Content Filters), including any High-Risk Use; (b) your Content Filters, including your failure to implement any Content Filters where required by this License such as in Section 2(e); (c) your violation of this License; or (d) your violation, misappropriation or infringement of any rights of another (including intellectual property or other proprietary rights and privacy rights). You will promptly notify the Company Parties of any such Claims, and cooperate with Company Parties in defending such Claims. You will also grant the Company Parties sole control of the defense or settlement, at Company’s sole option, of any Claims. This indemnity is in addition to, and not in lieu of, any other indemnities or remedies set forth in a written agreement between you and Company or the other Company Parties.
+
+    8. Termination; Survival.
+        a. This License will automatically terminate upon any breach by you of the terms of this License.
+        b. We may terminate this License, in whole or in part, at any time upon notice (including electronic) to you.
+        c. If you initiate any legal action or proceedings against Company or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the FLUX [dev] Model, any Derivative, or Provided Content Filters, or any part thereof, infringe upon intellectual property or other rights owned or licensable by you, then any licenses granted to you under this License will immediately terminate as of the date such legal action or claim is filed or initiated.
+        d. Upon termination of this License, you must cease all use, access or Distribution of the FLUX [dev] Model, any Derivatives, and any Provided Content Filters.  The following sections survive termination of this License: 2(c), 2(d), 4-11.  
+
+    9. Third Party Materials. The FLUX [dev] Model and Provided Content Filters may contain third-party software or other components (including free and open source software) (all of the foregoing, “Third Party Materials”), which are subject to the license terms of the respective third-party licensors. Your dealings or correspondence with third parties and your use of or interaction with any Third Party Materials are solely between you and the third party. Company does not control or endorse, and makes no representations or warranties regarding, any Third Party Materials, and your access to and use of such Third Party Materials are at your own risk.
+
+    10. Trademarks. You have not been granted any trademark license as part of this License and may not use any name, logo or trademark associated with Company without the prior written permission of Company, except to the extent necessary to make the reference required in the Attribution Notice as specified above or as is reasonably necessary in describing the FLUX [dev] Model and its creators.  
+
+    11. General. This License will be governed and construed under the laws of the State of Delaware without regard to conflicts of law provisions. If any provision or part of a provision of this License is unlawful, void or unenforceable, that provision or part of the provision is deemed severed from this License, and will not affect the validity and enforceability of any remaining provisions. The failure of Company to exercise or enforce any right or provision of this License will not operate as a waiver of such right or provision. This License does not confer any third-party beneficiary rights upon any other person or entity. This License, together with the documentation, contains the entire understanding between you and Company regarding the subject matter of this License, and supersedes all other written or oral agreements and understandings between you and Company regarding such subject matter. 
+
+```
 

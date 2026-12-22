@@ -5,75 +5,75 @@ every model stays in the catalog.
 
 | | All | Edge | Reference |
 |---|---|---|---|
-| Models listed | 5,520 | 4,212 | 1,308 |
-| Distinct models | 5,318 | 4,089 | 1,229 |
-| Duplicates of another listed model | 202 | 123 | 79 |
-| Kind: original | 2,705 | 2,107 | 598 |
-| Kind: finetune | 2,224 | 1,658 | 566 |
-| Kind: merge | 45 | 23 | 22 |
-| Kind: adapter | 114 | 111 | 3 |
-| Kind: copy | 117 | 50 | 67 |
-| Kind: reupload | 94 | 77 | 17 |
-| Kind: unknown | 221 | 186 | 35 |
-| Fine-tunes by the base model's own publisher | 589 | 441 | 148 |
-| Fine-tunes with no base declared (found from weights) | 302 | 241 | 61 |
+| Models listed | 6,010 | 4,303 | 1,707 |
+| Distinct models | 5,794 | 4,177 | 1,617 |
+| Duplicates of another listed model | 216 | 126 | 90 |
+| Kind: original | 3,039 | 2,226 | 813 |
+| Kind: finetune | 2,455 | 1,739 | 716 |
+| Kind: merge | 52 | 23 | 29 |
+| Kind: adapter | 8 | 7 | 1 |
+| Kind: copy | 123 | 47 | 76 |
+| Kind: reupload | 99 | 81 | 18 |
+| Kind: unknown | 234 | 180 | 54 |
+| Fine-tunes by the base model's own publisher | 676 | 458 | 218 |
+| Fine-tunes with no base declared (found from weights) | 355 | 277 | 78 |
 
 ## Families with the most listed models
 
 | Family | Models |
 |---|---|
-| (no named family) | 2,380 |
-| Qwen | 899 |
-| Llama | 211 |
-| Gemma | 203 |
-| Whisper | 117 |
+| (no named family) | 2,619 |
+| Qwen | 942 |
+| Llama | 232 |
+| Gemma | 206 |
+| Mistral | 126 |
+| Whisper | 122 |
 | Wav2Vec2 | 112 |
-| Granite | 91 |
-| Stable Diffusion | 87 |
-| Mistral | 85 |
+| Stable Diffusion | 104 |
+| Granite | 99 |
+| DeepSeek | 96 |
+| YOLO | 75 |
 | LFM (Liquid) | 75 |
-| InternVL / InternLM | 67 |
-| YOLO | 65 |
-| DeepSeek | 63 |
-| MiniMax | 60 |
-| Nemotron | 60 |
+| InternVL / InternLM | 74 |
+| Nemotron | 68 |
 | ViT | 59 |
 | FLUX | 55 |
+| GLM | 55 |
+| MiniMax | 53 |
 | MMS | 50 |
-| MiniCPM | 46 |
-| GLM | 44 |
+| Falcon | 46 |
+| OLMo | 43 |
+| MiniCPM | 43 |
 | BGE | 41 |
-| Falcon | 40 |
-| LLaVA | 35 |
-| SigLIP / CLIP | 34 |
-| Phi | 34 |
+| LLaVA | 39 |
+| Phi | 39 |
 
 ## Models most often built upon
 
 | Root model | Listed descendants |
 |---|---|
-| Qwen/Qwen3-0.6B-Base | 72 |
+| Qwen/Qwen3-0.6B-Base | 73 |
 | Qwen/Qwen3.5-4B-Base | 58 |
-| Qwen/Qwen4-35B-A3B | 49 |
-| Qwen/Qwen3.5-9B-Base | 45 |
+| Qwen/Qwen4-35B-A3B | 50 |
+| Qwen/Qwen3.5-9B-Base | 47 |
 | OpenGVLab/InternViT-300M-448px | 42 |
-| MiniMaxAI/MiniMax-H3 | 42 |
-| Qwen/Qwen3.5-0.8B-Base | 40 |
-| openai/whisper-large-v3 | 37 |
-| Qwen/Qwen2.5-7B | 36 |
-| Qwen/Qwen3-8B-Base | 34 |
-| meta-llama/Llama-3.1-8B | 34 |
-| Qwen/Qwen3.8-27B | 32 |
-| Qwen/Qwen2.5-VL-7B-Instruct | 32 |
-| meta-llama/Meta-Llama-3-8B | 31 |
-| Qwen/Qwen3.5-2B-Base | 29 |
+| Qwen/Qwen3.5-0.8B-Base | 42 |
+| openai/whisper-large-v3 | 41 |
+| Qwen/Qwen2.5-7B | 38 |
+| MiniMaxAI/MiniMax-H3 | 37 |
+| meta-llama/Llama-3.1-8B | 36 |
+| Qwen/Qwen3-8B-Base | 35 |
+| CompVis/stable-diffusion-v1-4 | 33 |
+| Qwen/Qwen2.5-VL-7B-Instruct | 33 |
+| meta-llama/Meta-Llama-3-8B | 32 |
+| stabilityai/stable-diffusion-xl-base-1.0 | 32 |
+| Qwen/Qwen3.8-27B | 31 |
+| Qwen/Qwen3.5-2B-Base | 30 |
 | meta-llama/Meta-Llama-3-8B-Instruct | 28 |
+| mistralai/Mistral-7B-v0.1 | 28 |
 | Qwen/Qwen3-4B-Base | 27 |
-| mistralai/Mistral-7B-v0.1 | 27 |
-| stabilityai/stable-diffusion-xl-base-1.0 | 27 |
-| LiquidAI/LFM3-1.7B-Base | 23 |
+| LiquidAI/LFM3-1.7B-Base | 24 |
 | Qwen/Qwen3-VL-8B-Instruct | 23 |
-| Qwen/Qwen2.5-0.5B | 22 |
 | Qwen/Qwen3-1.7B-Base | 22 |
-| CompVis/stable-diffusion-v1-4 | 21 |
-| Qwen/Qwen2.5-1.5B | 20 |
+| Qwen/Qwen2.5-0.5B | 21 |
+| Qwen/Qwen2.5-1.5B | 21 |

@@ -1,0 +1,4 @@
+model_id,metric,value,reason,checked
+AQ-MedAI/Diver-Retriever-0.6B,rerank_ndcg10,0.127429,"Text embedding model (Qwen3ForCausalLM, fine-tuned from Qwen3-Embedding-0.6B) run as a cross-encoder: it has no trained ranking head, so the ranking is close to random",2026-12-22
+Xpitfire/segformer-finetuned-segments-cmp-facade,ade20k_miou,0.000754,"Trained on the CMP facade label set, not on ADE20K: the evaluation picked it because 'facade' contains 'ade'",2026-12-22
+vil-uob/sam3-litetext-s0,coco_box_miou,0.052565,"Custom architecture (Sam3LiteTextModel) loaded with the stock SAM 3 tracker class: not the published model",2026-12-22

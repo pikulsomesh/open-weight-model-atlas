@@ -159,7 +159,7 @@
   // cost on this task. A status, not a score: such a model is never ranked by it.
   function fullSizeScore(c, recs) {
     if (!c || c.norm_score != null || !c.best_variant_id) return null;
-    const o = recs.find((r) => r.variant_repo_id === c.model_id && !r.id.endsWith("::torch-int8-dynamic"));
+    const o = recs.find((r) => r.variant_repo_id === c.model_id && !r.variant_file && !r.id.endsWith("::torch-int8-dynamic"));
     return !o || o.id === c.best_variant_id ? null : o.norm_score?.[c.sub_area]?.value ?? null;
   }
   // The file a cell's score belongs to. It can differ from the file to download: a published score is usually

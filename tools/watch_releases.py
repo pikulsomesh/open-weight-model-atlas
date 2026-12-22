@@ -91,6 +91,7 @@ def known_publishers(atlas: dict, min_models: int) -> set[str]:
 def filter_reason(m: dict, *, known: set[str], v1_tags: set[str], excluded, now: datetime,
                   window_days: int) -> str | None:
     """Why a listed repo can not be admitted (None = eligible, thresholds not checked yet)."""
+    from pipeline.helper_repos import helper_kind
     from pipeline.ingest_hf import is_adapter, is_quantized_repo, is_reupload
 
     mid = m["id"]
@@ -107,6 +108,8 @@ def filter_reason(m: dict, *, known: set[str], v1_tags: set[str], excluded, now:
         return "quantized"
     if is_adapter(m):
         return "adapter"
+    if helper_kind(mid):
+        return "helper"
     if is_reupload(m):
         return "reupload"
     return None

@@ -837,7 +837,8 @@ hf_inventory:
     - BytedanceDouyinContent/SAIL-VL2-2B
     - BytedanceDouyinContent/SAIL-VL2-8B
     - bytedance-research/Valley3
-  denylist: []
+  denylist:
+    - sandpies/ComfyUI-Hand-Tie-Clips   # a ComfyUI node pack; the repository holds no model weights
   # Models evaluated by id-keyed leaderboards are added even below the download
   # thresholds (cap per source), so the reference/frontier model is in the inventory.
   benchmark_extras:
@@ -1066,6 +1067,7 @@ sources:
     data_url: http://opencompass.openxlab.space/assets/OpenVLM.json
     access: static_json
     adapter: openvlm
+    one_row_per_link: true       # several rows can link to one repository, some of them wrongly
     refresh: irregular (file timestamp 2025-09-17 when checked; newer_table 2026-09-03)
     newer_table:      # OpenCompass's own site: the same runs, updated after OpenVLM.json stopped
       url: https://rank.opencompass.org.cn/leaderboard/image-vlm

@@ -75,19 +75,21 @@ def rule(task: str, mid: str, params: float, meta: dict) -> tuple[str | None, di
             return "jina_listwise", {}, ""
         if "gemma" in n or "minicpm" in n:
             return ("bge_llm", {"dtype": "bf16"}, "") if "layerwise" not in n else (None, {}, "layerwise LLM reranker")
+        if re.search(r"retriever|embedding", n) and "rerank" not in n:
+            return None, {}, "embedding model without a ranking head"
         if params and params > 1.2e9:
             return None, {}, "large reranker without a known recipe"
         return "crossencoder", {}, ""
     if task == "seg":
-        if "ade" in n and re.search(r"segformer|upernet|beit|dpt|data2vec-vision", n):
+        if re.search(r"(?<![a-z])ade", n) and re.search(r"segformer|upernet|beit|dpt|data2vec-vision", n):
             return "semantic", {}, ""
-        if "ade" in n and re.search(r"mask2former|maskformer", n):
+        if re.search(r"(?<![a-z])ade", n) and re.search(r"mask2former|maskformer", n):
             return "mask2former", {}, ""
         if re.search(r"sam-?hq", n):
             return "samhq", {}, ""
         if re.search(r"sam2", n):
             return "sam2", {}, ""
-        if re.search(r"/sam3", n):
+        if re.search(r"/sam3(?!-?lite)", n):
             return "sam3_tracker", {}, ""
         if re.search(r"/(sam-vit|slimsam)", n):
             return "sam", {}, ""

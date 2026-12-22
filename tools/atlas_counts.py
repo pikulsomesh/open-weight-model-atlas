@@ -46,7 +46,7 @@ DEFINITIONS = [
      "small models with a cell on cpu_4c_16g that is fits or tight; versions under 3.5 bits per weight do not count (natively low-bit models excepted)"),
     ("memory_unknown", "Memory need unknown", "Small models whose memory need we could not work out yet. They are not counted as fitting.",
      "small models whose cpu_4c_16g cells are all unknown"),
-    ("fit_pc16_scored", "Fit a 16 GB PC, with a score", "Small models where the version that fits the PC has a score (its own, or one worked out from a measured compression loss).",
+    ("fit_pc16_scored", "Fit a 16 GB PC, with a score", "Small models where a version that fits the PC has a score (its own, or one worked out from a measured compression loss).",
      "small models with a cpu_4c_16g cell that fits and has a norm_score"),
     ("fit_pc16_full_size_only", "Scored at full size, loss not measured", "Small models that fit the PC only as a compressed version, and only the original has a score. "
      "Nobody has measured how much quality that version loses.",
@@ -86,7 +86,7 @@ KINDS = [
 
 
 def is_original(r: dict) -> bool:
-    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
+    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic" and not r.get("variant_file")
 
 
 def size_band(params) -> str:
@@ -210,7 +210,7 @@ def compute(atlas: dict, meta: dict, lineage: dict | None = None, larger: dict |
     steps, left = [], set(small)
     for label, keep in (("Small models", small), ("fit a PC with 16 GB of memory", fit[home]),
                         ("have a commercially usable license (license tier A or B)", ab),
-                        ("have a quality score for the version that fits", fit_scored[home]), ("have a speed we measured", timed)):
+                        ("have a quality score for a version that fits", fit_scored[home]), ("have a speed we measured", timed)):
         left = left & keep
         steps.append({"step": label, "models": len(left)})
 

@@ -22,7 +22,7 @@ def mixed_tests(records: list[dict]) -> list[str]:
     """
     sets = defaultdict(Counter)
     for r in records:
-        if r.get("variant_repo_id") != r["model_id"]:
+        if r.get("variant_repo_id") != r["model_id"] or r.get("variant_file"):
             continue
         for sub, ns in (r.get("norm_score") or {}).items():
             if ns and ns.get("value") is not None and ns.get("components"):
