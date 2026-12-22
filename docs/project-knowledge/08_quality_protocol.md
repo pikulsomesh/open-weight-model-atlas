@@ -100,6 +100,18 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 - **Metric:** cosine similarity of DINO ViT-S/16 CLS embeddings of the edited image and the target (the MagicBrush "DINO" metric), mean over items; a failed edit scores 0. The "copy the source" baseline is reported as an anchor. MagicBrush edits are local, so the unedited source is already close to the target: in the full run (47756859666) copy-source scored 0.910, above FLUX.2 klein 4B (0.877, run 47817765330) and InstructPix2Pix (0.761). DINO-to-target therefore rewards preserving the source as much as making the edit; it ranks editors but does not show on its own that an edit was made, and the paper must say so next to any editing score.
 - **Canonical:** `magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target`
 
+### 3.9 Larger models as quantized files
+
+On most metrics above, only models of up to about 9B had scores, so "best measured" could not say how far small models are from larger ones. Larger models now run under the same items, prompts and metric code as quantized files (`quality/gguf.py`):
+
+- **Rerankers** (`gguf_qwen_reranker`): llama-server `/rerank`. The file's built-in prompt must equal the PyTorch handler's prompt, or the file is refused. Documents are cut so the whole prompt stays within 512 tokens. The 0.6B model runs through the same path as a check against PyTorch.
+- **Speech recognition** (`gguf_audio`): llama-server with the audio projector, greedy, one fixed instruction per model.
+- **Text-to-image and editing** (`sdcpp`): stable-diffusion.cpp at the model card's steps and guidance. An added few-step adapter is named in the precision tag (`+lightning4`).
+
+The score belongs to the file that ran. Rows carry `extra.weights_quant`, the repository, file name, revision and size of every weight file, and a `gguf-<quant>` precision tag. `pipeline/normalize.py` keeps such a value as a raw score but never uses it as the original weights' normalized score or as a reference. A low-bit file is likely to score below its original, so it does not show the larger model's full quality.
+
+Models too slow for one job use `item_shards: n` in `quality/models.yaml`. `quality/merge.py` joins a complete set of shards into the value and interval one job would give, and writes nothing for an incomplete set.
+
 ## 4. Output format
 
 `quality/merge.py` writes the pipeline's long benchmark format (`pipeline/ingest_benchmarks.py` `COLS`) to `data/measured/quality/<task>_<date>_run<id>.csv`, where data-build ingests it as the `atlas_measured` source:
@@ -137,3 +149,4 @@ TASK=asr MODEL_ID=openai/whisper-tiny HANDLER=hf_whisper bash quality/run_job.sh
 - 0.1.1 (2026-12-01): scope to 9B (fits 4 vCPU / 16 GB); catalog auto-expansion; several models per job for cheap tasks; T2I 15 steps and a 768 px cap after the smoke run measured ~4 min per 512 px image.
 - 2026-12-06: §3.6 voice cloning (task `clone`, `run_tts.py --mode clone`).
 - 2026-12-06: §3.7 text-to-music CLAP score (task `music`) and §3.8 image editing DINO similarity (task `edit`).
+- 2026-12-22: §3.9 larger models as quantized files (rerank, asr, t2i, edit); item shards for those four tasks.

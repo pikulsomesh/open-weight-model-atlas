@@ -146,6 +146,10 @@ def main() -> int:
         # as raw values but never enter a normalized score or a reference
         if b["source"] == "hf_model_index" or (b["metric"] == "ifeval" and "chat template off" in (b["settings"] or "")):
             sc["_canonical"] = False
+        # A score measured on a quantized file (extra.weights_quant) with no record of its own is kept as a raw
+        # value of the model, but it is not the original weights' score: never a normalized score or a reference.
+        if ex.get("weights_quant") and key not in variant_ids:
+            sc["_canonical"] = False
         cur = by_model[key].get(b["metric"])
         better = (cur is None or (sc["_canonical"] and not cur["_canonical"])
                   or (sc["_canonical"] == cur["_canonical"]
