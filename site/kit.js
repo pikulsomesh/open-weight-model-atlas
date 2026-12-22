@@ -46,7 +46,7 @@
       }).join("");
       if (!rows) return "";
       return `<h2>${esc(areaOf[subs[0]].name)}</h2><div class="table-wrap"><table class="kit">
-        <thead><tr><th>Task</th><th>Best that fits</th><th>Score vs best open</th><th class="mem">Memory</th><th>License</th><th class="alt">Fallbacks</th></tr></thead>
+        <thead><tr><th>Task</th><th>Best that fits</th><th>Quality vs best open model</th><th class="mem">Memory</th><th>License</th><th class="alt">Next best</th></tr></thead>
         <tbody>${rows}</tbody></table></div>`;
     }).join("");
     const miss = K.sub_areas.filter((s) => !kit.routes[s]);
@@ -90,6 +90,7 @@
 
   async function init() {
     [K, META] = await Promise.all(["data/kits.json", "data/meta.json"].map((u) => fetch(u).then((r) => r.json())));
+    window.ATLAS_LABELS.apply(META);
     for (const a of META.areas) for (const s of a.sub_areas) { subName[s.id] = s.name; areaOf[s.id] = a; }
     const def = META.edge?.fit_tiers?.[0] || "cpu_4c_16g";
     $("tier").innerHTML = META.tiers.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");

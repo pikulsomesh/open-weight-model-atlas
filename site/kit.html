@@ -42,7 +42,7 @@
     <p>The local kit builds the same list from the atlas and loads models on demand within your memory:</p>
     <pre class="cmd" id="cmd"></pre>
     <p class="small"><button type="button" id="download">Download this kit as JSON</button>
-      <span class="muted">The selection rule: atlas says the model fits this device, at 4 bits or more, ordered by its normalized score. Scores are copied from the atlas with their evidence level. Up to three per task, best first; the next one is the fallback when memory is short.</span></p>
+      <span class="muted">How models are chosen: the atlas says the model fits this device, at 4 bits or more, ordered by quality score. Scores are copied from the atlas with their evidence level. Up to three per task, best first; the next one is the fallback when memory is short.</span></p>
     </div>
   </main>
   <footer id="footer">
@@ -52,6 +52,7 @@
   <script src="config.js"></script>
   <script src="license.js"></script>
   <script src="detect.js"></script>
+  <script src="labels.js"></script>
   <script src="kit.js"></script>
 </body>
 </html>

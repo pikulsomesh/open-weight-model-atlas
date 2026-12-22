@@ -19,13 +19,14 @@
   // When the edge set is defined by a fit tier, max_params is only a hard ceiling, so the copy
   // gives the practical size at 4-bit instead (about 9B on a 16 GB machine).
   const edgeSizeText = (e) => (e?.fit_tiers?.length ? "about 9B parameters at 4-bit" : fmtB(e?.max_params ?? EDGE_MAX) + " parameters");
-  const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
+  const LAB = window.ATLAS_LABELS;
+  const UNIT = { images_s: "images/s", texts_s: "texts/s", pairs_s: "pairs/s", gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
   const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", hw: "all", fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
   async function init() {
-    st.meta = await getJson("data/meta.json");
+    st.meta = LAB.apply(await getJson("data/meta.json"));
     if (st.meta.edge?.max_params) EDGE_MAX = st.meta.edge.max_params;
     document.querySelectorAll(".edge-max").forEach((e) => (e.textContent = edgeSizeText(st.meta.edge)));
     try { st.index = await getJson("data/atlas/index.json"); st.atlas = { ...st.index, records: [], cells: [] }; }
@@ -40,7 +41,11 @@
     // First visit without a device in the link: guess the device and ask once (detect.js).
     const hashHw = new URLSearchParams(location.hash.slice(1)).get("hw") || new URLSearchParams(location.hash.slice(1)).get("q");
     if (window.ATLAS_DEVICE && !window.ATLAS_DEVICE.saved() && !hashHw) st.guess = window.ATLAS_DEVICE.guess();
+    // A bare visit starts on "Personal use or research" (tiers A to D), so a model whose license nobody
+    // has checked is not the first thing recommended. Links that carry settings keep their meaning.
+    const bare = location.hash.length < 2;
     readHash();
+    if (bare) st.lic = new Set("ABCD");
     buildControls();
     askDevice();
     render();
@@ -213,6 +218,7 @@
       $("filters-toggle").setAttribute("aria-expanded", String(open));
     };
     $("shortlist").onclick = (e) => {
+      const run = e.target.closest("[data-run]"); if (run) { toggleRun(run); return; }
       const b = e.target.closest("[data-cell]"); if (b) { showDetail(+b.dataset.cell); return; }
       if (e.target.closest("[data-hw-all]")) { st.hw = "all"; syncControls(); render(); }
     };
@@ -262,11 +268,11 @@
     if (!g || !box) return;
     const name = (id) => st.meta.tiers.find((t) => t.id === id)?.name || id;
     const alts = (g.alts || []).filter((a) => a !== st.hw && st.meta.tiers.some((t) => t.id === a));
-    box.innerHTML = `<p><strong>Is this your device?</strong> It looks like ${esc(g.kind || "this device")}: <strong>${esc(name(st.hw))}</strong>.
-      <span class="small muted">Websites cannot see exact memory, so please check.</span></p>
-      <div class="dc-actions"><button type="button" class="primary" data-dev="${esc(st.hw)}">Yes</button>
-      ${alts.map((a) => `<button type="button" data-dev="${esc(a)}">No, ${esc(name(a))}</button>`).join("")}
-      <button type="button" class="link" data-dev-other>Pick another</button></div>`;
+    box.innerHTML = `<p><strong>Is this your device?</strong> We guessed <strong>${esc(name(st.hw))}</strong>.
+      <span class="small muted">A website cannot see how much memory you have, so please check.</span></p>
+      <div class="dc-actions"><button type="button" class="primary" data-dev="${esc(st.hw)}">Yes, that is mine</button>
+      ${alts.map((a) => `<button type="button" data-dev="${esc(a)}">${esc(name(a))}</button>`).join("")}
+      <button type="button" class="link" data-dev-other>Something else</button></div>`;
     box.hidden = false;
     box.onclick = (e) => {
       const b = e.target.closest("[data-dev]");
@@ -307,11 +313,14 @@
     const commercial = ref.find((r) => r.frontier === "commercial");
     const edgeRef = ref.find((r) => r.frontier === "edge");
     st.refScope = overall?.reference_scope || "open_sota";
-    $("sub-info").innerHTML = `<h2>${esc(sm.name)} <span class="muted small">${esc(sm.area.name)}</span>
-        ${sm.proxy_of ? `<span class="badge warn" title="Scores inherited from ${esc(sm.proxy_of)}">proxy scores</span>` : ""}
-        ${sm.benchmark_gap ? '<span class="badge warn" title="No maintained open benchmark covers this task well">benchmark gap</span>' : ""}</h2>
-      <p class="task-def">${esc(sm.definition || "")}</p>
-      <details class="how-scored"><summary>How the score works for this task</summary>
+    const hwTier = st.meta.tiers.find((t) => t.id === st.hw);
+    const use = LIC.USE_PRESETS.find((u) => u.tiers === [...st.lic].sort().join(""));
+    $("sub-info").innerHTML = `<h2>${esc(sm.name)}</h2>
+      <p class="for-line">${hwTier ? `Best models for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong>` : ""}</p>
+      <p class="task-def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}
+        ${sm.proxy_of ? `Scores here are borrowed from a related task, ${esc(subMeta(sm.proxy_of).name.toLowerCase())}.` : ""}
+        ${sm.benchmark_gap ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
+    $("score-info").innerHTML = `      <details class="how-scored"><summary>How the score works for this task</summary>
       <p class="small">On each benchmark below, the best open-weight model at full precision counts as 100% and every other model is a share of it. With two benchmarks, the score is their weighted average. <a href="guide.html#scores">More on reading a score</a>.</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
@@ -364,7 +373,7 @@
     else models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
     st._cells = cells;
 
-    drawShortlist(models, hwCell, best);
+    drawShortlist(models, hwCell);
     drawLicenseGap(allInfo, hwCell);
     drawMoeOffload(allInfo);
     $("matrix-title").textContent = st.hw === "all" ? "Compare all models across devices" : `See all ${models.filter((m) => !m.large).length} models that fit`;
@@ -394,51 +403,78 @@
     $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("PREDICTED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
   }
 
-  // Shortlist: top five edge models for the chosen device, as cards. Ranking = the device's
-  // score (% of best open model), then speed; models with no score yet come last and say so.
+  // Top picks for the chosen device: up to three models that have a quality score, best first.
+  // Models without a score are never ranked next to scored ones; if none has a score, up to three
+  // are shown without a rank.
   const fileUrl = (r, m) => { const repo = r.variant_repo_id || m.id; return repo ? `https://huggingface.co/${repo}${r.variant_file ? "/blob/main/" + r.variant_file : ""}` : ""; };
   // Tasks where the guide advises the 8-bit file when it fits (one measured GPQA pair, guide.html#eight-bit).
   const EIGHT_BIT_TASKS = new Set(["text.reasoning"]);
-  function drawShortlist(models, hwCell, best) {
+  const gbText = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1));
+  const evWord = (l) => (l ? `<span class="ev-word" title="${esc(EV_HELP[l])}">${esc(l.toLowerCase())}</span>` : "");
+  function drawShortlist(models, hwCell) {
     const box = $("shortlist");
-    const sm = subMeta(st.sub);
+    $("notes").innerHTML = "";
     if (st.hw === "all") {
-      box.innerHTML = `<p class="small muted">Pick a device under "Your device" to get a shortlist of the five best models that fit it.</p>`;
+      box.innerHTML = '<p class="small muted">Choose one device under "Your device" to get the three best models for it.</p>';
       return;
     }
     const tier = st.meta.tiers.find((t) => t.id === st.hw) || { name: st.hw };
-    const top = models.filter((m) => !m.large).slice(0, 3);
-    if (!top.length) { box.innerHTML = `<h2>Top picks</h2><p class="muted">No model fits ${esc(tier.name)} with these filters. Try another device or license choice.</p>`; return; }
-    // Three cards, three facts each (quality, speed, license). Everything else is one click away.
+    const fit = models.filter((m) => !m.large);
+    if (!fit.length) { box.innerHTML = `<p>No model fits ${esc(tier.on || tier.name)} with these filters. Try another device or license choice.${st.hw === "phone_8g" ? " For phones, the atlas counts only models in a format phone apps can open (GGUF or ONNX)." : ""}</p>`; return; }
+    const scored = fit.filter((m) => hwCell(m.id)?.norm_score != null);
+    const top = (scored.length ? scored : fit).slice(0, 3);
     const card = (m, k) => {
       const c = hwCell(m.id), i = st._cells.indexOf(c);
       const r = recById()[c.best_variant_id] || m.rec;
-      const ns = r.norm_score?.[st.sub];
-      const sp = c.speed ? `${fmtNum(c.speed.value)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}` : '<span class="muted">not measured yet</span>';
+      const ns = r.norm_score?.[st.sub], need = c.need_gb ?? r.min_mem_gb;
+      const raw = c.speed ? `${fmtNum(c.speed.value)} ${esc(UNIT[c.speed.metric] || c.speed.metric)}` : "";
+      const plain = c.speed ? LAB.speed(c.speed.metric, c.speed.value) : "";
       return `<li class="pick">
-        <div class="pick-head"><span class="pick-rank">${k + 1}</span>
+        <div class="pick-head">${scored.length ? `<span class="pick-rank">${k + 1}</span>` : ""}
           <div><a class="pick-name" href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(shortName(m.id))}</a>
-          <div class="small muted">${esc(m.fam)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` <span title="Mixture of experts: only part of the model works on each word. Counted as fitting only if the whole file fits; with expert offloading it can run on less memory, more slowly.">(${fmtParams(m.active)} active)</span>` : ""}${(c.need_gb ?? r.min_mem_gb) != null ? ` · needs ${esc((c.need_gb ?? r.min_mem_gb) >= 10 ? Math.round(c.need_gb ?? r.min_mem_gb) : (c.need_gb ?? r.min_mem_gb).toFixed(1))} GB` : ""}</div></div></div>
+          <div class="small muted">by ${esc(m.id.split("/")[0])}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
-          <dt>Speed</dt><dd>${sp}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
-        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<button type="button" class="link" data-cell="${i}">More details</button></div></li>`;
+        <div class="pick-actions"><button type="button" class="primary" data-run="${i}" aria-expanded="false" aria-controls="run-panel">How to run it</button>${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">${r.variant_file ? "Download page" : "Model page"}</a>` : ""}<button type="button" class="link" data-cell="${i}">Details</button></div></li>`;
     };
-    const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
-    box.innerHTML = `<h2>Top 3 for ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
-      <p class="small muted">Quality is % of the best open model for this task. ${ev("MEASURED")} measured here, ${ev("PUBLISHED")} published, ${ev("PREDICTED")} predicted.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}</p>
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    const note = !scored.length
+      ? fit.length === 1 ? "The one model that fits has no quality score for this task yet." : `None of the ${fit.length} models that fit has a quality score for this task yet, so these are examples, not a ranking.`
+      : scored.length < 3 && fit.length > scored.length
+        ? `Only ${scored.length} of the ${plural(fit.length, "model")} that fit ${scored.length === 1 ? "has" : "have"} a quality score for this task, so only ${scored.length === 1 ? "that one is" : "those are"} ranked.`
+        : "";
+    box.innerHTML = `${note ? `<p class="small rank-note">${note}</p>` : ""}
       ${ctxOn() ? `<p class="small hint">Fit re-checked for ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).hint.replace(/;.*/, ""))}${st.kvq8 ? " with the conversation stored at 8 bits" : ""} ${ev("PREDICTED")}. Speeds are still measured at about 4,000 tokens, so expect slower replies.</p>` : ""}
       ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
-      <ol class="picks">${top.map(card).join("")}</ol>`;
+      <ol class="picks">${top.map(card).join("")}</ol>
+      <section id="run-panel" class="run-panel" aria-labelledby="run-h" hidden></section>
+      <p class="next-links"><a href="kit.html#tier=${esc(st.hw)}&lic=${[...st.lic].some((t) => !"AB".includes(t)) ? "any" : "commercial"}">See the best model for every task on this device</a></p>`;
+  }
+  // Open the steps for one card; the same button closes them.
+  function toggleRun(b) {
+    const panel = $("run-panel"), open = b.getAttribute("aria-expanded") === "true";
+    document.querySelectorAll("#shortlist [data-run]").forEach((x) => x.setAttribute("aria-expanded", "false"));
+    panel.hidden = open; if (open) return;
+    const c = st._cells[+b.dataset.run], pick = recById()[c.best_variant_id];
+    // The pick can be the full-size original. If a GGUF file of the same model also fits, use that one
+    // here (the most bits, up to 8), since it opens in a free app.
+    const app = pick.format === "gguf" ? pick : (c.alternatives || []).map((id) => recById()[id])
+      .filter((x) => x?.format === "gguf" && bitsOf(x) >= 3.5 && bitsOf(x) < 9).sort((x, y) => bitsOf(y) - bitsOf(x))[0];
+    const r = app || pick;
+    panel.innerHTML = window.ATLAS_RUN.html(r, st.hw, st.sub, st.demoIds.has(c.model_id), app && app !== pick);
+    b.setAttribute("aria-expanded", "true");
+    $("run-h").focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "nearest" });
   }
 
   // License trade-off on the chosen device: best scored model of any license vs the best commercially
   // usable one (license tier A or B), whatever the license filter says, so the cost of the license is visible.
   function drawLicenseGap(all, hwCell) {
-    const box = $("shortlist");
-    if (st.hw === "all" || !box.querySelector(".picks")) return;
+    const box = $("notes");
+    if (st.hw === "all" || !$("shortlist").querySelector(".picks")) return;
     const fit = all.filter((m) => !m.large).map((m) => ({ m, c: hwCell(m.id) }))
       .filter((x) => x.c && x.c.feasibility !== "no" && x.c.best_variant_id && x.c.norm_score != null)
       .sort((a, b) => b.c.norm_score - a.c.norm_score);
@@ -446,9 +482,10 @@
     const top = fit[0], com = fit.find((x) => "AB".includes(x.m.lic || "E"));
     const nm = (x) => `<strong>${esc(shortName(x.m.id))}</strong> (${Math.round(x.c.norm_score)}%)`;
     let msg;
-    if ("AB".includes(top.m.lic || "E")) msg = `The best-scoring model here, ${nm(top)}, is also commercially usable: the license costs nothing on this task.`;
-    else if (!com) msg = `The best-scoring model here, ${nm(top)}, is not cleared for commercial use, and no commercially usable model with a score fits this device.`;
-    else msg = `License trade-off: the best-scoring model of any license is ${nm(top)}; the best commercially usable one (license tier A or B) is ${nm(com)}, ${Math.round(top.c.norm_score - com.c.norm_score)} points lower.`;
+    const pts = com ? Math.round(top.c.norm_score - com.c.norm_score) : 0;
+    if ("AB".includes(top.m.lic || "E")) msg = `Selling a product? The best-scoring model on this device, ${nm(top)}, is commercially usable.`;
+    else if (!com) msg = "Selling a product? No commercially usable model with a score fits this device for this task.";
+    else msg = `Selling a product? The best commercially usable model here is ${nm(com)}${pts > 0 ? `, ${pts} point${pts === 1 ? "" : "s"} below the best of any license` : ", level with the best of any license"}.`;
     box.insertAdjacentHTML("beforeend", `<p class="small lic-gap">${msg} <a href="guide.html#license">About licenses</a>.</p>`);
   }
 
@@ -460,8 +497,8 @@
   // full-precision model, an upper bound for a 4-bit file.
   const Q4_BPW = 4.85;
   function drawMoeOffload(all) {
-    const box = $("shortlist");
-    if (st.hw === "all" || !ctxTask() || !box.querySelector(".picks, h2")) return;
+    const box = $("notes");
+    if (st.hw === "all" || !ctxTask()) return;
     const tier = st.meta.tiers.find((t) => t.id === st.hw); const u = tier?.usable_mem_gb;
     if (u == null) return;
     const list = all.filter((m) => m.large && m.active && m.params && m.active < 0.5 * m.params && st.lic.has(m.lic || "E"))
@@ -476,7 +513,7 @@
       .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
     if (!list.length) return;
     const gb = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1));
-    box.insertAdjacentHTML("beforeend", `<details class="moe-off small"><summary>${list.length} bigger mixture-of-experts model${list.length === 1 ? "" : "s"} might run here with expert offloading ${ev("PREDICTED")}</summary>
+    box.insertAdjacentHTML("beforeend", `<details class="moe-off small"><summary>${list.length} bigger mixture-of-experts model${list.length === 1 ? "" : "s"} might also run here, slowly ${ev("PREDICTED")}</summary>
       <p>These models are too big to load whole, but only a few of their "experts" work on each word. Some runtimes (llama.cpp, for example) can keep the rest on the SSD and read them in as needed.
       The atlas does not count that as a fit and has not measured it. The list assumes the 4-bit file is at most twice the memory this device can spare, so at least half of it stays in memory.
       Expect them to run more slowly than a model that fits, by an amount that depends on the SSD and on how the experts are cached. Scores are for the full-size model, so a 4-bit file will be somewhat lower.</p>
