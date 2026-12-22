@@ -19,6 +19,8 @@ if [ -f site/data/atlas.json ]; then
 fi
 # Hot-swap router results for the Findings page (newest complete bench/hotswap run; copies numbers only).
 if [ -d bench/hotswap/results ]; then python3 tools/build_router_findings.py "" "$OUT/data/router.json"; fi
+# Speeds people sent from their own computers (label USER-REPORTED, never part of atlas.json).
+python3 tools/build_user_speeds.py "$OUT/data"
 # Evidence counts for the About page headline.
 if [ -f docs/reports/coverage.json ]; then cp docs/reports/coverage.json "$OUT/data/coverage.json"; fi
 if [ "$ANON" = "--anonymous" ]; then

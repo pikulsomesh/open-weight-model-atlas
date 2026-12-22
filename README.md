@@ -14,7 +14,8 @@ For each task area the atlas shows a **compute × model matrix**: rows are hardw
 | `config/` | Machine-readable twins of those definitions (`taxonomy.yaml`, `atlas.schema.json`, `license_rules.yaml`, `compute_tiers.yaml`, `sources.yaml`) |
 | `curated/` | Hand-checked data: license audit, model overrides, quantization retention |
 | `pipeline/` | Ingest → classify → estimate → normalize → build → validate |
-| `bench/` | Speed benchmark harness (GitHub-hosted runners + community submissions) |
+| `bench/` | Speed benchmark harness (GitHub-hosted runners) |
+| `speedtest/` | Speed test anyone can run on their own computer, and the checks on shared results (USER-REPORTED) |
 | `site/` | Static GitHub Pages site, reads `site/data/atlas.json` only |
 | `snapshots/` | Monthly tagged `atlas-YYYY-MM.json` (the first weekly full refresh of each month) |
 | `paper/` | Resource paper; figures generated from snapshots |
@@ -33,7 +34,7 @@ API keys are read from environment variables only (see `.env.example`). Never co
 
 ## Evidence levels
 
-Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISHED** (paper, model card, leaderboard) or **PREDICTED** (computed by us). They are never mixed silently.
+Every number is tagged **MEASURED** (we ran it), **PUBLISHED** (paper, model card, leaderboard) or **PREDICTED** (computed by us). They are never mixed silently. Speeds people send from their own computers are **USER-REPORTED** and shown on a separate page.
 
 ## How this is built
 

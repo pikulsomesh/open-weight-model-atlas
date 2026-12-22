@@ -26,7 +26,7 @@ from pathlib import Path
 
 csv.field_size_limit(sys.maxsize)
 
-SPEED_GLOBS = ["bench/results/*.csv", "bench/results/community/*.csv"]
+SPEED_GLOBS = ["bench/results/*.csv"]
 QUALITY_GLOB = "data/measured/quality/*.csv"
 # sub-areas the quality harness covers (quality/catalog_auto.py SUB)
 QUALITY_SUBS = ("speech.asr", "speech.tts", "retrieval.reranking", "vision.segmentation", "imagegen.t2i")

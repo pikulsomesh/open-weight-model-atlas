@@ -1,0 +1,101 @@
+name: speed-report
+
+# Checks speed reports people send through the "Share a speed test" form and stores the good ones
+# in data/user_speeds/reports.jsonl (label USER-REPORTED on the site). See speedtest/README.md.
+#
+# The report is untrusted text. It is read from the event file by Python as data, never pasted
+# into a shell command or run. The check job cannot write to the repository; the save job gets
+# only the re-parsed report. Both use main's code, not anything the sender controls.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions: {}
+
+jobs:
+  check:
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.body, 'atlas-speed-report/1') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'speed-approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      verdict: ${{ steps.check.outputs.verdict }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: check
+        run: python3 -m speedtest.handle_issue check
+      - name: Say what happened on the issue
+        if: steps.check.outputs.verdict != 'accept'
+        env:
+          V: ${{ steps.check.outputs.verdict }}
+        run: |
+          for l in "speed-report|1F5A96|Speed test result sent by a user" \
+                   "speed-needs-look|D88A96|Held: a maintainer should look at this speed report" \
+                   "speed-needs-fix|C2C0BF|This speed report could not be read or is not valid" \
+                   "speed-approved|1F5A96|Maintainer: add this held speed report to the atlas"; do
+            IFS='|' read -r name color text <<< "$l"
+            gh api "repos/$R/labels" -f name="$name" -f color="$color" -f description="$text" >/dev/null 2>&1 || true
+          done
+          # An edit after approval needs a new approval.
+          for old in speed-approved speed-needs-look speed-needs-fix; do
+            gh api -X DELETE "repos/$R/issues/$N/labels/$old" >/dev/null 2>&1 || true
+          done
+          L=speed-needs-fix; [ "$V" = hold ] && L=speed-needs-look
+          gh api "repos/$R/issues/$N/labels" -f "labels[]=speed-report" -f "labels[]=$L" >/dev/null
+          gh api "repos/$R/issues/$N/comments" -F body=@result/comment.md --jq .html_url
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.verdict == 'accept'
+        with: {name: speed-report, path: result, retention-days: 7}
+
+  save:
+    needs: check
+    if: needs.check.outputs.verdict == 'accept'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      actions: write   # redeploy the site; pushes made with this token do not trigger pages.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {name: speed-report, path: result}
+      - name: Store the report on main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Re-apply on a fresh main each time, so two reports at once cannot overwrite each other.
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 -m speedtest.handle_issue add
+            git add data/user_speeds/reports.jsonl
+            git diff --cached --quiet && exit 0
+            git commit -q -m "data: user-reported speeds from #$N"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + i * 5))
+          done
+          exit 1
+      - run: gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main
+      - name: Thank the sender and close
+        run: |
+          for old in speed-needs-look speed-needs-fix; do
+            gh api -X DELETE "repos/$R/issues/$N/labels/$old" >/dev/null 2>&1 || true
+          done
+          gh api "repos/$R/issues/$N/comments" -F body=@result/comment.md --jq .html_url
+          gh api -X PATCH "repos/$R/issues/$N" -f state=closed -f state_reason=completed --jq .state
