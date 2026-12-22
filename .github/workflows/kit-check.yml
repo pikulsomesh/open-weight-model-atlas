@@ -1,6 +1,6 @@
 # Local kit, for real: a clean install on Linux and macOS runners, then requests to real models.
-# Trigger: a push to claude/** with "[kit <jobs>]" in the head commit message, where <jobs> is any
-# of: files, mac, text, media, planner. Example: "[kit files mac text]". Or run it by hand.
+# Trigger: a push to claude/** with one or more of kit:files, kit:mac, kit:text, kit:media,
+# kit:planner in the head commit message. Or run it by hand.
 name: kit-check
 
 on:
@@ -26,7 +26,7 @@ env:
 
 jobs:
   files:
-    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'files') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'files')
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'files') || contains(github.event.head_commit.message, 'kit:files')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -37,7 +37,7 @@ jobs:
       - run: python kit/check_files.py kit/profiles/*.yaml --out checked_files.json
 
   mac:
-    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'mac') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'mac')
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'mac') || contains(github.event.head_commit.message, 'kit:mac')
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
@@ -53,7 +53,7 @@ jobs:
           tail -5 kit.log
 
   text:
-    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'text') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'text')
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'text') || contains(github.event.head_commit.message, 'kit:text')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -67,7 +67,7 @@ jobs:
           tail -20 kit.log
 
   media:
-    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'media') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'media')
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'media') || contains(github.event.head_commit.message, 'kit:media')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -84,7 +84,7 @@ jobs:
 
   # Planner comparison: rules against a small and a mid-size resident model. The test halves print totals only.
   planner:
-    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'planner') || contains(github.event.head_commit.message, '[kit') && contains(github.event.head_commit.message, 'planner')
+    if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'planner') || contains(github.event.head_commit.message, 'kit:planner')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:

@@ -13,6 +13,7 @@ import base64
 import json
 import mimetypes
 import re
+import sys
 import tempfile
 import threading
 import time
@@ -269,6 +270,12 @@ def make_handler(eng: Engine, origins: set[str], tmp: Path, static: Path | None 
     return H
 
 
+class _Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):     # a closed browser tab is not an error
+            super().handle_error(request, client_address)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1", help="bind address (keep it local)")
@@ -305,7 +312,7 @@ def main(argv=None):
     tmp = Path(tempfile.mkdtemp(prefix="atlas-hotswap-"))
     static = Path(a.static).resolve() if a.static else None
     try:
-        srv = ThreadingHTTPServer((a.host, a.port), make_handler(eng, set(a.allow_origin), tmp, static))
+        srv = _Server((a.host, a.port), make_handler(eng, set(a.allow_origin), tmp, static))
     except OSError as e:
         eng.close()
         raise SystemExit(f"Port {a.port} is already in use ({e.strerror}). Is the kit running in another window? "

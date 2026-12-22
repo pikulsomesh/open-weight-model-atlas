@@ -123,7 +123,7 @@ class LlamaServer:
              first_text_s: float | None = None, **kw) -> dict:
         """Greedy chat completion. Returns text, ttft_s, total_s, n_tokens, server timings.
         first_text_s (streaming only): give up, with empty text, when a thinking model has written
-        no answer text after this many seconds."""
+        no answer text after this many seconds. "thinking" holds what it thought (streaming only)."""
         body = {"messages": messages, "max_tokens": max_tokens, "temperature": 0, "stream": stream,
                 "cache_prompt": False, **kw}
         t0 = time.perf_counter()
@@ -132,7 +132,7 @@ class LlamaServer:
             return {"text": r["choices"][0]["message"]["content"], "ttft_s": None,
                     "total_s": time.perf_counter() - t0, "n_tokens": r.get("usage", {}).get("completion_tokens"),
                     "timings": r.get("timings")}
-        ttft, parts, timings, n = None, [], None, 0
+        ttft, parts, thought, timings, n = None, [], [], None, 0
         with requests.post(self.url + "/v1/chat/completions", json=body, stream=True, timeout=timeout) as r:
             for line in r.iter_lines():
                 if not line or not line.startswith(b"data: ") or line == b"data: [DONE]":
@@ -143,13 +143,14 @@ class LlamaServer:
                 timings = ev.get("timings", timings)
                 for ch in ev.get("choices", []):
                     delta = (ch.get("delta") or {}).get("content")
+                    thought.append((ch.get("delta") or {}).get("reasoning_content") or "")
                     if delta:
                         if ttft is None:
                             ttft = time.perf_counter() - t0
                         parts.append(delta)
                         n += 1
         return {"text": "".join(parts), "ttft_s": ttft, "total_s": time.perf_counter() - t0,
-                "n_tokens": n, "timings": timings}
+                "n_tokens": n, "timings": timings, "thinking": "".join(thought)}
 
     def stop(self):
         if self.proc and self.proc.poll() is None:

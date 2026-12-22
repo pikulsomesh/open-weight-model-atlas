@@ -135,14 +135,16 @@ def test_thinking_stops_after_the_limit_and_the_answer_is_asked_for_directly(mon
 
     class Server:
         def chat(self, msgs, **kw):
-            calls.append(kw)
-            return {"text": "" if kw["chat_template_kwargs"]["enable_thinking"] else "205", "n_tokens": 1}
+            calls.append({**kw, "asked": msgs[-1]["content"]})
+            return {"text": "" if kw["chat_template_kwargs"]["enable_thinking"] else "205", "n_tokens": 1,
+                    "thinking": "3 h 25 min"}
 
     w = LlamaWorker.__new__(LlamaWorker)
     w.srv = Server()
     monkeypatch.setenv("HOTSWAP_THINK_S", "7")
     out = w.run({"messages": [{"role": "user", "content": "How long?"}], "think": True})
     assert out["text"] == "205" and calls[0]["first_text_s"] == 7 and "first_text_s" not in calls[1]
+    assert "3 h 25 min" in calls[1]["asked"] and "3 h 25 min" not in calls[0]["asked"]
 
 
 def test_a_downloaded_model_starts_without_internet(monkeypatch, tmp_path):
