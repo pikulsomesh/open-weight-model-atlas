@@ -176,3 +176,23 @@ def test_planner_model_is_optional_and_needs_16_gb():
         assert any(max(m.mem_gb for m in with_model.stages(e)) <= with_model.usable_gb for e in with_model.chain(route)), route
     with pytest.raises(ValueError, match="16 GB"):
         load_profile(ROOT / "kit/profiles/laptop-8gb.yaml", budget_gb=5, planner="llm")
+
+
+def test_planner_model_keeps_the_words_the_user_pasted():
+    import json
+
+    from router.hotswap.planner import LLMPlanner
+
+    class Server:
+        def __init__(self, *steps):
+            self.steps = [{"route": r, "instruction": i} for r, i in steps]
+
+        def chat(self, messages, **kw):
+            return {"text": json.dumps({"steps": self.steps, "facts": []})}
+
+    notice = "The library will close for repairs from 3 to 17 May."
+    ask = f"Summarize this in one sentence, then read it aloud:\n\n{notice}"
+    one = LLMPlanner(Server(("text.summarization", "Summarize this in one sentence"))).plan(f"Summarize this:\n\n{notice}")
+    two = LLMPlanner(Server(("text.summarization", "Summarize in one sentence"), ("speech.tts", "read it aloud"))).plan(ask)
+    assert notice in one.steps[0].instruction and one.steps[0].input == "none"
+    assert notice in two.steps[0].instruction and notice not in two.steps[1].instruction and two.steps[1].depends_on == ["p1"]

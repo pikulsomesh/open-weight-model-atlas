@@ -341,7 +341,7 @@ def find_steps(text: str, attachments: list[str] | None = None, prev_route: str 
     elif len(steps) == 1:
         steps = [(steps[0][0], text)]
     if pasted:
-        steps = _give_pasted(steps, pasted, text)
+        steps = give_pasted(steps, pasted, text)
     return steps
 
 
@@ -416,7 +416,7 @@ def _reading_instruction(first: str, clauses: list[str], ask: str) -> str:
     return ask
 
 
-def _give_pasted(steps: list[tuple[str, str]], pasted: str, text: str) -> list[tuple[str, str]]:
+def give_pasted(steps: list[tuple[str, str]], pasted: str, text: str) -> list[tuple[str, str]]:
     """The first step works on the pasted text; a lone speech step reads exactly that text."""
     r, c = steps[0]
     if r == "speech.tts":

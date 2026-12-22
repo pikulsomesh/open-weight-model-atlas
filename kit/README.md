@@ -115,8 +115,8 @@ right for 174 (64%). The rules it replaces got 62 (23%). It does best on one-ste
 on requests with three steps.
 
 A 4B model does this better: 218 of the same 270 (81%), and 35 of 45 three-step requests against 19.
-It needs a 16 GB computer, takes about 4 GB of memory away from the other models, and adds time
-before each answer. To use it: `ATLAS_LOCAL_PLANNER=model ./kit/atlas-local up`
+It needs a 16 GB computer, takes about 4 GB of memory away from the other models, and adds about
+7 seconds before each answer on a 4-core computer without a graphics card. To use it: `ATLAS_LOCAL_PLANNER=model ./kit/atlas-local up`
 
 With either one, naming each step ("describe this photo, then read it aloud") helps, and
 the Model menu on the page lets you choose yourself. Method and limits:

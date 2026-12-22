@@ -260,7 +260,8 @@ A resident model instead of rules (4-bit files on 4-core runners, run 5095458304
 
 The 4B model plans better than the rules, most of all on requests with three steps. It costs about
 4 GB of memory that the other models then cannot use, and time before every answer. The times
-above processed the fixed instructions again for each request; the kit now keeps them in cache.
+above processed the fixed instructions again for each request. The kit now keeps them in cache, which
+brings the 4B model to a median of 7.4 s per request (run 50982587946, the 120 `dev` requests, 4-core runner).
 The rules therefore stay the default, and the 4B planner is an option for 16 GB computers
 (`ATLAS_LOCAL_PLANNER=model`). The prompt of both models was written with the tuning halves in view only.
 
