@@ -1,0 +1,65 @@
+# How the local kit runs atlas models that are not a plain GGUF chat or vision model.
+# profile_from_atlas.py only offers a model for a task when it is a GGUF file or is listed here,
+# so every model in a profile can actually be started by router/hotswap.
+#
+# extra: package group installed by `./kit/atlas-local add <extra>`
+# mem_gb: resident memory. MEASURED values come from router/hotswap/measured_profile.json.
+
+models:
+  Qwen/Qwen3-ASR-1.7B:
+    routes: [speech.asr]
+    runner: llama.cpp
+    repos: [ggml-org/Qwen3-ASR-1.7B-GGUF]
+    quant: [q8_0, q4_k_m]
+    quant_label: Q8_0
+    disk_gb: 2.6                 # estimate: 8 bits per weight plus the audio encoder
+  Qwen/Qwen3-ASR-0.6B:           # not scored in the atlas yet; fallback for small machines
+    routes: [speech.asr]
+    runner: llama.cpp
+    repos: [ggml-org/Qwen3-ASR-0.6B-GGUF]
+    quant: [q8_0, q4_k_m]
+    quant_label: Q8_0
+    disk_gb: 1.0
+    mem_gb: 1.89                 # MEASURED
+    unscored_fallback: true
+  KittenML/kitten-tts-nano-0.8-fp32:
+    routes: [speech.tts]
+    runner: python
+    kind: tts_kitten
+    extra: speech
+    disk_gb: 0.06                # estimate
+    mem_gb: 1.5                  # estimate: 0.3 GB of weights plus the Python packages
+  stabilityai/sd-turbo:
+    routes: [imagegen.t2i]
+    runner: python
+    kind: t2i_diffusers
+    extra: images
+    opts: {steps: 2, size: 512, guidance: 0.0}
+    mem_gb: 6.51                 # MEASURED
+    disk_gb: 5.2
+    order: 0                     # first although others score higher: about 25 s per picture on
+                                 # 4 cores, against minutes for the 15-step models
+  segmind/SSD-1B:
+    routes: [imagegen.t2i]
+    runner: python
+    kind: t2i_diffusers
+    extra: images
+    opts: {steps: 15, size: 512, guidance: 7.5}
+    mem_gb: 9.5                  # estimate: atlas weight size x the measured/listed ratio of SD-Turbo
+    disk_gb: 4.5
+  Lightricks/LTX-Video-0.9.5:    # license not cleared for commercial use (tier E): only with --license any
+    routes: [video.i2v, video.t2v]
+    runner: ltx
+    extra: video
+    mem_gb: 9.8                  # MEASURED (text encoder stage)
+    disk_gb: 25
+    unscored_fallback: true
+
+# Left out of kit profiles, with the reason.
+skip:
+  yasserrmd/Coder-GRPO-3B: the atlas has no record of which model it was tuned from
+
+# Shown when a profile has no model for a task.
+notes:
+  video.i2v: "No video model with a license that allows commercial use runs in the kit yet. For personal use, run: ./kit/atlas-local profile --license any"
+  video.t2v: "No video model with a license that allows commercial use runs in the kit yet. For personal use, run: ./kit/atlas-local profile --license any"

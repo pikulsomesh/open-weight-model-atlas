@@ -366,6 +366,14 @@ jobs:
           python tools/build_site_meta.py
           python tools/annotate_demo_models.py
           python tools/build_kits.py
+      - name: Expert sizes of new mixture-of-experts models
+        # docs/moe_partial_memory.md; feeds only the finder's separate box, so it never blocks the update
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python bench/moe/layout.py site/data/atlas.json refresh/moe_layout.json --reuse bench/moe/layout.json \
+            && cp refresh/moe_layout.json bench/moe/layout.json && python tools/build_moe_fit.py \
+            || echo "::warning::Mixture-of-experts sizes not refreshed; the previous ones stay."
       - name: Scope check (live)
         id: scope
         if: needs.catalog.outputs.mode == 'live'
@@ -438,7 +446,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$B"
-          git add site/data bench/catalog.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
+          git add site/data bench/catalog.json bench/moe/layout.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
                   docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog data/live data/changes
           if git diff --cached --quiet; then echo "no changes"; echo "landed=nochange" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -q -m "data: ${TITLE} (run ${{ github.run_id }})"

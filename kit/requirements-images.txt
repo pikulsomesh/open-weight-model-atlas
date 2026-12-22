@@ -1,0 +1,7 @@
+# Making pictures: ./kit/atlas-local add images
+torch>=2.6
+diffusers>=0.33
+transformers>=4.48
+accelerate
+safetensors
+pillow

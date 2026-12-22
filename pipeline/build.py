@@ -12,10 +12,12 @@ Cells follow the cell rule in 04_compute_tiers.md.
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
 from collections import Counter, defaultdict
 
+from pipeline.classify import usable_mem
 from pipeline.common import RAW, ROOT, SITE_DATA, edge_cfg, load_config, log, now_iso, today, write_json
 
 SCHEMA_VERSION = "0.4.0"
@@ -25,7 +27,7 @@ RECORD_KEYS = ["id", "model_id", "role", "size_band", "variant_repo_id", "varian
                "quant_method", "native_low_bit", "quant_type", "quant_bits", "bits_per_weight",
                "format", "disk_gb", "min_mem_gb", "context_length", "license_id", "license_tier",
                "license_conditions", "license_use_cases", "license_decision",
-               "license_treatment_note", "gated_access", "raw_scores", "norm_score",
+               "license_treatment_note", "license_from", "gated_access", "raw_scores", "norm_score",
                "quality_retained_pct", "speed", "speed_unit", "compute_fit", "evidence", "sources",
                "last_checked", "notes"]
 
@@ -46,6 +48,25 @@ class Sources:
 
 
 MIN_CELL_BITS = 3.5
+WITHHELD_NOTE = ("Speed withheld: the weights are stored in 16-bit and the earlier run, labelled 32-bit, most likely "
+                 "used them that way (it did not log the precision). It is being re-measured in 32-bit.")
+TASK_AREA = {"asr": "speech", "embed": "retrieval", "rerank": "retrieval", "vision": "vision", "music": "audio"}
+
+
+def no_reason(variants: list[dict], tid: str, usable_gb: float) -> str:
+    """Why a cell is "no": only very low-bit files fit, or a file is small enough but not in a format the tier runs,
+    or everything is too large."""
+    if any(v["compute_fit"].get(tid) in ("fits", "tight") for v in variants):
+        return "low_bit_only"
+    return "format" if any(v.get("min_mem_gb") and v["min_mem_gb"] <= usable_gb for v in variants) else "memory"
+
+
+def withheld_speeds() -> set[tuple[str, str]]:
+    """(model_id, area) whose CPU speed was timed in half precision under an FP32 label (estimate_speed drops the rows)."""
+    f = ROOT / "bench" / "half_precision_runs.csv"
+    if not f.exists():
+        return set()
+    return {(r["model_id"], TASK_AREA.get(r["task"], r["task"])) for r in csv.DictReader(open(f))}
 
 
 def label_for(r: dict) -> str:
@@ -145,6 +166,8 @@ def main() -> int:
     tiers = [t for t in ct["tiers"] if t.get("status") != "retired"]
     tier_class = {t["id"]: t["class"] for t in tiers}
     recipes = ct.get("run_recipes", [])
+    usable = {t["id"]: usable_mem(t, load_config("pipeline.yaml")["fit_fallback"]) or 0 for t in tiers}
+    withheld = withheld_speeds()
     speed_path = RAW / "speed.json"
     speeds = json.loads(speed_path.read_text()) if speed_path.exists() else {}
 
@@ -182,6 +205,9 @@ def main() -> int:
             sp["source"] = S.ref(src["url"], src.get("kind", "derived"), src.get("title", "speed"),
                                  src.get("accessed", today()), True)
             speed[tier] = sp
+        if (r["model_id"], r["area"]) in withheld and not r.get("is_variant") \
+                and not any(sp["evidence_level"] == "MEASURED" for sp in speed.values()):
+            r["notes"] = "; ".join(x for x in [r.get("notes"), WITHHELD_NOTE] if x)
         ev = dict(r["evidence"])
         ev["license_tier"] = "PUBLISHED" if r["license_decision"] == "curated" else "PREDICTED"
         rec = {**r, "raw_scores": raw_scores, "quality_retained_pct": qr, "speed": speed,
@@ -221,8 +247,9 @@ def main() -> int:
                 if not feas:
                     fits = [v["compute_fit"].get(tid) for v in variants]
                     status = "unknown" if "unknown" in fits else "no"
+                    why = {} if status != "no" else {"no_reason": no_reason(variants, tid, usable[tid])}
                     cells.append({"sub_area": sid, "model_id": mid, "compute_tier": tid,
-                                  "feasibility": status, "best_variant_id": None, "quant_label": None,
+                                  "feasibility": status, **why, "best_variant_id": None, "quant_label": None,
                                   "norm_score": None, "norm_score_commercial": None, "speed": None,
                                   "run": None, "alternatives": [], "evidence_level": None})
                     continue

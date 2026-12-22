@@ -34,6 +34,16 @@ def allowed_names(sources_config: dict) -> set[str]:
     return {s["name"] for s in sources_config["sources"] if s.get("redistributable") is True}
 
 
+def blank_report(rows, sources_config: dict, columns: tuple[str, ...]):
+    """A copy of a report table (data frame with a `source` id column) without the scores of uncleared sources."""
+    clear = {s["id"] for s in sources_config["sources"] if s.get("redistributable") is True}
+    out = rows.copy()
+    for c in columns:
+        if c in out:
+            out[c] = out[c].where(out["source"].isin(clear), "")
+    return out
+
+
 class _Tracer:
     """Finds the source behind a model's metric; quantized files inherit it from the original."""
 

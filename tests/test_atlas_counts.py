@@ -67,10 +67,24 @@ def test_two_originals_is_an_error():
 def test_lineage_drops_only_copies_of_listed_models():
     lin = {"models": {"a/one": {"kind": "original"}, "b/two": {"kind": "reupload", "same_as": "a/one"}}}
     c = ac.compute(atlas(), META, lin)
-    assert c["totals"]["distinct_models"] == 2 and c["kinds"] == {"original": 1, "reupload": 1, "unknown": 1}
+    assert c["totals"]["distinct_models"] == 2 and {k["id"]: k["models"] for k in c["kinds"]} == {"original": 1, "reupload": 1, "unknown": 1}
     lin["models"]["b/two"]["same_as"] = "x/gated-original-not-listed"
     assert ac.compute(atlas(), META, lin)["totals"]["distinct_models"] == 3
     assert ac.compute(atlas(), META)["totals"]["distinct_models"] is None
+
+
+def test_bigger_machines_and_extra_tasks_stay_outside_the_totals():
+    larger = {"atlas_generated_at": "2026-12-21T00:00:00Z", "larger_memory_unknown": 4, "tiers": [{"id": "pc_24g", "name": "PC, 24 GB"}],
+              "counts": {"pc_24g": {"needs_this_machine_class": 3, "of_these_commercial_ab": 2, "of_these_scored": 1}}}
+    extra = {"atlas_generated_at": "2026-12-21T00:00:00Z", "models": {"a/one": {"in_atlas": True}, "z/new": {"in_atlas": False}},
+             "tasks": [{"id": i, "name": i, "evidence": "PUBLISHED", "counts": {"open_models": 9, "scored": 2, "scored_not_in_atlas": 1}} for i in ("x", "y")]}
+    plain, c = ac.compute(atlas(), META), ac.compute(atlas(), META, None, larger, extra)
+    assert c["totals"] == plain["totals"] and plain["larger_machines"] is None and plain["extra_tasks"] is None
+    assert c["larger_machines"]["machines"] == [{"id": "pc_24g", "name": "PC, 24 GB", "models": 3, "commercial_ab": 2, "scored": 1}]
+    assert (c["extra_tasks"]["scored_models"], c["extra_tasks"]["scored_models_not_in_atlas"]) == (2, 1)   # a model in two tasks counts once
+    larger["counts"]["pc_24g"]["of_these_scored"] = 5
+    with pytest.raises(SystemExit):
+        ac.compute(atlas(), META, None, larger, extra)
 
 
 def test_live_atlas_matches_build_report():

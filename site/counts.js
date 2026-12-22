@@ -17,6 +17,8 @@
   const N = (h, k, f) => ({ h, k, f, n: true });
 
   function render(c) {
+    // Plain task and device names, as on the other pages (labels.js).
+    window.ATLAS_LABELS?.apply({ areas: [{ sub_areas: c.tasks }], tiers: c.devices });
     const t = c.totals, max = c.funnel[0].models;
     const steps = c.funnel.map((s, i) => `<li><span class="step-n">${num(s.models)}</span>
       <span class="step-t">${i ? "of those " : ""}${esc(i ? s.step : "small models are listed")}
@@ -39,9 +41,18 @@
       ${fold("Counts by device", table(c.devices, [
         { h: "Device", k: "name" }, N("Small models that fit", "fit"), N("Fit, license tier A or B", "fit_commercial_ab"), N("Fit, with a score", "fit_scored"), N("Scored at full size only", "fit_full_size_only")],
         "Scored at full size only: the original has a score, but nobody has measured how much quality is lost by the compressed version that fits. Fit is calculated from file size and working memory. Versions compressed below 3.5 bits are not counted, because they usually lose too much quality."))}
+      ${c.larger_machines ? fold("Models that need a bigger machine", table(c.larger_machines.machines, [
+        { h: "Machine", k: "name" }, N("Models", "models"), N("License tier A or B", "commercial_ab"), N("With a score", "scored")],
+        `These do not fit a 16 GB PC but do fit the machine in the row. 32 GB machines also run what 24 GB machines of the same kind run, so the rows overlap. <a href="bigger.html">See these models</a>.`)) : ""}
+      ${c.extra_tasks ? fold("Counts for the extra tasks", table(c.extra_tasks.tasks, [
+        { h: "Task", k: "name" }, N("Found on Hugging Face", "open_models"), N("With a published score", "scored"), N("Of those, not in the atlas", "scored_not_in_atlas")],
+        `Kept apart: none of these numbers are in the totals above. "Found" counts models above a minimum of downloads and likes. That page lists only the scored ones, ${num(c.extra_tasks.scored_models)} different models in all. <a href="tasks.html">See these tasks</a>.`)) : ""}
       ${fold("Counts by license", table(c.licenses, [
         { h: "License type", f: (r) => `${esc(r.name)} (${esc(r.tier)})` }, N("Small models", "small_models"), N("With a score", "scored"), N("All models", "all_models")],
         "Our reading of each license, not legal advice."))}
+      ${c.kinds.length ? fold("Originals, fine-tunes and copies", table(c.kinds, [
+        { h: "Kind", k: "name" }, N("Models", "models"), { h: "Meaning", f: (r) => `<span class="def">${esc(r.meaning)}</span>` }],
+        "Based on what each publisher says and on comparing the model files. A copy is left out of the number without copies only when the model it copies is also listed.")) : ""}
       ${fold("Counts by size and age", table(c.sizes, [
         { h: "Size (parameters)", k: "size" }, N("Models", "models"), N("Small models", "small_models"), N("Small, with a score", "scored"), N("Small, speed measured", "speed_measured")],
         "Parameters are the numbers inside a model. B means billion.") + table(c.years, [

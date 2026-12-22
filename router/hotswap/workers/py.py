@@ -5,6 +5,7 @@ Parent side: PyWorker starts `python -m router.hotswap.workers.py --kind ... --p
 Child side: `serve()` loads the model, then answers /run with a JSON request.
 
 Kinds:
+  tts_kitten      {text, out.wav}                       -> wav
   tts_kokoro      {text, out.wav}                       -> wav (24 kHz)
   t2i_diffusers   {prompt, out.png, seed}               -> png
   video_encode    {prompt, out.pt}                      -> prompt embeddings (stage 1 of LTX-Video)
@@ -22,6 +23,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from ..errors import check_disk, check_extra
 from ..kit import ModelSpec
 
 
@@ -69,9 +71,19 @@ class PyWorker:
             return []
         return [str(p) for p in d.rglob("*") if p.is_file() and p.suffix in (".safetensors", ".bin", ".pth", ".pt")]
 
+    def download(self) -> None:
+        from huggingface_hub import snapshot_download
+        if not self.files():
+            check_disk(Path.home(), float(self.spec.opts.get("disk_gb") or 0), self.spec.name)
+        if not Path(self.hf).is_dir():
+            snapshot_download(self.hf, allow_patterns=_patterns(self.spec.kind))
+
     def start(self, timeout: float = 3600) -> float:
         import requests
 
+        check_extra(self.spec)
+        if self.spec.extra:                       # kit: a missing file or a lost connection is reported plainly
+            self.download()
         self.port = _free_port()
         cmd = [sys.executable, "-m", "router.hotswap.workers.py", "--kind", self.spec.kind, "--hf", self.hf,
                "--opts", json.dumps(self.spec.opts), "--port", str(self.port), "--threads", str(self.threads)]
@@ -157,6 +169,21 @@ class Model:
         x = np.concatenate(chunks) if chunks else np.zeros(2400, dtype="float32")
         sf.write(req["out"], x, 24000)
         return {"path": req["out"], "audio_s": len(x) / 24000}
+
+    # ---------------- KittenTTS
+    def _load_tts_kitten(self):
+        from kittenml import KittenTTS
+        self.p = KittenTTS(self.hf)
+        self.sr = int(getattr(self.p, "sample_rate", 24000))
+
+    def _run_tts_kitten(self, req):
+        import numpy as np
+        import soundfile as sf
+        kw = {"voice": self.opts["voice"]} if self.opts.get("voice") else {}
+        x = self.p.generate(req["text"][:4000], **kw)
+        x = np.asarray(x.detach().cpu() if hasattr(x, "detach") else x, dtype="float32").reshape(-1)
+        sf.write(req["out"], x, self.sr)
+        return {"path": req["out"], "audio_s": len(x) / self.sr}
 
     # ---------------- text-to-image
     def _load_t2i_diffusers(self):

@@ -79,6 +79,29 @@ def f1(pred: list[str], gold: list[str]) -> float:
     return 0.0 if tp == 0 else 2 * prec * rec / (prec + rec)
 
 
+_EMBED = None
+
+
+def make_planner(name: str):
+    """(planner, close function) for rules | embed | llm | llm:<kit.yaml model key>."""
+    global _EMBED
+    from router.hotswap.planner import EmbedPlanner, LLMPlanner, RulePlanner
+    if name == "rules":
+        return RulePlanner(), lambda: None
+    if name == "embed" and _EMBED is None:
+        from sentence_transformers import SentenceTransformer
+        st = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
+        _EMBED = lambda xs: st.encode(list(xs), normalize_embeddings=True).tolist()  # noqa: E731
+    if name == "embed":
+        return EmbedPlanner(_EMBED), lambda: None
+    from router.hotswap.kit import load_kit
+    from router.hotswap.workers.llama import LlamaWorker
+    kit = load_kit()
+    srv = LlamaWorker(kit.models[name.partition(":")[2] or kit.planner_key])
+    srv.start()
+    return LLMPlanner(srv, fallback=RulePlanner()), srv.stop
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--planners", nargs="+", default=["rules", "embed"])
@@ -88,31 +111,14 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     from bench.hotswap.aggregate import boot, wilson
-    from router.hotswap.planner import EmbedPlanner, LLMPlanner, RulePlanner
     tasks, split = load_tasks(a.split)
     if a.half != "all":
         par = 0 if a.half == "dev" else 1
         tasks = [t for i, t in enumerate(sorted(tasks, key=lambda t: str(t["id"]))) if i % 2 == par]
     print(f"{len(tasks)} tasks with only kit-mappable tools; gold lengths {Counter(len(t['gold']) for t in tasks)}")
     res = {"dataset": "zixianma/mms", "split": split, "half": a.half, "n": len(tasks), "planners": {}}
-    embed = None
-    srv = None
     for name in a.planners:
-        if name in ("embed", "llm") and embed is None:
-            from sentence_transformers import SentenceTransformer
-            st = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
-            embed = lambda xs: st.encode(list(xs), normalize_embeddings=True).tolist()  # noqa: E731
-        if name == "rules":
-            pl = RulePlanner()
-        elif name == "embed":
-            pl = EmbedPlanner(embed)
-        else:
-            from router.hotswap.kit import load_kit
-            from router.hotswap.workers.llama import LlamaWorker
-            kit = load_kit()
-            srv = LlamaWorker(kit.models[kit.planner_key])
-            srv.start()
-            pl = LLMPlanner(srv, fallback=EmbedPlanner(embed))
+        pl, close = make_planner(name)
         rows = []
         t0 = time.time()
         for t in tasks:
@@ -121,9 +127,7 @@ def main():
             rows.append({"id": t["id"], "pred": pred, "gold": t["gold"], "f1": f1(pred, t["gold"]),
                          "exact_set": Counter(pred) == Counter(t["gold"]), "exact_seq": pred == t["gold"],
                          "ms": p.latency_ms, "fallback": "fallback" in p.planner})
-        if srv:
-            srv.stop()
-            srv = None
+        close()
         n = len(rows)
         es = sum(r["exact_seq"] for r in rows)
         res["planners"][name] = {

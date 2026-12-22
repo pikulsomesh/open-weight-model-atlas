@@ -8,7 +8,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ev = (lvl) => (lvl ? `<span class="ev ${lvl.toLowerCase()}" title="${esc(EV_HELP[lvl])}">${lvl}</span>` : "");
   const EV_HELP = {
-    MEASURED: "Run by this project (or a community submitter) with the bench harness",
+    MEASURED: "Run by this project with the bench harness",
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
     PREDICTED: "Computed by this project from other quantities",
   };
@@ -21,10 +21,10 @@
   // When the edge set is defined by a fit tier, max_params is only a hard ceiling, so the copy
   // gives the practical size at 4-bit instead (about 9B on a 16 GB machine).
   const edgeSizeText = (e) => (e?.fit_tiers?.length ? "about 9B parameters at 4-bit" : fmtB(e?.max_params ?? EDGE_MAX) + " parameters");
-  const LAB = window.ATLAS_LABELS;
+  const LAB = window.ATLAS_LABELS, LANG = window.ATLAS_LANG;
   const UNIT = { images_s: "images/s", texts_s: "texts/s", pairs_s: "pairs/s", gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
   const LOWER_IS_FASTER = new Set(["rtf", "s_per_image", "s_per_video"]);
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", size: "", since: "", sort: "quality", hw: "all", fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40, index: null, cache: {}, demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", lang: "", size: "", since: "", sort: "quality", hw: "all", fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
@@ -75,6 +75,7 @@
     st.sub = p.get("task") && subs.includes(p.get("task")) ? p.get("task") : st.sub || subs[0];
     st.lic = new Set(p.get("lic") === "none" ? "" : (p.get("lic") || "ABCDE").toUpperCase().split("").filter((t) => "ABCDE".includes(t)));
     st.q = (p.get("find") || "").trim().toLowerCase();
+    st.lang = /^[a-z]{2,3}$/.test(p.get("lang") || "") ? p.get("lang") : "";
     st.size = FIND.SIZES.some((x) => x.id === p.get("size")) ? p.get("size") : "";
     st.since = FIND.SINCE.some((x) => x.id === p.get("since")) ? p.get("since") : "";
     st.sort = FIND.SORTS.some((x) => x.id === p.get("sort")) ? p.get("sort") : "quality";
@@ -85,12 +86,14 @@
     st.fam = p.get("fam") || "";
     st.ctx = CTX_OPTS.some((o) => o.label === p.get("ctx")) ? CTX_OPTS.find((o) => o.label === p.get("ctx")).tokens : 4096;
     st.kvq8 = p.get("kv") === "q8";
+    st.ram = [16, 32, 64].includes(+p.get("ram")) ? +p.get("ram") : 32;
     st.limit = 40;
   }
   function writeHash() {
     const p = new URLSearchParams({ task: st.sub });
     if (st.q) p.set("find", st.q);
     if (st.lic.size < 5) p.set("lic", [...st.lic].sort().join("") || "none");
+    if (st.lang) p.set("lang", st.lang);
     if (st.size) p.set("size", st.size);
     if (st.since) p.set("since", st.since);
     if (st.sort !== "quality") p.set("sort", st.sort);
@@ -101,6 +104,7 @@
     if (st.fam) p.set("fam", st.fam);
     if (st.ctx !== 4096) p.set("ctx", CTX_OPTS.find((o) => o.tokens === st.ctx).label);
     if (st.kvq8) p.set("kv", "q8");
+    if (st.ram !== 32) p.set("ram", st.ram);
     history.replaceState(null, "", "#" + p.toString());
   }
 
@@ -135,8 +139,13 @@
   const hasMeasuredSpeed = (r) => r.measured_speed || Object.values(r.speed || {}).some((s) => s.evidence_level === "MEASURED");
   const hasMeasuredQuality = (r) => r.measured_quality || Object.values(r.raw_scores || {}).some((s) => s.evidence_level === "MEASURED");
   const fmtNum = (v) => (v == null ? "" : v === 0 ? "0" : v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
-  // In-job spread of a MEASURED speed: "± std" over n repeats on one runner.
-  const pm = (s) => (s && s.evidence_level === "MEASURED" && s.std != null ? ` ± ${fmtNum(s.std)}` : "");
+  // Spread of a speed. MEASURED: "± std" over n repeats on one runner. PREDICTED: the likely range (pipeline/speed_model.py).
+  const pm = (s) => (!s ? "" : s.evidence_level === "MEASURED" ? (s.std != null ? ` ± ${fmtNum(s.std)}` : "") : s.low != null && s.high != null ? ` (${s.low} to ${s.high})` : "");
+  // Predictions with a range are already rounded to two digits.
+  const spNum = (s) => (s.low != null ? String(s.value) : fmtNum(s.value));
+  // Why a model has no entry on a device (cells[].no_reason; older data files have none).
+  const WHY_NO = { memory: "Does not fit in this hardware's memory", format: "Small enough, but no file this device can run is listed", low_bit_only: "Only very low-quality files (under 3.5 bits per weight) fit" };
+  const whyNo = (c) => (c.no_reason === "format" && c.compute_tier.startsWith("phone") ? "Small enough, but no phone-ready file is listed" : WHY_NO[c.no_reason] || WHY_NO.memory);
   // GitHub's x64 runner label mixes CPU types, so speeds there vary more between runs than within one
   // (docs/project-knowledge/06_speed_protocol.md, replica run 46553878408).
   const HOST_SPREAD = { gh_ubuntu_x64_4c: "Between runners of this label (five CPU types), generation speed varied with a coefficient of variation of 17–27%, much more than the in-job ± shown here." };
@@ -146,6 +155,14 @@
   const cmpBtn = (mid) => window.ATLAS_TRAY?.button(mid) || ""; // "+ Compare" (compare_tray.js)
   const fmtDate = (d) => { const [y, m] = String(d).split("-"); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1] + " " + y; };
   const shortName = (mid) => mid.split("/").pop();
+  // The original weights have a score, the file that fits is compressed, and nobody measured what compressing it
+  // cost on this task. A status, not a score: such a model is never ranked by it.
+  function fullSizeScore(c, recs) {
+    if (!c || c.norm_score != null || !c.best_variant_id) return null;
+    const o = recs.find((r) => r.variant_repo_id === c.model_id && !r.id.endsWith("::torch-int8-dynamic"));
+    return !o || o.id === c.best_variant_id ? null : o.norm_score?.[c.sub_area]?.value ?? null;
+  }
+  const FULL_SIZE = "Scored at full size, loss not measured";
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
 
   // ---------- context length and KV cache (text tasks) ----------
@@ -229,11 +246,14 @@
     $("fam").onchange = (e) => { if (e.target.name !== "fam") return; st.fam = e.target.value; st.limit = 40; render(); };
     $("fam").onclick = (e) => { if (e.target.closest("[data-fam-more]")) { st.famOpen = !st.famOpen; fillFamilies(st._famModels || []); } };
     $("reset").onclick = () => {
-      Object.assign(st, { lic: new Set("ABCDE"), fitsOnly: false, showLarge: false, q: "", size: "", since: "", sort: "quality", hw: defaultHw(), fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40 });
+      Object.assign(st, { lic: new Set("ABCDE"), fitsOnly: false, showLarge: false, q: "", lang: "", size: "", since: "", sort: "quality", hw: defaultHw(), fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40 });
       syncControls(); render();
     };
     $("size").innerHTML = '<option value="">Any size</option>' + FIND.SIZES.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
     $("since").innerHTML = '<option value="">Any time</option>' + FIND.SINCE.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
+    $("lang").onchange = (e) => { st.lang = e.target.value; st.limit = 40; render(); };
+    // The language list is its own file: fetched when the options open (or a link asks for a language).
+    document.querySelector(".f-more").addEventListener("toggle", async (e) => { if (e.target.open && !LANG.ready()) { await LANG.load(); fillLanguages(); } });
     $("size").onchange = (e) => { st.size = e.target.value; st.limit = 40; render(); };
     $("since").onchange = (e) => { st.since = e.target.value; st.limit = 40; render(); };
     $("sort").onchange = (e) => { st.sort = e.target.value; st.limit = 40; render(); };
@@ -312,14 +332,22 @@
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
     $("ev-filter").value = st.evf;
+    fillLanguages();
     $("size").value = st.size;
     $("since").value = st.since;
-    if (st.size || st.since || st.fitsOnly || st.showLarge || st.evf !== "all") document.querySelector(".f-more").open = true;
+    if (st.lang || st.size || st.since || st.fitsOnly || st.showLarge || st.evf !== "all") document.querySelector(".f-more").open = true;
     if ($("search").value.trim().toLowerCase() !== st.q) $("search").value = st.q;
+  }
+  function fillLanguages() {
+    $("lang-group").hidden = !LANG.applies(st.sub);
+    if (!LANG.ready()) return;
+    const sel = $("lang");
+    sel.innerHTML = LANG.options(new Set(st.atlas.records.filter((r) => r.role !== "reference" && (r.sub_area === st.sub || r.secondary_sub_areas?.includes(st.sub))).map((r) => r.model_id)), st.lang);
+    sel.value = st.lang;
   }
   // "See scores" on a search result: open its task, filtered to that model, on a device it fits.
   async function showModel(id, task) {
-    Object.assign(st, { sub: task, q: id.toLowerCase(), lic: new Set("ABCDE"), fam: "", size: "", since: "", evf: "all", fitsOnly: false, sort: "quality", ctx: 4096, kvq8: false, limit: 40 });
+    Object.assign(st, { sub: task, q: id.toLowerCase(), lic: new Set("ABCDE"), fam: "", lang: "", size: "", since: "", evf: "all", fitsOnly: false, sort: "quality", ctx: 4096, kvq8: false, limit: 40 });
     syncControls(); await render();
     const on = () => st._cells.findIndex((c) => c.model_id === id && c.compute_tier === st.hw && c.best_variant_id);
     if (on() < 0) { // too big for the chosen device, or a comparison-only model: show every device
@@ -333,7 +361,7 @@
   // Mobile "Filters" button label and the "Clear all filters" link follow the state.
   function syncSummary() {
     const key = [...st.lic].sort().join("");
-    const n = (st.fam ? 1 : 0) + (key !== "ABCDE" ? 1 : 0) + (st.fitsOnly ? 1 : 0) + (st.showLarge ? 1 : 0) + (st.evf !== "all" ? 1 : 0) + (st.q ? 1 : 0) + (st.size ? 1 : 0) + (st.since ? 1 : 0) + (st.sort !== "quality" ? 1 : 0) + (st.ctx !== 4096 ? 1 : 0) + (st.kvq8 ? 1 : 0);
+    const n = (st.fam ? 1 : 0) + (key !== "ABCDE" ? 1 : 0) + (st.fitsOnly ? 1 : 0) + (st.showLarge ? 1 : 0) + (st.evf !== "all" ? 1 : 0) + (st.q ? 1 : 0) + (st.lang && LANG.applies(st.sub) ? 1 : 0) + (st.size ? 1 : 0) + (st.since ? 1 : 0) + (st.sort !== "quality" ? 1 : 0) + (st.ctx !== 4096 ? 1 : 0) + (st.kvq8 ? 1 : 0);
     $("reset").hidden = !n;
     const tier = st.meta.tiers.find((t) => t.id === st.hw);
     $("filters-toggle").textContent = `Filters: ${subMeta(st.sub).name} · ${tier ? tier.name : "all devices"}${n ? ` · ${n} more` : ""}`;
@@ -384,6 +412,9 @@
         return;
       } finally { clearTimeout(wait); if (my === seqR) box.removeAttribute("aria-busy"); }
     }
+    // A link with a language never shows the unfiltered list first.
+    if (st.lang && !LANG.ready()) { await LANG.load(); if (my !== seqR) return; }
+    keepFocus(fillLanguages);
     draw();
   }
 
@@ -405,8 +436,9 @@
     $("sub-info").innerHTML = `<h2>${esc(sm.name)}</h2>
       <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `<span class="lic-part">, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong></span>` : ""}</p>
       <p class="task-def"><span class="def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}</span>
-        ${sm.proxy_of ? `Scores here are borrowed from a related task, ${esc(subMeta(sm.proxy_of).name.toLowerCase())}.` : ""}
-        ${sm.benchmark_gap ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
+        ${sm.proxy_of ? `<strong>These scores come from ${esc(subMeta(sm.proxy_of).name.toLowerCase())} tests</strong>, not from a test of this task, so use them as a rough guide.` : ""}
+        ${sm.mixed_tests && !sm.proxy_of ? "Models here did not all take the same test, so a small gap between two scores may come from the test, not the model." : ""}
+        ${sm.benchmark_gap && !sm.proxy_of ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
     $("score-info").innerHTML = `      <details class="how-scored"><summary>How the score works for this task</summary>
       <p class="small">On each benchmark below, the best open-weight model at full precision counts as 100% and every other model is a share of it. With two benchmarks, the score is their weighted average. <a href="guide.html#scores">More on reading a score</a>.</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
@@ -468,9 +500,12 @@
     st._cells = cells;
 
     drawBar(models, filters, sort);
+    const langNote = LANG.on(st.lang, st.sub) || (st.lang && LANG.failed());
+    $("lang-note").hidden = !langNote;
+    $("lang-note").innerHTML = langNote ? LANG.note(st.lang, pass("lang").filter((m) => !m.large)) : "";
     if (models.length) drawShortlist(models, hwCell, sort); else drawEmpty(filters, pass);
     if (!st.q) drawLicenseGap(allInfo, hwCell);
-    drawMoeOffload(allInfo.filter((m) => filters.every((f) => !["q", "fam", "since", "size"].includes(f.key) || f.test(m))));
+    drawMoeOffload(allInfo.filter((m) => filters.every((f) => !["q", "fam", "since", "size", "lang"].includes(f.key) || f.test(m))));
     FIND.renderResults($("search-results"), { q: st.q, sub: st.sub, hw: st.hw, tier: st.meta.tiers.find((t) => t.id === st.hw)?.name, atlas: st.index ? null : st.atlas,
       tasks: withData().map((id) => ({ id, name: subMeta(id).name, tech: subMeta(id).tech })), mobile: st.meta.tiers.find((t) => t.id === st.hw)?.class === "mobile", badge: LIC.badge, fmtParams, fmtDate });
     $("all-models").hidden = !models.length;
@@ -523,6 +558,7 @@
       add("lic", `License: ${preset ? preset.label : [...st.lic].sort().map((t) => LIC.TIERS[t].short).join(", ") || "none chosen"}`, "Allow any license", (x) => st.lic.has(x.lic || "E"), () => (st.lic = new Set("ABCDE")));
     }
     if (st.fam) add("fam", `Family: ${st.fam}`, "Any model family", (x) => x.fam === st.fam, () => (st.fam = ""));
+    if (LANG.on(st.lang, st.sub)) add("lang", `Language: ${LANG.name(st.lang)}`, "Any language", (x) => LANG.claims(x.id).includes(st.lang), () => (st.lang = ""));
     if (st.size) { const z = FIND.SIZES.find((x) => x.id === st.size); add("size", `Size: ${z.chip}`, "Any size", (x) => z.test(x.params), () => (st.size = "")); }
     if (st.since) { const d = FIND.sinceDate(st.since, st.atlas.generated_at); add("since", `Released since ${fmtDate(d)}`, "Any release date", (x) => (x.rec.release_date || "") >= d, () => (st.since = "")); }
     if (st.evf !== "all") add("ev", EV_TEXT[st.evf], "Include models not measured by this project", (x) => {
@@ -589,15 +625,16 @@
     const card = (m, k) => {
       const c = hwCell(m.id), i = st._cells.indexOf(c);
       const r = recById()[c.best_variant_id] || m.rec;
+      const full = fullSizeScore(c, st._recsByModel.get(m.id) || []);
       const ns = r.norm_score?.[st.sub], need = c.need_gb ?? r.min_mem_gb;
-      const raw = c.speed ? `${fmtNum(c.speed.value)} ${esc(UNIT[c.speed.metric] || c.speed.metric)}` : "";
+      const raw = c.speed ? `${spNum(c.speed)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)}` : "";
       const plain = c.speed ? LAB.speed(c.speed.metric, c.speed.value) : "";
       return `<li class="pick">
         <div class="pick-head">${scored.length ? `<span class="pick-rank">${k + 1}</span>` : ""}
           <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
           <div class="small muted">by ${esc(m.id.split("/")[0])}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we tested" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we tested" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : full != null ? `${FULL_SIZE} <span class="raw">(the uncompressed model: ${Math.round(full)}%)</span>` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
@@ -612,7 +649,7 @@
     // How current the first pick is. Most models get a score late or never, so an old leader often means
     // that newer ones are untested, not that they are worse. Release dates are Hugging Face publication dates.
     const lead = sort === "quality" && scored[0]?.rec.release_date ? scored[0] : null;
-    const newer = lead ? fit.filter((m) => (m.rec.release_date || "") > lead.rec.release_date && hwCell(m.id)?.norm_score == null).length : 0;
+    const newer = lead ? fit.filter((m) => (m.rec.release_date || "") > lead.rec.release_date && hwCell(m.id)?.norm_score == null && fullSizeScore(hwCell(m.id), st._recsByModel.get(m.id) || []) == null).length : 0;
     const current = newer ? `<p class="small untested"><strong>Is there something newer?</strong> ${esc(shortName(lead.id))} has been on Hugging Face since ${fmtDate(lead.rec.release_date)}, and no newer model with a score beats it here. But ${newer === 1 ? "1 newer model that fits has" : `${newer} newer models that fit have`} no score for this task yet, so a better one may be among them. <button type="button" class="link" data-newest>List them, newest first</button></p>` : "";
     box.innerHTML = `${note ? `<p class="small rank-note">${note}</p>` : ""}
       ${scored.length && SORT_TEXT[sort].note ? `<p class="small muted">${SORT_TEXT[sort].note}</p>` : ""}
@@ -669,38 +706,19 @@
     box.insertAdjacentHTML("beforeend", `<p class="small lic-gap">${msg} <a href="guide.html#license">About licenses</a>.</p>`);
   }
 
-  // Mixture-of-experts models too big to load whole: llama.cpp-style runtimes can keep the experts a
-  // token does not use on the SSD and read them in as needed. The atlas does not credit that in its fit
-  // rule, so these are listed apart, never ranked with the models that fit. Assumption (not measured):
-  // a 4-bit file (Q4_K_M, about 4.85 bits per weight) at most twice the usable memory, so that at least
-  // half of it stays in memory, plus the conversation memory at the chosen context. Scores are those of the
-  // full-precision model, an upper bound for a 4-bit file.
-  const Q4_BPW = 4.85;
+  // Mixture-of-experts models too big to load whole, in their own box (site/moe.js), never ranked with the
+  // models that fit. Conversation memory follows the chosen context, as in the fit rule.
   function drawMoeOffload(all) {
-    const box = $("notes");
+    window.ATLAS_MOE.cancel();
     if (st.hw === "all" || !ctxTask()) return;
-    const tier = st.meta.tiers.find((t) => t.id === st.hw); const u = tier?.usable_mem_gb;
-    if (u == null) return;
-    const list = all.filter((m) => m.large && m.active && m.params && m.active < 0.5 * m.params && st.lic.has(m.lic || "E"))
-      .map((m) => {
-        const r = m.rec, q4 = m.params * Q4_BPW / 8 / 1e9, act = m.active * Q4_BPW / 8 / 1e9;
-        const oh = st.meta.memory_model.overhead_gb?.[r.area] ?? 0.5;
-        const kv = r.min_mem_gb != null && r.disk_gb != null ? Math.max(0, r.min_mem_gb - r.disk_gb - oh) * (st.ctx / 4096) * (st.kvq8 ? 0.5 : 1) : null;
-        const sc = r.norm_score?.[st.sub];
-        return { m, q4, act, kv, oh, score: sc && sc.value != null && sc.evidence_level !== "PREDICTED" ? sc.value : null, ev: sc?.evidence_level };
-      })
-      .filter((x) => x.kv != null && x.q4 > u && x.q4 <= 2 * u && x.act + x.kv + x.oh <= u && (r => (r.context_length || 0) >= NATIVE_MIN[st.ctx])(x.m.rec))
-      .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-    if (!list.length) return;
-    const gb = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1));
-    box.insertAdjacentHTML("beforeend", `<details class="moe-off small"><summary>${list.length} bigger mixture-of-experts model${list.length === 1 ? "" : "s"} might also run here, slowly ${ev("PREDICTED")}</summary>
-      <p>These models are too big to load whole, but only a few of their "experts" work on each word. Some runtimes (llama.cpp, for example) can keep the rest on the SSD and read them in as needed.
-      The atlas does not count that as a fit and has not measured it. The list assumes the 4-bit file is at most twice the memory this device can spare, so at least half of it stays in memory.
-      Expect them to run more slowly than a model that fits, by an amount that depends on the SSD and on how the experts are cached. Scores are for the full-size model, so a 4-bit file will be somewhat lower.</p>
-      <ul>${list.slice(0, 8).map((x) => `<li><a href="${esc(modelPage(x.m.id))}">${esc(shortName(x.m.id))}</a>
-        · ${fmtParams(x.m.params)} (${fmtParams(x.m.active)} active) · 4-bit file about ${gb(x.q4)} GB
-        · ${x.score != null ? `up to ${Math.round(x.score)}% ${ev(x.ev)}` : '<span class="muted">no score yet</span>'} · ${LIC.badge(x.m.lic, x.m.rec.license_treatment_note)}</li>`).join("")}</ul>
-      ${list.length > 8 ? `<p class="muted">and ${list.length - 8} more.</p>` : ""}</details>`);
+    const tier = st.meta.tiers.find((t) => t.id === st.hw);
+    const list = all.filter((m) => m.large && st.lic.has(m.lic || "E") && (m.rec.context_length || 0) >= NATIVE_MIN[st.ctx]).map((m) => {
+      const r = m.rec, oh = st.meta.memory_model.overhead_gb?.[r.area] ?? 0.5, sc = r.norm_score?.[st.sub];
+      const kv = r.min_mem_gb != null && r.disk_gb != null ? Math.max(0, r.min_mem_gb - r.disk_gb - oh) * (st.ctx / 4096) * (st.kvq8 ? 0.5 : 1) : null;
+      const ok = sc && sc.value != null && sc.evidence_level !== "PREDICTED";
+      return { id: m.id, name: shortName(m.id), href: modelPage(m.id), need: kv == null ? null : kv + oh, score: ok ? sc.value : null, scoreLevel: sc?.evidence_level, badge: LIC.badge(m.lic, r.license_treatment_note) };
+    }).filter((m) => m.need != null);
+    window.ATLAS_MOE.draw($("notes"), list, { tier, ram: st.ram, ev, onRam: (v) => { st.ram = v; draw(); } });
   }
 
   // Family dropdown: named families by model count, then other publishers (account names).
@@ -741,11 +759,11 @@
   function cellHtml(c, i) {
     if (!c) return '<td class="na" title="Not assessed"><span class="sr-only">Not assessed</span><span aria-hidden="true">·</span></td>';
     if (c.feasibility === "unknown") return '<td class="no" title="Memory need unknown"><span class="sr-only">Memory need unknown</span><span aria-hidden="true">?</span></td>';
-    if (c.feasibility === "no" || !c.best_variant_id) return '<td class="no" title="Does not fit in this hardware\'s memory"><span class="sr-only">Does not fit</span><span aria-hidden="true">–</span></td>';
-    const sp = c.speed ? `${c.speed.value >= 100 ? Math.round(c.speed.value) : c.speed.value.toFixed(1)}${pm(c.speed)} ${UNIT[c.speed.metric] || ""}` : "";
+    if (c.feasibility === "no" || !c.best_variant_id) return `<td class="no" title="${esc(whyNo(c))}"><span class="sr-only">${esc(c.no_reason && c.no_reason !== "memory" ? whyNo(c) : "Does not fit")}</span><span aria-hidden="true">–</span></td>`;
+    const sp = c.speed ? `${c.speed.low != null ? c.speed.value : c.speed.value >= 100 ? Math.round(c.speed.value) : c.speed.value.toFixed(1)}${pm(c.speed)} ${UNIT[c.speed.metric] || ""}` : "";
     return `<td data-cell="${i}" class="fit-${c.feasibility} ${scoreClass(c.norm_score)}"><button type="button" class="cell" tabindex="-1">
       <div class="q">${esc(c.quant_label || "")}</div>
-      <div class="score">${c.norm_score != null ? Math.round(c.norm_score) + "%" : "<span class=muted>no score</span>"}</div>
+      <div class="score">${c.norm_score != null ? Math.round(c.norm_score) + "%" : fullSizeScore(c, st._recsByModel.get(c.model_id) || []) != null ? `<span class="muted" title="${FULL_SIZE}">full size only</span>` : "<span class=muted>no score</span>"}</div>
       <div class="sp">${esc(sp)} ${c.speed ? ev(c.speed.evidence_level) : ""}</div>${c.feasibility === "tight" ? '<span class="sr-only">Fits only tightly.</span>' : ""}</button></td>`;
   }
 
@@ -776,7 +794,7 @@
       const u = srcUrl(src[sid].url), t = esc(src[sid].title || src[sid].kind);
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
     };
-    const ns = r.norm_score?.[c.sub_area];
+    const ns = r.norm_score?.[c.sub_area], full = fullSizeScore(c, recs);
     const raw = Object.values(r.raw_scores || {}).map((s) => `<tr><td>${esc(s.metric)}</td><td>${esc(s.value)}${s.unit ? " " + esc(s.unit) : ""}</td><td>${ev(s.evidence_level)}</td><td>${link(s.source)}${s.settings ? ` <span class="muted">(${esc(s.settings)})</span>` : ""}</td></tr>`).join("");
     const machine = c.speed?.machine_id && st.meta.machines.find((m) => m.id === c.speed.machine_id);
     $("detail").hidden = false;
@@ -789,13 +807,13 @@
         <div><h3>Fit</h3><p>${esc(c.quant_label)} · ${esc(c.feasibility)} · disk ${esc(r.disk_gb)} GB · needs about ${esc(c.need_gb != null ? c.need_gb.toFixed(2) : r.min_mem_gb)} GB memory${c.need_gb != null ? ` at ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).label)} tokens${st.kvq8 ? ", 8-bit conversation memory" : ""}` : ""} ${ev(c.need_gb != null ? "PREDICTED" : r.evidence?.min_mem_gb)}</p>
           ${c.alternatives?.length ? `<p class="small">Other variants that fit: ${c.alternatives.map((a) => `<code>${esc(a.split("::")[1])}</code>`).join(", ")}</p>` : ""}
           ${c.run ? `<h3>How to run</h3><p class="small">${esc(c.run.backend)}</p>${c.run.command ? `<pre>${esc(c.refit ? c.run.command.replace(/-c 4096\b/, "-c " + st.ctx) + (st.kvq8 ? " -fa on -ctk q8_0 -ctv q8_0" : "") : c.run.command)}</pre>` : ""}` : ""}</div>
-        <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : "No score"} ${ev(ns?.evidence_level)}
+        <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : full != null ? `${FULL_SIZE}. The uncompressed model scores ${Math.round(full)}%, so this file may score lower.` : "No score"} ${c.norm_score != null ? ev(ns?.evidence_level) : ""}
           ${ns ? `<span class="small muted">(method ${esc(ns.method)}, ${Math.round(ns.coverage * 100)}% of metric weight covered)</span>` : ""}</p>
           ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercially usable model (license tier A or B).</p>` : ""}
           ${r.quality_retained_pct ? `<p class="small">Quality retained after quantization: ${esc(r.quality_retained_pct.value ?? r.quality_retained_pct)}%</p>` : ""}
           ${raw ? `<table class="small"><thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Evidence</th><th scope="col">Source</th></tr></thead><tbody>${raw}</tbody></table>` : ""}</div>
-        <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
-          <p class="small">${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
+        <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.low != null ? ' <span class="small muted">(likely range)</span>' : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
+          <p class="small">${st.meta.speed_basis?.[c.speed.basis] ? esc(st.meta.speed_basis[c.speed.basis]) + " " : ""}${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
         <div class="lic-block"><h3>License</h3><div class="lic-card">${LIC.card(r, null)}</div></div>
       </div>
       <p class="small muted">Last checked ${esc(r.last_checked)}. Sources: ${(r.sources || []).map((s) => link(s.id)).join(", ")}</p>`;
