@@ -109,6 +109,9 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
 - `ci/workflows/atlas-extras.yml` runs after an update has reached main. It reads the extra data
   of the new models (files for bigger machines, extra tasks, languages) and commits only those files,
   so a source that fails or is slow never holds up the update.
+- Every finished run, published or not, is recorded for good on the `growth-stats` branch: `UPDATE_RUNS.md`,
+  `update_runs.csv` and the logs in `run_logs/` (`tools/run_history.py`, twice a day; GitHub itself deletes logs
+  after 90 days). When the cause of a held or failed run is found, add it to `data/live/run_notes.json`.
 
 ## The What's new page
 
