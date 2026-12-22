@@ -125,3 +125,33 @@ def test_raw_ingest_date(tmp_path):
     assert raw_ingest_date(tmp_path) is None
     (tmp_path / "ingest_date.txt").write_text("2026-12-18\n")
     assert raw_ingest_date(tmp_path) == "2026-12-18"
+
+
+def test_recently_rejected():
+    led = {"a": {"last_tried": "2026-12-01"}, "b": {"last_tried": "2026-11-20"}}
+    assert wr.recently_rejected(led, NOW, 14) == {"a"}
+    assert wr.recently_rejected(led, NOW, 14, {"a"}) == set()     # an override was added since
+    led["a"]["had_override"] = True                                # and did not help
+    assert wr.recently_rejected(led, NOW, 14, {"a"}) == {"a"}
+
+
+def test_locality_against_a_baseline(tmp_path, monkeypatch):
+    import json
+
+    main = atlas([rec("a", "text.chat"), rec("b", "speech.asr", 1.0)])
+    base = atlas([rec("a", "text.chat"), rec("b", "speech.asr", 2.0)])       # code on main changed b
+    new = atlas([rec("a", "text.chat"), rec("b", "speech.asr", 2.0), rec("n", "text.chat")])
+    monkeypatch.chdir(tmp_path)
+
+    def run(m, b, n):
+        for name, x in (("m", m), ("b", b), ("n", n)):
+            Path(name).write_text(json.dumps(x))
+        Path("ids").write_text("n\n")
+        ll.main(["--old", "b", "--new", "n", "--main", "m", "--ids", "ids", "--out", "o", "--md", "md"])
+        return json.loads(Path("o").read_text())
+
+    res = run(main, base, new)
+    assert res["local"] and res["changed_by_main"] == 1 and res["lost"] == []
+    gone = {**main, "records": main["records"] + [rec("c", "speech.asr")]}
+    res = run(gone, base, new)
+    assert not res["local"] and res["lost"] == ["c"] and "`c`" in Path("md").read_text()
