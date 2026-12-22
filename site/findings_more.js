@@ -213,7 +213,7 @@
       [`${in26} of ${R.rows.length}`, "sub-areas where a new best model that fits 16 GB was released in 2026"],
       [`${sc26} of ${rel26}`, "edge models released in 2026 that already carry a published or measured score in the atlas"],
     ]);
-    const head = `<thead><tr><th scope="col">Sub-area (benchmark)</th>${mon.map((d, k) => `<th scope="col" class="mcol" title="${esc(d)}">${(["01", "07"].includes(d.slice(5, 7)) && k > 1 && k < last - 1) || k === 0 || k === last ? esc(mlab(d, k)) : ""}</th>`).join("")}</tr></thead>`;
+    const head = `<thead><tr><th scope="col">Sub-area (benchmark)</th>${mon.map((d, k) => `<th scope="col" class="mcol" title="${esc(d)}">${(["01", "07"].includes(d.slice(5, 7)) && k > 1 && k < last - 1) || k === 0 || k === last ? esc(mlab(d, k)) : `<span class="sr-only">${esc(d.slice(0, 7))}</span>`}</th>`).join("")}</tr></thead>`;
     const cell = (v, t) => `<td class="hm ${scoreClass(v)}" title="${esc(t)}">${v == null ? '<span class="sr-only">no model</span>' : Math.round(v)}</td>`;
     const name = (r) => `${esc(r.sub.split(".")[1].replace(/_/g, " "))} <span class="muted">(${esc(r.label)})</span>${r.under_review ? "*" : ""}`;
     $("retro-heat").innerHTML = head + `<tbody>${R.rows.filter((r) => r.has_larger).map((r) => `<tr><th scope="row">${name(r)}</th>${r.ratio.map((v, k) => cell(v,

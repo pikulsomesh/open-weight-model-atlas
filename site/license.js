@@ -78,7 +78,7 @@
       <p class="small"><strong>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</strong>. ${esc(TIERS[t].can)} ${esc(TIERS[t].watch)}</p>
       ${r.license_conditions?.length ? `<p class="small">Conditions: ${r.license_conditions.map((x) => esc(COND[x] || x.replace(/_/g, " "))).join(" · ")}</p>` : ""}
       ${r.license_treatment_note ? `<p class="small">* How the atlas treats this: ${esc(r.license_treatment_note.replace(/^\*\s*/, ""))}</p>` : ""}
-      ${useRows ? `<table class="small can-i"><thead><tr><th>Can I use it for…</th><th></th></tr></thead><tbody>${useRows}</tbody></table>` : ""}
+      ${useRows ? `<table class="small can-i"><thead><tr><th scope="col">Can I use it for…</th><th scope="col">Answer</th></tr></thead><tbody>${useRows}</tbody></table>` : ""}
       ${clauses ? `<details class="small"><summary>The clause${src.clauses.length > 1 ? "s" : ""} that set${src.clauses.length > 1 ? "" : "s"} this tier</summary>${clauses}${shared ? `<p class="small muted">Quoted from the ${esc(name)} text as audited for ${esc(shared.from_family)}.</p>` : ""}</details>` : ""}
       ${r.gated_access ? '<p class="small">Gated download: you must accept the terms on Hugging Face first.</p>' : ""}
       <p class="small muted">Guidance, not legal advice: read the license itself before you rely on it. <a href="about.html#licenses">What the tiers mean</a>.</p>`;

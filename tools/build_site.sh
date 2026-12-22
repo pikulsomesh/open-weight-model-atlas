@@ -16,6 +16,8 @@ if [ -f site/data/atlas.json ]; then
   python3 tools/annotate_demo_models.py site/data/atlas.json "$OUT/data/demo_models.json"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
+  # The home page's own small files (list and cards), made from the per-task files.
+  python3 tools/build_lite.py "$OUT/data/atlas"
 fi
 # Hot-swap router results for the Findings page (newest complete bench/hotswap run; copies numbers only).
 if [ -d bench/hotswap/results ]; then python3 tools/build_router_findings.py "" "$OUT/data/router.json"; fi
