@@ -8,7 +8,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const LIC = window.ATLAS_LIC, FAM = window.ATLAS_FAMILY, DEV = window.ATLAS_DEVICE, DATA = window.ATLAS_MODELS, LAB = window.ATLAS_LABELS;
   const EV_HELP = {
-    MEASURED: "Run by this project (or a community submitter) with the bench harness",
+    MEASURED: "Run by this project with the bench harness",
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
     PREDICTED: "Computed by this project from other quantities",
   };

@@ -8,7 +8,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ev = (lvl) => (lvl ? `<span class="ev ${lvl.toLowerCase()}" title="${esc(EV_HELP[lvl])}">${lvl}</span>` : "");
   const EV_HELP = {
-    MEASURED: "Run by this project (or a community submitter) with the bench harness",
+    MEASURED: "Run by this project with the bench harness",
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
     PREDICTED: "Computed by this project from other quantities",
   };
