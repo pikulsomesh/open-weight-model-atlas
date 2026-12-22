@@ -9,6 +9,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
+  schedule:
+    - cron: "23 5 * * 2"   # Tuesday: publishes last week's item in the RSS feed even if no data changed
   workflow_dispatch:
     inputs:
       anonymous:
@@ -37,6 +39,8 @@ jobs:
           else
             tools/build_site.sh _site
             python3 tools/check_anonymity.py _site
+            # Link previews and sitemap.xml name the site's address, so they come after the check.
+            python3 tools/build_share.py _site --tags
           fi
       - if: ${{ inputs.anonymous }}
         uses: actions/upload-artifact@v4

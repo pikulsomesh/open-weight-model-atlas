@@ -325,6 +325,11 @@ jobs:
             --speed-csv ${{ steps.add.outputs.speed }} --quality-csv ${{ steps.add.outputs.quality }} \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --out "$OUT"
+          # What's new ledger (data/changes): first anything that reached main by hand since the last
+          # recorded build, then this build. Never blocks the update: a missed entry is picked up next time.
+          python tools/atlas_changes.py record --atlas refresh/old/atlas.json --kind fix \
+            && python tools/atlas_changes.py record --atlas site/data/atlas.json --kind "${{ needs.catalog.outputs.mode }}" --watch refresh/watch/watch.json \
+            || echo "::warning::What's new entry not recorded; the next refresh will include it."
           [ -f refresh/locality.md ] && { echo; cat refresh/locality.md; } >> "$OUT"
           # the raw snapshot this build came from: the next live run starts from it once this is on main
           mkdir -p data/live
@@ -353,7 +358,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$B"
           git add site/data bench/catalog.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
-                  docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog data/live
+                  docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog data/live data/changes
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "data: ${TITLE} (run ${{ github.run_id }})"
           if [ "${{ github.event_name }}" = push ]; then
