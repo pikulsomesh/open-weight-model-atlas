@@ -41,7 +41,7 @@ The atlas is built in collaboration with an AI assistant (code, data pipeline, l
 
 ## Licenses
 
-Code: MIT (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE`). License tiers shown in the atlas are guidance, **not legal advice**. Where a license case is debatable the atlas takes the stricter reading and marks it with an asterisk.
+Code: MIT (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE`), except benchmark scores from others, which keep their sources' terms. The tables can be downloaded from the site's Data page (`docs/data_downloads.md`). License tiers shown in the atlas are guidance, **not legal advice**. Where a license case is debatable the atlas takes the stricter reading and marks it with an asterisk.
 
 ## How this was made
 
