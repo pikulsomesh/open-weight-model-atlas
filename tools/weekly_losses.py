@@ -24,7 +24,7 @@ LISTED = 20   # models named per task; the count is always complete
 def report(old: dict, new: dict, why: dict) -> tuple[str, int, int]:
     gone = lost_models(old, new)
     out = [f"## Published models missing from this rebuild: {len(gone)}", ""]
-    out += [f"- `{m}`: {why.get(m, 'the Hub returned no details, or a filter now rejects it')}" for m in gone]
+    out += [f"- `{m}`: {why.get(m, 'no reason recorded; look it up on the Hub before merging')}" for m in gone]
     missing = set(gone)
     lost = {task: [x[0] for x in d["lost"] if x[0] not in missing] for task, d in compare(old, new).items()}
     lost = {task: ids for task, ids in sorted(lost.items()) if ids}
@@ -47,9 +47,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raw", required=True, type=Path)
     ap.add_argument("--md", required=True, type=Path)
     a = ap.parse_args(argv)
-    why = a.raw / "dropped_models.json"
-    md, models, scores = report(json.loads(a.old.read_text()), json.loads(a.new.read_text()),
-                                json.loads(why.read_text()) if why.exists() else {})
+    why: dict = {}
+    for name in ("moved_models.json", "dropped_models.json"):   # written by the ingest and by classify
+        f = a.raw / name
+        why |= json.loads(f.read_text()) if f.exists() else {}
+    md, models, scores = report(json.loads(a.old.read_text()), json.loads(a.new.read_text()), why)
     a.md.write_text(md)
     if models or scores:
         print(f"::warning::{models} published models and {scores} scores are missing from this rebuild; "

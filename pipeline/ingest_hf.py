@@ -26,7 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
-from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today
+from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today, write_json
 
 HF = "https://huggingface.co"
 
@@ -384,6 +384,15 @@ def detail_row(http: Http, mid: str, tags_from: list[str]) -> dict | None:
     }
 
 
+def moved_reason(mid: str, row: dict | None) -> str | None:
+    """Why the Hub's answer for `mid` puts no row under that id (None: it does)."""
+    if row is None:
+        return "deleted or made private on the Hub, or it needs terms we have not accepted"
+    if row["model_id"] != mid:
+        return f"renamed on the Hub to {row['model_id']}"
+    return None
+
+
 def pinned_info(http: Http, repo_id: str) -> dict:
     """Listing-shaped entry (id, tags, downloads) for a pinned variant repo the listing did not return."""
     d = http.get_json(f"{HF}/api/models/{repo_id}") or {}
@@ -567,10 +576,14 @@ def main() -> int:
 
     # ---- 2. details
     models = []
+    moved: dict[str, str] = {}   # id we asked for -> why it is not in this ingest under that id
     for i, (mid, p) in enumerate(sorted(picked.items())):
         row = detail_row(http, mid, p["tags_from"])
         if row:
             models.append(row)
+        why = moved_reason(mid, row)
+        if why:
+            moved[mid] = why
         if i % 50 == 0:
             log(f"ingest_hf: details {i}/{len(picked)} (calls {http.calls}, cache {http.cache_hits})")
 
@@ -581,6 +594,7 @@ def main() -> int:
                                        allow=allow, prev_gguf=prev["gguf_repo"]))
 
     RAW.mkdir(parents=True, exist_ok=True)
+    write_json(RAW / "moved_models.json", moved)   # tools/weekly_losses.py names the reason
     mdf.to_parquet(RAW / "models.parquet", index=False)
     vdf.to_parquet(RAW / "variants.parquet", index=False)
 

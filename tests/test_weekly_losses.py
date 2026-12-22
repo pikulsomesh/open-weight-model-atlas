@@ -26,3 +26,10 @@ def test_long_lists_are_cut_but_counted():
 def test_nothing_lost():
     atlas = {"records": [rec("a/kept", 0.6)], "references": []}
     assert report(atlas, atlas, {})[1:] == (0, 0)
+
+
+def test_reason_for_a_model_the_hub_moved():
+    from pipeline.ingest_hf import moved_reason
+    assert moved_reason("a/old", {"model_id": "a/new"}) == "renamed on the Hub to a/new"
+    assert "deleted" in moved_reason("a/old", None)
+    assert moved_reason("a/same", {"model_id": "a/same"}) is None
