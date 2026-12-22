@@ -36,6 +36,11 @@ def test_self_base_loops_and_outside_base():
     assert links["c/x"]["base"] == [["gone/model"]]
 
 
+def test_features_are_passed_on():
+    links = build_links([rec("a/x", family=None)], {"a/x": {"tools": True}, "gone/y": {"tools": True}})
+    assert links == {"a/x": {"features": {"tools": True}}}
+
+
 def test_long_lists_are_cut_but_counted():
     links = build_links([rec("o/base")] + [rec(f"x/{i:02d}", base="o/base", family=str(i), score=i or None) for i in range(20)])
     d = links["o/base"]["derived"]

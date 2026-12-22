@@ -5,6 +5,8 @@ Writes <out>/<shard>.json (same shards as tools/split_atlas.py, read by site/mod
   {model_id: {"base": [row, ...],            # nearest first: base, base of the base, ...
               "derived": {"n": 40, "top": [row, ...]},
               "siblings": {"n": 12, "top": [row, ...]}}}
+  plus "features": tool calling, thinking mode, JSON output and languages as stated by the model's
+  own files (data/features/model_features.json, tools/fetch_model_features.py), when read.
 A row is [model_id, params_total, license_tier, main task, score, evidence level, role]; a base
 model the atlas does not list is a row with only its id. Models without any link are left out.
 The base model is the one named on the Hugging Face model card (base_model), so "built on" covers
@@ -20,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from split_atlas import N_MODEL_SHARDS, shard_of  # noqa: E402
 
+FEATURES = Path(__file__).resolve().parent.parent / "data" / "features" / "model_features.json"
 TOP = 12       # rows kept per list; the counts are complete
 MAX_CHAIN = 4  # base of the base of ... at most this many steps
 
@@ -38,7 +41,7 @@ def summarize(records: list[dict]) -> dict:
     }
 
 
-def build_links(records: list[dict]) -> dict:
+def build_links(records: list[dict], features: dict | None = None) -> dict:
     by_model = defaultdict(list)
     for r in records:
         by_model[r["model_id"]].append(r)
@@ -79,13 +82,16 @@ def build_links(records: list[dict]) -> dict:
             entry["derived"] = top(derived)
         if siblings:
             entry["siblings"] = top(siblings, by_size=True)
+        if features and m in features:
+            entry["features"] = features[m]
         if entry:
             links[m] = entry
     return links
 
 
 def main(src: str = "site/data/atlas.json", out: str = "site/data/links") -> None:
-    links = build_links(json.loads(Path(src).read_text())["records"])
+    features = json.loads(FEATURES.read_text())["models"] if FEATURES.exists() else {}
+    links = build_links(json.loads(Path(src).read_text())["records"], features)
     outdir = Path(out)
     outdir.mkdir(parents=True, exist_ok=True)
     shards = {f"{i:02x}": {} for i in range(N_MODEL_SHARDS)}
@@ -93,7 +99,7 @@ def main(src: str = "site/data/atlas.json", out: str = "site/data/links") -> Non
         shards[shard_of(m)][m] = links[m]
     for name, body in shards.items():
         (outdir / f"{name}.json").write_text(json.dumps(body, separators=(",", ":")))
-    print(f"model links: {len(links)} models with a base, derived or sibling model")
+    print(f"model links: {len(links)} models with family links or features")
 
 
 if __name__ == "__main__":

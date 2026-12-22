@@ -1,0 +1,61 @@
+# Reads what each atlas model says it can do (tool calling, thinking mode, structured output,
+# languages) from its Hugging Face entry and commits data/features/model_features.json, which the
+# model pages show. One small call per model, only for models new to the atlas or last read more
+# than 30 days ago, so a normal run takes a few minutes. Rules: docs/model_features.md.
+#
+# Schedule: Sundays, after the Saturday full refresh. Manual dispatch any time. A push to a claude/**
+# branch that changes the script is a test: the result goes back onto that branch.
+name: model-features
+
+on:
+  schedule:
+    - cron: "23 9 * * 0"
+  workflow_dispatch:
+    inputs:
+      max_age_days: {description: 'Read models again after this many days (0 = all now)', default: '30'}
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/fetch_model_features.py", ".github/workflows/model-features.yml"]
+
+permissions:
+  contents: write
+  actions: write   # dispatch pages.yml after the commit
+
+concurrency:
+  group: model-features-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  features:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet -e .
+      - run: python tools/fetch_model_features.py --max-age-days "${MAX_AGE:-30}"
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MAX_AGE: ${{ github.event.inputs.max_age_days }}
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/features/model_features.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "data: model features read from the Hub (run ${{ github.run_id }})"
+          for i in 1 2 3; do
+            if git pull --rebase -q origin "$BRANCH" && git push -q origin "HEAD:$BRANCH"; then
+              if [ "$BRANCH" = main ]; then
+                gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main
+              fi
+              exit 0
+            fi
+            sleep $((i * 10))
+          done
+          exit 1
