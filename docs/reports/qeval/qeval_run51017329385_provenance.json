@@ -1,0 +1,262 @@
+[
+ {
+  "task": "bfcl",
+  "id": "hermes-3-llama-3.1-8b",
+  "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+  "base_revision": "896ea440e5a9e6070e3d8a2774daf2b481ab425b",
+  "repo": "NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+  "revision": "307a5dfb59aa38d88b6cfd32f44b8ad7c1da9fb8",
+  "file": "Hermes-3-Llama-3.1-8B.Q4_K_M.gguf",
+  "file_size": 4920733824,
+  "file_sha256": "d4403ce5a6e930f4c2509456388c20d633a15ff08dd52ef3b142ff1810ec3553",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13610-726e634cf",
+  "chat_template_sha": "58c1a1f04baa7ada",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "726e634cfb82f96a1c9ff11e77cdb1fd63550fa0",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.8.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "51017329385",
+    "run_attempt": "1",
+    "job": "bfcl hermes-3-llama-3.1-8b nothink 0/2",
+    "commit": "1488ec829d96460588ed99d6cd5580c4fccde67b",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-22T13:29:03Z",
+  "wall_s": 1776.6,
+  "n": 125
+ },
+ {
+  "task": "bfcl",
+  "id": "hermes-3-llama-3.1-8b",
+  "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+  "base_revision": "896ea440e5a9e6070e3d8a2774daf2b481ab425b",
+  "repo": "NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+  "revision": "307a5dfb59aa38d88b6cfd32f44b8ad7c1da9fb8",
+  "file": "Hermes-3-Llama-3.1-8B.Q4_K_M.gguf",
+  "file_size": 4920733824,
+  "file_sha256": "d4403ce5a6e930f4c2509456388c20d633a15ff08dd52ef3b142ff1810ec3553",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13610-726e634cf",
+  "chat_template_sha": "58c1a1f04baa7ada",
+  "env": {
+   "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "726e634cfb82f96a1c9ff11e77cdb1fd63550fa0",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.8.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "51017329385",
+    "run_attempt": "1",
+    "job": "bfcl hermes-3-llama-3.1-8b nothink 1/2",
+    "commit": "1488ec829d96460588ed99d6cd5580c4fccde67b",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-22T14:15:28Z",
+  "wall_s": 2896.4,
+  "n": 125
+ },
+ {
+  "task": "bfcl",
+  "id": "hermes-3-llama-3.1-8b",
+  "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+  "base_revision": "896ea440e5a9e6070e3d8a2774daf2b481ab425b",
+  "repo": "NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+  "revision": "307a5dfb59aa38d88b6cfd32f44b8ad7c1da9fb8",
+  "file": "Hermes-3-Llama-3.1-8B.Q8_0.gguf",
+  "file_size": 8540770432,
+  "file_sha256": "c77c263f78b2f56fbaddd3ef2af750fda6ebb4344a546aaa0bfdd546b1ca8d84",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13610-726e634cf",
+  "chat_template_sha": "58c1a1f04baa7ada",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "726e634cfb82f96a1c9ff11e77cdb1fd63550fa0",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.8.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "51017329385",
+    "run_attempt": "1",
+    "job": "bfcl hermes-3-llama-3.1-8b nothink 0/2",
+    "commit": "1488ec829d96460588ed99d6cd5580c4fccde67b",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-22T12:59:26Z",
+  "wall_s": 2648.1,
+  "n": 125
+ },
+ {
+  "task": "bfcl",
+  "id": "hermes-3-llama-3.1-8b",
+  "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+  "base_revision": "896ea440e5a9e6070e3d8a2774daf2b481ab425b",
+  "repo": "NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+  "revision": "307a5dfb59aa38d88b6cfd32f44b8ad7c1da9fb8",
+  "file": "Hermes-3-Llama-3.1-8B.Q8_0.gguf",
+  "file_size": 8540770432,
+  "file_sha256": "c77c263f78b2f56fbaddd3ef2af750fda6ebb4344a546aaa0bfdd546b1ca8d84",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13610-726e634cf",
+  "chat_template_sha": "58c1a1f04baa7ada",
+  "env": {
+   "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "726e634cfb82f96a1c9ff11e77cdb1fd63550fa0",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.8.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "51017329385",
+    "run_attempt": "1",
+    "job": "bfcl hermes-3-llama-3.1-8b nothink 1/2",
+    "commit": "1488ec829d96460588ed99d6cd5580c4fccde67b",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-22T13:27:11Z",
+  "wall_s": 3156.8,
+  "n": 125
+ }
+]

@@ -1,0 +1,2 @@
+id,model_id,mode,reference,quant,n_pairs,ref_mean,quant_mean,delta,delta_ci95_lo,delta_ci95_hi,n_ref_only,n_quant_only,p_exact,test
+hermes-3-llama-3.1-8b,NousResearch/Hermes-3-Llama-3.1-8B,nothink,Q8_0,Q4_K_M,250,0.0,0.0,0.0,0.0,0.0,0,0,1.0,exact McNemar
