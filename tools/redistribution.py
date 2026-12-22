@@ -71,6 +71,11 @@ class _Tracer:
         return next((s for s in srcs if not self.ok(s)), None)
 
 
+def score_file(cell: dict) -> str | None:
+    """The file a cell's score belongs to: score_variant_id when it is not the file the cell recommends."""
+    return cell.get("score_variant_id") or cell.get("best_variant_id")
+
+
 def redact(atlas: dict, sources_config: dict) -> dict:
     """A copy of the atlas that holds only values whose source allows redistribution."""
     t = _Tracer(atlas, sources_config)
@@ -97,7 +102,7 @@ def redact(atlas: dict, sources_config: dict) -> dict:
                 sc["value"] = None
                 sc["withheld"] = dict(src)
     for c in out["cells"]:
-        key = (c.get("best_variant_id"), c["sub_area"])
+        key = (score_file(c), c["sub_area"])
         entries = [(c, key in blocked_norm if key[0] else (c["model_id"], c["sub_area"]) in blocked_model)]
         for alt in c.get("alternatives") or []:
             if isinstance(alt, dict):
@@ -134,7 +139,7 @@ def leaks(public: dict, sources_config: dict | None = None) -> list[str]:
                 bad.append(f"norm {r['id']} {task}")
     for c in public["cells"]:
         if (c.get("norm_score") is not None or c.get("norm_score_commercial") is not None) \
-                and not norm.get((c.get("best_variant_id"), c["sub_area"])):
+                and not norm.get((score_file(c), c["sub_area"])):
             bad.append(f"cell {c['model_id']} {c['sub_area']} {c['compute_tier']}")
     for ref in public["references"]:
         if ref.get("value") is not None and t.blocked(ref["model_id"], ref["metric"]):

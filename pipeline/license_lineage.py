@@ -10,6 +10,8 @@ the weights came from. The rules here (strict policy, docs/project-knowledge/03_
      names with a quote from the card, its license file or its config.
   3. A model is never more permissive than a parent, however many steps up the parent is. The strictest
      parent wins, and the record then shows that parent's license, with a note that names it.
+     A parent in the same tier (B or stricter) under another license does not replace the license, but its extra conditions
+     are added and the note names it.
   4. A card can limit use where the license does not ("for research purposes only" next to an MIT license).
      Then the license is unclear and the model is held to tier B at least, with the card's words in the note.
   5. A parent whose own license is unknown (tier E) changes nothing, and neither does a parent of a model
@@ -72,13 +74,14 @@ class Lineage:
         if mid in self.cache:
             return self.cache[mid]
         own = self.own(mid)
-        best, src, by_hand = own, None, False
+        best, src, by_hand, seen = own, None, False, []
         if own["license_tier"] != "E":
             given = {p["id"]: p["license"] for p in (self.reviewed.get(mid) or {}).get("parents") or [] if p.get("license")}
             for pid, named in self.parents(mid):
                 if pid in _path or (own["license_decision"] == "curated" and not named):
                     continue
                 p = self.lic.audited(given[pid], "rule") if pid in given else self.resolve(pid, (*_path, mid))
+                seen.append((pid, p))
                 if p["license_tier"] != "E" and TIER_RANK[p["license_tier"]] > TIER_RANK[best["license_tier"]]:
                     best, src, by_hand = p, pid, named
         if src:
@@ -94,6 +97,13 @@ class Lineage:
                         f"* Published under {tag}, but {how} {root} as a source model{via}. That model's license "
                         f"({best.get('license_name') or best['license_id']}) is stricter, so the atlas applies it here."
                         + (f" {caveat.lstrip('* ')}" if caveat else "")}
+        for pid, p in seen:
+            more = set(p["license_conditions"]) - set(best["license_conditions"])
+            if pid != src and p["license_tier"] == best["license_tier"] != "A" and p["license_id"] != best["license_id"] and more:
+                note = (f"Also built from {pid}. That model's license ({p.get('license_name') or p['license_id']}) "
+                        "adds conditions, so follow both.")
+                best = {**best, "license_conditions": sorted(set(best["license_conditions"]) | more),
+                        "license_treatment_note": f"{best.get('license_treatment_note') or '*'} {note}"}
         limit = (self.reviewed.get(mid) or {}).get("card_limit")
         if limit and best["license_tier"] != "E":
             best = self.card_limit(best, limit, self.reviewed[mid]["quote"])

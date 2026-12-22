@@ -142,7 +142,7 @@ def for_kit(atlas: dict, tier: str, lic: str, top: int) -> dict:
             "routes": routes, "missing": missing}
 
 
-def build(atlas: dict, tier: str, lic: str, top: int) -> dict:
+def build(atlas: dict, tier: str, lic: str, top: int, same_as: dict | None = None) -> dict:
     recs = atlas["records"]
     allowed = LICENSES[lic]
     routes = {}
@@ -158,9 +158,10 @@ def build(atlas: dict, tier: str, lic: str, top: int) -> dict:
         cands.sort(key=lambda c: -c[0])
         picks, seen = [], set()
         for v, ev, r in cands:
-            if r["model_id"] in seen:
+            me = (same_as or {}).get(r["model_id"], r["model_id"])   # a copy of a picked model is not a second pick
+            if me in seen:
                 continue
-            seen.add(r["model_id"])
+            seen.add(me)
             run = gguf_variant(recs, r["model_id"], tier) or {
                 "runner": "auto", "repo": r.get("variant_repo_id") or r["model_id"], "file": r.get("variant_file"),
                 "quant": r.get("quant_type"), "disk_gb": r.get("disk_gb"), "min_mem_gb": r.get("min_mem_gb")}

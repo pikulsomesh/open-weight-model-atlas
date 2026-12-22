@@ -132,7 +132,7 @@ run_server() {
   echo "Up to $budget GB of memory for models, model list $(basename "$profile"). Press Ctrl-C to stop."
   [[ -n "$mock" ]] || echo "A model downloads the first time a request needs it (0.3 to 7 GB each), so the first answer to each kind of request is slow."
   ( # open the page once the kit answers
-    for _ in $(seq 60); do
+    for _ in $(seq 1200); do
       if kit_running; then
         if command -v open >/dev/null; then open "$url" >/dev/null 2>&1; elif command -v xdg-open >/dev/null; then xdg-open "$url" >/dev/null 2>&1; fi
         exit 0
@@ -143,6 +143,12 @@ run_server() {
   local args=(--host "$HOST" --port "$PORT" --budget-gb "$budget" --profile "$profile" --sessions "$HOME_DIR/sessions"
               --models-dir "$HOME_DIR/models" --static "$ROOT/site")
   local ls; if ls=$(llama_server); then args+=(--llama-server "$ls"); fi
+  case "${ATLAS_LOCAL_PLANNER:-rules}" in
+    rules) ;;
+    model) args+=(--planner llm)
+      echo "The planner model (Qwen3-4B, 2.5 GB) loads first. It stays in memory, so the other models get about 4 GB less." ;;
+    *) die "ATLAS_LOCAL_PLANNER must be rules or model" ;;
+  esac
   if [[ -n "$mock" ]]; then args+=(--mock); fi
   exec "$VENV/bin/python" -m router.hotswap.server "${args[@]}"
 }
