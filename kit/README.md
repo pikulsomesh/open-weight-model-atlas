@@ -104,7 +104,7 @@ One request each on GitHub's free Linux machine (4 processor cores, 16 GB, no gr
 
 Maths models think before they answer, which is slow without a graphics card. The kit stops the
 thinking after 5 minutes, answers from the working so far, and says so. Check such answers: a 1.7B
-model cut short after 2 minutes got this question wrong twice out of twice. Change the limit with `HOTSWAP_THINK_S` (seconds). A Mac with an M-series chip or a
+model got this question wrong both times it was stopped after 2 minutes, and right after 5. Change the limit with `HOTSWAP_THINK_S` (seconds). A Mac with an M-series chip or a
 computer with a graphics card should be faster; that has not been measured yet.
 
 ## How well it understands requests
