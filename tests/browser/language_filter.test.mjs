@@ -45,7 +45,7 @@ try {
   // A shared link filters from the start; a language read from the card's text counts, a test result is named.
   p = await open("#task=text.chat&hw=all&lang=de");
   if ((await models(p)).join() !== "example-org/chat-3b") fail("a link with lang= should filter: " + await models(p));
-  if (!/has a test result in German/.test(await p.textContent("#lang-note"))) fail("note should count test results");
+  if (!/has a test result in German reported by the publisher/.test(await p.textContent("#lang-note"))) fail("note should count test results");
   // Tasks where language does not matter ignore the filter and hide it.
   await p.goto(`http://localhost:${port}/#task=speech.asr&hw=all&lang=de`);
   await p.waitForFunction(() => document.querySelector("#matrix tbody th a[title*='asr']"));

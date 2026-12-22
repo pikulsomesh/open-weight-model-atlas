@@ -39,9 +39,10 @@
   function note(code, models) {
     if (failed) return "The language list did not load, so the language filter is off. Reload the page to try again.";
     const silent = models.filter((m) => !claims(m.id).length).length;
-    const tested = models.filter((m) => claims(m.id).includes(code) && data.models[m.id].t?.[code]).length;
+    const results = models.filter((m) => claims(m.id).includes(code)).map((m) => data.models[m.id].t?.[code]).filter(Boolean);
+    const tested = results.length, own = results.every((x) => x === "card") ? " reported by the publisher" : "";
     return `Shown because the publisher says the model works in ${esc(name(code))}. `
-      + (tested ? `${tested} of these ${tested === 1 ? "has" : "have"} a test result in ${esc(name(code))}; for the rest it is a claim we have not checked. ` : "This is a claim we have not checked. ")
+      + (tested ? `${tested} of these ${tested === 1 ? "has" : "have"} a test result in ${esc(name(code))}${own}; for the rest it is a claim we have not checked. ` : "This is a claim we have not checked. ")
       + (silent ? `${silent.toLocaleString("en-US")} model${silent === 1 ? " that says" : "s that say"} nothing about languages ${silent === 1 ? "is" : "are"} left out. ` : "")
       + (code === "en" ? "" : `Quality scores come mostly from English tests, so the order can be different in ${esc(name(code))}.`);
   }
