@@ -94,3 +94,11 @@ overrides:
     set: {params_total: 2412820480}
     reason: "Ternary weights are packed four to a byte: 521,011,200 bytes x 4 + 328,775,680 BF16 weights; the Hub counts each byte as one parameter. Record audit, 2026-12-22"
     source: https://huggingface.co/microsoft/bitnet-b1.58-2B-4T
+  - model_id: zai-org/cogvlm-chat-hf
+    set: {sub_area: vision.vqa}
+    reason: "CogVLMForCausalLM is an image question-answering model; the Hub task tag says text-generation"
+    source: https://huggingface.co/zai-org/cogvlm-chat-hf
+  - model_id: lmms-lab/LLaVA-Video-72B-Qwen2
+    set: {sub_area: video.understanding}
+    reason: "Video question-answering model, like the 7B version that the atlas lists under video understanding; the Hub task tag says text-generation"
+    source: https://huggingface.co/lmms-lab/LLaVA-Video-72B-Qwen2

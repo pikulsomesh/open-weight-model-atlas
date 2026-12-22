@@ -141,3 +141,24 @@ def test_cataloged_helper_leaves_only_with_approval(monkeypatch):
     monkeypatch.setattr(h, "_curated", lambda: (listed, frozenset(), True))
     assert h.refused("a/x-DFlash", in_catalog=True)
     assert not h.refused("a/y-DFlash", in_catalog=True)
+
+
+def test_quality_runs_are_planned_only_for_models_they_can_test():
+    from quality.catalog_auto import rule
+
+    assert rule("seg", "nvidia/segformer-b0-finetuned-ade-512-512", 4e6, {})[0] == "semantic"
+    assert rule("seg", "Xpitfire/segformer-finetuned-segments-cmp-facade", 4e6, {})[0] is None
+    assert rule("seg", "facebook/sam3", 8e8, {})[0] == "sam3_tracker"
+    assert rule("seg", "vil-uob/sam3-litetext-s0", 8e8, {})[0] is None
+    assert rule("rerank", "AQ-MedAI/Diver-Retriever-0.6B", 6e8, {})[0] is None
+    assert rule("rerank", "BAAI/bge-reranker-base", 3e8, {})[0] == "crossencoder"
+
+
+def test_invalid_measurements_are_left_out():
+    from pipeline.common import load_config
+    from pipeline.ingest_benchmarks import adapter_atlas_measured
+
+    src = next(s for s in load_config("sources.yaml")["sources"] if s["id"] == "atlas_measured")
+    names = {r["source_model"] for r in adapter_atlas_measured(None, src)}
+    assert "openai/whisper-tiny" in names
+    assert "Xpitfire/segformer-finetuned-segments-cmp-facade" not in names

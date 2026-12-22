@@ -349,6 +349,9 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
     from pipeline.common import ROOT
     base = ROOT / src["path"]
     out = []
+    # runs that did not test the model they name (reason per row in the curated file)
+    excl = {(r["model_id"], r["metric"]) for _, r in
+            pd.read_csv(ROOT / "curated" / "measurement_exclusions.csv", dtype=str).iterrows()}
     for f in sorted(base.rglob("*.csv")) if base.exists() else []:
         df = pd.read_csv(f, dtype=str, keep_default_na=False)
         missing = [c for c in ("source_model", "match_hint", "metric", "value", "settings") if c not in df.columns]
@@ -357,6 +360,8 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
             continue
         for _, r in df.iterrows():
             if r.get("evidence_level", "MEASURED") != "MEASURED" or not r["value"]:
+                continue
+            if (r["source_model"], r["metric"]) in excl:
                 continue
             extra = r.get("extra") or "{}"
             out.append(row(

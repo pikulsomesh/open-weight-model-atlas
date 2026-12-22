@@ -23,6 +23,12 @@ from pipeline.common import (CURATED, RAW, edge_cfg, load_config, load_yaml, log
                              sub_areas, write_json)
 from pipeline.variant_match import helper_file, plausible_size, same_model
 
+# Model types (a Hub tag) that always read images. Their cards often carry the text-generation task
+# tag, which listed LLaVA, VILA and Idefics as chat models, where their image scores do not count.
+VISION_TYPES = {"llava", "llava_qwen2", "llava-qwen2", "llava_llama", "idefics", "h2ovl_chat", "cogvlm2",
+                "maira2", "hyperclovax_vlm", "detikzify", "penguinvl_qwen3", "qwen2_vl", "qwen2_5_vl",
+                "qwen3_vl", "mllama", "internvl_chat"}
+
 PRIMARY_BY_TAG = {
     "text-generation": "text.chat", "text2text-generation": "text.chat",
     "summarization": "text.summarization",
@@ -342,6 +348,8 @@ def main() -> int:
         tags = json.loads(m["tags"] or "[]")
         tag = m["pipeline_tag"]
         sa = PRIMARY_BY_TAG.get(tag)
+        if sa == "text.chat" and VISION_TYPES & {t.lower() for t in tags}:
+            sa = "vision.vqa"
         ov = overrides.get(mid, {}).get("set", {})
         sa = ov.get("sub_area", sa)
         if not sa or sa not in v1:
