@@ -91,10 +91,24 @@ def test_sampled_weights():
              pair("d/other", "org/base", 0, 10, 0.01), pair("e/head", "org/base", 60, 60, 1.0, ta=200, tb=230)]
     m = run(rows, pairs)
     assert m["b/cast"] | {"kind": "copy", "same_as": "org/base", "evidence": "sampled"} == m["b/cast"]
-    assert m["c/tuned"] | {"kind": "finetune", "base": "org/base", "evidence": "weights"} == m["c/tuned"]
+    # close weights alone do not make a little-known model the base, only a relative
+    assert m["c/tuned"] | {"kind": "finetune", "base": None, "related_to": "org/base", "evidence": "weights"} == m["c/tuned"]
     assert m["d/other"]["kind"] == "original"
     assert m["e/head"]["kind"] == "finetune" and m["e/head"]["same_as"] is None
     assert bl.pair_verdict(pair("a", "b", 3, 3, 1.0)) is None     # too few tensors to say anything
+
+
+def test_close_weights_name_a_base_others_build_on():
+    kids = [row(f"p{i}/kid", f"k{i}", rel={"finetune": ["org/base"]}) for i in range(bl.MIN_BUILDERS)]
+    m = run([row("org/base", "a", "2024-01-01"), row("c/tuned", "c", "2024-03-01"), *kids],
+            [pair("c/tuned", "org/base", 1, 10, 0.998)])
+    assert m["c/tuned"]["base"] == "org/base" and "related_to" not in m["c/tuned"]
+
+
+def test_reupload_of_a_conversion_is_a_copy():
+    m = run([row("openai/whisper-base", "a"), row("x/faster-whisper-base", "b", "2023-01-01"),
+             row("y/faster-whisper-base", "b", "2023-02-01")])
+    assert m["y/faster-whisper-base"] | {"kind": "copy", "same_as": "openai/whisper-base"} == m["y/faster-whisper-base"]
 
 
 def test_unknown_and_curated():
@@ -160,11 +174,13 @@ def test_model_page_links_use_the_lineage():
     import build_model_links as ml
 
     recs = [{"model_id": m, "quant_method": "none", "sub_area": "text.chat", "family": m, "base_model": None}
-            for m in ("org/a", "me/a", "me/b")]
+            for m in ("org/a", "me/a", "me/b", "me/c")]
     lin = {"org/a": {"kind": "original", "base": None, "evidence": "none"},
            "me/a": {"kind": "reupload", "base": "org/a", "evidence": "hash"},
-           "me/b": {"kind": "finetune", "base": "org/a", "evidence": "declared"}}
+           "me/b": {"kind": "finetune", "base": "org/a", "evidence": "declared"},
+           "me/c": {"kind": "finetune", "base": None, "evidence": "weights", "related_to": "org/a"}}
     links = ml.build_links(recs, lineage=lin)
     assert links["me/a"]["origin"] == {"kind": "reupload", "base": "org/a", "evidence": "hash"}
     assert "origin" not in links["me/b"] and links["me/b"]["base"][0][0] == "org/a"
     assert links["org/a"]["derived"]["n"] == 2
+    assert "base" not in links["me/c"] and links["me/c"]["origin"]["related"][0] == "org/a"

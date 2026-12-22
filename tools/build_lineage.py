@@ -23,7 +23,9 @@ evidence = hash (weight files identical, SHA-256) | sampled (values read from ev
 declared (the publisher says so on the Hub) | weights (undeclared, similar sampled weights) |
 name (a cataloged model's name with a format or precision suffix, or from a mirror account) | curated |
 none. likely_base (kind unknown only) = the cataloged model whose full name this name contains; a guess.
-related_to = an older model by the same publisher with similar sampled weights that is not declared.
+related_to = an older model with similar sampled weights that is not declared as the base: one by the same
+publisher, or (evidence weights) one that few others build on. The two may share a common ancestor, so it is
+not called the base.
 """
 from __future__ import annotations
 
@@ -45,6 +47,7 @@ from pipeline.duplicates import HOME, MIRRORS, file_set, same_weights  # noqa: E
 
 DERIVED_COS = 0.9
 MIN_SAMPLED = 6            # tensors compared before two repos are called equal or related
+MIN_BUILDERS = 3           # other publishers that build on a model before close weights make it a base
 KINDS = ("original", "finetune", "merge", "adapter", "copy", "reupload", "unknown")
 FORMAT = re.compile(
     r"[-_.](gguf|awq|gptq|mlx|exl[23]|onnx|onnx-web|openvino|ov|ct2|ctranslate2|coreml|litert(-lm)?|tflite|"
@@ -220,7 +223,8 @@ def classify(atlas: dict, hub: dict[str, dict], pairs: list[dict], curated: dict
 
     def guess(m: str) -> str | None:
         n = f"-{norm_name(m)}-"
-        return next((x for k, x in long_names if f"-{k}-" in n and x != m and not ADDON.search(x)), None)
+        # the same name on two accounts says nothing about which was made from which
+        return next((x for k, x in long_names if f"-{k}-" in n and k != norm_name(m) and not ADDON.search(x)), None)
 
     def descends(o: str, m: str) -> bool:
         """o's declared chain passes through m."""
@@ -231,6 +235,11 @@ def classify(atlas: dict, hub: dict[str, dict], pairs: list[dict], curated: dict
             if x == m:
                 return True
         return False
+
+    builders = defaultdict(set)                     # model -> publishers that declare a model built on it
+    for m, (_, ids) in decl.items():
+        for b in ids:
+            builders[b].add(m.split("/")[0])
 
     out: dict[str, dict] = {}
     for m in catalog:
@@ -274,8 +283,14 @@ def classify(atlas: dict, hub: dict[str, dict], pairs: list[dict], curated: dict
                 src = min(twins, key=lambda x: (x.split("/")[0] != m.split("/")[0], (rows.get(x) or {}).get("created_at") or "9"))
                 e.update({"kind": "copy", "base": src, "evidence": "name"})
             elif outside:
-                e.update({"kind": "finetune", "base": outside[0][0], "evidence": "weights",
-                          "cosine": outside[0][1]["cos_median"]})
+                near, pair = outside[0]
+                e.update({"kind": "finetune", "evidence": "weights", "cosine": pair["cos_median"]})
+                # close weights do not say which model was made from which: only a family's own release (or
+                # a mirror of one), or a model several publishers build on, is named as the base
+                if near in homes or near.split("/")[0].lower() in MIRRORS or len(builders[near] - {near.split("/")[0]}) >= MIN_BUILDERS:
+                    e["base"] = near
+                else:
+                    e["related_to"] = near
             elif not r or (fam in HOME and m.split("/")[0].lower() not in HOME[fam]):
                 e["kind"] = "unknown"
                 e["likely_base"] = guess(m)
@@ -290,6 +305,11 @@ def classify(atlas: dict, hub: dict[str, dict], pairs: list[dict], curated: dict
         b = out.get(e["base"] or "")
         if e["evidence"] == "weights" and b and b["kind"] in ("reupload", "copy") and b["base"]:
             e["base"] = b["base"]
+
+    # a re-upload of a converted copy is a converted copy of the original
+    for e in out.values():
+        if e["kind"] == "reupload" and (out.get(e["base"] or "") or {}).get("kind") == "copy":
+            e["kind"] = "copy"
 
     # ---- same_as: the cataloged model a duplicate stands for. One entry per group stays distinct.
     for m, e in out.items():

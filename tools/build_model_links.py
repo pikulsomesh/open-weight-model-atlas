@@ -11,7 +11,8 @@ Writes <out>/<shard>.json (same shards as tools/split_atlas.py, read by site/mod
 A row is [model_id, params_total, license_tier, main task, score, evidence level, role]; a base
 model the atlas does not list is a row with only its id. Models without any link are left out.
   plus "origin": {"kind", "base", "evidence"} for a copy, or for a model whose base was found from its
-  weights rather than named by its publisher.
+  weights rather than named by its publisher. Where the weights only show a close relative, "related" (a row)
+  takes the place of "base".
 The base model comes from site/data/lineage.json (tools/build_lineage.py), or for a model that file does
 not have yet from its Hugging Face card (base_model). "Built on" covers fine-tunes, merges and copies.
 Run by tools/build_site.sh after split_atlas.py; the output is not committed.
@@ -108,6 +109,9 @@ def build_links(records: list[dict], features: dict | None = None, languages: di
         e = lineage.get(m) or {}
         if e.get("base") and (e["kind"] in ("copy", "reupload") or e["evidence"] == "weights"):
             entry["origin"] = {k: e[k] for k in ("kind", "base", "evidence")}
+        elif e.get("evidence") == "weights" and e.get("related_to"):
+            rel = e["related_to"]
+            entry["origin"] = {"kind": e["kind"], "evidence": "weights", "related": info[rel]["row"] if rel in info else [rel]}
         if features and m in features:
             entry["features"] = features[m]
         if languages and m in languages:
