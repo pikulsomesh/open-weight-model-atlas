@@ -225,7 +225,7 @@ def main() -> int:
                     status = "unknown" if "unknown" in fits else "no"
                     cells.append({"sub_area": sid, "model_id": mid, "compute_tier": tid,
                                   "feasibility": status, "best_variant_id": None, "quant_label": None,
-                                  "norm_score": None, "norm_score_commercial": None, "full_size_score": None, "speed": None,
+                                  "norm_score": None, "norm_score_commercial": None, "speed": None,
                                   "run": None, "alternatives": [], "evidence_level": None})
                     continue
                 feas.sort(key=lambda v: (ns(v), ev_rank(v), sp(v), v["quant_bits"]), reverse=True)
@@ -239,10 +239,11 @@ def main() -> int:
                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),
                     "norm_score": bns.get("value"), "norm_score_commercial": bns.get("value_commercial"),
-                    "full_size_score": full_size_score(orig, best, sid),
                     "speed": spd, "run": run_recipe(recipes, tier_class[tid], best),
                     "alternatives": [v["id"] for v in feas[1:]],
                     "evidence_level": min(["PREDICTED" if x == "ESTIMATED" else x for x in levels], key=lambda x: EV_ORDER[x]) if levels else None})
+                if full := full_size_score(orig, best, sid):   # written only when there is one: atlas.json is large
+                    cells[-1]["full_size_score"] = full
 
     atlas = {"schema_version": SCHEMA_VERSION, "atlas_version": dt.date.today().strftime("%Y-%m"),
              "generated_at": now_iso(),

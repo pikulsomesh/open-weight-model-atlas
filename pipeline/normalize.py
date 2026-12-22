@@ -43,6 +43,12 @@ def canonical_ok(settings: str | None, canon: str | None) -> bool:
         return False
     return settings == canon or settings.startswith(canon + ";")
 
+# Compressed files do not join these tasks: memory is computed for a 4k context, so a file that "fits" could
+# not hold the 128k documents the benchmark uses.
+FULL_CONTEXT_TASKS = {"text.long_context"}
+# Quality loss is measured on general-knowledge questions. Applied to these tasks it is an estimate.
+LOSS_FROM_OTHER_TASK = {"text.coding", "text.reasoning"}
+
 
 def per_metric(m: float, ref: float, kind: str, hib: bool) -> float:
     if kind == "arena_elo":
@@ -101,6 +107,32 @@ def find_retention(rows: list[dict], rec: dict) -> dict | None:
         if ok and spec > best_spec:
             best, best_spec = r, spec
     return best
+
+
+def join_tasks_by_evidence(recs: list[dict], tax: dict, metric_owner: dict[str, set[str]]) -> None:
+    """Add a model to other tasks it has a benchmark score for, and its compressed files with it."""
+    added: dict[str, list[str]] = defaultdict(list)  # model_id -> tasks joined by evidence
+    for r in recs:
+        if r["is_base_checkpoint"]:
+            continue
+        for metric, sc in r["raw_scores"].items():
+            # Any area: a canonical PUBLISHED/MEASURED score on another v1 task's primary metric makes the
+            # original a member there too (an omni model on MMAU joins audio.understanding, a VLM on Video-MME
+            # joins video.understanding). Text models join text tasks with any score; elsewhere self-reported
+            # card values never do.
+            counts = sc["_canonical"] and sc["evidence_level"] in ("PUBLISHED", "MEASURED") and not r["is_variant"]
+            for sid in metric_owner.get(metric, ()):
+                if sid == r["sub_area"] or tax[sid]["scope"] != "v1" or sid in r["secondary_sub_areas"]:
+                    continue
+                if counts or (r["area"] == "text" and tax[sid]["area"] == "text"):
+                    r["secondary_sub_areas"].append(sid)
+                    if not r["is_variant"]:
+                        added[r["model_id"]].append(sid)
+    for r in recs:
+        if r["is_variant"]:
+            for sid in added.get(r["model_id"], []):
+                if sid not in FULL_CONTEXT_TASKS and sid != r["sub_area"] and sid not in r["secondary_sub_areas"]:
+                    r["secondary_sub_areas"].append(sid)
 
 
 def main() -> int:
@@ -162,32 +194,9 @@ def main() -> int:
         for m in sa.get("primary_metrics") or []:
             metric_owner[m["id"]].add(sid)
 
-    added_sec: dict[str, list[str]] = defaultdict(list)  # model_id -> sub-areas joined by evidence
     for r in recs:
         r["raw_scores"] = dict(by_model.get(r["id"], {})) if r["is_variant"] else dict(by_model.get(r["model_id"], {}))
-        if r["area"] == "text" and not r["is_base_checkpoint"]:
-            for metric in r["raw_scores"]:
-                for sid in metric_owner[metric]:
-                    if tax[sid]["area"] == "text" and sid != r["sub_area"] \
-                            and tax[sid]["scope"] == "v1" and sid not in r["secondary_sub_areas"]:
-                        r["secondary_sub_areas"].append(sid)
-        # Any area: a canonical PUBLISHED/MEASURED score on another v1 sub-area's primary metric
-        # makes the model a member there too (an omni model on MMAU joins audio.understanding,
-        # a VLM on Video-MME joins video.understanding). Self-reported card values never do.
-        if not r["is_variant"] and not r["is_base_checkpoint"]:
-            for metric, sc in r["raw_scores"].items():
-                if not sc["_canonical"] or sc["evidence_level"] not in ("PUBLISHED", "MEASURED"):
-                    continue
-                for sid in metric_owner[metric]:
-                    if sid != r["sub_area"] and tax[sid]["scope"] == "v1" \
-                            and sid not in r["secondary_sub_areas"]:
-                        r["secondary_sub_areas"].append(sid)
-                        added_sec[r["model_id"]].append(sid)
-    for r in recs:  # quantized variants follow their original's evidence-based memberships
-        if r["is_variant"]:
-            for sid in added_sec.get(r["model_id"], []):
-                if sid != r["sub_area"] and sid not in r["secondary_sub_areas"]:
-                    r["secondary_sub_areas"].append(sid)
+    join_tasks_by_evidence(recs, tax, metric_owner)
 
     # ---- references
     prev_refs = {}
@@ -286,7 +295,7 @@ def main() -> int:
             w_av += w
             levels.append(sc["evidence_level"])
             if retained:
-                levels.append(retained.get("evidence_level") or "PREDICTED")
+                levels.append("PREDICTED" if sid in LOSS_FROM_OTHER_TASK else retained.get("evidence_level") or "PREDICTED")
             ref_c = refs.get((sid, m["id"], "commercial"))
             if ref_c is not None:
                 sc_c = per_metric(sc["value"], ref_c, m["kind"], m["higher_is_better"]) * factor
