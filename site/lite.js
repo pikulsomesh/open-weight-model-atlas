@@ -54,7 +54,8 @@
           continue;
         }
         cells.push({ ...cell, compute_tier: d.tiers[c[0]], feasibility: FEAS[c[1]], best_variant_id: recs[c[2]].id,
-          quant_label: c[3] == null ? null : S[c[3]], norm_score: c[4] ?? null, speed: speed(c[5], S), evidence_level: c[6] == null ? null : S[c[6]] });
+          quant_label: c[3] == null ? null : S[c[3]], norm_score: c[4] ?? null, speed: speed(c[5], S), evidence_level: c[6] == null ? null : S[c[6]],
+          ...(c[7] == null ? {} : { score_variant_id: recs[c[7]].id }) }); // only when the score belongs to another file
       }
     }
     return { records, cells };
