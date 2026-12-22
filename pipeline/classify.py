@@ -168,6 +168,32 @@ class Licenser:
                 "license_treatment_note": None, "license_url": None}
 
 
+PARENT_RELATIONS = ("finetune", "merge", "adapter", "quantized")
+
+
+def known_licenses(mdf: pd.DataFrame, overrides: dict) -> dict[str, dict]:
+    """License tag, license name and declared base models of every ingested model, and of the parents outside
+    the catalog that tools/license_scan.py read."""
+    out = {}
+    for path in [CURATED.parent / "data" / "license_scan" / "scan.jsonl.gz"]:
+        if path.exists():
+            with gzip.open(path, "rt") as f:
+                for r in map(json.loads, f):
+                    tag = r.get("license")
+                    out[r["model_id"]] = {"family": family_of(r["model_id"]), "name": r.get("license_name"),
+                                          "tag": (tag[0] if isinstance(tag, list) and tag else tag) or None,
+                                          "bases": [b for b in r.get("base_model") or [] if "/" in b]}
+    for _, m in mdf.iterrows():
+        mid = m["model_id"]
+        ov = overrides.get(mid, {}).get("set", {})
+        bm = json.loads(m["base_models"] or "{}")
+        bases = [ov["base_model"]] if ov.get("base_model") else []
+        bases += [b for rel in PARENT_RELATIONS for b in bm.get(rel, []) if b not in bases and "/" in b]
+        out[mid] = {"family": ov.get("family") or family_of(mid), "tag": m["license"], "name": m.get("license_name"),
+                    "bases": bases}
+    return out
+
+
 # ---- tasks the Hub's pipeline tag gets wrong or can not express (2026-12-22). Names only, and only
 # patterns that name the task or a family documented to do it; one-offs go to model_overrides.yaml.
 TTS_NAME = re.compile(r"tts|voxcpm|fastspeech", re.I)
@@ -200,32 +226,6 @@ def extra_tasks(mid: str, sa: str) -> list[str]:
         out.append("text.coding")
     if sa == "speech.tts" and CLONE_NAME.search(name):
         out.append("speech.voice_cloning")
-    return out
-
-
-PARENT_RELATIONS = ("finetune", "merge", "adapter", "quantized")
-
-
-def known_licenses(mdf: pd.DataFrame, overrides: dict) -> dict[str, dict]:
-    """License tag, license name and declared base models of every ingested model, and of the parents outside
-    the catalog that tools/license_scan.py read."""
-    out = {}
-    for path in [CURATED.parent / "data" / "license_scan" / "scan.jsonl.gz"]:
-        if path.exists():
-            with gzip.open(path, "rt") as f:
-                for r in map(json.loads, f):
-                    tag = r.get("license")
-                    out[r["model_id"]] = {"family": family_of(r["model_id"]), "name": r.get("license_name"),
-                                          "tag": (tag[0] if isinstance(tag, list) and tag else tag) or None,
-                                          "bases": [b for b in r.get("base_model") or [] if "/" in b]}
-    for _, m in mdf.iterrows():
-        mid = m["model_id"]
-        ov = overrides.get(mid, {}).get("set", {})
-        bm = json.loads(m["base_models"] or "{}")
-        bases = [ov["base_model"]] if ov.get("base_model") else []
-        bases += [b for rel in PARENT_RELATIONS for b in bm.get(rel, []) if b not in bases and "/" in b]
-        out[mid] = {"family": ov.get("family") or family_of(mid), "tag": m["license"], "name": m.get("license_name"),
-                    "bases": bases}
     return out
 
 
