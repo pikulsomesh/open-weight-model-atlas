@@ -9,11 +9,11 @@ Three kinds of evidence, never mixed:
   listed  the `language:` field of the card metadata (what Hugging Face shows as language tags)
   stated  the card's own text says so ("Supported languages: ...", "fine-tuned for speech recognition in Polish")
   tested  a benchmark result in that language: an atlas score whose test is English
-          (config/languages.yaml english_metrics), or a per-language result the publisher reports in the card
+          (tools/language_rules.yaml english_metrics), or a per-language result the publisher reports in the card
 `listed` and `stated` are claims by the publisher. Nothing is inferred from a model's name, and a language
 that only the base model lists is reported apart (`base`), because a fine-tune may have lost it.
 
-Inputs : site/data/atlas.json, config/languages.yaml
+Inputs : site/data/atlas.json, tools/language_rules.yaml
 Store  : data/languages/claims.json (what each card said, with the quoted lines, and when it was read)
 Outputs: site/data/languages.json (for the site), docs/reports/languages.md (completeness per task)
 """
@@ -44,7 +44,7 @@ MAX_LINES, MAX_CHARS = 12, 400
 
 @lru_cache
 def cfg() -> dict:
-    return yaml.safe_load((ROOT / "config" / "languages.yaml").read_text())
+    return yaml.safe_load((ROOT / "tools" / "language_rules.yaml").read_text())
 
 
 # ------------------------------------------------------------------ codes and names

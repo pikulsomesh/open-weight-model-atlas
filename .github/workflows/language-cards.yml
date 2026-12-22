@@ -10,7 +10,7 @@ on:
       max_age_days: {description: 'Re-read cards last read this many or more days ago (0 = all)', default: '0'}
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/language-cards.yml", "tools/language_*.py", "config/languages.yaml"]
+    paths: [".github/workflows/language-cards.yml", "tools/language_*.py", "tools/language_rules.yaml"]
 
 permissions:
   contents: write

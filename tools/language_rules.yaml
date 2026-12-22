@@ -27,8 +27,7 @@ not_in_text: [Ido, Pali, Twi, Afar, Akan, Ewe, Herero, Ndonga, Interlingue, Vola
 
 # Atlas scores whose test material is English. A model scored on one of these is TESTED in English;
 # the scores say nothing about its other languages. Mixed-language tests (LMArena, OCRBench) are left out.
-english_metrics: [ifeval, gpqa_diamond, aime, bigcodebench_complete, livecodebench, swebench_verified, 
-                  
+english_metrics: [ifeval, gpqa_diamond, aime, bigcodebench_complete, livecodebench, swebench_verified,
                   ruler_128k, librispeech_clean_wer, open_asr_wer, tts_intel_wer, clone_wer, mmmu_val, docvqa_anls,
                   mteb_mean, rerank_ndcg10, mmau, voicebench]
 
