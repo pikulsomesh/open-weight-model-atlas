@@ -3,9 +3,9 @@
 The full snapshot is ~20 MB; a visitor only needs one task at a time.
 Writes site/data/atlas/index.json (versions, references, task list, one
 compact row per model for the coverage chart and model pickers) and site/data/atlas/<task>.json
-(that task's cells plus every record those cells or its models refer to).
+(that task's cells, every record those cells or its models refer to, and the models' lineage).
 Also writes site/data/models/<shard>.json (next to the atlas folder), so a page about one
-model downloads one small file: {model_id: {records, cells}}, read by site/modeldata.js.
+model downloads one small file: {model_id: {records, cells, lineage}}, read by site/modeldata.js.
 Run by the pages workflow before deploying; the output is not committed.
     python tools/split_atlas.py [site/data/atlas.json] [site/data/atlas]
 """
@@ -59,6 +59,9 @@ def main(src: str = "site/data/atlas.json", out: str = "site/data/atlas") -> Non
     cells_by_sub = defaultdict(list)
     for c in atlas["cells"]:
         cells_by_sub[c["sub_area"]].append(c)
+    # where each model comes from (tools/build_lineage.py); models added since it was built have no entry
+    lp = Path(src).with_name("lineage.json")
+    lineage = json.loads(lp.read_text())["models"] if lp.exists() else {}
     subs = sorted({r["sub_area"] for r in atlas["records"]} | set(cells_by_sub))
     index_subs = {}
     for sub in subs:
@@ -66,7 +69,9 @@ def main(src: str = "site/data/atlas.json", out: str = "site/data/atlas") -> Non
         model_ids = {c["model_id"] for c in cells} | {r["model_id"] for r in atlas["records"] if r["sub_area"] == sub}
         records = [r for m in sorted(model_ids) for r in recs_by_model[m]]
         fname = sub.replace(".", "__") + ".json"
-        (outdir / fname).write_text(json.dumps({"sub_area": sub, "records": records, "cells": cells}, separators=(",", ":")))
+        lin = {m: lineage[m] for m in sorted(model_ids) if m in lineage}
+        (outdir / fname).write_text(json.dumps({"sub_area": sub, "records": records, "cells": cells, "lineage": lin},
+                                               separators=(",", ":")))
         index_subs[sub] = {"file": fname, "models": len(model_ids), "cells": len(cells), "records": len(records)}
     # Positional rows; new columns go at the end (coverage.js reads the first four).
     models = [[m, rs[0]["area"], rs[0].get("params_total"), rs[0].get("role"), rs[0]["sub_area"],
