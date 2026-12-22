@@ -1,0 +1,148 @@
+"""Release package: nothing withheld may leak, a cited snapshot never changes, the DOI lands everywhere."""
+import copy
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from tools import build_release  # noqa: E402
+from tools.redistribution import leaks, redact  # noqa: E402
+
+SOURCES = {"sources": [
+    {"id": "open", "name": "Open board", "url": "https://o", "redistributable": True},
+    {"id": "unsure", "name": "Unsure board", "url": "https://u", "redistributable": None},
+    {"id": "closed", "name": "Closed board", "url": "https://c", "redistributable": False}]}
+
+
+def rec(rid, scores, norm, quant="none"):
+    names = {"S1": "Open board", "S2": "Unsure board", "S3": "Closed board"}
+    return {"id": rid, "model_id": rid.split("::")[0], "quant_method": quant,
+            "sources": [{"id": k, "title": v, "url": f"https://{v[0]}"} for k, v in names.items()],
+            "raw_scores": {m: {"value": v, "source": s} for m, (v, s) in scores.items()},
+            "norm_score": {t: {"value": 50.0, "value_commercial": 60.0, "components": dict.fromkeys(ms, 50.0)}
+                           for t, ms in norm.items()}}
+
+
+@pytest.fixture
+def atlas():
+    return {
+        "records": [
+            rec("a/ok::bf16", {"good": (0.5, "S1")}, {"t1": ["good"]}),
+            rec("a/mix::bf16", {"good": (0.6, "S1"), "bad": (0.7, "S2")}, {"t1": ["good", "bad"], "t2": ["good"]}),
+            rec("a/mix::q4", {}, {"t1": ["bad"], "t2": ["good"]}, "gguf"),       # inherits its original's scores
+            rec("a/card::bf16", {"card": (0.9, "S3")}, {"t1": ["card"]}),
+            rec("a/lost::bf16", {}, {"t1": ["nowhere"]})],                         # source cannot be traced
+        "cells": [{"model_id": m, "sub_area": t, "compute_tier": "pc", "best_variant_id": b, "norm_score": 50.0,
+                   "norm_score_commercial": 60.0, "alternatives": []}
+                  for m, t, b in [("a/ok", "t1", "a/ok::bf16"), ("a/mix", "t1", "a/mix::q4"), ("a/mix", "t2", "a/mix::q4")]],
+        "references": [{"sub_area": "t1", "metric": m, "frontier": "overall", "model_id": i, "value": 1.0}
+                       for m, i in [("good", "a/mix"), ("bad", "a/mix")]]}
+
+
+def test_redact_blanks_everything_behind_an_uncleared_source(atlas):
+    before = copy.deepcopy(atlas)
+    assert leaks(atlas, SOURCES)
+    pub = redact(atlas, SOURCES)
+    assert atlas == before and leaks(pub, SOURCES) == []
+    r = {x["id"]: x for x in pub["records"]}
+    assert r["a/ok::bf16"] == atlas["records"][0]
+    mix = r["a/mix::bf16"]
+    assert mix["raw_scores"]["good"]["value"] == 0.6
+    assert mix["raw_scores"]["bad"]["value"] is None
+    assert mix["raw_scores"]["bad"]["withheld"] == {"source": "Unsure board", "url": "https://U"}
+    assert mix["norm_score"]["t1"]["value"] is None and mix["norm_score"]["t1"]["withheld"] == ["bad"]
+    assert mix["norm_score"]["t2"]["value"] == 50.0
+    assert r["a/mix::q4"]["norm_score"]["t1"]["value_commercial"] is None
+    assert r["a/card::bf16"]["raw_scores"]["card"]["value"] is None
+    assert r["a/lost::bf16"]["norm_score"]["t1"]["value"] is None
+    assert [c["norm_score"] for c in pub["cells"]] == [50.0, None, 50.0]
+    assert [x["value"] for x in pub["references"]] == [1.0, None]
+
+
+@pytest.mark.parametrize("spoil", [
+    lambda p: p["records"][1]["raw_scores"]["bad"].update(value=0.7),
+    lambda p: p["records"][2]["norm_score"]["t1"].update(value=1.0),
+    lambda p: p["records"][1]["norm_score"]["t1"]["components"].update(bad=1.0),
+    lambda p: p["cells"][1].update(norm_score=1.0),
+    lambda p: p["references"][1].update(value=1.0)])
+def test_leaks_finds_each_kind(atlas, spoil):
+    pub = redact(atlas, SOURCES)
+    spoil(pub)
+    assert len(leaks(pub, SOURCES)) == 1
+
+
+def raw_folder(tmp_path, **extra):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    pd.DataFrame({"model_id": ["a/x"], "license": ["mit"], "model_index": ["[secret card score]"], **extra}).to_parquet(raw / "models.parquet")
+    pd.DataFrame({"model_id": ["a/x"], "bytes": [1]}).to_parquet(raw / "variants.parquet")
+    pd.DataFrame({"source": ["open", "unsure", "closed"], "value": [1.0, 2.0, 3.0]}).to_parquet(raw / "benchmarks.parquet")
+    man = tmp_path / "manifest.tsv"
+    man.write_text("path\tbytes\tsha256\n" + "".join(
+        f"{p.name}\t0\t{hashlib.sha256(p.read_bytes()).hexdigest()}\n" for p in raw.iterdir()))
+    return raw, man
+
+
+def test_public_raw_keeps_only_cleared_rows_and_columns(tmp_path):
+    raw, man = raw_folder(tmp_path)
+    files, report = build_release.public_raw(raw, SOURCES, man)
+    (tmp_path / "b.parquet").write_bytes(files["raw/benchmarks.parquet"])
+    (tmp_path / "m.parquet").write_bytes(files["raw/models.parquet"])
+    assert pd.read_parquet(tmp_path / "b.parquet")["source"].tolist() == ["open"]
+    assert "model_index" not in pd.read_parquet(tmp_path / "m.parquet").columns
+    assert [r["shared_rows"] for r in report] == [1, 1, 1]
+    (raw / "variants.parquet").write_bytes(b"changed")
+    with pytest.raises(SystemExit, match="not the archived input"):
+        build_release.public_raw(raw, SOURCES, man)
+
+
+def test_public_raw_stops_on_a_column_nobody_decided_about(tmp_path):
+    raw, man = raw_folder(tmp_path, new_field=["?"])
+    with pytest.raises(SystemExit, match="new_field"):
+        build_release.public_raw(raw, SOURCES, man)
+
+
+def test_archives_are_reproducible(tmp_path):
+    for n in ("a", "b"):
+        build_release.tar_gz(tmp_path / n, {"x/y": b"1", "z": b"2"}, 1_700_000_000)
+    assert (tmp_path / "a").read_bytes() == (tmp_path / "b").read_bytes()
+
+
+@pytest.mark.parametrize("snap,spec", yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text()).items())
+def test_cited_snapshot_is_unchanged(snap, spec):
+    path = ROOT / spec["file"]
+    assert build_release.sha256(path) == spec["sha256"]
+    assert spec["sha256"] in (path.parent / f"{path.name}.sha256").read_text()
+    # the frozen Croissant record of the snapshot names the same bytes
+    dist = json.loads((path.parent / "croissant.json").read_text())["distribution"]
+    for f in dist:
+        name = f["contentUrl"].rsplit("/", 1)[1]
+        local = path if name == path.name else ROOT / spec["frozen"] / name
+        assert build_release.sha256(local) == f["sha256"], name
+
+
+def test_set_doi_reaches_every_citation_and_the_checksums(tmp_path):
+    stats = {"release_date": "2027-01-05", "build_date": "2026-12-11", "raw_note": "", "full_sha256": "x",
+             **dict.fromkeys(["variants", "models", "edge_models", "reference_models", "cells", "references",
+                              "scores_shared", "scores_withheld", "norm_shared", "norm_withheld", "refs_withheld"], 1234)}
+    (tmp_path / "croissant-s.json").write_text("{}")
+    (tmp_path / "release_stats.json").write_text(json.dumps(stats))
+    build_release.build_metadata(tmp_path, "s", stats, None)
+    assert "DOI not assigned" in (tmp_path / "README.md").read_text()
+    doi = "10.5281/zenodo.123"
+    subprocess.run([sys.executable, "tools/build_release.py", "--snapshot", "s", "--out", str(tmp_path), "--set-doi", doi],
+                   cwd=ROOT, check=True, capture_output=True)
+    for f in ("README.md", "CITATION.cff", "croissant-s.json"):
+        text = (tmp_path / f).read_text()
+        assert doi in text and "not assigned" not in text and "{{" not in text
+    assert yaml.safe_load((tmp_path / "CITATION.cff").read_text())["doi"] == doi
+    for line in (tmp_path / "SHA256SUMS").read_text().splitlines():
+        want, name = line.split("  ")
+        assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == want

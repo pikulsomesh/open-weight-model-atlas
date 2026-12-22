@@ -20,7 +20,24 @@ concurrency:
   group: snapshot-correct-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # A snapshot never changes once it exists: a rerun on 2026-12-18 replaced a file the paper cites.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      exists: ${{ steps.look.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: snapshots
+      - id: look
+        run: |
+          if [ -e "snapshots/$VERSION/atlas-$VERSION.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Snapshot $VERSION already exists and is not rebuilt. Use a new version number."
+          fi
   correct:
+    needs: gate
+    if: needs.gate.outputs.exists != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
