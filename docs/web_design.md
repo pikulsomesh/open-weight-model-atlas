@@ -52,6 +52,14 @@ links and focus rings light blue, score scale stepped dark-to-red.
   tables scroll inside `.table-wrap`.
 - Focus: 2 px blue outline on every focusable element (`:focus-visible`).
 
+## Plain names and top picks
+
+- Task, area and device names shown to visitors come from `site/labels.js`; add a plain name there when
+  the taxonomy or the compute tiers gain an entry (the browser test fails otherwise).
+- Top picks rank only models with a quality score. If none has one, cards are shown without a rank.
+- Speeds are given in everyday words first (`ATLAS_LABELS.speed`), with the raw number below.
+- "How to run it" (`site/runhelp.js`) names a free app only where the file opens in one.
+
 ## Accessibility
 
 - WCAG AA contrast for text: body ink on white is 16:1, muted `#4B4B4B` is 8.6:1. Do not use

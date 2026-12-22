@@ -94,7 +94,7 @@
     const ql = q.toLowerCase().trim();
     if (ql.length < 3) return [];
     const re = new RegExp("(^|[^\\p{L}])" + ql.replace(RE_ESC, "\\$&"), "u");
-    return tasks.filter((t) => re.test(`${t.name} ${TASK_WORDS[t.id] || ""}`.toLowerCase())).slice(0, 4);
+    return tasks.filter((t) => re.test(`${t.name} ${t.tech || ""} ${TASK_WORDS[t.id] || ""}`.toLowerCase())).slice(0, 4);
   }
 
   // ---------- spelling help ----------
@@ -174,8 +174,8 @@
       return;
     }
     const status = (r) => r.large ? "No version that fits a 16 GB computer, kept for comparison"
-      : ctx.hw === "all" ? (r.fits.length ? `Fits ${r.fits.length} device type${r.fits.length === 1 ? "" : "s"}` : "Fits none of the devices")
-        : fitsHere(r) ? `Fits: ${ctx.tier}` : r.fits.length ? `${ctx.mobile ? "No ready-to-run file that fits" : "Does not fit"}: ${ctx.tier}` : "Fits none of the devices";
+      : ctx.hw === "all" ? (r.fits.length ? `Fits ${r.fits.length} device type${r.fits.length === 1 ? "" : "s"}` : "No file known to fit these devices")
+        : fitsHere(r) ? `Fits: ${ctx.tier}` : r.fits.length ? `${ctx.mobile ? "No ready-to-run file that fits" : "Does not fit"}: ${ctx.tier}` : "No file known to fit these devices";
     const row = ({ r }) => {
       const go = r.tasks.includes(ctx.sub) ? ctx.sub : r.tasks[0];
       const names = r.tasks.map((t) => taskName[t] || t);

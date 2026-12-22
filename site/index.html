@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="flow.css">
   <link rel="stylesheet" href="search.css">
 </head>
 <body class="wide">
@@ -70,8 +71,8 @@
     <!-- AUTHOR-REWRITE: headline and intro paragraph are a draft; rework in your own words. -->
     <h1>Find a small AI model that runs on your own device</h1>
     <p class="lede">
-      Choose what you want to do and your device in the filters. You get the best models that fit, with how good,
-      how fast and how free to use each one is. <a href="guide.html">New to this? Read the 2-minute guide.</a>
+      Choose a task and your device. You get the three best free-to-download models that fit, and how to run them.
+      <a href="guide.html">New to this? Start here.</a>
     </p>
     <section id="device-check" class="device-check" hidden aria-live="polite"></section>
     <div class="find-box" role="search">
@@ -87,6 +88,8 @@
     </div>
     <div id="chips" class="chips" hidden></div>
     <section id="shortlist" class="shortlist" aria-live="polite"></section>
+    <section id="notes" class="shortlist notes" aria-label="Notes on these picks"></section>
+    <section id="score-info" class="notes"></section>
 
     <details id="all-models" class="all-models">
     <summary><h2 class="matrix-title" id="matrix-title">See all models</h2></summary>
@@ -100,7 +103,7 @@
 
     <section id="detail" class="detail" hidden aria-live="polite"></section>
 
-    <p class="small muted more-in-paper">How scores, speed, memory fit and license types are worked out is explained in the paper, linked from <a href="about.html#research">Research</a>. License types are guidance, not legal advice.</p>
+    <p class="small muted more-in-paper">Learn <a href="guide.html#scores">how to read a score</a>, <a href="guide.html#fit-rule">how fit is decided</a> and <a href="about.html#licenses">what the license types mean</a>. License types are guidance, not legal advice.</p>
   </main>
   </div>
   <footer id="footer">
@@ -114,6 +117,8 @@
   <script src="license.js"></script>
   <script src="families.js"></script>
   <script src="detect.js"></script>
+  <script src="labels.js"></script>
+  <script src="runhelp.js"></script>
   <script src="search.js"></script>
   <script src="app.js"></script>
 </body>

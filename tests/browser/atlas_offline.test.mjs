@@ -36,6 +36,21 @@ try {
   if (!(await page.isVisible("#device-check"))) fail("first visit should ask to confirm the device");
   await page.click('#device-check button.primary');
   if (await page.isVisible("#device-check")) fail("confirming should hide the device question");
+  // A bare visit does not recommend models whose license nobody has checked, and says how to run a pick.
+  if (await page.$eval("#lic-use input:checked", (i) => i.value) !== "research") fail("a bare visit should start on personal use or research");
+  // Scored and unscored models are never ranked together.
+  const quality = await page.$$eval("#shortlist .pick", (els) => els.map((e) => /%/.test(e.querySelector("dd").textContent)));
+  if (new Set(quality).size > 1) fail("top picks mix scored and unscored models");
+  if (await page.$("#shortlist [data-run]")) {
+    await page.click("#shortlist [data-run]");
+    if (!/How to run/.test(await page.textContent("#run-panel"))) fail("How to run it should open the steps");
+    await page.click("#shortlist [data-run]");
+    if (await page.isVisible("#run-panel")) fail("a second click should close the steps");
+  }
+  // Every task and device in the data has a plain name.
+  const unnamed = await page.evaluate(async () => { const m = window.ATLAS_LABELS.apply(await (await fetch("data/meta.json")).json());
+    return [...m.tiers, ...m.areas.flatMap((a) => a.sub_areas)].filter((x) => x.name === x.tech && x.id !== "text.small_edge").map((x) => x.id); });
+  if (unnamed.length) fail("no plain name in labels.js for: " + unnamed.join(", "));
   await page.goto(`http://localhost:${port}/#hw=all`);
   await page.waitForSelector("#matrix thead th", { state: "attached" });
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");

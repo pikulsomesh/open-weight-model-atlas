@@ -34,3 +34,4 @@
   .sr-list button, .chip { min-height: 32px; }
   .result-bar .copy { margin-left: 0; }
 }
+.sr-list .lic { white-space: nowrap; display: inline-block; }
