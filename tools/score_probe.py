@@ -258,8 +258,10 @@ def main() -> int:
         except Exception:   # one dead source must not hide the others
             say(f"\n{f.__name__} failed:\n```\n{traceback.format_exc()[-1500:]}\n```")
     rep = ROOT / "docs/reports"
-    (rep / "score_probe.md").write_text("\n".join(OUT) + "\n")
-    pd.DataFrame(ROWS).to_csv(rep / "score_probe_rows.tsv", sep="\t", index=False)
+    part = "_".join(["score_probe", *sys.argv[1:]])   # a run of named parts must not replace the full report
+    (rep / f"{part}.md").write_text("\n".join(OUT) + "\n")
+    if ROWS:
+        pd.DataFrame(ROWS).to_csv(rep / f"{part}_rows.tsv", sep="\t", index=False)
     return 0
 
 

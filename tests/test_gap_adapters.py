@@ -122,8 +122,8 @@ def test_source_dates_counts_what_a_fresh_read_adds():
 
     from tools.source_dates import compare
     cols = ["source_model", "metric", "settings", "value"]
-    old = pd.DataFrame([["a", "m", "s", 1.0], ["b", "m", "s", 2.0], ["c", "m", None, 3.0]], columns=cols)
-    new = pd.DataFrame([["a", "m", "s", 1.0], ["b", "m", "s", 2.5], ["d", "m", "s", 4.0]], columns=cols)
+    old = pd.DataFrame([["a", "m", "s; 95% CI [1, 2]; votes 3", 1.0], ["b", "m", "s", 2.0], ["c", "m", None, 3.0]], columns=cols)
+    new = pd.DataFrame([["a", "m", "s; 95% CI [1, 3]; votes 4", 1.0], ["b", "m", "s", 2.5], ["d", "m", "s", 4.0]], columns=cols)
     assert compare(old, new) == {"rows": 3, "models": 3, "new_rows": 1, "new_models": ["d"], "changed": 1, "gone": 1}
 
 

@@ -52,8 +52,10 @@ def live_date(src: dict) -> tuple[str | None, str]:
 
 def compare(old: pd.DataFrame, new: pd.DataFrame) -> dict:
     """Rows and models that only the new read has, scores that changed, and rows that are gone."""
-    k_old = {tuple(x[:3]): x[3] for x in old[KEY + ["value"]].astype(object).values.tolist()}
-    k_new = {tuple(x[:3]): x[3] for x in new[KEY + ["value"]].astype(object).values.tolist()}
+    def rows(df: pd.DataFrame) -> dict:
+        # LMArena writes each score's interval and vote count into the settings; they move with every update
+        return {(m, k, str(s).split("; 95% CI")[0]): v for m, k, s, v in df[KEY + ["value"]].astype(object).values.tolist()}
+    k_old, k_new = rows(old), rows(new)
     models = {k[0] for k in k_new} - {k[0] for k in k_old}
     return {"rows": len(k_new), "models": len({k[0] for k in k_new}), "new_rows": len(k_new.keys() - k_old.keys()),
             "new_models": sorted(map(str, models)),
