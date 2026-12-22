@@ -82,19 +82,33 @@ def name_params(model_id: str) -> float | None:
 MAX_BYTES_PER_PARAM = 8.0   # fp32 is 4; twice that allows a second copy or a bundled encoder
 
 
-def settle_params(mid: str, published: float | None, wbytes: float | None) -> tuple[float | None, bool, str | None]:
+PACKED = re.compile(r"(?<![a-z0-9])exl[23](?![a-z0-9])", re.I)
+
+
+def hub_params(total: float | None, by_dtype: dict) -> float | None:
+    """The Hub's parameter count: `total`, or the sum over tensor types when `total` covers a fraction of it
+    (NousResearch/Hermes-4-14B: total 0.0004B, tensors 14.8B; 17 such models on 2026-12-22)."""
+    n = sum(v for v in by_dtype.values() if v) if by_dtype else 0
+    return n if n and (not total or total < 0.5 * n) else total
+
+
+def settle_params(mid: str, published: float | None, wbytes: float | None, pipeline: bool = False) -> tuple[float | None, bool, str | None]:
     """(parameters, predicted?, note). The Hub's safetensors count, unless the weight files or the name
     contradict it; without a count, weight bytes / 2 (fp16), or the size in the name.
 
     Hub counts can cover one small file of a repo (InternVL3_5-GPT-OSS-20B: 0.39B for 42 GB) or a packed
-    tensor format; file sizes can cover several checkpoints (rwkv-4-pile-7b: 502 GB). The name breaks the
+    tensor format; file sizes are twice as large in FP32. The name breaks the
     tie only where it explains the files better; a name larger than the files is not trusted, because
-    drafts, adapters and distilled models carry the size of their base model."""
+    drafts, adapters and distilled models carry the size of their base model. EXL2/EXL3 files are the
+    exception: their tensors are packed, so the count is far too low and the name is right. `pipeline`: an
+    image or video pipeline, whose files rightly hold much more than the counted denoiser."""
     nb = name_params(mid)
     if published:
+        if nb and nb > 1.3 * published and PACKED.search(mid):
+            return nb, True, "Parameter count PREDICTED from the size in the model name (the file packs several weights per number)."
         if wbytes and wbytes / published > MAX_BYTES_PER_PARAM:
             named = nb if nb and nb > 2 * published and 0.3 <= wbytes / nb <= MAX_BYTES_PER_PARAM else None
-            if named or wbytes / published > 1000:
+            if named or wbytes / published > (1000 if pipeline else 20):
                 return (named or wbytes / 2, True,
                         f"Hub metadata reported {published:,.0f} parameters (implausible); PREDICTED from "
                         + ("the size in the model name." if named else "weight-file bytes."))
@@ -104,10 +118,11 @@ def settle_params(mid: str, published: float | None, wbytes: float | None) -> tu
         return published, False, None
     if wbytes:
         est = wbytes / 2
-        # one fp32 copy is 2x the fp16 estimate; more means several checkpoints in one repo
-        if nb and 1.5 * nb < est <= 100 * nb:
+        # one fp32 copy is 2x the fp16 estimate. Other ratios are left alone: a name can give the active
+        # parameters only (MolmoE-1B: 7.2B in total)
+        if nb and 1.7 * nb < est <= 2.6 * nb:
             return nb, True, ("Parameter count PREDICTED from the size in the model name "
-                              "(the weight files are larger: FP32 or several checkpoints).")
+                              "(the weight files are twice as large, as FP32 files are).")
         return est, True, None
     if nb:
         return nb, True, ("Parameter count PREDICTED from the size in the model name "
@@ -348,7 +363,8 @@ def main() -> int:
         params = float(m["params_total"]) if pd.notna(m["params_total"]) else None
         wbytes = m["weights_bytes_files"] if pd.notna(m["weights_bytes_files"]) else m["weights_bytes_dtype"]
         params, params_est, params_fix = settle_params(
-            mid, params, float(wbytes) if pd.notna(wbytes) and wbytes else None)
+            mid, hub_params(params, json.loads(m["params_by_dtype"] or "{}")),
+            float(wbytes) if pd.notna(wbytes) and wbytes else None, bool(m.get("weights_bytes_components")))
         if not params and not ov.get("params_total"):
             # 2026-12.1 fix: an unknown size can neither default to "reference" nor define a reference value
             dropped[mid] = "unknown size: no parameter count, no weight files and no size in the name"
@@ -446,7 +462,9 @@ def main() -> int:
                         "id": f"{mid}::{orig_slug}", "variant_repo_id": mid, "variant_file": None,
                         "quant_method": qm, "native_low_bit": bool(low_bit), "quant_type": qtype,
                         "quant_bits": bits,
-                        "bits_per_weight": round(wbytes * 8 / params, 2) if params and wbytes and not params_est else None,
+                        # a pipeline's bytes include text encoders and VAE, its parameter count only the denoiser
+                        "bits_per_weight": round(wbytes * 8 / params, 2)
+                        if params and wbytes and not params_est and not m.get("weights_bytes_components") else None,
                         "format": fmt, "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": mgb,
                         "compute_fit": fit_for(area, mgb, fmt, qm),
                         "evidence": {k: v for k, v in {

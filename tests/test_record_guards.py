@@ -2,7 +2,7 @@
 import pytest
 
 from pipeline.build import pick_file
-from pipeline.classify import name_params, release_date, settle_params
+from pipeline.classify import hub_params, name_params, release_date, settle_params
 from pipeline.ingest_hf import parse_gguf_files, weight_bytes, weight_bytes_by_component
 from pipeline.variant_match import helper_file, plausible_size, same_model
 
@@ -62,6 +62,15 @@ def test_weight_bytes_count_one_copy():
     assert weight_bytes([s("model.safetensors", 100), s("hf/model.safetensors", 100)]) == 100
     assert weight_bytes([s("model.safetensors", 100), s("speech_tokenizer/model.safetensors", 30)]) == 130
     assert weight_bytes([s("pytorch_model.bin", 10), s("optimizer.pt", 20)]) == 10
+    # several releases of one size in a folder, named copies, weights kept in checkpoints/
+    assert weight_bytes([s("RWKV-7B-a.pth", 100), s("RWKV-7B-b.pth", 100)]) == 100
+    assert weight_bytes([s("model.safetensors", 100), s("sapiens_seg.safetensors", 100)]) == 100
+    assert weight_bytes([s("high_noise.safetensors", 100), s("low_noise.safetensors", 100)]) == 200
+    assert weight_bytes([s("vae/vae.pth", 5), s("checkpoints/dit.pth", 100)]) == 105
+    assert weight_bytes([s("model_index.json"), s("transformer/a.safetensors", 100), s("transformer_ode/a.safetensors", 100),
+                         s("transformer_2/a.safetensors", 100)]) == 200
+    # equal files that the Hub's tensor count says are all needed
+    assert weight_bytes([s(f"layer{i}.safetensors", 100) for i in range(9)], expected=900) == 900
     # a Diffusers pipeline keeps its components
     assert weight_bytes_by_component([s("model_index.json"), s("vae/a.safetensors", 1), s("unet/a.safetensors", 8),
                                       s("unet/a.non_ema.safetensors", 8), s("whole.safetensors", 9)]) == {"vae": 1, "unet": 8}
@@ -70,9 +79,13 @@ def test_weight_bytes_count_one_copy():
 def test_parameter_counts():
     assert name_params("Qwen/Qwen-1_8B") == 1.8e9 and name_params("stabilityai/stablelm-2-1_6b") == 1.6e9
     assert settle_params("Qwen/Qwen3-8B", 8.2e9, 16.4e9) == (8.2e9, False, None)
-    assert settle_params("BlinkDL/rwkv-4-pile-7b", None, 502e9)[:2] == (7e9, True)
+    assert settle_params("microsoft/Orca-2-7b", None, 26.95e9)[:2] == (7e9, True)      # FP32
+    assert settle_params("allenai/MolmoE-1B-0924", None, 28.9e9)[:2] == (14.45e9, True)
     assert settle_params("OpenGVLab/InternVL3_5-GPT-OSS-20B", 0.392e9, 42e9)[:2] == (20e9, True)
     assert settle_params("a/draft-for-70B", None, 1e9)[:2] == (0.5e9, True)      # files beat a larger name
+    assert hub_params(4e5, {"BF16": 14_768_307_200}) == 14_768_307_200 and hub_params(8e9, {"BF16": 8e9}) == 8e9
+    assert settle_params("x/Qwen4-35B-A3B-EXL3-v2-12GB", 6.3e9, 12.6e9)[:2] == (35e9, True)
+    assert settle_params("org/pixart", 0.6e9, 21.8e9, pipeline=True)[0] == 0.6e9
     assert settle_params("a/unknown", None, None) == (None, False, None)
 
 

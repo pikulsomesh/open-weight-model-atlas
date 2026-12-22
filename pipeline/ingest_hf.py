@@ -26,6 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
+from pipeline.classify import hub_params, settle_params
 from pipeline.variant_match import helper_file, same_model
 from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today
 
@@ -146,8 +147,8 @@ def is_reupload(m: dict) -> bool:
     return False
 
 
-def weight_bytes(siblings: list[dict]) -> int | None:
-    comp = weight_bytes_by_component(siblings)
+def weight_bytes(siblings: list[dict], expected: int | None = None) -> int | None:
+    comp = weight_bytes_by_component(siblings, expected)
     return sum(comp.values()) or None if comp else None
 
 
@@ -157,11 +158,20 @@ COPY_DIR = re.compile(
     r"(^|/)(checkpoints?([-_]\d+)?|(global_?)?(step|epoch|iter)s?[-_]?\d+(k|m|b)?|last-checkpoint|runs|logs|optimizer|training|"
     r"original|metal|fp16|fp32|bf16|float16|int8|int4|[348]-?bit|quantized|onnx\w*|openvino\w*|coreml|tflite|gguf|"
     r"mlx\w*|flax|tensorrt|ncnn|exl2|awq|gptq|unquantized)/", re.I)
-STATE_FILE = re.compile(r"(^|/)(optimizer|scheduler|scaler|rng_state\w*|training_args|trainer_state|random_states\w*)"
+STATE_FILE = re.compile(r"(^|/)(optimizer|scheduler|scaler|rng_state\w*|training_args|trainer_state|random_states\w*|\d-?gram|kenlm)"
                         r"[^/]*\.(bin|pt|pth|safetensors)$", re.I)
 
 
-def weight_bytes_by_component(siblings: list[dict]) -> dict[str, int]:
+def weight_bytes_by_component(siblings: list[dict], expected: int | None = None) -> dict[str, int]:
+    """One copy of the weights (_components). `expected` = bytes of the Hub's own tensor count: when the
+    equal-size rule leaves less than that, the equal files were shards without an "-of-" name, so they count."""
+    out = _components(siblings, True)
+    if expected and sum(out.values()) < 0.8 * expected:
+        out = _components(siblings, False)
+    return out
+
+
+def _components(siblings: list[dict], drop_equal: bool) -> dict[str, int]:
     """Weight bytes of ONE copy of the model, per top-level folder (a Diffusers pipeline's components:
     text_encoder, transformer/unet, vae, ...); "" for files at the repo root.
 
@@ -172,10 +182,19 @@ def weight_bytes_by_component(siblings: list[dict]) -> dict[str, int]:
              if s["rfilename"].lower().endswith(WEIGHT_EXT) and not STATE_FILE.search(s["rfilename"])]
     if not files:
         return {}
-    if any(s["rfilename"] == "model_index.json" for s in siblings):
-        files = [(f, sz) for f, sz in files if "/" in f] or files
+    pipeline = any(s["rfilename"] == "model_index.json" for s in siblings)
+    if pipeline:   # components are the root folders; a nested pipeline is another version
+        files = [(f, sz) for f, sz in files if f.count("/") == 1] or files
     main = [(f, sz) for f, sz in files if not COPY_DIR.search(f)]
-    if main:
+    loadable = [sz for f, sz in main if not f.lower().endswith((".onnx", ".gguf"))]
+    copies = [(f, sz) for f, sz in files if COPY_DIR.search(f)]
+    if copies and max(sz for _, sz in copies) > 3 * sum(loadable):
+        # the weights themselves sit in a folder such as checkpoints/ beside small parts
+        groups: dict[str, list[tuple[str, int]]] = defaultdict(list)
+        for f, sz in copies:
+            groups[f.rsplit("/", 1)[0]].append((f, sz))
+        files = main + one_copy(max(groups.values(), key=lambda g: sum(sz for _, sz in g)), drop_equal)
+    else:
         files = main
     # Prefer one serialization: safetensors over bin/pt; skip onnx/gguf copies.
     has_st = any(f.lower().endswith(".safetensors") for f, _ in files)
@@ -185,23 +204,38 @@ def weight_bytes_by_component(siblings: list[dict]) -> dict[str, int]:
         if low.endswith((".onnx", ".gguf")) or (has_st and not low.endswith(".safetensors")):
             continue
         by_dir[f.rsplit("/", 1)[0] if "/" in f else ""].append((f, sz))
-    if not main:   # only copies: one of them is the model (the largest folder)
-        d = max(by_dir, key=lambda k: sum(sz for _, sz in by_dir[k]), default=None)
-        by_dir = {d: by_dir[d]} if d is not None else {}
     out: dict[str, int] = {}
     for d, fl in by_dir.items():
-        # Diffusers repos often ship fp32 + fp16 (and EMA + non-EMA) copies per folder.
-        chosen = [x for x in fl if ".fp16." in x[0]] or [x for x in fl if ".fp32." not in x[0]] or fl
-        chosen = [x for x in chosen if "non_ema" not in x[0]] or chosen
-        # a single "consolidated" file beside its shards is the same model again
-        if any("-of-" in f for f, _ in chosen):
-            chosen = [x for x in chosen if "-of-" in x[0]]
         top = d.split("/")[0] if d else ""
-        out[top] = out.get(top, 0) + sum(sz for _, sz in chosen)
-    # a folder as large as the root files is a second copy of them
-    if out.get(""):
-        out = {k: v for k, v in out.items() if not k or not 0.95 <= v / out[""] <= 1.05}
+        out[top] = out.get(top, 0) + sum(sz for _, sz in one_copy(fl, drop_equal))
+    root = out.get("", 0)
+    for k in sorted(out, reverse=True):
+        same = [o for o in out if o != k and 0.95 * out[o] <= out[k] <= 1.05 * out[o] and not NOISE.search(k)]
+        if (k and root and "" in same                                         # the root files again
+                or any(re.match(re.escape(o) + r"_[a-z]", k) for o in same if o)      # transformer_ode, _init, _full
+                or (same and not root and not pipeline)):                     # peer folders: releases of one model
+            del out[k]
     return {k: v for k, v in out.items() if v}
+
+
+NOISE = re.compile(r"(high|low)[-_]?noise", re.I)   # Wan 2.2 needs both of its equally large experts
+
+
+def one_copy(files: list[tuple[str, int]], drop_equal: bool = True) -> list[tuple[str, int]]:
+    """The files of one folder without its other copies: fp16 beside fp32, EMA beside non-EMA, a single file
+    beside its shards, and further checkpoints as large as the main file."""
+    fp16 = [x for x in files if re.search(r"[._-]fp16[.-]", x[0])]
+    chosen = fp16 or [x for x in files if not re.search(r"[._-]fp32[.-]", x[0])] or files
+    chosen = [x for x in chosen if "non_ema" not in x[0]] or chosen
+    if any("-of-" in f for f, _ in chosen):
+        return [x for x in chosen if "-of-" in x[0]]
+    standard = re.compile(r"(^|/)(model|pytorch_model|diffusion_pytorch_model)(\.fp16)?\.(safetensors|bin)$")
+    chosen = sorted(chosen, key=lambda x: (not standard.search(x[0]), -x[1]))
+    kept: list[tuple[str, int]] = []
+    for f, sz in chosen:
+        if not drop_equal or NOISE.search(f) or not kept or sz < 0.95 * kept[0][1]:
+            kept.append((f, sz))
+    return kept
 
 
 def lic_tag(m: dict) -> str | None:
@@ -376,9 +410,9 @@ def detail_row(http: Http, mid: str, tags_from: list[str]) -> dict | None:
         "last_modified": (d.get("lastModified") or "")[:10] or None,
         "params_total": params_total,
         "params_by_dtype": json.dumps(params_by_dtype),
-        "weights_bytes_files": weight_bytes(siblings),
+        "weights_bytes_files": weight_bytes(siblings, dtype_bytes),
         # per Diffusers component (text_encoder, transformer, vae, ...): video memory is staged
-        "weights_bytes_components": json.dumps(weight_bytes_by_component(siblings))
+        "weights_bytes_components": json.dumps(weight_bytes_by_component(siblings, dtype_bytes))
         if any(s["rfilename"] == "model_index.json" for s in siblings) else None,
         "weights_bytes_dtype": dtype_bytes,
         "base_model_card": json.dumps(card.get("base_model")) if card.get("base_model") else None,
@@ -409,7 +443,11 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
         return []
     # edge scope: only models inside the edge bound get variants (reference ceilings do not)
     edge_max = float(edge_cfg()["max_params"])
-    est = mdf["params_total"].fillna(mdf["weights_bytes_files"].fillna(mdf["weights_bytes_dtype"]) / 2)
+    wb = mdf["weights_bytes_files"].fillna(mdf["weights_bytes_dtype"])
+    est = pd.Series([settle_params(m, hub_params(float(p) if pd.notna(p) else None, json.loads(t or "{}")),
+                                   float(w) if pd.notna(w) else None, isinstance(c, str))[0]
+                     for m, p, t, w, c in zip(mdf["model_id"], mdf["params_total"], mdf["params_by_dtype"], wb,
+                                              mdf["weights_bytes_components"])], index=mdf.index, dtype=float)
     # curated params_total overrides (classify applies them too) decide the edge bound here as well
     ovr = {o["model_id"]: o["set"]["params_total"]
            for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []
@@ -439,7 +477,7 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
             found = http.get_json(f"{HF}/api/models", params={
                 "search": f"{mid.split('/')[-1]}-GGUF", "sort": "downloads", "direction": "-1", "limit": 30}) or []
             own += [k for k in found if k["id"] not in seen_ids and same_model(mid, k["id"])
-                    and (k["id"].split("/")[0].lower() in prefer
+                    and (k["id"].split("/")[0].lower() in {*prefer, mid.split("/")[0].lower()}
                          or mid in {b for ids in base_models(k).values() for b in ids})]
         best: dict[str, list[dict]] = defaultdict(list)
         for k in own:
@@ -461,8 +499,10 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
             # a pinned repo outside the top-50 listing still needs its own tags: without them
             # variant_license is None and classify.py skips the repackage license check, so the
             # file silently inherits the original's tier (2026-12-11 build: 16 files from 5 repos)
-            gg = [k for k in gg if k["id"] == pinned] or [pinned_info(http, pinned)]
-        for k in gg[:1]:
+            gg = ([k for k in gg if k["id"] == pinned] or [pinned_info(http, pinned)]) \
+                + [k for k in gg if k["id"] != pinned]
+        for k in gg[:4]:   # the first repo that has a usable file; a pinned one can hold helper files only
+            before = len(variants)
             tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
             for label, info in parse_gguf_files(tree, mid).items():
                 if label not in keep_labels:
@@ -473,6 +513,8 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
                                  "format": "gguf", "variant_file": info["file"],
                                  "bytes": info["bytes"], "downloads": k.get("downloads"),
                                  "accessed": today()})
+            if len(variants) > before:
+                break
         # MLX / AWQ / GPTQ / EXL2: the top repo per bit width
         for meth in ("mlx", "awq", "gptq"):
             seen_bits = set()

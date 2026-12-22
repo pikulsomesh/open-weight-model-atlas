@@ -14,7 +14,7 @@ Exit code 1 if a rule has violations; R9, R10 and R13 are report-only (listed, n
      reference score is neither a self-reported model-card value nor an IFEval run without the chat template
   R8 score dates: no PUBLISHED score is dated with the build date (an unknown evaluation date stays empty)
   R9 size plausibility (report only): a record's (not load-time int8) bits per weight (stored, else disk_gb x 8e9 / params_total) is at
-     most 33 (fp32 is 32; more means duplicated weight files or a wrong parameter count) and, for an original record
+     most 33 outside image and video pipelines (fp32 is 32; more means duplicated weight files or a wrong parameter count) and, for an original record
      that is not natively low-bit, at least 1 (less means an incomplete file list or a wrong parameter count)
   R10 precision-variant lineage (report only): a model named <original>-fp8 / -nvfp4 / -fp4 / -int8 / -int4 / -df11
      whose original is in the snapshot must link to it (base_model), or be cataloged as a file of that model
@@ -146,6 +146,8 @@ def check(d):
             bpw = disk * 8e9 / p
         if bpw is None:
             continue
+        if bpw > MAX_BPW and r["area"] in ("image_generation", "video"):
+            continue    # the files include text encoders and VAE, the parameter count only the denoiser
         if bpw > MAX_BPW:
             v.append(f"{r['id']}: {bpw:.2f} bits/weight ({disk} GB, {(p or 0) / 1e9:.3g}B params)")
         elif r["quant_method"] == "none" and not r.get("native_low_bit") and bpw < MIN_BPW_ORIG:

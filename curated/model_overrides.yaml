@@ -70,3 +70,27 @@ overrides:
     set: {sub_area: vision.vqa, params_total: 422100000000}
     reason: "Mistral 5 Flash: text and image input, text output, with no pipeline tag on the Hub, so classify dropped it (live update run 50233298834). Model card gives 422.1B total, 24.1B active"
     source: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+  - model_id: DFloat11/Wan2.2-T2V-A14B-DF11
+    set: {params_total: 14288000000}
+    reason: "DFloat11 stores compressed bytes, so the Hub counts only 0.23B; the repo holds one of the two 14.3B experts of Wan-AI/Wan2.2-T2V-A14B-Diffusers (19.5 GB, about 70% of BF16). Record audit, 2026-12-22"
+    source: https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers
+  - model_id: DFloat11/Wan2.2-I2V-A14B-DF11
+    set: {params_total: 14288000000}
+    reason: "DFloat11 stores compressed bytes, so the Hub counts only 0.23B; the repo holds one of the two 14.3B experts of Wan-AI/Wan2.2-I2V-A14B-Diffusers (19.5 GB, about 70% of BF16). Record audit, 2026-12-22"
+    source: https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers
+  - model_id: DFloat11/Wan2.2-I2V-A14B-2-DF11
+    set: {params_total: 14288000000}
+    reason: "DFloat11 stores compressed bytes, so the Hub counts only 0.23B; the repo holds one of the two 14.3B experts of Wan-AI/Wan2.2-I2V-A14B-Diffusers (19.5 GB, about 70% of BF16). Record audit, 2026-12-22"
+    source: https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers
+  - model_id: FastVideo/FastVideo-FastH3-Trim-8-Step-NVFP4
+    set: {params_total: 18688516864}
+    reason: "The 4-bit denoiser is one packed file that the Hub does not count (0.9B); same model as the unquantized FastVideo-FastH3-Trim-8-Step. Record audit, 2026-12-22"
+    source: https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step
+  - model_id: prompthero/openjourney
+    set: {params_total: 859520964}
+    reason: "Fine-tune of Stable Diffusion v1.5; the Hub count (0.12B) is the text encoder alone. UNet size as for the other Stable Diffusion v1 models. Record audit, 2026-12-22"
+    source: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5
+  - model_id: microsoft/bitnet-b1.58-2B-4T
+    set: {params_total: 2412820480}
+    reason: "Ternary weights are packed four to a byte: 521,011,200 bytes x 4 + 328,775,680 BF16 weights; the Hub counts each byte as one parameter. Record audit, 2026-12-22"
+    source: https://huggingface.co/microsoft/bitnet-b1.58-2B-4T
