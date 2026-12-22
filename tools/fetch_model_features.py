@@ -5,8 +5,9 @@ chat template and tags) and writes data/features/model_features.json, which tool
 model pages. Everything here is PUBLISHED: a claim by the model's own files, not a test of how well
 it works. Rules (docs/model_features.md):
   tools     true  = the chat template uses the caller's `tools` list, or a tag says so
-            false = there is a chat template and it does not take tools
-            null  = no chat template to read (shown as "not stated")
+            false = there is a chat template and nothing in its code is about tools
+            null  = no chat template, or one that only handles tool calls and results without
+                    taking a list of tools (shown as "not stated")
   thinking  "switch" = the template has an on/off setting; "yes" = it handles <think> blocks; else null
   json      true  = the template takes a JSON schema / response format, or a tag says so; else null
 Languages are read by tools/language_claims.py, not here.
@@ -26,6 +27,7 @@ HF = "https://huggingface.co"
 OUT = ROOT / "data" / "features" / "model_features.json"
 
 JINJA = re.compile(r"\{%.*?%\}|\{\{.*?\}\}", re.S)
+TOOLS_KEY = re.compile(r"(['\"])tools\1")  # message["tools"], as in Phi-4-mini: the list sits in a message
 LITERAL = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"", re.S)
 # Main tasks whose models are used through a chat template. The others (image generation, speech, search...) are not read.
 CHAT_TASKS = {"text.chat", "text.summarization", "multimodal.generalist", "vision.vqa", "vision.ocr_document",
@@ -50,11 +52,17 @@ def features(d: dict) -> dict:
     """Hub entry -> feature flags, with `from` naming where each stated one was read."""
     tpl = template_of(d)
     # Names used by the template's code; quoted text is dropped so a prompt that mentions tools does not count.
-    code = " ".join(LITERAL.sub("''", b) for b in JINJA.findall(tpl or ""))
+    found = JINJA.findall(tpl or "")
+    blocks, code = " ".join(found), " ".join(LITERAL.sub("''", b) for b in found)
     names = set(re.findall(r"[A-Za-z_]\w*", code))
     tags = {str(t).lower() for t in d.get("tags") or []}
     src = {}
-    tools = None if tpl is None else "tools" in names
+    if tpl is None:
+        tools = None
+    elif "tools" in names or TOOLS_KEY.search(blocks):
+        tools = True
+    else:
+        tools = None if re.search(r"tool_calls|tool_call_id|(['\"])tool\1", blocks) else False
     if tools:
         src["tools"] = "template"
     elif tags & TOOL_TAGS:

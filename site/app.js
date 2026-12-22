@@ -607,7 +607,7 @@
           <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
           <div class="small muted">by ${esc(m.id.split("/")[0])}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : full != null ? `${FULL_SIZE} <span class="raw">(the uncompressed model: ${Math.round(full)}%)</span>` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we tested" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : full != null ? `${FULL_SIZE} <span class="raw">(the uncompressed model: ${Math.round(full)}%)</span>` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>

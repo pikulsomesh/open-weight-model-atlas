@@ -48,17 +48,24 @@ def timed(fn, repeats: int, warmup: int = 1) -> list[float]:
 LOADED: dict[str, str] = {}   # dtypes of the model that was timed; main() writes them into the notes column
 
 
-def precision(model, variant: str):
-    """transformers >= 5 loads a checkpoint in its stored dtype, so a half-precision checkpoint timed as
-    "FP32" really ran in FP16/BF16 (up to 40x slower on CPUs without AMX). FP32 now converts explicitly."""
-    if variant == "FP32":
-        model.float()
+def dtypes(model) -> str:
     by: dict[str, int] = {}
     for p in model.parameters():
         k = str(p.dtype).split(".")[-1]
         by[k] = by.get(k, 0) + p.numel()
     n = sum(by.values()) or 1
-    LOADED["dtype"] = ", ".join(f"{k} {100 * v / n:.0f}%" for k, v in sorted(by.items(), key=lambda z: -z[1]))
+    return ", ".join(f"{k} {100 * v / n:.0f}%" for k, v in sorted(by.items(), key=lambda z: -z[1]))
+
+
+def precision(model, variant: str):
+    """transformers >= 5 loads a checkpoint in its stored dtype, so a half-precision checkpoint timed as
+    "FP32" really ran in FP16/BF16 (up to 40x slower on CPUs without AMX). FP32 now converts explicitly.
+    The dtype before conversion is noted too: it tells whether an older FP32 row of the model was affected."""
+    LOADED["dtype"] = dtypes(model)
+    if variant == "FP32":
+        before = LOADED["dtype"]
+        model.float()
+        LOADED["dtype"] = dtypes(model) + (f" (converted from {before})" if dtypes(model) != before else "")
     return model
 
 
