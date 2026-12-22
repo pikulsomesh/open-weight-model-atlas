@@ -621,7 +621,9 @@
     const fit = models.filter((m) => !m.large);
     if (!fit.length) { box.innerHTML = `<p>No model fits ${esc(tier.on || tier.name)} with these filters. The bigger models are listed below for comparison.</p>`; return; }
     const scored = fit.filter((m) => hwCell(m.id)?.norm_score != null);
-    const top = (scored.length ? scored : fit).slice(0, 3);
+    // A re-upload or converted copy of a model already picked does not take a second place.
+    const picked = new Set(), self = (m) => m.rec.same_as || m.id;
+    const top = (scored.length ? scored : fit).filter((m) => !picked.has(self(m)) && picked.add(self(m))).slice(0, 3);
     const card = (m, k) => {
       const c = hwCell(m.id), i = st._cells.indexOf(c);
       const r = recById()[c.best_variant_id] || m.rec;

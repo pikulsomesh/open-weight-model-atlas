@@ -298,11 +298,17 @@
     if (!L) return "";
     const list = (rows) => `<ul class="m-rel">${rows.map(relRow).join("")}</ul>`;
     const rest = (g) => (g.n > g.top.length ? `<p class="small muted">and ${g.n - g.top.length} more in the atlas.</p>` : "");
-    return `<section id="family"><h2>Family</h2>
+    const o = L.origin, near = o && (o.related || [o.base]), known = o?.related ? near.length > 1 : L.base?.[0]?.length > 1;
+    const from = o && (known ? `<a href="${esc(pageUrl(near[0], st.hw))}">${esc(near[0])}</a>` : ext(hf(near[0]), esc(near[0])));
+    const origin = !o ? "" : `<p>${o.kind === "reupload" ? `This is a copy of ${from}. ${o.evidence === "hash" ? "The weight files are identical." : "The weights are the same."}`
+      : o.kind === "copy" ? `This is ${from} converted to another format or precision, not a different model.`
+      : o.related ? `Its publisher names no base model. Its weights are very close to those of ${from}, so the two were probably made from the same earlier model, or one from the other.`
+      : `Its publisher names no base model, but its weights are very close to those of ${from}, so it was probably made from it or from a close relative.`}</p>`;
+    return `<section id="family"><h2>Family</h2>${origin}
       ${L.base ? `<h3>Built on</h3>${list(L.base)}` : ""}
       ${L.siblings ? `<h3>Same family, other sizes and versions (${L.siblings.n})</h3>${list(L.siblings.top)}${rest(L.siblings)}` : ""}
       ${L.derived ? `<h3>Built on this model (${L.derived.n})</h3>${list(L.derived.top)}${rest(L.derived)}` : ""}
-      <p class="small muted">"Built on" is what each model's own page on Hugging Face says. Scores are for each model's main task, so compare them only within one task.</p></section>`;
+      <p class="small muted">"Built on" is what each model's own page on Hugging Face says, or what we found by comparing the weights. Scores are for each model's main task, so compare them only within one task.</p></section>`;
   }
 
   function sources() {
