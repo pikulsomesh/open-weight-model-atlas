@@ -19,6 +19,8 @@ A listed repo is ADMITTED when all of these hold:
   * it is not already in the atlas and was created within watch.window_days;
   * its pipeline tag belongs to a v1 sub-area; it is not private, disabled, excluded,
     a quantized repackage, an adapter or a same-name re-upload (the ingest's own filters);
+  * its weight files are not, byte for byte, those of a cataloged model (SHA-256 from the Hub against
+    data/lineage/hub.jsonl), unless it is older than that model or on the allowlist;
   * it passes the same download and like bars the full ingest applies to that listing,
     or it comes from a known publisher and has >= watch.fast_lane_min_likes likes.
 So a release enters on the day it crosses the bar the full refresh would apply to it
@@ -89,6 +91,7 @@ def known_publishers(atlas: dict, min_models: int) -> set[str]:
 def filter_reason(m: dict, *, known: set[str], v1_tags: set[str], excluded, now: datetime,
                   window_days: int) -> str | None:
     """Why a listed repo can not be admitted (None = eligible, thresholds not checked yet)."""
+    from pipeline.helper_repos import helper_kind
     from pipeline.ingest_hf import is_adapter, is_quantized_repo, is_reupload
 
     mid = m["id"]
@@ -105,6 +108,8 @@ def filter_reason(m: dict, *, known: set[str], v1_tags: set[str], excluded, now:
         return "quantized"
     if is_adapter(m):
         return "adapter"
+    if helper_kind(mid):
+        return "helper"
     if is_reupload(m):
         return "reupload"
     return None
@@ -130,12 +135,14 @@ def admit_reason(m: dict, tc: dict, fast: set[str], fast_min_likes: int) -> str 
 def main(argv: list[str] | None = None) -> int:
     from pipeline._env import get_key
     from pipeline.common import CURATED, Http, load_config, load_yaml, sub_areas
+    from pipeline.duplicates import KnownWeights, weight_files
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--atlas", default="site/data/atlas.json")
     ap.add_argument("--out", required=True)
     ap.add_argument("--inventory", default="docs/project-knowledge/20_model_inventory.csv",
                     help="ids the last ingest fetched (allowlist ids found here are not re-added)")
+    ap.add_argument("--lineage", default="data/lineage/hub.jsonl", help="weight-file hashes of the cataloged models")
     ap.add_argument("--ledger", default="data/live/not_added.json",
                     help="models the build left out before (tools/live_not_added.py), skipped for watch.retry_days")
     ap.add_argument("--force-ids", default="", help="comma-separated model ids to admit as is")
@@ -241,8 +248,24 @@ def main(argv: list[str] | None = None) -> int:
         n_allow += 1
     order = {"forced": 0, "allowlist": 1}
     admitted.sort(key=lambda r: (order.get(r["reason"], 2), -(r.get("likes") or 0)))
-    deferred = admitted[w["max_admit"]:]
-    admitted = admitted[: w["max_admit"]]
+    # exact copies of a cataloged model, whatever their name or card says (listings carry no hashes,
+    # so only repos about to be admitted are looked up)
+    weights = KnownWeights(Path(a.lineage), known)
+    unique, copies = [], []
+    for i, r in enumerate(admitted):
+        if len(unique) >= w["max_admit"]:
+            unique += admitted[i:]
+            break
+        if r["reason"] not in order and weights.rows:
+            d = http.get_json(f"https://huggingface.co/api/models/{r['model_id']}", params={"blobs": "true"})
+            twin = weights.twin(r["model_id"], d.get("createdAt"), weight_files(d)) if d else None
+            if twin:
+                reasons["same_weights"] += 1
+                copies.append({**r, "same_as": twin})
+                continue
+        unique.append(r)
+    deferred = unique[w["max_admit"]:]
+    admitted = unique[: w["max_admit"]]
     near.sort(key=lambda r: -(r.get("likes") or 0))
 
     out = Path(a.out)
@@ -250,7 +273,8 @@ def main(argv: list[str] | None = None) -> int:
     report = {"checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "settings": w,
               "listed": len(seen), "listing_counts": counts, "known_publishers": len(fast),
               "skipped": dict(reasons), "admitted": admitted,
-              "deferred": [r["model_id"] for r in deferred], "near_misses": near[:50]}
+              "deferred": [r["model_id"] for r in deferred], "near_misses": near[:50],
+              "same_weights": copies}
     (out / "watch.json").write_text(json.dumps(report, indent=1))
     (out / "admitted.txt").write_text("".join(r["model_id"] + "\n" for r in admitted))
     by_tag = defaultdict(list)

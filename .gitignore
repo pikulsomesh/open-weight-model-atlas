@@ -30,6 +30,10 @@ site/data/links/
 site/data/changes/
 site/feed.xml
 
+# built by tools/build_user_speeds.py in the pages workflow
+site/data/user_speeds.json
+site/data/user_speeds.csv
+
 # Paper build outputs (regenerate with paper/figures.py and latexmk)
 paper/generated/
 paper/*.aux

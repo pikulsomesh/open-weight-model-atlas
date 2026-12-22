@@ -44,9 +44,10 @@
       <h3>Why “7B active” does not mean a 7B download</h3>
       <p>
         Nano is a mixture-of-experts model: each word uses only 6.7B of its 95.2B parameters, but which experts are used changes from
-        word to word, so all 95.2B must be in memory. The atlas counts a model as fitting only if its whole file fits. Even the
-        expert-offloading estimate on the <a href="index.html">model finder</a> (4-bit size at most twice the usable memory) rules it out: 59.1 GB is
-        more than twice 15.25 GB. Running the 4-bit file needs a machine with 64 GB or more of memory.
+        word to word, so all 95.2B must be in memory. The atlas counts a model as fitting only if its whole file fits.
+        A 4-bit file is about 53 GB, of which about 48 GB are experts, so it needs a machine with 64 GB or more of memory. That can be a PC with a
+        16 GB graphics card and 64 GB of main memory, with most experts kept in main memory; no one has timed that for the atlas.
+        <a href="guide.html#moe">How running partly outside the card works</a>.
       </p>
       <h3>What you can run instead</h3>
       <p>

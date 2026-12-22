@@ -1,6 +1,7 @@
 """Map leaderboard model names to HF repo ids, conservatively.
 
-Inputs : raw/benchmarks.parquet, raw/models.parquet, curated/match_review.csv (decisions)
+Inputs : raw/benchmarks.parquet, raw/models.parquet, curated/match_review.csv (decisions),
+         curated/renamed_repos.yaml (old Hub id -> current id)
 Outputs: raw/benchmarks_matched.parquet (rows with a resolved model_id + confidence),
          curated/match_review.csv (low-confidence proposals awaiting ACCEPT/REJECT/FIX).
 
@@ -9,6 +10,8 @@ Confidence ladder (only >= matching.auto_accept in config/pipeline.yaml is used 
   0.95  normalized display name equals one inventory repo name (unique)
   0.90  equal after dropping a chat suffix (-instruct/-chat/-it/-hf) and the repo is a chat model
   0.70  several inventory repos share the name -> most-downloaded proposed, needs review
+        (first settled, when it can be: copies by known re-uploaders are dropped, a source that also
+        gives an exact version name picks its repo, and a name that says chat/instruct picks that repo)
   0.40-0.69  fuzzy match with identical size tokens -> needs review
 Rules that always force review: quantization tokens in the source name (a leaderboard row
 for an FP8/NVFP4 build is not the original weights), or a base (non-chat) repo proposed
@@ -23,12 +26,16 @@ import re
 from collections import defaultdict
 
 import pandas as pd
+import yaml
 
 from pipeline.common import CURATED, RAW, load_config, log, sub_areas
 
 REVIEW = CURATED / "match_review.csv"
 REVIEW_COLS = ["source", "source_model", "proposed_model_id", "confidence", "method", "reason",
                "decision", "fixed_model_id", "reviewer_note"]
+RENAMED = CURATED / "renamed_repos.yaml"
+# accounts whose same-named repos are copies or conversions of another publisher's model
+REUPLOADERS = {"unsloth", "nousresearch", "litert-community", "deepseek-community", "comfy-org"}
 CHAT_SUFFIX = re.compile(r"[-_. ]?(instruct|chat|it|hf|sft|dpo|rlhf)$")
 QUANT_IN_NAME = re.compile(r"\b(fp8|nvfp4|fp4|int4|int8|awq|gptq|gguf|4bit|8bit|w4a16|w8a8)\b", re.I)
 HF_LINK = re.compile(r"huggingface\.co/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)")
@@ -79,6 +86,47 @@ def strip_chat(name: str) -> str:
     return n
 
 
+def linked_repo(hint: str | None) -> str | None:
+    if not hint:
+        return None
+    mm = HF_LINK.search(hint)
+    return mm.group(1) if mm else (hint if "/" in hint and " " not in hint else None)
+
+
+def wrong_links(rows: pd.DataFrame) -> set[str]:
+    """Source names whose Hub link belongs to another row of the same leaderboard. OpenVLM links
+    "MiniCPM-V-2.6" to the Mantis repository and "360VL-70B" to MiniCPM-Llama3-V-2_5, and keeping the best
+    value per metric then gave one model the other's score (2026-12-22). When several rows link to one
+    repository, only the row whose name is closest to the repository's keeps the link."""
+    by_repo: dict[str, set[str]] = defaultdict(set)
+    for name, hint in rows[["source_model", "match_hint"]].dropna().drop_duplicates().itertuples(index=False):
+        repo = linked_repo(str(hint))
+        if repo:
+            by_repo[repo.lower()].add(name)
+
+    def plain(n: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "", n.lower().split("/")[-1])
+
+    out = set()
+    for repo, names in by_repo.items():
+        best = max(sorted(names), key=lambda n: difflib.SequenceMatcher(None, plain(n), plain(repo)).ratio())
+        out |= names - {best}
+    return out
+
+
+def narrow(pool: list[str], name: str, version: str | None) -> list[str]:
+    """Settle several repos that share a display name, or return them unchanged for review."""
+    originals = [c for c in pool if c.split("/")[0].lower() not in REUPLOADERS]
+    pool = originals or pool
+    if version:
+        same = [c for c in pool if key(c) == key(version)]
+        pool = same if len(same) == 1 else pool
+    if len(pool) > 1 and strip_chat(name) != name.lower().split("/")[-1]:
+        same = [c for c in pool if key(c) == key(name)]
+        pool = same if len(same) == 1 else pool
+    return pool
+
+
 def load_decisions() -> dict[tuple[str, str], dict]:
     if not REVIEW.exists():
         return {}
@@ -110,7 +158,10 @@ def main() -> int:
         by_stripped[key(strip_chat(mid))].append(mid)
 
     decisions = load_decisions()
+    renamed = {k.lower(): v for k, v in (yaml.safe_load(RENAMED.read_text()) or {}).items()} if RENAMED.exists() else {}
     resolved: dict[tuple[str, str], tuple[str | None, float, str, str]] = {}
+
+    unlinked = {s: wrong_links(bdf[bdf["source"] == s]) for s, c in sources.items() if c.get("one_row_per_link")}
 
     for (src_id, name), grp in bdf.groupby(["source", "source_model"], sort=False):
         hint = grp["match_hint"].dropna().astype(str)
@@ -122,10 +173,9 @@ def main() -> int:
         wants_chat = metric in CHAT_METRICS
         cand, conf, method, reason = None, 0.0, "none", ""
 
-        link = None
-        if hint:
-            mm = HF_LINK.search(hint)
-            link = mm.group(1) if mm else (hint if "/" in hint and " " not in hint else None)
+        link = None if name in unlinked.get(src_id, ()) else linked_repo(hint)
+        if link and link.lower() not in ids:
+            link = renamed.get(link.lower(), link)
         if link and link.lower() in ids:
             cand, conf, method = ids[link.lower()], 1.0, "hf_id" if matching == "hf_id" else "link"
         elif matching == "hf_id":
@@ -140,9 +190,14 @@ def main() -> int:
                 chats = [c for c in pool if chat.get(c)]
                 if chats:
                     pool = chats
+            shared = len(pool) > 1
+            if shared:
+                pool = narrow(pool, name, hint if hint and "/" not in hint else None)
             if len(pool) == 1:
                 cand = pool[0]
-                if cand in exact:
+                if shared:
+                    conf, method = 0.92, "name_settled"
+                elif cand in exact:
                     conf, method = 0.95, "name_exact"
                 else:
                     conf, method = 0.9, "name_chat_suffix"
@@ -213,13 +268,19 @@ def main() -> int:
     rep.mkdir(parents=True, exist_ok=True)
     (rep / "unmatched_named.tsv").write_text("source\tsource_model\n" + "\n".join(named) + "\n")
     # the same names with their scores, so the paper can check recall and whether an unmatched open model
-    # sits above a metric's frontier (reviewers, 2026-12-08)
+    # sits above a metric's frontier (reviewers, 2026-12-08). The committed copy leaves out the scores of
+    # sources without clear reuse terms; raw/unmatched_scored.tsv, which is not committed, has them all.
     keep = {tuple(x.split("\t")) for x in named}
     sc = bdf[[tuple(k) in keep for k in bdf[["source", "source_model"]].itertuples(index=False)]]
     cols = [c for c in ("source", "source_model", "metric", "value", "unit", "as_of", "license_hint", "extra")
             if c in sc.columns]
-    sc[cols].astype(str).replace({"None": "", "nan": ""}).to_csv(rep / "unmatched_scored.tsv", sep="\t",
-                                                                   index=False)
+    sc = sc[cols].astype(str).replace({"None": "", "nan": ""})
+    sc.to_csv(RAW / "unmatched_scored.tsv", sep="\t", index=False)
+    clear = {k for k, s in sources.items() if s.get("redistributable") is True}
+    for c in ("value", "extra"):
+        if c in sc:
+            sc[c] = sc[c].where(sc["source"].isin(clear), "")
+    sc.to_csv(rep / "unmatched_scored.tsv", sep="\t", index=False)
     return 0
 
 

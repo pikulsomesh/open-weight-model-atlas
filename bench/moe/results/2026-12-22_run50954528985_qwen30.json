@@ -1,0 +1,219 @@
+{
+ "measured_on": "2026-12-22",
+ "evidence_level": "MEASURED",
+ "run_id": "50954528985",
+ "job_id": "157317649583",
+ "llama_sha": "3f463db4e79139350ce5ab235de63bcc4bb5efdd",
+ "machine": {
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cores": 4,
+  "mem_total_gb": 16.76,
+  "mem_available_gb": 15.59,
+  "disk_dev": "sda1",
+  "disk_free_gb": 90,
+  "seq_1m_mb_s": 255,
+  "rand_128k_mb_s": 255
+ },
+ "context": 4096,
+ "gen_tokens": 64,
+ "cases": [
+  {
+   "model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "dense": false,
+   "repo": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+   "file": "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 18.56,
+   "expert_gb": 17.55,
+   "mem_limit_gib": null,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 0.571,
+     "gen_n": 64,
+     "gen_tok_s": 3.736,
+     "wall_s": 50.2,
+     "disk_mb_per_token": 44.6,
+     "text": "The sky is blue because of how sunlight interacts with the air in Earth's atmosphere.\n\nSunlight looks white, but it's actually made up of all the colors of the "
+    },
+    {
+     "prompt_n": 22,
+     "prompt_tok_s": 2.938,
+     "gen_n": 64,
+     "gen_tok_s": 4.653,
+     "wall_s": 21.0,
+     "disk_mb_per_token": 12.9,
+     "text": "Subject: Request for Repair \u2013 Leaking Kitchen Tap\n\nDear [Landlord's Name],\n\nI hope you're well. I'm writing to kindly request repair for the leaking tap in the "
+    },
+    {
+     "prompt_n": 26,
+     "prompt_tok_s": 3.144,
+     "gen_n": 64,
+     "gen_tok_s": 4.8,
+     "wall_s": 21.5,
+     "disk_mb_per_token": 23.5,
+     "text": "Here's a Python function that returns the **n-th Fibonacci number** using an efficient iterative approach:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Returns the "
+    },
+    {
+     "prompt_n": 23,
+     "prompt_tok_s": 6.571,
+     "gen_n": 64,
+     "gen_tok_s": 7.633,
+     "wall_s": 11.8,
+     "disk_mb_per_token": 10.1,
+     "text": "The main causes of the First World War were a complex web of long-term and immediate factors. Underlying causes included intense nationalism, which fueled rival"
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 11.732,
+     "gen_n": 64,
+     "gen_tok_s": 7.094,
+     "wall_s": 11.8,
+     "disk_mb_per_token": 9.7,
+     "text": "We are told that the shop sells **3 pens for 2 euros**. We need to find out how much **12 pens** cost.\n\n---\n\n### Step 1: Find the cost of 1 pen\nIf 3 pens cost 2"
+    }
+   ],
+   "load_s": 78.2,
+   "mem_peak_gb": 16.18,
+   "first_gen_tok_s": 3.736,
+   "gen_tok_s": 6.045,
+   "gen_tok_s_std": 1.539,
+   "n_repeats": 4,
+   "prompt_tok_s": 6.096,
+   "disk_mb_per_token": 14.1
+  },
+  {
+   "model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "dense": false,
+   "repo": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+   "file": "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 18.56,
+   "expert_gb": 17.55,
+   "mem_limit_gib": 12,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 0.944,
+     "gen_n": 64,
+     "gen_tok_s": 3.266,
+     "wall_s": 39.4,
+     "disk_mb_per_token": 109.4,
+     "text": "The sky is blue because of how sunlight interacts with the air in Earth's atmosphere.\n\nSunlight looks white, but it's actually made up of all the colors of the "
+    },
+    {
+     "prompt_n": 22,
+     "prompt_tok_s": 1.708,
+     "gen_n": 64,
+     "gen_tok_s": 4.749,
+     "wall_s": 26.2,
+     "disk_mb_per_token": 64.9,
+     "text": "Subject: Request for Repair \u2013 Leaking Kitchen Tap\n\nDear [Landlord's Name],\n\nI hope you're well. I'm writing to kindly request repair for the leaking tap in the "
+    },
+    {
+     "prompt_n": 26,
+     "prompt_tok_s": 2.511,
+     "gen_n": 64,
+     "gen_tok_s": 2.574,
+     "wall_s": 34.9,
+     "disk_mb_per_token": 80.4,
+     "text": "Here's a Python function that returns the **n-th Fibonacci number** using an efficient iterative approach:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Returns the "
+    },
+    {
+     "prompt_n": 23,
+     "prompt_tok_s": 1.858,
+     "gen_n": 64,
+     "gen_tok_s": 4.761,
+     "wall_s": 25.6,
+     "disk_mb_per_token": 57.7,
+     "text": "The main causes of the First World War were a complex web of long-term and immediate factors. Underlying causes included intense nationalism, which fueled rival"
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 2.546,
+     "gen_n": 64,
+     "gen_tok_s": 3.752,
+     "wall_s": 29.9,
+     "disk_mb_per_token": 59.2,
+     "text": "We are told that the shop sells **3 pens for 2 euros**. We need to find out how much **12 pens** cost.\n\n---\n\n### Step 1: Find the cost of 1 pen\nIf 3 pens cost 2"
+    }
+   ],
+   "load_s": 79.3,
+   "mem_peak_gb": 12.88,
+   "first_gen_tok_s": 3.266,
+   "gen_tok_s": 3.959,
+   "gen_tok_s_std": 1.037,
+   "n_repeats": 4,
+   "prompt_tok_s": 2.156,
+   "disk_mb_per_token": 65.6
+  },
+  {
+   "model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "dense": false,
+   "repo": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+   "file": "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 18.56,
+   "expert_gb": 17.55,
+   "mem_limit_gib": 10,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 0.812,
+     "gen_n": 64,
+     "gen_tok_s": 2.124,
+     "wall_s": 53.1,
+     "disk_mb_per_token": 151.5,
+     "text": "The sky is blue because of how sunlight interacts with the air in Earth's atmosphere.\n\nSunlight looks white, but it's actually made up of all the colors of the "
+    },
+    {
+     "prompt_n": 22,
+     "prompt_tok_s": 1.444,
+     "gen_n": 64,
+     "gen_tok_s": 3.009,
+     "wall_s": 36.2,
+     "disk_mb_per_token": 97.2,
+     "text": "Subject: Request for Repair \u2013 Leaking Kitchen Tap\n\nDear [Landlord's Name],\n\nI hope you're well. I'm writing to kindly request repair for the leaking tap in the "
+    },
+    {
+     "prompt_n": 26,
+     "prompt_tok_s": 1.382,
+     "gen_n": 64,
+     "gen_tok_s": 1.506,
+     "wall_s": 60.7,
+     "disk_mb_per_token": 153.0,
+     "text": "Here's a Python function that returns the **n-th Fibonacci number** using an efficient iterative approach:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Returns the "
+    },
+    {
+     "prompt_n": 23,
+     "prompt_tok_s": 1.137,
+     "gen_n": 64,
+     "gen_tok_s": 3.048,
+     "wall_s": 40.9,
+     "disk_mb_per_token": 101.0,
+     "text": "The main causes of the First World War were a complex web of long-term and immediate factors. Underlying causes included intense nationalism, which fueled rival"
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 1.347,
+     "gen_n": 64,
+     "gen_tok_s": 2.007,
+     "wall_s": 55.9,
+     "disk_mb_per_token": 125.7,
+     "text": "We are told that the shop sells **3 pens for 2 euros**. We need to find out how much **12 pens** cost.\n\n---\n\n### Step 1: Find the cost of 1 pen\nIf 3 pens cost 2"
+    }
+   ],
+   "load_s": 80.2,
+   "mem_peak_gb": 10.74,
+   "first_gen_tok_s": 2.124,
+   "gen_tok_s": 2.393,
+   "gen_tok_s_std": 0.763,
+   "n_repeats": 4,
+   "prompt_tok_s": 1.327,
+   "disk_mb_per_token": 119.2
+  }
+ ]
+}

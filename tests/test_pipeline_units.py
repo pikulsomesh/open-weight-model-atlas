@@ -239,6 +239,43 @@ def test_estimate_speed_parses_config_once(tmp_path, monkeypatch):
     assert es.load_cached(p) == {"a": 2}
 
 
+def test_shared_names_settle_only_with_evidence():
+    from pipeline.match_models import narrow
+    it, base = "google/gemma-2-9b-it", "google/gemma-2-9b"
+    assert narrow([it, "unsloth/gemma-2-9b-it"], "Gemma 2 9B IT", None) == [it]
+    assert narrow([base, it], "Gemma 2 9B", "gemma-2-9b-it") == [it]
+    assert narrow([base, it], "Gemma 2 9B", None) == [base, it]            # still goes to review
+    assert narrow(["Qwen/Qwen1.5-4B-Chat", "Qwen/Qwen1.5-4B"], "Qwen1.5-4B-Chat", None) == ["Qwen/Qwen1.5-4B-Chat"]
+    assert narrow(["unsloth/a", "NousResearch/a"], "a", None) == ["unsloth/a", "NousResearch/a"]
+
+
+def test_renamed_repos_change_the_name_not_the_model():
+    import yaml
+    ren = yaml.safe_load(open("curated/renamed_repos.yaml"))
+    assert not {k.lower() for k in ren} & {v.lower() for v in ren.values()}
+
+
+def test_compressed_files_follow_their_model_into_tasks():
+    from pipeline.normalize import join_tasks_by_evidence
+    tax = {"text.chat": {"area": "text", "scope": "v1"}, "text.reasoning": {"area": "text", "scope": "v1"},
+           "text.long_context": {"area": "text", "scope": "v1"}, "audio.understanding": {"area": "audio", "scope": "v1"}}
+    owner = {"gpqa": {"text.reasoning"}, "ruler": {"text.long_context"}, "mmau": {"audio.understanding"}}
+
+    def rec(variant, scores, **kw):
+        return {"model_id": "a/m", "is_variant": variant, "is_base_checkpoint": False, "area": "text", "sub_area": "text.chat",
+                "secondary_sub_areas": [], "raw_scores": scores, **kw}
+
+    def sc(canonical=True):
+        return {"_canonical": canonical, "evidence_level": "PUBLISHED"}
+    recs = [rec(False, {"gpqa": sc(), "ruler": sc(), "mmau": sc(False)}), rec(True, {})]
+    join_tasks_by_evidence(recs, tax, owner)
+    assert recs[0]["secondary_sub_areas"] == ["text.reasoning", "text.long_context"]
+    assert recs[1]["secondary_sub_areas"] == ["text.reasoning"]      # 128k documents need more memory than the 4k estimate
+    base = [rec(False, {"gpqa": sc()}, is_base_checkpoint=True), rec(True, {})]
+    join_tasks_by_evidence(base, tax, owner)
+    assert not base[0]["secondary_sub_areas"] and not base[1]["secondary_sub_areas"]
+
+
 def test_measured_scores_keep_their_interval():
     import csv
     import json
@@ -278,3 +315,61 @@ def test_task_from_name_fixes_hub_tags():
     assert extra_tasks("LiquidAI/LFM2.5-Encoder-350M-Diffusion", "text.chat") == []
     assert extra_tasks("SWivid/F5-TTS", "speech.tts") == ["speech.voice_cloning"]
     assert extra_tasks("hexgrad/Kokoro-82M", "speech.tts") == []
+
+
+
+
+def test_tasks_scored_on_different_tests_are_flagged():
+    from tools.build_site_meta import mixed_tests
+
+    def rec(i, sub, *tests):
+        return {"model_id": f"a/{i}", "variant_repo_id": f"a/{i}",
+                "norm_score": {sub: {"value": 50.0, "components": {t: 50.0 for t in tests}}}}
+    apart = [rec(i, "asr", "x") for i in range(3)] + [rec(i, "asr", "y") for i in range(3, 6)] + [rec(9, "asr", "x", "y")]
+    shared = [rec(i, "chat", "x", "y") for i in range(5)] + [rec(i, "chat", "x") for i in range(5, 7)] + [rec(8, "chat", "y"), rec(9, "chat", "y")]
+    one = [rec(i, "ocr", "x") for i in range(3)] + [rec(4, "ocr", "y")]
+    assert mixed_tests(apart + shared + one) == ["asr"]
+
+
+def test_gguf_files_beside_the_original_weights_are_listed():
+    """A model whose author ships GGUF files in the model's own repository has small files too."""
+    import json
+
+    import pandas as pd
+
+    from pipeline import ingest_hf as ih
+
+    class H:
+        def get_json(self, url, params=None):
+            if url.endswith("/api/models/me/Tuna-8B/tree/main"):
+                return [{"type": "file", "path": "GGUF/tuna-Q4_K_M.gguf", "size": 5_000_000_000}]
+            return []
+
+    files = [["model.safetensors", 16_000_000_000, "aa"], ["GGUF/tuna-Q4_K_M.gguf", 5_000_000_000, "bb"]]
+    row = {"model_id": "me/Tuna-8B", "pipeline_tag": "text-generation", "params_total": 8e9, "params_by_dtype": '{"BF16": 8000000000}',
+           "weights_bytes_files": 16e9, "weights_bytes_dtype": 16e9, "weights_bytes_components": None, "downloads": 5,
+           "tags": '["license:mit"]', "weight_files": json.dumps(files)}
+    vcfg = {"pipeline_tags": ["text-generation"], "max_models": 5, "gguf_types": ["Q4_K_M"], "max_repos_per_method": 1,
+            "repo_bit_labels": []}
+    got = ih.fetch_variants(H(), pd.DataFrame([row]), vcfg)
+    assert [(v["variant_repo_id"], v["quant_type"], v["variant_license"]) for v in got] == [("me/Tuna-8B", "Q4_K_M", "mit")]
+    row["weight_files"] = json.dumps(files[:1])
+    assert ih.fetch_variants(H(), pd.DataFrame([row]), vcfg) == []
+
+
+def test_lmarena_reads_the_second_address_when_the_first_fails():
+    import io
+
+    import pandas as pd
+
+    from pipeline import ingest_benchmarks as ib
+
+    buf = io.BytesIO()
+    pd.DataFrame([{"model_name": "tuna-8b", "category": "overall", "license": "MIT", "rating": 1200.0, "rating_lower": 1190.0,
+                   "rating_upper": 1210.0, "vote_count": 9, "leaderboard_publish_date": "2026-12-15"}]).to_parquet(buf)
+    src = {"id": "lmarena", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "feeds": [{"config": "text", "metric": "lmarena_text"}], "canonical_settings": {"lmarena_text": "x"}}
+    for works in ("/resolve/main/text/latest-", "/api/datasets/"):
+        class H:
+            def get(self, url, **kw):
+                return buf.getvalue() if works in url else None
+        assert [r["value"] for r in ib.adapter_lmarena(H(), src)] == [1200.0]

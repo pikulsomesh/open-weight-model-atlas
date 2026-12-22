@@ -237,7 +237,7 @@ def memory(params: float | None, nbytes: float | None, compressible: bool, usabl
 
 def build(cfg: dict, scores: dict, hub: dict, atlas: dict, pipe: dict, licenser) -> dict:
     originals = {r["model_id"]: r for r in reversed(atlas["records"])}
-    originals.update({r["model_id"]: r for r in atlas["records"] if r["variant_repo_id"] == r["model_id"]})
+    originals.update({r["model_id"]: r for r in atlas["records"] if r["variant_repo_id"] == r["model_id"] and not r.get("variant_file")})
     usable = usable_gb({"class": "cpu", "memory_gb": 16}, pipe["fit_fallback"]["by_class"])
     tasks, models, left_out = [], {}, []
     for t in cfg["tasks"]:

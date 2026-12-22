@@ -12,10 +12,13 @@ Cells follow the cell rule in 04_compute_tiers.md.
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
+import re
 from collections import Counter, defaultdict
 
+from pipeline.classify import usable_mem
 from pipeline.common import RAW, ROOT, SITE_DATA, edge_cfg, load_config, log, now_iso, today, write_json
 
 SCHEMA_VERSION = "0.4.0"
@@ -25,7 +28,7 @@ RECORD_KEYS = ["id", "model_id", "role", "size_band", "variant_repo_id", "varian
                "quant_method", "native_low_bit", "quant_type", "quant_bits", "bits_per_weight",
                "format", "disk_gb", "min_mem_gb", "context_length", "license_id", "license_tier",
                "license_conditions", "license_use_cases", "license_decision",
-               "license_treatment_note", "gated_access", "raw_scores", "norm_score",
+               "license_treatment_note", "license_from", "gated_access", "raw_scores", "norm_score",
                "quality_retained_pct", "speed", "speed_unit", "compute_fit", "evidence", "sources",
                "last_checked", "notes"]
 
@@ -46,6 +49,25 @@ class Sources:
 
 
 MIN_CELL_BITS = 3.5
+WITHHELD_NOTE = ("Speed withheld: the weights are stored in 16-bit and the earlier run, labelled 32-bit, most likely "
+                 "used them that way (it did not log the precision). It is being re-measured in 32-bit.")
+TASK_AREA = {"asr": "speech", "embed": "retrieval", "rerank": "retrieval", "vision": "vision", "music": "audio"}
+
+
+def no_reason(variants: list[dict], tid: str, usable_gb: float) -> str:
+    """Why a cell is "no": only very low-bit files fit, or a file is small enough but not in a format the tier runs,
+    or everything is too large."""
+    if any(v["compute_fit"].get(tid) in ("fits", "tight") for v in variants):
+        return "low_bit_only"
+    return "format" if any(v.get("min_mem_gb") and v["min_mem_gb"] <= usable_gb for v in variants) else "memory"
+
+
+def withheld_speeds() -> set[tuple[str, str]]:
+    """(model_id, area) whose CPU speed was timed in half precision under an FP32 label (estimate_speed drops the rows)."""
+    f = ROOT / "bench" / "half_precision_runs.csv"
+    if not f.exists():
+        return set()
+    return {(r["model_id"], TASK_AREA.get(r["task"], r["task"])) for r in csv.DictReader(open(f))}
 
 
 def label_for(r: dict) -> str:
@@ -54,6 +76,42 @@ def label_for(r: dict) -> str:
     if r["quant_method"] in ("ternary", "binary"):
         return f"{r['quant_method']} {r['quant_bits']:g}-bit" + (" (native)" if r.get("native_low_bit") else f" {r.get('quant_type') or ''}").rstrip()
     return r.get("quant_type") or f"{r['quant_method']} {r['quant_bits']:g}-bit"
+
+
+def pick_file(feas: list[dict], sid: str, tid: str) -> tuple[list[dict], dict | None]:
+    """(files that run on a tier, the one to use first; the file whose score the cell shows).
+
+    File: where GGUF files exist, the guide's rule (site/guide.html): Q4_K_M, else the smallest file named
+    4-bit or higher, Q8_0 first for long reasoning, a file named 1- to 3-bit only when nothing larger runs,
+    and one that fits over a tight one. Without GGUF files (images, speech, retrieval): score, evidence, speed.
+    Score: the best MEASURED or PUBLISHED score of a file that runs on the tier, else the chosen file's own
+    PREDICTED score, else the best PREDICTED one; it can belong to another file than the chosen one.
+    Until 2026-12-22 PREDICTED file scores (a table by file type), then speed, chose the file."""
+    def ns(v):
+        n = v["norm_score"].get(sid) or {}
+        return (-1.0 if n.get("value") is None else n["value"]), EV_ORDER.get(n.get("evidence_level"), -1)
+
+    def speed(v):
+        s = v["speed"].get(tid)
+        return s["value"] if s else -1.0
+
+    def guide(v):
+        label, bits = v.get("quant_type") or "", v.get("quant_bits") or 0
+        fits = v["compute_fit"].get(tid) == "fits"
+        named = re.match(r"I?Q(\d)", label)
+        if v["quant_method"] != "gguf" or not named:      # original weights, other runtimes, F16
+            return (1, fits, 0, -bits)
+        if int(named.group(1)) < 4:
+            return (0, fits, 0, bits)
+        first = 2 if sid == "text.reasoning" and label == "Q8_0" and fits else 1 if label == "Q4_K_M" else 0
+        return (2, fits, first, -bits)
+
+    by_score = sorted(feas, key=lambda v: (*ns(v), speed(v), v["quant_bits"]), reverse=True)
+    files = sorted(by_score, key=guide, reverse=True) if any(v["quant_method"] == "gguf" for v in feas) else by_score
+    scored = [v for v in by_score if ns(v)[0] >= 0]
+    real = [v for v in scored if ns(v)[1] >= EV_ORDER["PUBLISHED"]]
+    score = real[0] if real else files[0] if files[0] in scored else scored[0] if scored else None
+    return files, score
 
 
 def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
@@ -90,8 +148,8 @@ def compact_cell(c: dict) -> dict:
 
 
 def is_original(r: dict) -> bool:
-    """The original-weights record of a model (torch_dynamic variants share its repo id)."""
-    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
+    """The original-weights record of a model (torch_dynamic variants and the author's own GGUF files share its repo id)."""
+    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic" and not r.get("variant_file")
 
 
 def write_catalog(recs: list[dict], cfg: dict) -> None:
@@ -145,6 +203,8 @@ def main() -> int:
     tiers = [t for t in ct["tiers"] if t.get("status") != "retired"]
     tier_class = {t["id"]: t["class"] for t in tiers}
     recipes = ct.get("run_recipes", [])
+    usable = {t["id"]: usable_mem(t, load_config("pipeline.yaml")["fit_fallback"]) or 0 for t in tiers}
+    withheld = withheld_speeds()
     speed_path = RAW / "speed.json"
     speeds = json.loads(speed_path.read_text()) if speed_path.exists() else {}
 
@@ -182,6 +242,9 @@ def main() -> int:
             sp["source"] = S.ref(src["url"], src.get("kind", "derived"), src.get("title", "speed"),
                                  src.get("accessed", today()), True)
             speed[tier] = sp
+        if (r["model_id"], r["area"]) in withheld and not r.get("is_variant") \
+                and not any(sp["evidence_level"] == "MEASURED" for sp in speed.values()):
+            r["notes"] = "; ".join(x for x in [r.get("notes"), WITHHELD_NOTE] if x)
         ev = dict(r["evidence"])
         ev["license_tier"] = "PUBLISHED" if r["license_decision"] == "curated" else "PREDICTED"
         rec = {**r, "raw_scores": raw_scores, "quality_retained_pct": qr, "speed": speed,
@@ -206,29 +269,18 @@ def main() -> int:
                         and (v.get("native_low_bit")   # 2026-12.2: only natively low-bit models are exempt
                              or (v.get("bits_per_weight") or v.get("quant_bits") or 16) >= MIN_CELL_BITS)]
 
-                def ns(v, key="value"):
-                    x = (v["norm_score"].get(sid) or {}).get(key)
-                    return -1.0 if x is None else x
-
-                def ev_rank(v):
-                    e = (v["norm_score"].get(sid) or {}).get("evidence_level")
-                    return EV_ORDER.get(e, -1)
-
-                def sp(v):
-                    s = v["speed"].get(tid)
-                    return s["value"] if s else -1.0
-
                 if not feas:
                     fits = [v["compute_fit"].get(tid) for v in variants]
                     status = "unknown" if "unknown" in fits else "no"
+                    why = {} if status != "no" else {"no_reason": no_reason(variants, tid, usable[tid])}
                     cells.append({"sub_area": sid, "model_id": mid, "compute_tier": tid,
-                                  "feasibility": status, "best_variant_id": None, "quant_label": None,
+                                  "feasibility": status, **why, "best_variant_id": None, "quant_label": None,
                                   "norm_score": None, "norm_score_commercial": None, "speed": None,
                                   "run": None, "alternatives": [], "evidence_level": None})
                     continue
-                feas.sort(key=lambda v: (ns(v), ev_rank(v), sp(v), v["quant_bits"]), reverse=True)
+                feas, scored = pick_file(feas, sid, tid)
                 best = feas[0]
-                bns = best["norm_score"].get(sid) or {}
+                bns = (scored["norm_score"].get(sid) if scored else None) or {}
                 spd = best["speed"].get(tid)
                 levels = [x for x in (bns.get("evidence_level") if bns.get("value") is not None else None,
                                       spd["evidence_level"] if spd else None) if x]
@@ -237,6 +289,8 @@ def main() -> int:
                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),
                     "norm_score": bns.get("value"), "norm_score_commercial": bns.get("value_commercial"),
+                    # only where it differs from best_variant_id: atlas.json is near GitHub's file size limit
+                    **({"score_variant_id": scored["id"]} if scored and scored is not best else {}),
                     "speed": spd, "run": run_recipe(recipes, tier_class[tid], best),
                     "alternatives": [v["id"] for v in feas[1:]],
                     "evidence_level": min(["PREDICTED" if x == "ESTIMATED" else x for x in levels], key=lambda x: EV_ORDER[x]) if levels else None})

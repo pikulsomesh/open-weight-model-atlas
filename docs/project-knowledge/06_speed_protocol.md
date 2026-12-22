@@ -125,6 +125,8 @@ Each LLM/ASR job compiles `bench/tools/stream_triad.c` (STREAM-style triad, pthr
 
 ## 5. Estimates calibrated on measurements
 
+**Since 2026-12-22 the site's predictions come from `pipeline/speed_model.py`** (method, ranges and held-out errors: `04_compute_tiers.md`, Speed estimation). The fit below is kept as the paper's description of the CPU runs and is no longer used for predictions.
+
 `pipeline/estimate_speed.py` fits, per backend, `efficiency = tok_s × file_bytes / (triad_bw × 1e9)` over all MEASURED `tg128` rows (median; leave-one-out MAPE reported), writes `bench/calibration/backend_efficiency.json` and `calibration_points.csv`, and estimates `gen_tok_s = tier_bandwidth × efficiency / weight_bytes` for unmeasured tiers. Estimates are tagged PREDICTED; prompt processing is never estimated from bandwidth.
 
 **Fit used (v0.2.2, 2026-12-01):** one efficiency per (backend, machine, quant family), where the families are 16-bit (BF16/F16), k-quant (Q2_K to Q8_0, IQ3/IQ4) and low-bit (IQ1/IQ2, ternary). A single efficiency per backend gave a leave-one-model-out MAPE of 108% on 301 llama.cpp points. The arm64 triad (≈111 GB/s) overstates what 4 threads achieve during decoding, and 16-bit and low-bit weights are compute-bound on these CPUs. The per-family fit gives a MAPE of 31.3% and a median absolute error of 18.9%. That is the same order as the 17–27% spread between x64 hosts, so estimates carry about ±20–30%. `cpu_4c_16g` uses the measured x64 triad median, 36.2 GB/s (93 jobs).
@@ -139,7 +141,7 @@ One CSV row per (machine, backend, model variant, test). Columns, in order:
 
 - `evidence_level` is always `MEASURED`; `measured_by` is `project` or `community`.
 - `status`: `ok`, `failed` (error text in `notes`) or `skipped` (reason in `notes`).
-- Workflow runs write `bench/results/<date>_run<run_id>.csv` through a reviewed PR; community files go in `bench/results/community/`.
+- Workflow runs write `bench/results/<date>_run<run_id>.csv` through a reviewed PR; speeds from other people's computers are kept apart in `data/user_speeds/` ([speed test](../../speedtest/README.md)).
 
 ## 7. Variance and reporting
 

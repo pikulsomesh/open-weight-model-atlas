@@ -12,6 +12,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from .errors import explain, no_model
 from .kit import Kit, load_kit
 from .planner import (
     INPUT_KIND,
@@ -32,11 +33,11 @@ SYSTEM = {
     "text.summarization": "Summarize faithfully and briefly. Do not add facts.",
     "vision.vqa": "Look at the image and answer briefly and concretely.",
     "vision.caption": "Describe the image in one or two sentences.",
-    "vision.ocr_document": "Read the document image. Answer with the exact text or number only.",
+    "vision.ocr_document": "Read the document image. If asked a question, answer with the exact text or number only. Otherwise copy the text exactly.",
     "speech.asr": "Transcribe the audio exactly.",
 }
-MAX_TOKENS = {"text.chat": 320, "text.reasoning": 512, "text.coding": 384, "text.summarization": 160,
-              "vision.vqa": 200, "vision.caption": 120, "vision.ocr_document": 48, "speech.asr": 400}
+MAX_TOKENS = {"text.chat": 320, "text.reasoning": 3072, "text.coding": 384, "text.summarization": 160,
+              "vision.vqa": 200, "vision.caption": 120, "vision.ocr_document": 400, "speech.asr": 400}
 CLIP_WORDS = 55          # text-to-image prompts: CLIP reads 77 tokens; constraints go first
 
 
@@ -59,6 +60,7 @@ class StepResult:
     prefetched: list[str] = field(default_factory=list)
     packet_tokens: dict | None = None
     prompt_used: str | None = None
+    note: str | None = None                              # something the user should know about the answer
     error: str | None = None
 
 
@@ -125,12 +127,18 @@ class Engine:
             cache.capacity_fn = lambda: kit.budget_gb - kit.reserve_gb - slots.used_gb - (kit.budget_gb - kit.reserve_gb - kit.usable_gb)
         embed = None
         if mode == "real" and (planner in ("embed", "llm") or memory == "packet"):
-            from sentence_transformers import SentenceTransformer
-            st = SentenceTransformer(kit.embedder.get("hf", "sentence-transformers/all-MiniLM-L6-v2"), device="cpu")
-            embed = lambda xs: st.encode(list(xs), normalize_embeddings=True).tolist()
+            try:
+                from sentence_transformers import SentenceTransformer
+                st = SentenceTransformer(kit.embedder.get("hf", "sentence-transformers/all-MiniLM-L6-v2"), device="cpu")
+                embed = lambda xs: st.encode(list(xs), normalize_embeddings=True).tolist()
+            except Exception as e:  # noqa: BLE001 - optional: only the search over older turns needs it
+                if planner == "embed":
+                    raise
+                kit.embedder = {**kit.embedder, "est_mem_gb": 0.0}
+                log(f"older turns are not searched ({type(e).__name__}: sentence-transformers); everything else works")
         if planner == "llm" and kit.planner_key:
             slots.pin(kit.planner_key)
-            p = LLMPlanner(slots.slots[kit.planner_key].worker, fallback=EmbedPlanner(embed) if embed else RulePlanner())
+            p = LLMPlanner(slots.slots[kit.planner_key].worker, fallback=RulePlanner())
         elif planner == "embed" and embed is not None:
             p = EmbedPlanner(embed)
         else:
@@ -228,6 +236,7 @@ class Engine:
             picks["p1"] = (force_model, [x.key for x in self.kit.stages(force_model)])
         future = [k for st in plan.steps for k in picks[st.id][1]]
         outputs: dict[str, dict] = {}
+        failed: set[str] = set()
         results: list[StepResult] = []
         pos = 0
         for st in plan.steps:
@@ -237,18 +246,26 @@ class Engine:
             emit({"event": "step_start", "step": st.id, "route": st.route, "model": entry,
                   "resident": entry in self.slots.slots or all(k in self.slots.slots for k in stage_keys)})
             if entry is None:
-                r.error = f"no model in the kit for {st.route} fits {self.kit.usable_gb:.1f} GB"
+                r.error = no_model(self.kit, st.route)
+                failed.add(st.id)
+                continue
+            if failed & set(st.depends_on):
+                r.error = "Skipped, because the step before it did not finish."
+                failed.add(st.id)
                 continue
             in_text, in_path = self._resolve(s, st.input, outputs, this_turn)
             if INPUT_KIND.get(st.route) in ("image", "audio") and not in_path:
-                r.error = f"{st.route} needs an {INPUT_KIND[st.route]} and none is available"
+                kind = {"image": "a picture", "audio": "a recording"}[INPUT_KIND[st.route]]
+                r.error = f"This needs {kind}, and there is none in this conversation yet. Attach one and ask again."
+                failed.add(st.id)
                 s.add_turn("assistant", f"(I need an {INPUT_KIND[st.route]} for that.)", route=st.route, step=st.id)
                 continue
             try:
                 out = self._run_step(s, st, r, stage_keys, future, pos, in_text, in_path, seed, t_start)
             except Exception as e:  # noqa: BLE001 - one failed step must not end the session
-                r.error = f"{type(e).__name__}: {str(e)[:400]}"
-                self.log(f"step {st.id} {st.route} failed: {r.error}")
+                r.error = explain(e, self.kit.models[stage_keys[0]])
+                failed.add(st.id)
+                self.log(f"step {st.id} {st.route} failed: {type(e).__name__}: {str(e)[-1500:]}")
                 out = {}
                 for k in stage_keys:          # a failed or timed-out worker may be stuck: restart it next time
                     if k in self.slots.slots and k not in self.slots.pinned:
@@ -304,6 +321,7 @@ class Engine:
             r.run_s += o.get("run_s", 0.0)
             if o.get("ttft_s") is not None:
                 r.ttft_s = o["ttft_s"]
+            r.note = o.get("note") or r.note
             prev_path = o.get("path")
             out = o
         last_run = out.get("run_s", 0.0)
@@ -357,7 +375,8 @@ class Engine:
         pk = build_packet(s, instr, strategy=self.memory, budget_tokens=budget,
                           system=SYSTEM.get(route, SYSTEM["text.chat"]), embed=self.embed)
         r.packet_tokens = {**pk.parts, "instruction": n_tokens(instr)}
-        req = {"messages": pk.messages(), "max_tokens": max_new}
+        # Models that can think first do so only for maths and logic; elsewhere it just adds minutes on a CPU.
+        req = {"messages": pk.messages(), "max_tokens": max_new, "think": route == "text.reasoning"}
         if in_path and INPUT_KIND.get(route) == "image":
             req["image"] = str(in_path)
         return req

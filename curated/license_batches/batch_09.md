@@ -4,7 +4,7 @@
 
 ## Family `systran/faster-whisper-small.en`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,514,690 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,625,226 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -13,21 +13,43 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lightricks/ltx-2.3`
+## Family `qwen/qwen3-asr`
 
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.3 (1,278,370 downloads)
-- Other repos: Lightricks/LTX-2.3-fp8, Lightricks/LTX-2.3-22b-IC-LoRA-DubIt
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
+- Representative repo: https://huggingface.co/Qwen/Qwen3-ASR-1.7B (1,964,873 downloads)
+- Other repos: Qwen/Qwen3-ASR-1.7B-hf, Qwen/Qwen3-ASR-0.6B, Qwen/Qwen3-ASR-0.6B-hf
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `qwen/qwen3-coder`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct (1,524,754 downloads)
+- Other repos: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8, Qwen/Qwen3-Coder-480B-A35B-Instruct, Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE
+
+## Family `google/gemma-4-e2b`
+
+- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,393,226 downloads)
+- Other repos: google/gemma-4-E2B, google/gemma-4-E2B-it-qat-q4_0-unquantized
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `black-forest-labs/flux.2-klein`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (805,103 downloads)
-- Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (822,244 downloads)
+- Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -218,7 +240,7 @@ END OF TERMS AND CONDITIONS
 
 ## Family `hindsight-ai/hs-rerank-1`
 
-- Representative repo: https://huggingface.co/hindsight-ai/hs-rerank-1 (2,355,379 downloads)
+- Representative repo: https://huggingface.co/hindsight-ai/hs-rerank-1 (2,402,046 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -233,50 +255,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 MIT
 ```
 
-## Family `mahmoudashraf/mms`
-
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,335,422 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-4.0
-- Current atlas tier (pre-audit): D
-- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `zai-org/glm-ocr`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,250,598 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The GLM-OCR model is released under the MIT License.
-
-The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/PaddlePaddle/PP-DocLayoutV3) for document layout analysis, which is licensed under the Apache License 2.0. Users should comply with both licenses when using this project.
-```
-
-## Family `mistralai/mistral`
-
-- Representative repo: https://huggingface.co/mistralai/Mistral-7B-v0.3 (972,186 downloads)
-- Other repos: mistralai/Mistral-7B-Instruct-v0.2, mistralai/Mistral-7B-v0.1, mistralai/Mistral-7B-Instruct-v0.1
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `deepseek-ai/deepseek-r1`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (2,199,070 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (2,283,397 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -285,9 +266,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/LICENSE
 
+## Family `mahmoudashraf/mms`
+
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,240,110 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `deepseek-ai/deepseek-ocr`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (2,127,632 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (2,145,530 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -298,7 +290,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-tiny`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,120,791 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,143,963 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A

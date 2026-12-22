@@ -43,6 +43,7 @@ from pipeline._env import get_key  # noqa: E402
 from pipeline.common import RAW, Http, edge_cfg, load_config, log, sub_areas, today  # noqa: E402
 from pipeline.ingest_hf import is_adapter, is_quantized_repo, is_reupload  # noqa: E402
 from pipeline.match_models import area_tags, key, strip_chat, untag  # noqa: E402
+from tools.redistribution import blank_report  # noqa: E402
 
 HF = "https://huggingface.co"
 REP = ROOT / "docs" / "reports"
@@ -217,6 +218,9 @@ def main() -> int:
 
     out = pd.DataFrame(rows)
     REP.mkdir(parents=True, exist_ok=True)
+    # recall_select.py needs every score; the committed reports leave out those without clear reuse terms
+    out.to_csv(RAW / "recall_sweep.tsv", sep="\t", index=False)
+    out = blank_report(out, load_config("sources.yaml"), ("scores",)) if len(out) else out
     out.to_csv(REP / "recall_sweep.tsv", sep="\t", index=False)
 
     # ---- proposal: found + open + not already cataloged, edge first; references kept too, since a

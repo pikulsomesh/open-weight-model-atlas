@@ -4,9 +4,9 @@ Columns: source, source_model, match_hint, metric, value, unit, higher_is_better
 settings, as_of, url, evidence_level, extra (JSON), license_hint.
 
 Adapters are listed in config/sources.yaml (`adapter:`). Each one only reads public,
-no-key endpoints. Sources whose terms are not verified are still read, but build.py
-stores only the per-model value with a link (redistributable false/null), never a
-mirror of the source's table.
+no-key endpoints. Sources whose terms are not verified are still read. build.py stores
+the score of each listed model with its link; downloads and releases leave it empty
+(tools/redistribution.py).
 
 Model names are NOT resolved here; match_models.py maps source_model -> HF id.
 """
@@ -20,9 +20,10 @@ import zipfile
 from collections import defaultdict
 
 import pandas as pd
+import requests
 
 from pipeline._env import get_key
-from pipeline.common import RAW, Http, load_config, log, today
+from pipeline.common import RAW, Http, load_config, log, raw_ingest_date, today
 
 HF = "https://huggingface.co"
 COLS = ["source", "source_model", "match_hint", "metric", "value", "unit", "higher_is_better",
@@ -48,8 +49,11 @@ def read_parquet(http: Http, url: str, columns: list[str] | None = None) -> pd.D
 def adapter_lmarena(http: Http, src: dict) -> list[dict]:
     out = []
     for feed in src["feeds"]:
-        url = f"{HF}/api/datasets/lmarena-ai/leaderboard-dataset/parquet/{feed['config']}/latest/0.parquet"
-        df = read_parquet(http, url)
+        # The dataset's own file first: the Hub's converted copy answers 400 while it is being rebuilt
+        # after an update (seen 2026-12-22), which would drop every arena score.
+        df = read_parquet(http, f"{src['url']}/resolve/main/{feed['config']}/latest-00000-of-00001.parquet")
+        if df is None:
+            df = read_parquet(http, f"{HF}/api/datasets/lmarena-ai/leaderboard-dataset/parquet/{feed['config']}/latest/0.parquet")
         if df is None:
             continue
         df = df[df["category"] == "overall"]
@@ -181,26 +185,43 @@ def adapter_mteb(http: Http, src: dict) -> list[dict]:
         return bool(langs) and all(str(x).startswith("eng") for x in langs)
 
     df = df[df.apply(keep, axis=1)]
+    df["model_revision"] = df["model_revision"].fillna("no_revision_available").astype(str)
     per_task = df.groupby(["model_name", "model_revision", "task_name"])["score"].mean().reset_index()
     out = []
     canon = src["canonical_settings"][feed["metric"]]
     n_tasks = len(tasks)
-    for (model, rev), g in per_task.groupby(["model_name", "model_revision"]):
+    n_joined = 0
+    for model, g in per_task.groupby("model_name"):
         if g["task_name"].nunique() < n_tasks:
             continue
-        val = float(g["score"].mean())
+        j = join_mteb_revisions(g)
+        by_rev = j.groupby("model_revision").size().sort_values(ascending=False)
+        n_joined += len(by_rev) > 1
+        revs = f"revision {by_rev.index[0]}" if len(by_rev) == 1 else \
+            "revisions joined per task: " + ", ".join(f"{r} ({n})" for r, n in by_rev.items())
+        val = float(j["score"].mean())
         out.append(row(
             source=src["id"], source_model=model, match_hint=model, metric=feed["metric"],
             value=val, unit="fraction" if val <= 1 else "percent", higher_is_better=True,
-            settings=f"{canon}; revision {rev}", as_of=today(),
+            settings=f"{canon}; {revs}", as_of=today(),
             url=f"https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28eng%2C+v2%29",
-            extra={"revision": rev}))
-    # one row per model: prefer the latest-listed revision with full coverage
-    dedup: dict[str, dict] = {}
-    for o in out:
-        dedup[o["source_model"]] = o
-    log(f"benchmarks: mteb: {len(dedup)} models with all {n_tasks} MTEB(eng, v2) tasks")
-    return list(dedup.values())
+            extra={"revision": by_rev.index[0], "tasks_by_revision": {str(r): int(n) for r, n in by_rev.items()}}))
+    log(f"benchmarks: mteb: {len(out)} models with all {n_tasks} MTEB(eng, v2) tasks; "
+        f"{n_joined} of them only after joining revisions")
+    return out
+
+
+def join_mteb_revisions(g: pd.DataFrame) -> pd.DataFrame:
+    """One row per task for one model, taking each task from a single revision, as the MTEB leaderboard
+    does (mteb BenchmarkResults.join_revisions). The leaderboard prefers the model's registered main revision,
+    which the results dataset does not name, so the revision holding the most tasks stands in for it; then an
+    explicit revision wins over "no_revision_available" / "external"; then the last revision id, for a stable order.
+    When one revision has every task, all tasks come from it."""
+    size = g.groupby("model_revision")["task_name"].nunique()
+    k = g.assign(_n=-g["model_revision"].map(size),
+                 _x=g["model_revision"].isin(["no_revision_available", "external"]))
+    return k.sort_values(["task_name", "_n", "_x", "model_revision"], ascending=[True, True, True, False]).drop_duplicates("task_name")[
+        ["model_revision", "task_name", "score"]]
 
 
 # ------------------------------------------------------------------ OpenVLM
@@ -232,6 +253,41 @@ def adapter_openvlm(http: Http, src: dict) -> list[dict]:
                 as_of=as_of, url=src["url"],
                 extra={"parameters": meta.get("Parameters"), "org": meta.get("Org")}))
     log(f"benchmarks: openvlm: {len(out)} rows")
+    try:
+        out += compassrank_rows(src, {_norm_name(r["source_model"]) for r in out})
+    except (requests.RequestException, KeyError, ValueError, StopIteration) as e:
+        print(f"::warning::openvlm: the newer table on OpenCompass's own site could not be read ({e.__class__.__name__}: {e})", flush=True)
+    return out
+
+
+def _norm_name(x: str) -> str:
+    return re.sub(r"[^a-z0-9.]", "", str(x).lower())
+
+
+def compassrank_rows(src: dict, have: set[str]) -> list[dict]:
+    """Models that OpenCompass added after it stopped updating OpenVLM.json. Its own site has a dated table of
+    the same VLMEvalKit runs. On 2026-12-22 the 87 models in both tables had the same value on all three tests,
+    so its rows count as the same source; only models that OpenVLM.json does not list are taken."""
+    new = src["newer_table"]
+    r = requests.post(new["index_url"], json=new["index_body"], timeout=60)
+    r.raise_for_status()
+    latest = max(r.json()["data"], key=lambda m: m["updateTime"])
+    r = requests.get(new["files_url"] + latest["fileName"], timeout=60)
+    r.raise_for_status()
+    out = []
+    for m in r.json()["Main"]:
+        name, link = (m["Method"] + [None])[:2]
+        if str(m.get("OpenSource", "")).lower() != "yes" or _norm_name(name) in have:
+            continue
+        for feed in src["feeds"]:
+            v = m.get(feed["benchmark"])
+            if isinstance(v, (int, float)):
+                out.append(row(
+                    source=src["id"], source_model=name, match_hint=link, metric=feed["metric"], value=float(v),
+                    unit="points_0_1000" if feed["metric"] == "ocrbench" else "percent", higher_is_better=True,
+                    settings=src["canonical_settings"][feed["metric"]], as_of=latest["updateTime"], url=new["url"],
+                    extra={"parameters": m.get("Parameters"), "org": m.get("Org")}))
+    log(f"benchmarks: openvlm: {len(out)} rows from OpenCompass's table of {latest['updateTime']}")
     return out
 
 
@@ -275,6 +331,19 @@ MODEL_INDEX_MAP = [  # (regex on dataset name/type, metric id)
 ]
 
 
+# Metrics the leaderboards report as fractions; model cards give the same scores in percent.
+FRACTION_METRICS = {"ifeval", "gpqa_diamond", "livecodebench", "swebench_verified", "aime"}
+
+
+def card_score(metric: str, v: float) -> tuple[float, str]:
+    """A model card's score on the scale the other sources use for that metric."""
+    if metric == "ocrbench":
+        return v, "points_0_1000"
+    if metric in FRACTION_METRICS:
+        return (v / 100 if v > 1 else v), "fraction"
+    return v, "percent" if v > 1 else "fraction"
+
+
 def adapter_model_index(http: Http, src: dict) -> list[dict]:
     p = RAW / "models.parquet"
     if not p.exists():
@@ -300,9 +369,10 @@ def adapter_model_index(http: Http, src: dict) -> list[dict]:
                     v = mt.get("value")
                     if not isinstance(v, (int, float)):
                         continue
+                    value, unit = card_score(metric, float(v))
                     out.append(row(
                         source=src["id"], source_model=m["model_id"], match_hint=m["model_id"],
-                        metric=metric, value=float(v), unit="percent" if v > 1 else "fraction",
+                        metric=metric, value=value, unit=unit,
                         higher_is_better=True,
                         settings=f"self-reported (model card): {ds.get('name')} / {mt.get('type')}",
                         as_of=m["last_modified"], url=f"https://huggingface.co/{m['model_id']}"))
@@ -335,6 +405,9 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
     from pipeline.common import ROOT
     base = ROOT / src["path"]
     out = []
+    # runs that did not test the model they name (reason per row in the curated file)
+    excl = {(r["model_id"], r["metric"]) for _, r in
+            pd.read_csv(ROOT / "curated" / "measurement_exclusions.csv", dtype=str).iterrows()}
     for f in sorted(base.rglob("*.csv")) if base.exists() else []:
         df = pd.read_csv(f, dtype=str, keep_default_na=False)
         missing = [c for c in ("source_model", "match_hint", "metric", "value", "settings") if c not in df.columns]
@@ -343,6 +416,8 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
             continue
         for _, r in df.iterrows():
             if r.get("evidence_level", "MEASURED") != "MEASURED" or not r["value"]:
+                continue
+            if (r["source_model"], r["metric"]) in excl:
                 continue
             extra = r.get("extra") or "{}"
             out.append(row(
@@ -689,6 +764,139 @@ HF_LINK_RX = re.compile(r"huggingface\.co/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)")
 
 MODEL_INDEX_MAP += [(r"imagenet", "imagenet_top1"), (r"coco", "coco_box_map"), (r"ade20k", "ade20k_miou")]
 
+# ------------------------------------------------------------------ OmniDocBench (document parsing)
+def _squash(s: str) -> str:
+    """Name key for joining the README's result table to its model-weights table."""
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def adapter_omnidocbench(http: Http, src: dict) -> list[dict]:
+    """OmniDocBench README (HTML tables). The end-to-end result table is the one whose header has
+    "Model Name", "Methods" and "Overall"; a second table names the weights each model was run with,
+    and its Hugging Face links give the repo ids (aliases in sources.yaml win over them)."""
+    body = http.get(src["data_url"])
+    if body is None:
+        return []
+    links: dict[str, str] = {}
+    board: list[list[str]] = []
+    for tb in re.findall(r"<table.*?</table>", body.decode("utf-8", "replace"), re.S | re.I):
+        rows = html_rows(tb)
+        head = [_cell(c) for c in rows[0]] if rows else []
+        if head[:2] == ["Model Name", "Methods"] and any(h.startswith("Overall") for h in head):
+            board = board or rows
+        elif head[:1] == ["Model Name"] and any("Weights" in h for h in head):
+            for c in rows[1:]:
+                hf = HF_LINK_RX.search(c[2]) if len(c) > 2 else None
+                if hf and not re.match(r"(docs|spaces|datasets)/", hf.group(1)):
+                    links.setdefault(_squash(_cell(c[0])), hf.group(1))
+    if not board:
+        log("benchmarks: omnidocbench: result table not found (README layout changed?)")
+        return []
+    head = [_cell(c) for c in board[0]]
+    ov = next(i for i, h in enumerate(head) if h.startswith("Overall"))
+    out = []
+    for cells in board[1:]:
+        txt = [_cell(c) for c in cells]
+        v = _num(txt[ov]) if len(txt) == len(head) else None
+        if v is None or not 0 < v <= 100:
+            continue
+        out.append(row(
+            source=src["id"], source_model=txt[0], match_hint=_hint(src, txt[0], links.get(_squash(txt[0]))),
+            metric="omnidocbench", value=v / 100.0, unit="fraction", higher_is_better=True,
+            settings=src["canonical_settings"]["omnidocbench"], as_of=None, url=src["url"],
+            extra={"methods": txt[1], "size": txt[2], **dict(zip(head[ov + 1:], txt[ov + 1:]))}))
+    log(f"benchmarks: omnidocbench: {len(out)} rows, {sum(1 for r in out if r['match_hint'])} with a repo id")
+    return out
+
+
+# ------------------------------------------------------------------ Roboflow COCO leaderboard (detection)
+def adapter_roboflow_coco(http: Http, src: dict) -> list[dict]:
+    """Roboflow model leaderboard: one harness (supervision) for every detector on COCO val2017.
+    The file is `const results = [...]`. It names no HF repos, so only rows in `aliases` can match;
+    `alias_params` repeats the board's parameter count, and a row whose count changed is left out,
+    because a re-released checkpoint under the same name is a different model."""
+    # `more_data_urls`: newer files of the same board. The first file wins where both have a model.
+    res, seen = [], set()
+    for url in [src["data_url"], *(src.get("more_data_urls") or [])]:
+        body = http.get(url)
+        if body is None:
+            log(f"benchmarks: roboflow_coco: could not fetch {url}")
+            continue
+        t = body.decode("utf-8", "replace")
+        rows = json.loads(t[t.index("["):t.rindex("]") + 1])
+        # same score and size = the same run under a new spelling ("RT-DETRv1 r18vd", "RT-DETR-R18")
+        keys = [(round(r.get("map50_95") or 0, 6), (r.get("metadata") or {}).get("param_count")) for r in rows]
+        names = [(str((r.get("metadata") or {}).get("model")).lower(), k[1]) for r, k in zip(rows, keys)]
+        res += [r for r, k, n in zip(rows, keys, names) if k not in seen and n not in seen]
+        seen |= {*keys, *names}
+    want = src.get("alias_params") or {}
+    out = []
+    for r in res:
+        m, v = r.get("metadata") or {}, r.get("map50_95")
+        if not isinstance(v, (int, float)):
+            continue
+        name, n = str(m.get("model")), m.get("param_count")
+        hint = _hint(src, name)
+        if hint and name in want and want[name] != n:
+            log(f"benchmarks: roboflow_coco: {name} has {n} parameters, expected {want[name]}; not matched")
+            hint = None
+        p = m.get("run_parameters") or {}
+        run = "; ".join(f"{k} {p[k]}" for k in ("imgsz", "conf") if p.get(k) is not None)
+        out.append(row(
+            source=src["id"], source_model=name, match_hint=hint, metric="coco_box_map", value=float(v),
+            unit="fraction", higher_is_better=True,
+            settings=src["canonical_settings"]["coco_box_map"] + (f"; {run}" if run else ""),
+            as_of=str(m.get("run_date") or "")[:10] or None, url=src["url"], license_hint=m.get("license"),
+            extra={"param_count": n, "map50": r.get("map50"), "code": m.get("github_url")}))
+    log(f"benchmarks: roboflow_coco: {len(out)} rows")
+    return out
+
+
+def adapter_open_asr(http: Http, src: dict) -> list[dict]:
+    """Open ASR Leaderboard, English short-form table, from the Space's public Gradio config (what any
+    visitor's browser loads). Every row links its repo. The settings string carries the test sets named
+    in the table header, so if the maintainers change the sets, scores stop counting until reviewed.
+    The page shows no evaluation date per row, so as_of stays empty."""
+    cfg = http.get_json(src["data_url"])
+    if not isinstance(cfg, dict):
+        return []
+    out = []
+    for c in cfg.get("components") or []:
+        v = (c.get("props") or {}).get("value") if c.get("type") == "dataframe" else None
+        heads = [re.sub(r"[^\w\s()\-]", "", str(h)).strip() for h in (v or {}).get("headers") or []]
+        if "Average WER" not in heads or "SPGISpeech" not in heads:
+            continue
+        model, avg = next(i for i, h in enumerate(heads) if h.lower() == "model"), heads.index("Average WER")
+        first = next(i for i, h in enumerate(heads) if i > avg and not re.match(r"RTFx|VoiceCodeBench", h))
+        settings = "Open ASR Leaderboard, English short-form, average WER; " + ", ".join(heads[first:])
+        for r in v.get("data") or []:
+            cell, wer = str(r[model]), _num(str(r[avg]))
+            if wer is None:
+                continue
+            hf = HF_LINK_RX.search(cell)
+            name = _cell(re.sub(r"<span.*", "", cell, flags=re.S))
+            out.append(row(
+                source=src["id"], source_model=name, match_hint=_hint(src, name, hf.group(1) if hf else None),
+                metric="open_asr_wer", value=wer / 100.0, unit="fraction", higher_is_better=False,
+                settings=settings, as_of=None, url=src["url"],
+                extra={"weights": "Open" if "Open weights" in cell else "Closed", "ensemble": "Ensemble" in cell}))
+        break
+    if out and out[0]["settings"] != src["canonical_settings"]["open_asr_wer"]:
+        log(f"benchmarks: open_asr: test sets changed, scores will not count: {out[0]['settings']}")
+    log(f"benchmarks: open_asr: {len(out)} rows")
+    return out
+
+
+def adapter_paper_table(http: Http, src: dict) -> list[dict]:
+    """Rows of one published table, typed into sources.yaml (`rows`) because the paper has no data file."""
+    m = src["feeds"][0]["metric"]
+    return [row(source=src["id"], source_model=r["name"], match_hint=r["hf_id"], metric=m, value=r["value"],
+                unit="fraction", higher_is_better=True, settings=src["canonical_settings"][m],
+                as_of=str(src["published_on"]), url=src["url"],
+                extra={k: v for k, v in r.items() if k not in ("name", "hf_id", "value")})
+            for r in src["rows"]]
+
+
 ADAPTERS = {
     "atlas_measured": adapter_atlas_measured,
     "timm_imagenet": adapter_timm_imagenet,
@@ -707,6 +915,10 @@ ADAPTERS = {
     "omnibench": adapter_omnibench,
     "voicebench": adapter_voicebench,
     "bigcodebench": adapter_bigcodebench,
+    "omnidocbench": adapter_omnidocbench,
+    "roboflow_coco": adapter_roboflow_coco,
+    "open_asr": adapter_open_asr,
+    "paper_table": adapter_paper_table,
 }
 
 
@@ -734,6 +946,8 @@ def main() -> int:
             log(f"benchmarks: adapter {a} failed: {e.__class__.__name__}: {e}")
             got = []
         status[src["id"]] = len(got)
+        if not got and src["id"] != "atlas_measured":
+            print(f"::warning::score source {src['id']} returned no rows; its scores will be missing from this build", flush=True)
         rows.extend(got)
     RAW.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(rows, columns=COLS)
@@ -741,6 +955,10 @@ def main() -> int:
     if args.append and p.exists():
         old = pd.read_parquet(p)
         ran = set(status)
+        # adapters without real dates stamp the day they run; on a partial re-read that day is not the
+        # snapshot's ingest date, so a later build would take it for an evaluation date
+        stamp = (df["as_of"].astype(str).str[:10] == today()[:10]) & (df["source"] != "atlas_measured")
+        df.loc[stamp, "as_of"] = raw_ingest_date()
         df = pd.concat([old[~old["source"].isin(ran)], df], ignore_index=True)
     df.to_parquet(p, index=False)
     if not args.append:

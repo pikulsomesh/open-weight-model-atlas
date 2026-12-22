@@ -13,13 +13,24 @@ else the ASSUMPTION fallback in config/pipeline.yaml.
 from __future__ import annotations
 
 import fnmatch
+import gzip
 import json
 import re
+from collections import Counter
 
 import pandas as pd
 
 from pipeline.common import (CURATED, RAW, edge_cfg, load_config, load_yaml, log, none_nan, size_band, slug,
                              sub_areas, write_json)
+from pipeline.license_lineage import Lineage
+from pipeline import whole_size
+from pipeline.variant_match import helper_file, plausible_size, same_model
+
+# Model types (a Hub tag) that always read images. Their cards often carry the text-generation task
+# tag, which listed LLaVA, VILA and Idefics as chat models, where their image scores do not count.
+VISION_TYPES = {"llava", "llava_qwen2", "llava-qwen2", "llava_llama", "idefics", "h2ovl_chat", "cogvlm2",
+                "maira2", "hyperclovax_vlm", "detikzify", "penguinvl_qwen3", "qwen2_vl", "qwen2_5_vl",
+                "qwen3_vl", "mllama", "internvl_chat"}
 
 PRIMARY_BY_TAG = {
     "text-generation": "text.chat", "text2text-generation": "text.chat",
@@ -61,7 +72,6 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
 NAME_SIZE = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)([BbMm])(?![A-Za-z0-9])")
 
 
-TIER_RANK = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
 RESTRICTED_PARENT = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)   # not TinyLlama / VideoLLaMA
 NEW_GEMMA = re.compile(r"gemma-?4", re.I)   # Gemma 4 is Apache-2.0
 
@@ -70,10 +80,70 @@ def name_params(model_id: str) -> float | None:
     """Largest size token in the repo name ("Hermes-4-14B" -> 1.4e10, "SmolLM2-360M" -> 3.6e8);
     MoE active-size tokens ("A3B") and "8x7B"-style products are ignored (None)."""
     name = model_id.split("/")[-1]
+    name = re.sub(r"(?<![A-Za-z0-9.])([01])_(\d+[BbMm])(?![A-Za-z0-9])", r"\1.\2", name)   # Qwen-1_8B = 1.8B
     if re.search(r"\d+x\d+(\.\d+)?[Bb]", name):
         return None
     vals = [float(n) * (1e9 if u in "Bb" else 1e6) for n, u in NAME_SIZE.findall(name)]
     return max(vals) if vals else None
+
+
+MAX_BYTES_PER_PARAM = 8.0   # fp32 is 4; twice that allows a second copy or a bundled encoder
+
+
+PACKED = re.compile(r"(?<![a-z0-9])exl[23](?![a-z0-9])", re.I)
+
+
+def hub_params(total: float | None, by_dtype: dict) -> float | None:
+    """The Hub's parameter count: `total`, or the sum over tensor types when `total` covers a fraction of it
+    (NousResearch/Hermes-4-14B: total 0.0004B, tensors 14.8B; 17 such models on 2026-12-22)."""
+    n = sum(v for v in by_dtype.values() if v) if by_dtype else 0
+    return n if n and (not total or total < 0.5 * n) else total
+
+
+def settle_params(mid: str, published: float | None, wbytes: float | None, pipeline: bool = False) -> tuple[float | None, bool, str | None]:
+    """(parameters, predicted?, note). The Hub's safetensors count, unless the weight files or the name
+    contradict it; without a count, weight bytes / 2 (fp16), or the size in the name.
+
+    Hub counts can cover one small file of a repo (InternVL3_5-GPT-OSS-20B: 0.39B for 42 GB) or a packed
+    tensor format; file sizes are twice as large in FP32. The name breaks the
+    tie only where it explains the files better; a name larger than the files is not trusted, because
+    drafts, adapters and distilled models carry the size of their base model. EXL2/EXL3 files are the
+    exception: their tensors are packed, so the count is far too low and the name is right. `pipeline`: an
+    image or video pipeline, whose files rightly hold much more than the counted denoiser."""
+    nb = name_params(mid)
+    if published:
+        if nb and nb > 1.3 * published and PACKED.search(mid):
+            return nb, True, "Parameter count PREDICTED from the size in the model name (the file packs several weights per number)."
+        if wbytes and wbytes / published > MAX_BYTES_PER_PARAM:
+            named = nb if nb and nb > 2 * published and 0.3 <= wbytes / nb <= MAX_BYTES_PER_PARAM else None
+            if named or wbytes / published > (1000 if pipeline else 20):
+                return (named or wbytes / 2, True,
+                        f"Hub metadata reported {published:,.0f} parameters (implausible); PREDICTED from "
+                        + ("the size in the model name." if named else "weight-file bytes."))
+        elif not wbytes and nb and nb > 100 * published:
+            return nb, True, (f"Hub metadata reported {published:,.0f} parameters (implausible); "
+                              "PREDICTED from the size in the model name.")
+        return published, False, None
+    if wbytes:
+        est = wbytes / 2
+        # one fp32 copy is 2x the fp16 estimate. Other ratios are left alone: a name can give the active
+        # parameters only (MolmoE-1B: 7.2B in total)
+        if nb and 1.7 * nb < est <= 2.6 * nb:
+            return nb, True, ("Parameter count PREDICTED from the size in the model name "
+                              "(the weight files are twice as large, as FP32 files are).")
+        return est, True, None
+    if nb:
+        return nb, True, ("Parameter count PREDICTED from the size in the model name "
+                          "(no Hub count, no weight files).")
+    return None, False, None
+
+
+# The Hub stamped every repository that existed before it recorded creation times with this date.
+HUB_PLACEHOLDER_DATE = "2022-03-02"
+
+
+def release_date(created_at: str | None) -> str | None:
+    return None if created_at == HUB_PLACEHOLDER_DATE else created_at
 
 
 def family_of(model_id: str) -> str:
@@ -107,6 +177,9 @@ class Licenser:
         self.edge = lr.get("edge_cases", {})
         audit = load_yaml(CURATED / "license_audit.yaml") or {}
         self.curated = {f["family"]: f for f in audit.get("families") or []}
+        self.texts = audit.get("licenses") or {}
+        # Custom licenses the Hub tags "other": the card's license_name says which one (exact spelling).
+        self.names = {str(n).lower(): lid for lid, ns in (lr.get("license_names") or {}).items() for n in ns}
         # Optional per-entry repo patterns (fnmatch, case-insensitive), e.g. "meta-llama/llama-3.1-*",
         # so third-party fine-tunes/re-uploads can be tied to an audited family explicitly.
         self.patterns = [(p.lower(), f) for f in audit.get("families") or []
@@ -122,18 +195,31 @@ class Licenser:
                 return max(hits, key=lambda h: (h[0], h[1]))[2]
         return self.curated.get(family)
 
-    def classify(self, family: str, tag: str | None, model_id: str | None = None) -> dict:
+    def audited(self, lid: str, decision: str, note: str | None = None) -> dict:
+        """License fields from an audited license text (curated/license_audit/licenses.yaml)."""
+        t = self.texts[lid]
+        return {"license_id": t["license_id"], "license_name": t["license_name"], "license_tier": t["tier"],
+                "license_conditions": sorted({c["type"] for c in t.get("conditions") or []}),
+                "license_use_cases": t["use_cases"], "license_decision": decision,
+                "license_treatment_note": note or t.get("treatment_note"), "license_url": t["license_url"]}
+
+    def classify(self, family: str, tag: str | None, model_id: str | None = None, name: str | None = None) -> dict:
         c = self.lookup(family, model_id)
         if c:
             conds = [x["type"] if isinstance(x, dict) else x for x in c.get("conditions", [])]
             return {"license_id": c.get("license_id") or tag or f"LicenseRef-{slug(c['license_name'])}",
-                    "license_tier": c["tier"], "license_conditions": sorted(set(conds)),
+                    "license_name": c.get("license_name"), "license_tier": c["tier"], "license_conditions": sorted(set(conds)),
                     "license_use_cases": c.get("use_cases") or self.use_cases[c["tier"]],
                     "license_decision": "curated",
                     "license_treatment_note": c.get("treatment_note") or (
                         f"* Open question: {c['open_question']}" if c.get("open_question") else None),
                     "license_url": c.get("license_url")}
+        lid = self.names.get((name or "").strip().lower()) if (tag or "other").lower() == "other" else None
+        if lid:
+            return self.audited(lid, "rule")
         rule = self.rules.get((tag or "").lower()) if tag else None
+        if rule and rule.get("audited_license"):
+            return self.audited(rule["audited_license"], "rule")
         if rule:
             tier = rule["tier"]
             note = rule.get("treatment_note")
@@ -149,6 +235,32 @@ class Licenser:
                 "license_conditions": d.get("conditions", []),
                 "license_use_cases": self.use_cases[d["tier"]], "license_decision": "default_e",
                 "license_treatment_note": None, "license_url": None}
+
+
+PARENT_RELATIONS = ("finetune", "merge", "adapter", "quantized")
+
+
+def known_licenses(mdf: pd.DataFrame, overrides: dict) -> dict[str, dict]:
+    """License tag, license name and declared base models of every ingested model, and of the parents outside
+    the catalog that tools/license_scan.py read."""
+    out = {}
+    for path in [CURATED.parent / "data" / "license_scan" / "scan.jsonl.gz"]:
+        if path.exists():
+            with gzip.open(path, "rt") as f:
+                for r in map(json.loads, f):
+                    tag = r.get("license")
+                    out[r["model_id"]] = {"family": family_of(r["model_id"]), "name": r.get("license_name"),
+                                          "tag": (tag[0] if isinstance(tag, list) and tag else tag) or None,
+                                          "bases": [b for b in r.get("base_model") or [] if "/" in b]}
+    for _, m in mdf.iterrows():
+        mid = m["model_id"]
+        ov = overrides.get(mid, {}).get("set", {})
+        bm = json.loads(m["base_models"] or "{}")
+        bases = [ov["base_model"]] if ov.get("base_model") else []
+        bases += [b for rel in PARENT_RELATIONS for b in bm.get(rel, []) if b not in bases and "/" in b]
+        out[mid] = {"family": ov.get("family") or family_of(mid), "tag": m["license"], "name": m.get("license_name"),
+                    "bases": bases}
+    return out
 
 
 # ---- tasks the Hub's pipeline tag gets wrong or can not express (2026-12-22). Names only, and only
@@ -212,11 +324,13 @@ def kv_gb(kv: dict, ctx: int, bpe: int) -> float | None:
 
 MID_NOTE = ("Above the full-ladder bound: only the quantized variants that fit the 16 GB / 4-core CPU tier "
             "are in the primary set; the original weights are listed for reference.")
+STAGED_NOTE = ("Above the full-ladder bound: in the primary set because it runs on the 16 GB / 4-core CPU tier when its "
+               "text encoder and its denoiser are loaded one after the other (PREDICTED).")
 DEMOTED_NOTE = ("Reference ceiling: no variant of this model fits the 16 GB / 4-core CPU tier at 4k context, "
                 "so it gets published scores only, no variants, speed or cells.")
 
 
-def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edge_max_note: str) -> None:
+def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edge_max_note: str, runs: bool = False) -> None:
     """For a 4-10B model (records[orig_idx] and the variants appended after it): keep only
     the variants that fit a fit_tiers tier. If none fits (the original included), demote the
     model to a reference ceiling: original record only, role reference, no size band."""
@@ -225,7 +339,9 @@ def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edg
     fits = lambda r: any(r["compute_fit"].get(t) == "fits" for t in fit_tiers)
     keep = [r for r in tail if fits(r)]
     del records[orig_idx + 1:]
-    if keep or fits(orig):
+    if runs and not keep and not fits(orig):
+        edge_max_note = STAGED_NOTE
+    if keep or fits(orig) or runs:
         records.extend(keep)
         orig["notes"] = "; ".join(x for x in (orig.get("notes"), edge_max_note) if x)
         return
@@ -284,19 +400,22 @@ def main() -> int:
     fit_frac = ct["fit_rule"]["fits_fraction"]
     fmt_ok = pipe["format_support"]
     gpu_only = set(pipe["gpu_only_quant"])
+    whole = whole_size.curated_sizes()
     overrides = {o["model_id"]: o for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []}
     lic = Licenser()
 
     mdf = none_nan(pd.read_parquet(RAW / "models.parquet"))
     vpath = RAW / "variants.parquet"
     vdf = none_nan(pd.read_parquet(vpath)) if vpath.exists() else pd.DataFrame()
-    records, dropped = [], {}
+    records, dropped, rejected = [], {}, []
+    # repos pinned by hand hold the model whatever they are called
+    pinned_repo = set((load_config("sources.yaml")["hf_inventory"]["variants"].get("gguf_repo_overrides") or {}))
 
-    def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str) -> dict:
+    def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str, phone_ready: bool = False) -> dict:
         out = {}
         for t in tiers:
             cls = t["class"]
-            if fmt not in fmt_ok.get(cls, []) or (qm in gpu_only and cls not in cuda_classes) \
+            if (fmt not in fmt_ok.get(cls, []) and not (cls == "mobile" and phone_ready)) or (qm in gpu_only and cls not in cuda_classes) \
                     or (fmt == "mlx" and cls != "apple"):
                 out[t["id"]] = "no"
                 continue
@@ -307,12 +426,16 @@ def main() -> int:
             out[t["id"]] = "fits" if mem_gb <= fit_frac * u else ("tight" if mem_gb <= u else "no")
         return out
 
-    parent_tag = {r["model_id"]: r["license"] for _, r in mdf.iterrows() if r.get("license")}
+    lineage = Lineage(lic, family_of, known_licenses(mdf, overrides),
+                      (load_yaml(CURATED / "license_lineage.yaml") or {}).get("models"),
+                      (load_yaml(CURATED / "license_files.yaml") or {}).get("models"))
     for _, m in mdf.iterrows():
         mid = m["model_id"]
         tags = json.loads(m["tags"] or "[]")
         tag = m["pipeline_tag"]
         sa = PRIMARY_BY_TAG.get(tag)
+        if sa == "text.chat" and VISION_TYPES & {t.lower() for t in tags}:
+            sa = "vision.vqa"
         ov = overrides.get(mid, {}).get("set", {})
         sa = ov.get("sub_area", task_from_name(mid, sa) if sa else sa)
         if not sa or sa not in v1:
@@ -333,43 +456,33 @@ def main() -> int:
         is_base_ckpt = area == "text" and not chat_capable
         params = float(m["params_total"]) if pd.notna(m["params_total"]) else None
         wbytes = m["weights_bytes_files"] if pd.notna(m["weights_bytes_files"]) else m["weights_bytes_dtype"]
-        params_est = False
-        params_fix = None
-        if params:
-            # Sanity check of the Hub's safetensors parameter count (2026-12-04): packed or
-            # partial metadata can report e.g. 424,960 for a 14B model. Treated as broken when
-            # the weight files hold > 1000 bytes per reported parameter (fp32 is 4; repos with
-            # several checkpoints or bundled encoders stay well below 1000), or, without file
-            # sizes, when the name states a size > 100x larger. Names alone are not trusted
-            # otherwise: drafts, adapters and distills carry their base model's size.
-            # Then the count is PREDICTED from the files (bytes / 2) or from the name.
-            nb = name_params(mid)
-            wb = float(wbytes) if pd.notna(wbytes) and wbytes else None
-            if (wb and wb / params > 1000) or (not wb and nb and nb > 100 * params):
-                params_fix = f"Hub metadata reported {params:,.0f} parameters (implausible); "
-                params = wb / 2 if wb else nb
-                params_est = True
-                params_fix += ("PREDICTED from weight-file bytes." if wb else "PREDICTED from the size in the model name.")
-        if not params and pd.notna(wbytes) and wbytes:
-            # PREDICTED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
-            # errs toward "reference" (not benchmarked), never toward a false edge claim.
-            params, params_est = float(wbytes) / 2, True
+        params, params_est, params_fix = settle_params(
+            mid, hub_params(params, json.loads(m["params_by_dtype"] or "{}")),
+            float(wbytes) if pd.notna(wbytes) and wbytes else None, bool(m.get("weights_bytes_components")))
         if not params and not ov.get("params_total"):
-            # 2026-12.1 fix: no Hub count and no weight files. Take the size stated in the repo
-            # name (PREDICTED); without one the size is unknown and the model is left out, so an
-            # unknown size can neither default to "reference" nor define a reference value.
-            nb = name_params(mid)
-            if nb:
-                params, params_est = nb, True
-                params_fix = "Parameter count PREDICTED from the size in the model name (no Hub count, no weight files)."
-            else:
-                dropped[mid] = "unknown size: no parameter count, no weight files and no size in the name"
-                continue
+            # 2026-12.1 fix: an unknown size can neither default to "reference" nor define a reference value
+            dropped[mid] = "unknown size: no parameter count, no weight files and no size in the name"
+            continue
         if ov.get("params_total"):
             # curated/model_overrides.yaml: a count taken from the model card (with its source)
             # replaces Hub metadata or a file-size estimate (e.g. repos holding fp32 + fp16 copies)
             params, params_est = float(ov["params_total"]), False
             params_fix = f"params_total from curated/model_overrides.yaml: {overrides[mid].get('reason', '')}"
+        if ov.get("base_weight_bytes"):
+            wbytes = (float(wbytes) if pd.notna(wbytes) and wbytes else 0.0) + float(ov["base_weight_bytes"])
+        # image, video and music models: count every part the model needs (whole_size.py). `main_params` stays
+        # the main network, which is what a separately published quantized file holds.
+        main_params, main_est, whole_note, added, parts = params, params_est, None, (0.0, 0.0), {}
+        cur = whole.get(mid)
+        parts = {} if area == "text" else whole_size.component_params(
+            m.get("weights_bytes_components"), float(m["params_total"]) if pd.notna(m["params_total"]) else None)
+        if cur and cur["params_total"]:
+            params, params_est, added = cur["params_total"], True, (cur["added_encoder_gb"], cur["added_other_gb"])
+            whole_note = f"{whole_size.NOTE}: {cur['parts']}."
+        elif not cur and len(parts) > 1:
+            params, params_est = sum(parts.values()), True
+            whole_note = f"{whole_size.NOTE}: {whole_size.parts_text(parts)}."
+        params_fix = whole_note or params_fix
         role = "edge" if params and params <= edge_max else "reference"
         # above the full-ladder bound a model is edge only through a variant that fits a
         # fit_tiers tier (decided after its variants are built, below)
@@ -390,8 +503,10 @@ def main() -> int:
             secondary += ["vision.reasoning", "vision.ocr_document"]
         secondary += extra_tasks(mid, sa)
         secondary = [s for s in secondary if s in v1 and s != sa]
-        l = lic.classify(fam, m["license"], mid)
-        if (not base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B")
+        l = dict(lineage.resolve(mid))
+        license_from = l.pop("license_from", None)
+        l.pop("license_name", None)
+        if (not base and mid not in lineage.reviewed and l["license_decision"] == "rule" and l["license_tier"] == "A"
                 and RESTRICTED_PARENT.search(mid.split("/")[-1]) and not NEW_GEMMA.search(mid.split("/")[-1])):
             # 2026-12.1 fix: the name says Llama or Gemma (both carry their own licenses) but no base
             # model is declared, so the permissive Hub tag may not be the governing license. Hold at E
@@ -399,28 +514,14 @@ def main() -> int:
             l = {**l, "license_tier": "E", "license_use_cases": lic.use_cases["E"], "license_decision": "rule",
                  "license_treatment_note": "* Name indicates a Llama or Gemma derivative but no base model is "
                                            "declared; held at E until the parent license is checked."}
-        if base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B", "C"):
-            # 2026-12.2 fix (R6): a derivative that declares its base model cannot be more permissive than
-            # that base. The base's tier comes from the curated audit or, failing that, from the base's own
-            # Hub license tag when the base is in the catalog; an unknown base (tier E) changes nothing.
-            pfam = family_of(base)
-            ptag = parent_tag.get(base)
-            if lic.lookup(pfam, base) or ptag:
-                pl = lic.classify(pfam, ptag, base)
-                if pl["license_tier"] != "E" and TIER_RANK[pl["license_tier"]] > TIER_RANK[l["license_tier"]]:
-                    l = {**l, "license_tier": pl["license_tier"], "license_use_cases": lic.use_cases[pl["license_tier"]],
-                         "license_conditions": sorted(set(l["license_conditions"]) | set(pl["license_conditions"])),
-                         "license_decision": "rule",
-                         "license_treatment_note": f"* Inherits tier {pl['license_tier']} from its declared base model "
-                                                   f"{base} ({pl['license_id']}), which is stricter than its own tag."}
         gated = str(m["gated"]).lower() not in ("false", "none", "")
 
         base_rec = {
             "model_id": mid, "family": fam, "base_model": base, "area": area, "sub_area": sa,
-            "secondary_sub_areas": secondary, "release_date": m["created_at"],
+            "secondary_sub_areas": secondary, "release_date": release_date(m["created_at"]),
             "params_total": params, "params_active": act, "role": role, "size_band": band,
             "context_length": int(kv["context_length"]) if kv.get("context_length") else None,
-            **{k: v for k, v in l.items() if k != "license_url"},
+            **{k: v for k, v in l.items() if k != "license_url"}, "license_from": license_from,
             "license_url": l["license_url"] or m["license_link"],
             "gated_access": gated,
             "speed_unit": SPEED_UNIT_BY_SA[sa] if sa in SPEED_UNIT_BY_SA else SPEED_UNIT.get(area),
@@ -442,7 +543,27 @@ def main() -> int:
 
         # original weights
         wgb = float(wbytes) / 1e9 if pd.notna(wbytes) and wbytes else None
+        oh = mem["overhead_gb"]
+        stages = None   # ([(GB, parameters) per encoder], (GB, parameters) of denoiser + VAE)
+        if any(added) and wgb:   # parts that another repository holds, or that the file rules left out
+            stages = ([(added[0], 0)], (wgb + added[1], (main_params or 0) + added[1] / 2 * 1e9))
+            wgb += sum(added)
+            wbytes = wgb * 1e9
+        elif parts:
+            comp = json.loads(m["weights_bytes_components"])
+            enc = [k for k in parts if whole_size.ENCODER.search(k)]
+            stages = ([(comp[k] / 1e9, parts[k]) for k in enc],
+                      (sum(comp[k] for k in parts if k not in enc) / 1e9, sum(v for k, v in parts.items() if k not in enc)))
         staged = staged_video_mem(m, mem) if area == "video" else None
+        if area == "video" and any(added) and stages:
+            peak = whole_size.staged_peak_gb(*stages, oh.get("video_encode", 0.5), oh.get("video", 2.0))
+            staged = {"min_mem_gb": round(peak, 2),
+                      "note": "Memory PREDICTED for staged loading, with the parts that other files or repositories hold."}
+        # a 4-10B pipeline is edge if it runs on a fit_tiers tier in stages: FLUX.2-klein-4B, Wan2.1-T2V-1.3B
+        # and LTX-Video ran this way on the 16 GB runner, although their parts do not fit together
+        pipeline_runs = bool(mid_band and stages and whole_size.staged_peak_gb(
+            *stages, oh.get("video_encode", 0.5), oh.get(area, 1.5)) <= max(
+            (usable_mem(t, pipe["fit_fallback"]) or 0 for t in tiers if t["id"] in fit_tiers), default=0))
         st = json.loads(m["params_by_dtype"] or "{}")
         dom = max(st, key=st.get) if st else None
         bits = {"F32": 32, "F16": 16, "BF16": 16, "F8_E4M3": 8, "F8_E5M2": 8, "I8": 8, "U8": 8}.get(dom, 16)
@@ -455,20 +576,24 @@ def main() -> int:
             fmt = "pytorch_bin" if wgb else "safetensors"
         orig_slug = slug(qtype.replace(" (native)", "") if qtype else "original").replace("(", "").replace(")", "")
         mgb = staged["min_mem_gb"] if staged else memory(wgb)
+        # the Hub tags a repository that also holds converted files (ONNX, Core ML, LiteRT/TFLite, ExecuTorch)
+        phone_files = sorted(set(pipe["phone_file_tags"]) & {t.lower() for t in tags})
         records.append({**base_rec,
                         "id": f"{mid}::{orig_slug}", "variant_repo_id": mid, "variant_file": None,
                         "quant_method": qm, "native_low_bit": bool(low_bit), "quant_type": qtype,
                         "quant_bits": bits,
-                        "bits_per_weight": round(wbytes * 8 / params, 2) if params and wbytes and not params_est else None,
+                        # a pipeline's bytes include text encoders and VAE, its parameter count only the denoiser
+                        "bits_per_weight": round(wbytes * 8 / params, 2)
+                        if params and wbytes and not params_est and not m.get("weights_bytes_components") else None,
                         "format": fmt, "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": mgb,
-                        "compute_fit": fit_for(area, mgb, fmt, qm),
+                        "compute_fit": fit_for(area, mgb, fmt, qm, bool(phone_files)),
                         "evidence": {k: v for k, v in {
                             "params_total": ("PREDICTED" if params_est else "PUBLISHED") if params else None,
                             "params_active": ("PREDICTED" if mm or params_est else "PUBLISHED") if act else None,
                             "disk_gb": "PUBLISHED" if wgb else None,
                             "min_mem_gb": "PREDICTED" if mgb else None,
                             "context_length": "PUBLISHED" if kv.get("context_length") else None,
-                            "release_date": "PUBLISHED" if m["created_at"] else None,
+                            "release_date": "PUBLISHED" if release_date(m["created_at"]) else None,
                             "license_tier": "PUBLISHED"}.items() if v},
                         "is_variant": False, "variant_license": None,
                         "notes": "; ".join(x for x in (
@@ -476,6 +601,10 @@ def main() -> int:
                             params_fix or ("Parameter count PREDICTED from weight-file bytes at 2 bytes/parameter."
                                            if params_est else None),
                             staged["note"] if staged else None,
+                            "On the Hub since before March 2022; the Hub does not record the exact date."
+                            if m["created_at"] == HUB_PLACEHOLDER_DATE else None,
+                            f"The repository also holds phone-ready files ({', '.join(phone_files)}); phone fit assumes "
+                            "they need no more memory than the original weights." if phone_files and mgb else None,
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
         orig_idx = len(records) - 1
@@ -498,7 +627,7 @@ def main() -> int:
 
         if vdf.empty:
             if mid_band:
-                prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
+                prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE, runs=pipeline_runs)
             continue
         for _, v in vdf[vdf["model_id"] == mid].iterrows():
             vb = float(v["bytes"]) if pd.notna(v["bytes"]) and v["bytes"] else None
@@ -519,43 +648,36 @@ def main() -> int:
             qb = float(v["quant_bits"]) if pd.notna(v["quant_bits"]) else None
             if not qb:
                 continue
+            vfile = v["variant_file"] if pd.notna(v["variant_file"]) else None
+            bpw = vb * 8 / main_params if vb else None
+            why = ("another model" if mid not in pinned_repo and not same_model(mid, v["variant_repo_id"])
+                   else "helper file" if vfile and helper_file(vfile, mid)
+                   else "size does not match its label" if not main_est
+                   and not plausible_size(bpw, qb, area == "text") else None)
+            if why:
+                rejected.append({"model_id": mid, "variant_repo_id": v["variant_repo_id"], "file": vfile,
+                                 "quant_type": qt, "bits_per_weight": bpw and round(bpw, 2), "reason": why})
+                continue
             records.append({**base_rec, **{k: val for k, val in vl.items() if k != "license_url"},
                             "id": f"{mid}::{vslug}", "variant_repo_id": v["variant_repo_id"],
-                            "variant_file": v["variant_file"] if pd.notna(v["variant_file"]) else None,
+                            "variant_file": vfile,
                             "quant_method": qm_v, "native_low_bit": False, "quant_type": qt,
                             "quant_bits": qb,
-                            "bits_per_weight": round(vb * 8 / params, 2) if params and vb else None,
+                            "bits_per_weight": round(bpw, 2) if bpw and not main_est else None,
                             "format": vfmt, "disk_gb": round(vgb, 3) if vgb else None, "min_mem_gb": vm,
                             "compute_fit": fit_for(area, vm, vfmt, qm_v),
                             "evidence": {k: val for k, val in {
-                                "params_total": "PUBLISHED" if params else None,
-                                "params_active": ("PREDICTED" if mm else "PUBLISHED") if act else None,
+                                "params_total": "PREDICTED" if params_est else "PUBLISHED",
+                                "params_active": ("PREDICTED" if mm or params_est else "PUBLISHED") if act else None,
                                 "disk_gb": "PUBLISHED" if vgb else None,
                                 "min_mem_gb": "PREDICTED" if vm else None,
                                 "context_length": "PUBLISHED" if kv.get("context_length") else None,
-                                "release_date": "PUBLISHED" if m["created_at"] else None,
+                                "release_date": "PUBLISHED" if release_date(m["created_at"]) else None,
                                 "license_tier": "PUBLISHED"}.items() if val},
                             "is_variant": True, "variant_license": vlic, "variant_accessed": v["accessed"],
                             "notes": None})
         if mid_band:
-            prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
-
-    # 2026-12.2 fix (R6, transitive): a base model can itself inherit a stricter tier from its own base, so the
-    # inheritance is repeated over the catalog's originals until nothing changes. Only rule-decided A/B/C records
-    # move, and only to a stricter tier; an unknown base (tier E) changes nothing.
-    for _ in range(10):
-        tier_of = {r["model_id"]: r["license_tier"] for r in records if not r["is_variant"]}
-        moved = 0
-        for r in records:
-            p = tier_of.get(r.get("base_model") or "")
-            if (p and p != "E" and r.get("license_decision") == "rule" and r["license_tier"] in ("A", "B", "C")
-                    and TIER_RANK[p] > TIER_RANK[r["license_tier"]]):
-                r.update({"license_tier": p, "license_use_cases": lic.use_cases[p],
-                          "license_treatment_note": f"* Inherits tier {p} from its declared base model {r['base_model']}, "
-                                                    f"which is stricter than its own tag."})
-                moved += 1
-        if not moved:
-            break
+            prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE, runs=pipeline_runs)
 
     # de-duplicate ids (two repos can yield the same quant label; keep the first = most downloaded)
     seen, uniq = set(), []
@@ -566,6 +688,8 @@ def main() -> int:
         uniq.append(r)
     write_json(RAW / "records_base.json", uniq)
     write_json(RAW / "dropped_models.json", dropped)
+    write_json(RAW / "rejected_variants.json", rejected)
+    log(f"classify: left out {len(rejected)} quantized files: {dict(Counter(x['reason'] for x in rejected))}")
     by_area: dict[str, int] = {}
     for r in uniq:
         if not r["is_variant"]:

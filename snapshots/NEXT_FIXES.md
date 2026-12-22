@@ -23,11 +23,12 @@ To do in the pipeline before the next snapshot (not done yet: each changes recor
    (after fix 1), and take the count from the name or the base model instead. Example:
    `DFloat11/Wan2.2-I2V-A14B-DF11` (0.233B, 668 bits per weight) puts a 27B model in the edge set. Also
    `OpenGVLab/InternVL3_5-GPT-OSS-20B-A4B-Preview` (0.392B) and `SupraLabs/Supra2-100M-Base` (16 GB file).
-3. **Unlinked first-party precision variants (R10).** Link a repository named `<original>-fp8` (and the other
-   suffixes) to its original when the original is cataloged and the organization is the same: set `base_model`
-   and catalog it as a quantized file of the original rather than a separate model (it then leaves the edge count).
-   Example: `black-forest-labs/FLUX.2-klein-4b-fp8` and `-nvfp4` (original `FLUX.2-klein-4B`). For other
-   organizations (DFloat11, drbaph, 1038lab) only set `base_model`, so license inheritance (R6) applies.
+3. **Unlinked first-party precision variants (R10): labelled, not removed.** `tools/build_lineage.py` compares weight
+   files and writes `site/data/lineage.json`, where a precision copy has kind `copy` and `same_as` names its original,
+   whatever organization published it. The catalog records keep an empty `base_model`, so R10 still lists them. Two
+   steps are left: read `base_model` from this file in `pipeline/classify.py` so that license inheritance (R6)
+   applies, and decide whether these entries stay separate models (moving them changes the edge count, so list them
+   for the owner first).
 4. **Hand-set tier more permissive than the base.** `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` is tier A (curated)
    while its declared base `nvidia/NVIDIA-Nemotron-Nano-9B-v2` is tier B. Re-read both license texts and either
    fix the curated tier or record why the 4B model is not bound by the base's terms. Consider a report-only
@@ -37,3 +38,37 @@ To do in the pipeline before the next snapshot (not done yet: each changes recor
 
 After each fix: rebuild offline from the archived raw inputs, run `tools/check_snapshot_rules.py` (R1-R10), and list
 the changes in the snapshot's `CHANGELOG.md`.
+
+## Record audit, 2026-12-22
+
+Every cataloged repository was checked against the Hub (7,520 repositories, `tools/record_audit.py`). In place in the
+pipeline, so the next rebuild applies them:
+
+- Items 1 and 2 above: one copy per checkpoint, and parameter counts taken from the tensors, the name or the file size
+  when the Hub count is broken (`settle_params`, `one_copy`).
+- A quantized file must belong to the model it is listed under (`pipeline/variant_match.py`,
+  `curated/variant_aliases.yaml`). 136 files belonged to another model and 11 were draft heads or projectors.
+- The Hub's placeholder creation date (2022-03-02) is no longer shown as a release date (325 models).
+- Scores from model cards are put on the scale of their metric.
+- Image models tagged text-generation (LLaVA, VILA, Idefics and similar) are listed under image questions.
+- Three measured scores that did not test the named model are left out (`curated/measurement_exclusions.csv`).
+- Helper repositories (draft heads, adapters, single parts) are no longer admitted (`pipeline/helper_repos.py`).
+- A model's size counts everything it needs to run (`pipeline/whole_size.py`, decided 2026-12-22): text encoders, VAEs and
+  the base model of an adapter. Diffusers repositories are summed from their component folders; single files and adapters are
+  listed in `curated/whole_sizes.csv`. R19 lists small image, video and music models whose parts are not known. Totals are
+  PREDICTED. 17 repositories are marked unconfirmed there because their model card does not name the missing parts.
+
+- GGUF files that an author ships beside the original weights are listed as files of that model.
+
+Checks added: R11, R12 and R14 stop a build; R13, R15, R16 and R17 are reported.
+
+Still open:
+
+1. **Old leaderboards (R17).** Newest dated score: BigCodeBench 2025-04, OmniBench 2025-03. The atlas holds no score date for
+   MMAU, MTEB, VoiceBench, LongBench v2, RULER, Video-MME and ImageNet. IFEval's best open model still comes from the 2024
+   leaderboard, although newer model cards report scores. Each needs a newer source or a stated date.
+2. **`Laxhar/noobai-XL-1.1` CLIPScore 19.8** is well below every other image model (next lowest 25.8). It was run for 15
+   steps on 32 prompts. Run it again before using it.
+3. **Nine leaderboard names** in `curated/match_review.csv` do not say whether the base or the chat model was tested.
+4. **Four draft heads** (LiquidAI LFM3 DFlash2 and DSpark) entered before the rule. They are on the helper list and leave with
+   the next full rebuild.

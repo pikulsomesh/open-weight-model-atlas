@@ -23,10 +23,13 @@ from pathlib import Path
 CTX_TASKS = re.compile(r"^(text\.|vision\.vqa$|vision\.reasoning$|multimodal\.generalist$)")
 MODEL_COLS = ["model_id", "role", "area", "sub_area", "family", "base_model", "release_date", "params_total",
               "params_active", "license_tier", "license_id", "license_treatment_note", "gated_access",
-              "context_length"]
+              "context_length", "same_as"]
 FILE_COLS = ["quant_method", "quant_type", "bits_per_weight", "quant_bits", "disk_gb", "min_mem_gb", "format",
              "variant_repo_id", "variant_file"]
 FEAS = ["no", "fits", "tight"]
+
+
+NO_REASON = ["memory", "format", "low_bit_only"]  # site/lite.js reads the position
 
 
 class Strings:
@@ -62,7 +65,10 @@ def representative(recs: list[dict]) -> dict:
 
 
 def speed_row(st: Strings, s: dict | None) -> list | None:
-    return [s["value"], st.add(s["metric"]), st.add(s["evidence_level"]), s.get("std")] if s else None
+    if not s:
+        return None
+    row = [s["value"], st.add(s["metric"]), st.add(s["evidence_level"]), s.get("std")]
+    return row + [s["low"], s["high"]] if s.get("low") is not None else row  # likely range of a PREDICTED speed
 
 
 def file_row(st: Strings, rec: dict, sub: str) -> list:
@@ -88,7 +94,10 @@ def lite(task: dict) -> tuple[dict, dict | None]:
     models, ctx_models = [], []
     for mid, recs in by_model.items():
         rep, cells = representative(recs), cells_of.get(mid, [])
-        picked = {c["best_variant_id"] for c in cells if c.get("best_variant_id")}
+        # same_as (tools/build_lineage.py): the listed model this one is a copy of
+        head = {**rep, "same_as": (task.get("lineage") or {}).get(mid, {}).get("same_as")}
+        # score_variant_id: set only when the score belongs to another file than the one picked.
+        picked = {c.get(k) for c in cells for k in ("best_variant_id", "score_variant_id")} - {None}
         files = [rep] + [r for r in recs if r["id"] in picked and r is not rep]
         pos = {r["id"]: i for i, r in enumerate(files)}
         scores = [((r.get("norm_score") or {}).get(sub) or {}).get("value") for r in recs]
@@ -97,14 +106,14 @@ def lite(task: dict) -> tuple[dict, dict | None]:
         rows = []
         for c in cells:
             fits = c.get("best_variant_id") and c["feasibility"] in FEAS[1:]
-            if not fits:  # no file for this device; -1 - tier marks "memory need unknown"
+            if not fits:  # no file for this device; -1 - tier marks "memory need unknown", + 100 per NO_REASON step
                 t = tiers.index(c["compute_tier"])
-                rows.append(-1 - t if c["feasibility"] == "unknown" else t)
+                rows.append(-1 - t if c["feasibility"] == "unknown" else t + 100 * NO_REASON.index(c.get("no_reason") or "memory"))
                 continue
             rows.append(trim([tiers.index(c["compute_tier"]), FEAS.index(c["feasibility"]), pos[c["best_variant_id"]],
                               st.add(c.get("quant_label")), c.get("norm_score"), speed_row(st, c.get("speed")),
-                              st.add(c.get("evidence_level"))]))
-        models.append([[mid, *(st.add(rep.get(k)) for k in MODEL_COLS[1:])], best, flags, [file_row(st, r, sub) for r in files], rows])
+                              st.add(c.get("evidence_level")), pos.get(c.get("score_variant_id"))]))
+        models.append([[mid, *(st.add(head.get(k)) for k in MODEL_COLS[1:])], best, flags, [file_row(st, r, sub) for r in files], rows])
     out = {"sub_area": sub, "tiers": tiers, "s": st.values, "models": models}
     if not CTX_TASKS.match(sub):
         return out, None

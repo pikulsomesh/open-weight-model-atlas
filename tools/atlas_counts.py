@@ -46,7 +46,7 @@ DEFINITIONS = [
      "small models with a cell on cpu_4c_16g that is fits or tight; versions under 3.5 bits per weight do not count (natively low-bit models excepted)"),
     ("memory_unknown", "Memory need unknown", "Small models whose memory need we could not work out yet. They are not counted as fitting.",
      "small models whose cpu_4c_16g cells are all unknown"),
-    ("fit_pc16_scored", "Fit a 16 GB PC, with a score", "Small models where the version that fits the PC has a score (its own, or one worked out from a measured compression loss).",
+    ("fit_pc16_scored", "Fit a 16 GB PC, with a score", "Small models where a version that fits the PC has a score (its own, or one worked out from a measured compression loss).",
      "small models with a cpu_4c_16g cell that fits and has a norm_score"),
     ("fit_pc16_full_size_only", "Scored at full size, loss not measured", "Small models that fit the PC only as a compressed version, and only the original has a score. "
      "Nobody has measured how much quality that version loses.",
@@ -73,9 +73,20 @@ DEFINITIONS = [
      "tasks with at least one small model"),
 ]
 
+# How a model came about (kinds of site/data/lineage.json, tools/build_lineage.py): id, short name, plain meaning
+KINDS = [
+    ("original", "Originals", "The publisher names no model it was built on, and we found none."),
+    ("finetune", "Fine-tunes", "Another model, trained further."),
+    ("merge", "Merges", "Two or more models combined into one."),
+    ("adapter", "Add-ons", "Work only together with another model, for example adapters, control networks and helpers that speed up a bigger model."),
+    ("copy", "Converted or compressed copies", "The same model in another format or a smaller size."),
+    ("reupload", "Re-uploads", "The same model, uploaded again under another name."),
+    ("unknown", "Not known yet", "We could not tell, or have not checked yet."),
+]
+
 
 def is_original(r: dict) -> bool:
-    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
+    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic" and not r.get("variant_file")
 
 
 def size_band(params) -> str:
@@ -108,7 +119,25 @@ def lineage_counts(models, lineage: dict | None) -> tuple[int | None, dict]:
     return len(models) - copies, dict(kinds.most_common())
 
 
-def compute(atlas: dict, meta: dict, lineage: dict | None = None) -> dict:
+def larger_machine_counts(larger: dict | None) -> dict | None:
+    """Models that need more than the 16 GB PC, per bigger machine (site/data/larger.json, tools/larger_machines.py)."""
+    if not larger:
+        return None
+    keys = (("models", "needs_this_machine_class"), ("commercial_ab", "of_these_commercial_ab"), ("scored", "of_these_scored"))
+    return {"atlas_generated_at": larger["atlas_generated_at"], "memory_unknown": larger["larger_memory_unknown"],
+            "machines": [{"id": t["id"], "name": t["name"], **{k: larger["counts"][t["id"]][src] for k, src in keys}} for t in larger["tiers"]]}
+
+
+def extra_task_counts(extra: dict | None) -> dict | None:
+    """Tasks with their own page and scores, kept outside every total (site/data/extra_tasks.json, tools/extra_tasks.py)."""
+    if not extra:
+        return None
+    return {"atlas_generated_at": extra["atlas_generated_at"], "scored_models": len(extra["models"]),
+            "scored_models_not_in_atlas": sum(not m["in_atlas"] for m in extra["models"].values()),
+            "tasks": [{"id": t["id"], "name": t["name"], "evidence": t["evidence"], **t["counts"]} for t in extra["tasks"]]}
+
+
+def compute(atlas: dict, meta: dict, lineage: dict | None = None, larger: dict | None = None, extra: dict | None = None) -> dict:
     by_model: dict[str, list[dict]] = defaultdict(list)
     for r in atlas["records"]:
         by_model[r["model_id"]].append(r)
@@ -181,7 +210,7 @@ def compute(atlas: dict, meta: dict, lineage: dict | None = None) -> dict:
     steps, left = [], set(small)
     for label, keep in (("Small models", small), ("fit a PC with 16 GB of memory", fit[home]),
                         ("have a commercially usable license (license tier A or B)", ab),
-                        ("have a quality score for the version that fits", fit_scored[home]), ("have a speed we measured", timed)):
+                        ("have a quality score for a version that fits", fit_scored[home]), ("have a speed we measured", timed)):
         left = left & keep
         steps.append({"step": label, "models": len(left)})
 
@@ -216,7 +245,10 @@ def compute(atlas: dict, meta: dict, lineage: dict | None = None) -> dict:
     out = {"schema": "atlas-counts/0.1", "atlas_version": atlas["atlas_version"], "generated_at": atlas["generated_at"],
            "definitions": [{"id": i, "name": n, "meaning": p, "rule": r} for i, n, p, r in DEFINITIONS],
            "totals": totals, "funnel": steps, "tasks": tasks, "devices": devices, "licenses": licenses,
-           "sizes": sizes, "years": years, "kinds": kinds,
+           "sizes": sizes, "years": years, 
+           "kinds": [{"id": i, "name": n, "meaning": p, "models": kinds[i]} for i, n, p in KINDS if kinds.get(i)],
+           # not part of any total above; None when the source file is absent
+           "larger_machines": larger_machine_counts(larger), "extra_tasks": extra_task_counts(extra),
            "file_formats": dict(Counter(r["quant_method"] for r in files).most_common()),
            "file_bits": {b: fbits[b] for b in bit_order if fbits[b]}}
     check(out)
@@ -235,6 +267,9 @@ def check(c: dict) -> None:
         "bits sum to files": sum(c["file_bits"].values()) == t["quantized_files"],
         "fit + unknown <= small": t["fit_pc16"] + t["memory_unknown"] <= t["small_models"],
         "scored <= published + measured": t["scored"] <= t["scored_published"] + t["scored_measured"],
+        "bigger machines: parts <= models": all(max(m["commercial_ab"], m["scored"]) <= m["models"] for m in (c["larger_machines"] or {}).get("machines", [])),
+        "extra tasks: scored <= sum over tasks": not c["extra_tasks"] or c["extra_tasks"]["scored_models"] <= sum(x["scored"] for x in c["extra_tasks"]["tasks"]),
+        "kinds sum to models": not c["kinds"] or sum(x["models"] for x in c["kinds"]) == t["models"],
         "every total is defined": set(t) == {d["id"] for d in c["definitions"]},
     }
     bad = [k for k, ok in rules.items() if not ok]
@@ -265,6 +300,7 @@ def markdown(c: dict) -> str:
                                    ("fit_scored", "Fit and scored"), ("fit_full_size_only", "Scored at full size, loss not measured"), ("memory_unknown", "Memory unknown")]),
              "## By license", "",
              *table(c["licenses"], [("tier", "Tier"), ("name", "Name"), ("small_models", "Small models"), ("scored", "Small and scored"), ("all_models", "All models")]),
+             *(["## By origin", "", *table(c["kinds"], [("name", "Kind"), ("id", "Id"), ("models", "Models"), ("meaning", "Meaning")])] if c["kinds"] else []),
              "## By size", "",
              *table(c["sizes"], [("size", "Parameters"), ("models", "Models"), ("small_models", "Small models"), ("scored", "Small and scored"), ("speed_measured", "Small, speed measured")]),
              "## By year the repository was created", "",
@@ -272,6 +308,16 @@ def markdown(c: dict) -> str:
              "## Quantized files", "",
              *table([{"b": k, "n": v} for k, v in c["file_bits"].items()], [("b", "Bits per weight"), ("n", "Files")]),
              *table([{"b": k, "n": v} for k, v in c["file_formats"].items()], [("b", "Method"), ("n", "Files")])]
+    if big := c["larger_machines"]:
+        lines += ["## Models that need more than a 16 GB PC", "", "No version fits the 16 GB PC, and a version of at least 3.5 bits fits the bigger machine. "
+                  "A 32 GB machine also runs what a 24 GB machine of the same kind runs, so rows overlap. Not part of the device table above. "
+                  f"For {big['memory_unknown']:,} more bigger models the memory need is unknown. Data built {big['atlas_generated_at'][:10]}.", "",
+                  *table(big["machines"], [("name", "Machine"), ("id", "Id"), ("models", "Models"), ("commercial_ab", "License tier A or B"), ("scored", "Scored")])]
+    if ex := c["extra_tasks"]:
+        lines += ["## Extra tasks (outside every total above)", "", f"{ex['scored_models']:,} different models have a published score in these tasks; "
+                  f"{ex['scored_models_not_in_atlas']:,} of them are not in the atlas itself. \"Found\" means found on Hugging Face above a minimum of downloads and likes, not listed by the atlas. "
+                  f"Data built {ex['atlas_generated_at'][:10]}.", "",
+                  *table(ex["tasks"], [("name", "Task"), ("id", "Id"), ("open_models", "Found on Hugging Face"), ("scored", "Scored"), ("scored_not_in_atlas", "Scored, not in the atlas"), ("evidence", "Evidence")])]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
 
 
@@ -281,10 +327,12 @@ def main() -> None:
     ap.add_argument("out", nargs="?", default=str(ROOT / "site/data/counts.json"))
     ap.add_argument("--meta", default=str(ROOT / "site/data/meta.json"))
     ap.add_argument("--lineage", default=str(ROOT / "site/data/lineage.json"), help="optional; skipped when absent")
+    ap.add_argument("--larger", default=str(ROOT / "site/data/larger.json"), help="optional; skipped when absent")
+    ap.add_argument("--extra", default=str(ROOT / "site/data/extra_tasks.json"), help="optional; skipped when absent")
     ap.add_argument("--md", help="also write the counts as Markdown tables")
     a = ap.parse_args()
-    lineage = json.loads(Path(a.lineage).read_text()) if Path(a.lineage).exists() else None
-    c = compute(json.loads(Path(a.atlas).read_text()), json.loads(Path(a.meta).read_text()), lineage)
+    lineage, larger, extra = (json.loads(Path(p).read_text()) if Path(p).exists() else None for p in (a.lineage, a.larger, a.extra))
+    c = compute(json.loads(Path(a.atlas).read_text()), json.loads(Path(a.meta).read_text()), lineage, larger, extra)
     Path(a.out).write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
     if a.md:
         Path(a.md).write_text(markdown(c))

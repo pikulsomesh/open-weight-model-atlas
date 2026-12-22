@@ -20,7 +20,7 @@
 
 | Level | Meaning | Examples |
 |---|---|---|
-| `MEASURED` | We ran it with the `bench/` harness, or a community member did (`measured_by: project \| community`). Requires `hardware` and `backend` for speed. | tok/s on a GitHub-hosted runner |
+| `MEASURED` | We ran it with the `bench/` harness (`measured_by: project`). Speeds sent in by other people are USER-REPORTED and are not atlas entries (`speedtest/README.md`). Requires `hardware` and `backend` for speed. | tok/s on a GitHub-hosted runner |
 | `PUBLISHED` | Taken from a paper, model card, leaderboard or provider metadata (incl. HF API fields such as safetensors param counts and file sizes). | Open ASR Leaderboard WER; HF file size |
 | `PREDICTED` | Computed by us from other quantities. | bandwidth-based tok/s; retention from `curated/quant_retention.csv`; `min_mem_gb` |
 
@@ -91,6 +91,7 @@ The atlas's main view, per sub-area, is a matrix: **rows = compute tiers** (with
 | `sub_area`, `model_id`, `compute_tier` | key | one cell per triple |
 | `feasibility` | `fits \| tight \| no \| unknown` | best fit among the model's variants on this tier |
 | `best_variant_id` | string\|null | record chosen by the cell rule (`04_compute_tiers.md`); null if nothing fits |
+| `score_variant_id` | string\|null | record whose score `norm_score` is, present only when it is not `best_variant_id`: the PUBLISHED or MEASURED score belongs to another file (usually the original weights) |
 | `quant_label` | string\|null | e.g. `bf16`, `Q4_K_M`, `ternary 1.58-bit` |
 | `norm_score`, `norm_score_commercial` | number\|null | the chosen variant's scores vs the overall and commercial frontiers |
 | `speed` | speed entry\|null | the chosen variant's speed on this tier, with evidence level and machine |
@@ -121,3 +122,4 @@ Build fails on: missing license tier; any norm score > 100; any speed entry with
 - 2026-12-01 · v0.4.0 · Edge defined by hardware (taxonomy v0.4.0): `size_band` gains `4-10b`; `role: edge` now means "runs on the 4-core / 16 GB CPU tier" (≤ 4B with every variant, 4–10B with only the variants that fit; the original record of a 4–10B model stays as the model's root record even when it does not fit itself). `schema_version` 0.4.0. `extra.record_id` `<model_id>::original` on measured rows names the original-weights record. Records may now carry the promoted v1 sub-areas `video.understanding`, `multimodal.generalist`, `audio.music_gen`, `audio.understanding`.
 - 2026-12-01 · v0.4.0 (cont.) · `speed` entries may carry `std` and `n_repeats` (error bars for MEASURED rows from the speed harness).
 - 2026-12-04 · v0.4.0 (cont.) · Speed units `images_s` (classic vision), `texts_s` (embeddings) and `pairs_s` (rerankers), as emitted by the speed harness, added to `speed_unit` and `speed[].metric`.
+- 2026-12-22 · v0.4.0 (cont.) · `speed` entries may carry `low`, `high` (likely range of a PREDICTED value) and `basis` (a short code; sentences in `speed_basis` of meta.json); cells marked `no` may carry `no_reason` (`memory`, `format`, `low_bit_only`).

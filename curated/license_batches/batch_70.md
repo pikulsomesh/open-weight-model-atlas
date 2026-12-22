@@ -2,437 +2,412 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `kkonjeong/wav2vec2`
+## Family `resembleai/dramabox`
 
-- Representative repo: https://huggingface.co/Kkonjeong/wav2vec2-base-korean (6,908 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `audarai/audar-tts-v1-flash`
-
-- Representative repo: https://huggingface.co/audarai/Audar-TTS-V1-Flash (6,904 downloads)
+- Representative repo: https://huggingface.co/ResembleAI/Dramabox (367 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.audarai.com/license/audarai-open-license-v1.0/
+- Card license_link: https://huggingface.co/ResembleAI/Dramabox/blob/main/LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/audarai/Audar-TTS-V1-Flash/blob/main/LICENSE
+Source: https://huggingface.co/ResembleAI/Dramabox/blob/main/LICENSE
 
 ```text
-AudarAI Open License, Version 1.0
-
-Copyright (c) 2026 AUDARAI PTE. LTD. All rights reserved except as licensed below.
-
-This AudarAI Open License, Version 1.0, is a legal agreement between AUDARAI PTE. LTD., a
-company incorporated in Singapore with Unique Entity Number 202320529M and registered office at
-160 ROBINSON ROAD, #14-04, SINGAPORE BUSINESS FEDERATION CENTER, SINGAPORE 068914 ("AudarAI,"
-"Licensor," "we," or "us") and the individual or entity exercising rights under this License
-("You" or "Licensee").
-
-This License may be applied to a GitHub project, software repository, package, model repository,
-release archive, documentation set, source-code file, object-code artifact, model artifact, or
-other material by including this License or an express notice that the material is released under
-the AudarAI Open License, Version 1.0.
-
-By downloading, accessing, copying, cloning, forking, compiling, running, using, modifying,
-distributing, hosting, or otherwise exercising rights in the Licensed Materials, You agree to this
-License. If You do not agree, You must not access or use the Licensed Materials.
-
-Contents
-1. Definitions
-2. License Grant
-3. Patent License
-4. Ownership, Outputs, and Data
-5. Redistribution Conditions
-6. Contributions
-7. GitHub and Repository Notices
-8. Trademarks and Branding
-9. Compliance With Law
-10. Third-Party Components
-11. No Support or Maintenance
-12. No Warranty
-13. Limitation of Liability
-14. Indemnity by Licensee
-15. Termination
-16. Versioning
-17. Governing Law and Venue
-18. Miscellaneous
-Schedule A - Repository Notice Template
-
-1. Definitions
-
-1.1 Licensed Materials. means the Software Materials, Model Materials, Documentation, examples,
-configuration files, test files, evaluation files, release files, package metadata, repository
-files, and other materials that AudarAI expressly releases under this License. Licensed Materials
-do not include third-party components except to the extent AudarAI has rights to license them
-under this License.
-
-1.2 Software Materials. means source code, object code, executable code, libraries, application
-programming interfaces, software development kits, command-line tools, scripts, notebooks,
-examples, templates, tests, build files, package manifests, Dockerfiles, container files,
-deployment files, continuous-integration files, configuration files, and other software or code
-artifacts released by AudarAI under this License.
-
-1.3 Model Materials. means model weights, parameters, checkpoints, tensors, tokenizers,
-vocabulary files, model configuration files, model cards, inference configuration files, adapter
-files, evaluation files, and other machine-learning model artifacts released by AudarAI under
-this License.
-
-1.4 Documentation. means README files, manuals, comments, specifications, model cards, data
-cards, governance notes, examples, technical notes, release notes, and other explanatory
-materials included with or referenced by the Licensed Materials.
-
-1.5 Modified Materials. means any modification, adaptation, derivative work, improvement,
-translation, port, fork, patch, compiled version, linked version, customized version, fine-tune,
-quantization, pruning, merge, adapter, low-rank adaptation, delta, distillation, conversion,
-optimization, or other modified version of the Licensed Materials created by or for You.
-
-1.6 Integrated Product. means any software, service, application, platform, device, workflow,
-dataset, package, repository, product, or service that incorporates, calls, embeds, links to,
-hosts, deploys, or otherwise uses the Licensed Materials or Modified Materials.
-
-1.7 Output. means text, audio, image, video, code, embeddings, classifications, predictions,
-recommendations, analyses, or other content generated by use of the Licensed Materials, Modified
-Materials, or an Integrated Product.
-
-1.8 Repository. means a GitHub repository, GitLab repository, package registry, model hub,
-container registry, code archive, release page, or other public or private distribution location
-where Licensed Materials are made available.
-
-1.9 Redistribution. means making Licensed Materials or Modified Materials available to any third
-party, including by download, publication, public repository, private transfer, fork, mirror,
-package registry, model hub, marketplace, container image, bundled software, hosted copy, or
-other distribution method.
-
-1.10 Contribution. means any code, model artifact, patch, pull request, issue content,
-documentation, test, evaluation, dataset metadata, comment, suggestion, or other material
-intentionally submitted to AudarAI for inclusion in, improvement of, or evaluation of the
-Licensed Materials.
-
-1.11 Affiliate. means any entity that controls, is controlled by, or is under common control
-with a party, where "control" means ownership of more than fifty percent of voting power or the
-power to direct management.
-
-2. License Grant
-
-Subject to Your compliance with this License, AudarAI grants You a worldwide, royalty-free,
-non-exclusive, perpetual, irrevocable except as stated in Section 15, sublicensable as permitted
-in this License, and transferable only as part of a lawful Redistribution, license to exercise
-the rights below in the Licensed Materials.
-
-2.1 Software Rights. Use, reproduce, copy, clone, fork, compile, build, link, execute, display,
-perform, host, deploy, test, benchmark, modify, prepare derivative works of, and distribute
-Software Materials in source-code, object-code, executable, package, container, or other form.
-
-2.2 Model Rights. Use, reproduce, load, run, host, deploy, evaluate, benchmark, modify,
-fine-tune, quantize, prune, merge, adapt, distill, optimize, and distribute Model Materials and
-Modified Materials.
-
-2.3 Commercial Rights. Use the Licensed Materials, Modified Materials, Outputs, and Integrated
-Products for commercial or non-commercial purposes, including paid products, hosted services,
-internal business use, consulting, enterprise deployment, embedded products, revenue-generating
-applications, and resale of Integrated Products.
-
-2.4 Distribution Rights. Redistribute Licensed Materials and Modified Materials, alone or as part
-of an Integrated Product, subject to Section 5.
-
-2.5 Development Rights. Use the Licensed Materials, Modified Materials, Outputs, and related
-technical information to train, fine-tune, distill, evaluate, benchmark, improve, or develop
-other models, software, products, systems, or services.
-
-2.6 No Commercial Cap. No revenue cap, user cap, field-of-use restriction, royalty, or reporting
-obligation applies under this License.
-
-2.7 Reservation of Rights. All rights not expressly granted in this License are reserved by
-AudarAI and its licensors.
-
-3. Patent License
-
-Subject to Your compliance with this License, AudarAI grants You a worldwide, royalty-free,
-non-exclusive patent license under patent claims owned or controlled by AudarAI that are
-necessarily infringed by Your authorized use, reproduction, modification, distribution, or
-operation of the unmodified Licensed Materials as released by AudarAI.
-
-This patent license does not include claims infringed only by:
-(a) Your modifications;
-(b) combinations of the Licensed Materials with other technology;
-(c) hardware, infrastructure, deployment environments, prompts, datasets, applications,
-    dependencies, or services not provided by AudarAI; or
-(d) any implementation not necessarily required to use the Licensed Materials as released.
-
-If You initiate a patent infringement claim alleging that the Licensed Materials or any use
-authorized by this License infringes a patent, then any patent license granted to You under this
-License terminates as of the date such claim is filed.
-
-4. Ownership, Outputs, and Data
-
-4.1 AudarAI Ownership. AudarAI and its licensors retain all right, title, and interest in and to
-the Licensed Materials, including all copyrights, patent rights, trade secret rights, database
-rights, know-how, model rights, software rights, and other intellectual property rights not
-expressly granted in this License.
-
-4.2 Your Materials. Subject to AudarAI's ownership of the underlying Licensed Materials, You
-retain ownership of Your pre-existing materials and any independent intellectual property rights
-You create in Your prompts, datasets, code, applications, workflows, business logic,
-modifications, and Integrated Products.
-
-4.3 Modified Materials. Modified Materials remain subject to this License to the extent they
-include, are based on, or are derived from the Licensed Materials. You may not use Modified
-Materials to avoid the obligations, restrictions, or upgrade requirements of this License.
-
-4.4 Outputs. As between You and AudarAI, AudarAI does not claim ownership of Outputs generated by
-Your permitted use of the Licensed Materials or Modified Materials. You are responsible for
-determining whether Outputs are protectable, usable, accurate, non-infringing, and compliant with
-applicable law. Similar or identical Outputs may be generated for other users, and no exclusive
-rights in Outputs are granted by AudarAI.
-
-4.5 No Training Data Rights. This License does not grant rights in any training data, evaluation
-data, third-party datasets, third-party content, or data sources used to develop any model unless
-such materials are expressly included in the Licensed Materials and released under this License.
-
-5. Redistribution Conditions
-
-You may Redistribute Licensed Materials or Modified Materials only if You comply with all of the
-following conditions.
-
-5.1 License Copy. You must provide a copy of this License with any Redistribution of Licensed
-Materials or Modified Materials, including in any repository, package, container image, model
-archive, or distributed source-code or object-code bundle.
-
-5.2 Notices. You must retain copyright, attribution, license, disclaimer, patent, trademark,
-safety, provenance, and notice files included with the Licensed Materials, including LICENSE,
-NOTICE, README, model card, data card, and third-party notices where present.
-
-5.3 Modification Notice. If You Redistribute Modified Materials, You must include a reasonable
-notice stating that You modified the Licensed Materials. The notice must not imply that AudarAI
-created, approved, certified, endorsed, or maintains Your Modified Materials unless AudarAI has
-expressly agreed in writing.
-
-5.4 No Misrepresentation. You must not represent Modified Materials, forks, packages, containers,
-model artifacts, or Integrated Products as official AudarAI releases, products, services,
-certifications, or endorsements unless authorized in writing.
-
-5.5 Additional Terms. You may apply additional terms to Your Modified Materials or Integrated
-Products, including commercial terms, provided those terms do not restrict any recipient's rights
-to the original unmodified Licensed Materials under this License.
-
-5.6 Recipient Rights. Recipients of the unmodified Licensed Materials receive rights under this
-License directly from AudarAI. Your additional terms may govern only Your independent
-contributions, Modified Materials, Integrated Products, services, and commercial relationship
-with the recipient.
-
-5.7 Object Code and Containers. If You distribute Software Materials in object-code, executable,
-minified, packaged, or containerized form, You must include this License and any required notices
-in a location reasonably accessible to recipients, such as a LICENSE file, NOTICE file,
-documentation page, about box, or package metadata.
-
-6. Contributions
-
-Unless You and AudarAI have signed a separate contributor license agreement, by intentionally
-submitting a Contribution to AudarAI, You represent that You have the right to submit it and You
-grant AudarAI and recipients of the Licensed Materials a worldwide, perpetual, irrevocable,
-non-exclusive, sublicensable, transferable, royalty-free license to use, reproduce, modify,
-display, perform, distribute, make, sell, import, and otherwise exploit the Contribution as part
-of AudarAI products, services, repositories, model materials, documentation, and related
-offerings.
-
-Your Contribution may be used by AudarAI under this License, under future versions of this
-License, or under other AudarAI licensing programs, including commercial and enterprise programs.
-You are not entitled to compensation, attribution beyond ordinary repository history or notices,
-or approval rights unless AudarAI separately agrees in writing.
-
-To the extent Your Contribution would necessarily infringe patent claims You own or control, You
-grant AudarAI and recipients a worldwide, royalty-free, non-exclusive patent license to exercise
-the rights granted in this Section for that Contribution.
-
-7. GitHub and Repository Notices
-
-A repository, package, file header, release note, model card, or NOTICE file may specify that
-this License applies to all Licensed Materials in that location or only to identified components.
-If a component-specific license notice conflicts with a general repository notice, the
-component-specific notice controls for that component.
-
-Forking, mirroring, packaging, or publishing a repository is permitted under this License,
-provided You keep required notices, identify modifications, and do not imply official AudarAI
-status.
-
-8. Trademarks and Branding
-
-This License does not grant any rights to use the names, marks, logos, trade dress, product
-names, domain names, or branding of AudarAI or its Affiliates.
-
-You may use the name "AudarAI" or the applicable repository, package, or model name solely to
-make accurate, non-misleading factual statements such as "based on AudarAI materials," "compatible
-with AudarAI software," or "evaluated against an AudarAI model," provided You do not imply
-sponsorship, endorsement, certification, partnership, official status, or maintenance by AudarAI
-unless AudarAI has expressly agreed in writing.
-
-All goodwill arising from use of AudarAI marks belongs to AudarAI.
-
-9. Compliance With Law
-
-You are solely responsible for using the Licensed Materials, Modified Materials, Integrated
-Products, and Outputs in compliance with all applicable laws and regulations, including laws
-relating to privacy, data protection, intellectual property, consumer protection, export
-controls, sanctions, cybersecurity, biometrics, employment, healthcare, financial services,
-education, housing, insurance, criminal justice, anti-discrimination, and artificial intelligence.
-
-You must not use, export, re-export, transfer, or make available the Licensed Materials in
-violation of applicable sanctions, export-control, import-control, or trade-control laws.
-
-You are responsible for all prompts, inputs, datasets, personal data, confidential information,
-regulated data, and other information You process using the Licensed Materials or Modified
-Materials.
-
-10. Third-Party Components
-
-The Licensed Materials may reference, include, interoperate with, or depend on third-party
-software, open-source packages, models, datasets, fonts, libraries, APIs, or other components.
-Third-party components are licensed by their respective owners under their own terms. This License
-does not override, supersede, or grant rights inconsistent with those third-party terms.
-
-You are responsible for reviewing package manifests, notices, dependency files, container layers,
-model cards, data cards, and other documentation to identify third-party obligations that may
-apply to Your use, modification, or distribution.
-
-11. No Support or Maintenance
-
-AudarAI has no obligation under this License to provide support, maintenance, updates, security
-patches, hosting, training, documentation, indemnity, professional services, or continued
-availability of any Licensed Materials unless a separate written agreement states otherwise.
-
-12. No Warranty
-
-THE LICENSED MATERIALS ARE PROVIDED "AS IS," "WITH ALL FAULTS," AND "AS AVAILABLE." TO THE MAXIMUM
-EXTENT PERMITTED BY LAW, AUDARAI DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR
-OTHERWISE, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE,
-NON-INFRINGEMENT, ACCURACY, SECURITY, RELIABILITY, AVAILABILITY, PERFORMANCE, AND THAT OUTPUTS
-WILL BE SAFE, LAWFUL, ACCURATE, COMPLETE, OR ERROR-FREE.
-
-You acknowledge that software may contain bugs, vulnerabilities, dependency issues, or
-compatibility problems, and that machine-learning models may generate inaccurate, biased,
-offensive, unsafe, unlawful, or unexpected Outputs. You are solely responsible for testing,
-validating, monitoring, securing, and supervising Your use.
-
-13. Limitation of Liability
-
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, AUDARAI WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
-SPECIAL, CONSEQUENTIAL, EXEMPLARY, PUNITIVE, OR ENHANCED DAMAGES, OR FOR LOST PROFITS, LOST
-REVENUE, LOST DATA, BUSINESS INTERRUPTION, GOODWILL LOSS, SECURITY INCIDENTS, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES, OR CLAIMS ARISING FROM OUTPUTS, EVEN IF AUDARAI HAS BEEN ADVISED OF
-THE POSSIBILITY OF SUCH DAMAGES.
-
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, AUDARAI'S TOTAL LIABILITY ARISING OUT OF OR RELATING TO
-THIS LICENSE OR THE LICENSED MATERIALS WILL NOT EXCEED USD $100, UNLESS A SEPARATE WRITTEN
-AGREEMENT EXPRESSLY STATES OTHERWISE.
-
-14. Indemnity by Licensee
-
-You will defend, indemnify, and hold harmless AudarAI, its Affiliates, and their officers,
-directors, employees, contractors, licensors, and agents from and against any claims, damages,
-liabilities, losses, costs, and expenses, including reasonable attorneys' fees, arising out of or
-relating to:
-(a) Your use, modification, distribution, deployment, or commercialization of the Licensed
-    Materials, Modified Materials, Integrated Products, or Outputs;
-(b) Your violation of this License;
-(c) Your violation of applicable law or third-party rights;
-(d) Your data, prompts, instructions, modifications, fine-tunes, applications, services,
-    products, security practices, or business practices; or
-(e) any representation, warranty, guarantee, or commitment You make to any third party regarding
-    the Licensed Materials, Modified Materials, Integrated Products, or Outputs.
-
-15. Termination
-
-This License is effective until terminated. Your rights under this License terminate automatically
-if You materially breach this License and fail to cure the breach within thirty days after
-becoming aware of it or receiving written notice from AudarAI.
-
-Upon termination, You must stop using and distributing the Licensed Materials and any Modified
-Materials to the extent they depend on the licensed rights granted by this License. Sections
-intended to survive, including ownership, disclaimers, limitations of liability, indemnity,
-termination consequences, governing law, and miscellaneous provisions, survive termination.
-
-Recipients who received the Licensed Materials or Modified Materials from You in compliance with
-this License before termination may continue to use them under this License.
-
-16. Versioning
-
-AudarAI may publish new versions of this License. Each release of Licensed Materials will identify
-the applicable license version. AudarAI will not retroactively change the license terms applicable
-to Licensed Materials already released under this License, except where required by law or where
-You separately agree.
-
-17. Governing Law and Venue
-
-This License is governed by the laws of Singapore, excluding its conflict-of-laws rules. Any
-dispute arising out of or relating to this License will be brought exclusively in the courts of
-Singapore, and the parties consent to personal jurisdiction and venue there.
-
-18. Miscellaneous
-
-This License is the entire agreement between You and AudarAI regarding the Licensed Materials
-released under it. If any provision is held unenforceable, the remaining provisions remain in
-effect. Failure to enforce a provision is not a waiver. You may not assign this License except in
-connection with a merger, acquisition, corporate reorganization, or sale of substantially all
-assets, provided the assignee agrees to this License. AudarAI may assign this License without
-restriction.
-
-Schedule A - Repository Notice Template
-
-The following optional notice may be placed in a LICENSE, README, NOTICE, package metadata, model
-card, or repository root. Tailor it for each repository before publication.
-
-  This repository and the files in it are licensed under the AudarAI Open License, Version 1.0,
-  except for third-party components or files that include a different license notice.
-  Copyright (c) 2026 AUDARAI PTE. LTD. All rights reserved except as licensed under the AudarAI
-  Open License, Version 1.0.
-
-Copyright © 2026 AUDARAI PTE. LTD.
-AudarAI Open License, Version 1.0
-Last updated: 2026-07-01
+                         LTX-2 Community License Agreement
+                           License date: January 5, 2026
+
+
+By using or distributing any portion or element of LTX-2, you agree
+to be bound by this Agreement.
+
+   1. Definitions.
+
+      "Agreement" means the terms and conditions for the license, use,
+      reproduction, and distribution of LTX-2 and the Complementary
+      Materials, as specified in this document.
+
+      "Control" means the direct or indirect ownership of more than
+      fifty percent (50%) of the voting securities or other ownership
+      interests, or the power to direct the management and policies of
+      such Entity through voting rights, contract, or otherwise.
+
+      "Data" means a collection of information and/or content extracted
+      from the dataset used with LTX-2, including to train, pretrain,
+      or otherwise evaluate LTX-2. The Data is not licensed under this
+      Agreement.
+
+      "Derivatives of LTX-2" means all modifications to LTX-2, works
+      based on LTX-2, or any other model which is created or initialized
+      by transfer of patterns of the weights, parameters, activations or
+      output of LTX-2, to the other model, in order to cause the other
+      model to perform similarly to LTX-2, including – but not limited
+      to - distillation methods entailing the use of intermediate data
+      representations or methods based on the generation of synthetic
+      data by LTX-2 for training the other model. For clarity, Derivatives
+      of LTX-2 include: (i) any fine-tuned or adapted weights, parameters,
+      or checkpoints derived from LTX-2; (ii) derivative model architectures
+      that incorporate or are based upon LTX-2's architecture; and
+      (iii) any modified or extended versions of the Complementary
+      Materials. All intellectual property rights in Derivatives of LTX-2
+      shall be subject to the terms of this Agreement, and you may not
+      claim exclusive ownership rights in any Derivatives of LTX-2 that
+      would restrict the rights granted herein.
+
+      "Entity" means any individual, corporation, partnership, limited
+      liability company, or other legal entity. For purposes of this
+      Agreement, an Entity shall be deemed to include, on an aggregative
+      basis, all subsidiaries, affiliates, and other companies under
+      common Control with such Entity. When determining whether an Entity
+      meets any threshold under this Agreement (including revenue
+      thresholds), all subsidiaries, affiliates, and companies under
+      common Control shall be considered collectively.
+
+      "Harm" includes but is not limited to physical, mental,
+      psychological, financial and reputational damage, pain, or loss.
+
+      "Licensor" or "Lightricks" means the owner that is granting the
+      license under this Agreement. For the purposes of this Agreement,
+      the Licensor is Lightricks Ltd.
+
+      "LTX-2" means the large language models, text/image/video/audio/3D
+      generation models, and multimodal large language models and their
+      software and algorithms, including trained model weights, parameters
+      (including optimizer states), machine-learning model code,
+      inference-enabling code, training-enabling code, fine-tuning
+      enabling code, accompanying source code, scripts, documentation,
+      tutorials, examples, and all other elements of the foregoing
+      distributed and made publicly available by Lightricks (including,
+      for example, at https://github.com/Lightricks/LTX-2) for the LTX-2
+      model released on January 5, 2026. This license is applicable to
+      all LTX-2 versions released since January 5, 2026, and all future
+      releases of LTX-2 under this license.
+
+      "Output" means the results of operating LTX-2 as embodied in
+      informational content resulting therefrom.
+
+      "you" (or "your") means an individual or legal Entity licensing
+      LTX-2 in accordance with this Agreement and/or making use of LTX-2
+      for whichever purpose and in any field of use, including usage of
+      LTX-2 in an end-use application - e.g. chatbot, translator, image
+      generator.
+
+   2. Grant of License. Subject to the terms and conditions of this
+      Agreement, you are granted a non-exclusive, worldwide,
+      non-transferable and royalty-free limited license under Licensor's
+      intellectual property or other rights owned by Licensor embodied
+      in LTX-2 to use, reproduce, prepare, distribute, publicly display,
+      publicly perform, sublicense, copy, create derivative works of,
+      and make modifications to LTX-2, for any purpose, subject to the
+      restrictions set forth in Attachment A; provided however, that
+      Entities with annual revenues of at least $10,000,000 (the
+      "Commercial Entities") are required to obtain a paid commercial
+      use license in order to use LTX-2 and Derivatives of LTX-2,
+      subject to the terms and provisions of a different license (the
+      "Commercial Use Agreement"), as will be provided by the Licensor.
+      Commercial Entities interested in such a commercial license are
+      required to [contact Licensor](https://ltx.io/model/licensing).
+      Any commercial use of LTX-2 or Derivatives of LTX-2 by the
+      Commercial Entities not in accordance with this Agreement and/or
+      the Commercial Use Agreement is strictly prohibited and shall be
+      deemed a material breach of this Agreement. Such material breach
+      will be subject, in addition to any license fees owed to Licensor
+      for the period such Commercial Entity used LTX-2 (as will be
+      determined by Licensor), to liquidated damages, which will be paid
+      to Licensor immediately upon demand, in an amount equal to double
+      the amount that would otherwise have been paid by you for the
+      relevant period of time. Such amount reflects a reasonable estimation
+      of the losses and administrative costs incurred due to such breach.
+      You agree and understand that this remedy does not limit the Licensor's
+      right to pursue other remedies available at law or equity.
+
+   3. Distribution and Redistribution. You may host for third parties
+      remote access purposes (e.g. software-as-a-service), reproduce
+      and distribute copies of LTX-2 or Derivatives of LTX-2 thereof in
+      any medium, with or without modifications, provided that you meet
+      the following conditions:
+
+      (a) Use-based restrictions as referenced in paragraph 4 and all
+          provisions of Attachment A MUST be included as an enforceable
+          provision by you in any type of legal agreement (e.g. a
+          license) governing the use and/or distribution of LTX-2 or
+          Derivatives of LTX-2, and you shall give notice to subsequent
+          users you distribute to, that LTX-2 or Derivatives of LTX-2
+          are subject to paragraph 4 and Attachment A in their entirety,
+          including all use restrictions and acceptable use policies;
+
+      (b) You must provide any third party recipients of LTX-2 or
+          Derivatives of LTX-2 a copy of this Agreement, including all
+          attachments and use policies. Any Derivative of LTX-2 (as
+          defined in Section 1, including but not limited to fine-tuned
+          weights, modified training code, models trained on Outputs, or
+          any other derivative) must be distributed exclusively under
+          the terms of this Agreement with a complete copy of this
+          license included;
+
+      (c) You must cause any modified files to carry prominent notices
+          stating that you changed the files;
+
+      (d) You must retain all copyright, patent, trademark, and
+          attribution notices excluding those notices that do not
+          pertain to any part of LTX-2, Derivatives of LTX-2.
+
+      You may add your own copyright statement to your modifications and
+      may provide additional or different license terms and conditions -
+      respecting paragraph 3(a) - for use, reproduction, or distribution
+      of your modifications, or for any such Derivatives of LTX-2 as a
+      whole, provided your use, reproduction, and distribution of LTX-2
+      otherwise complies with the conditions stated in this Agreement,
+      and you provide a complete copy of this Agreement with any such
+      use, reproduction and distribution of LTX-2 and any Derivatives
+      thereof.
+
+   4. Use-based restrictions. The restrictions set forth in Attachment A
+      are considered Use-based restrictions. Therefore, you cannot use
+      LTX-2 and the Derivatives of LTX-2 in violation of the specified
+      restricted uses. You may use LTX-2 subject to this Agreement,
+      including only for lawful purposes and in accordance with the
+      Agreement. "Use" may include creating any content with, fine-tuning,
+      updating, running, training, evaluating and/or re-parametrizing
+      LTX-2. You shall require all of your users who use LTX-2 or a
+      Derivative of LTX-2 to comply with the terms of this paragraph 4.
+
+   5. The Output You Generate. Except as set forth herein, Licensor
+      claims no rights in the Output you generate using LTX-2. You are
+      accountable for input you insert into LTX-2, the Output you
+      generate and its subsequent uses. No use of the Output can
+      contravene any provision as stated in the Agreement.
+
+   6. Updates and Runtime Restrictions. To the maximum extent permitted
+      by law, Licensor reserves the right to restrict (remotely or
+      otherwise) usage of LTX-2 in violation of this Agreement, update
+      LTX-2 through electronic means, or modify the Output of LTX-2
+      based on updates. You shall undertake reasonable efforts to use
+      the latest version of LTX-2. Any use of the non-current version
+      of LTX-2 is done solely at your risk.
+
+   7. Export Controls and Sanctions Compliance. You acknowledge that
+      LTX-2, Derivatives of LTX-2 may be subject to export control laws
+      and regulations, including but not limited to the U.S. Export
+      Administration Regulations and sanctions programs administered by
+      the Office of Foreign Assets Control (OFAC). You represent and
+      warrant that you and any users of LTX-2 are not (i) located in,
+      organized under the laws of, or ordinarily resident in any country
+      or territory subject to comprehensive sanctions; (ii) identified
+      on any U.S. government restricted party list, including the
+      Specially Designated Nationals and Blocked Persons List; or
+      (iii) otherwise prohibited from receiving LTX-2 under applicable
+      law. You shall not export, re-export, or transfer LTX-2, directly
+      or indirectly, in violation of any applicable export control or
+      sanctions laws or regulations. You agree to comply with all
+      applicable trade control laws and shall indemnify and hold
+      Licensor harmless from any claims arising from your failure to
+      comply with such laws.
+
+   8. Trademarks and related. Nothing in this Agreement permits you to
+      make use of Licensor's trademarks, trade names, logos or to
+      otherwise suggest endorsement or misrepresent the relationship
+      between the parties; and any rights not expressly granted herein
+      are reserved by the Licensor.
+
+   9. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides LTX-2 on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or
+      conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS
+      FOR A PARTICULAR PURPOSE. You are solely responsible for
+      determining the appropriateness of using or redistributing LTX-2
+      and Derivatives of LTX-2 and assume any risks associated with
+      your exercise of permissions under this Agreement.
+
+   10. Limitation of Liability. In no event and under no legal theory,
+       whether in tort (including negligence), contract, or otherwise,
+       unless required by applicable law (such as deliberate and grossly
+       negligent acts) or agreed to in writing, shall Licensor be liable
+       to you for damages, including any direct, indirect, special,
+       incidental, or consequential damages of any character arising as
+       a result of this Agreement or out of the use or inability to use
+       LTX-2 (including but not limited to damages for loss of goodwill,
+       work stoppage, computer failure or malfunction, or any and all
+       other commercial damages or losses), even if Licensor has been
+       advised of the possibility of such damages.
+
+   11. Accepting Warranty or Additional Liability. While redistributing
+       LTX-2 and Derivatives of LTX-2, you may, provided you do not
+       violate the terms of this Agreement, choose to offer and charge
+       a fee for, acceptance of support, warranty, indemnity, or other
+       liability obligations. However, in accepting such obligations,
+       you may act only on your own behalf and on your sole
+       responsibility, not on behalf of Licensor, and only if you agree
+       to indemnify, defend, and hold Licensor harmless for any liability
+       incurred by, or claims asserted against Licensor, by reason of
+       your accepting any such warranty or additional liability.
+
+   12. Governing Law. This Agreement and all relations, disputes, claims
+       and other matters arising hereunder (including non-contractual
+       disputes or claims) will be governed exclusively by, and construed
+       exclusively in accordance with, the laws of the State of New York.
+       To the extent permitted by law, choice of laws rules and the
+       United Nations Convention on Contracts for the International Sale
+       of Goods will not apply. For the purposes of adjudicating any
+       action or proceeding to enforce the terms of this Agreement, you
+       hereby irrevocably consent to the exclusive jurisdiction of, and
+       venue in, the federal and state courts located in the County of
+       New York within the State of New York. The prevailing party in
+       any claim or dispute between the parties under this Agreement
+       will be entitled to reimbursement of its reasonable attorneys'
+       fees and costs. You hereby waive the right to a trial by jury,
+       to participate in a class or representative action (including in
+       arbitration), or to combine individual proceedings in court or
+       in arbitration without the consent of all parties.
+
+   13. Term and Termination. This Agreement is effective upon your
+       acceptance and continues until terminated. Licensor may terminate
+       this Agreement immediately upon written notice to you if you
+       breach any provision of this Agreement, including but not limited
+       to violations of the use restrictions in Attachment A or
+       unauthorized commercial use. Upon termination: (a) all rights
+       granted to you under this Agreement will immediately cease;
+       (b) you must immediately cease all use of LTX-2 and Derivatives
+       of LTX-2; (c) you must delete or destroy all copies of LTX-2
+       and Derivatives of LTX-2 in your possession or control; and
+       (d) you must notify any third parties to whom you distributed
+       LTX-2 or Derivatives of LTX-2 of the termination. Sections 8-13,
+       and Section 15 shall survive termination of this Agreement.
+       Termination does not relieve you of any obligations incurred
+       prior to termination, including payment obligations under
+       Section 2. In addition, if You commence a lawsuit or other
+       proceedings (including a cross-claim or counterclaim in a lawsuit)
+       against Licensor or any person or entity alleging that LTX-2 or
+       any Output, or any portion of any of the foregoing, infringe any
+       intellectual property or other right owned or licensable by you,
+       then all licenses granted to you under this Agreement shall
+       terminate as of the date such lawsuit or other proceeding is filed.
+
+   14. Disputes and Arbitration. All disputes arising in connection with
+       this Agreement shall be finally settled by arbitration under the
+       Rules of Arbitration of the International Chamber of Commerce
+       ("ICC Rules"), by one (1) arbitrator appointed in accordance with
+       the ICC Rules. The seat of arbitration shall be New York, NY, USA,
+       and the proceedings shall be conducted in English. The arbitrator
+       shall be empowered to grant any relief that a court could grant.
+       Judgment on the arbitration award may be entered by any court
+       having jurisdiction thereof. Each party waives its right to a
+       trial by jury and to participate in any class or representative
+       action.
+
+   15. If any provision of this Agreement is held to be
+       invalid, illegal
+       or unenforceable, the remaining provisions shall be unaffected
+       thereby and remain valid as if such provision had not been set
+       forth herein.
+
+   END OF TERMS AND CONDITIONS
+
+   ATTACHMENT A: Use Restrictions
+
+      When using the Outputs, LTX-2 and any Derivatives thereof, you
+      will comply with the Acceptable Use Policy. In addition, you
+      agree not to use the Outputs, LTX-2 or its Derivatives in any
+      of the following ways:
+
+      1. In any way that violates any applicable national, federal,
+         state, local or international law or regulation;
+
+      2. For the purpose of exploiting, Harming or attempting to
+         exploit or Harm minors in any way;
+
+      3. To generate or disseminate false information and/or content
+         with the purpose of Harming others;
+
+      4. To generate or disseminate personal identifiable information
+         that can be used to Harm an individual;
+
+      5. To generate or disseminate information and/or content (e.g.
+         images, code, posts, articles), and place the information
+         and/or content in any context (e.g. bot generating tweets)
+         without expressly and intelligibly disclaiming that the
+         information and/or content is machine generated;
+
+      6. To defame, disparage or otherwise harass others;
+
+      7. To impersonate or attempt to impersonate (e.g. deepfakes)
+         others without their consent;
+
+      8. For fully automated decision making that adversely impacts an
+         individual's legal rights or otherwise creates or modifies a
+         binding, enforceable obligation;
+
+      9. For any use intended to or which has the effect of
+         discriminating against or Harming individuals or groups based
+         on online or offline social behavior or known or predicted
+         personal or personality characteristics;
+
+      10. To exploit any of the vulnerabilities of a specific group of
+          persons based on their age, social, physical or mental
+          characteristics, in order to materially distort the behavior
+          of a person pertaining to that group in a manner that causes
+          or is likely to cause that person or another person physical
+          or psychological Harm;
+
+      11. For any use intended to or which has the effect of
+          discriminating against individuals or groups based on legally
+          protected characteristics or categories;
+
+      12. To provide medical advice and medical results interpretation;
+
+      13. To generate or disseminate information for the purpose to be
+          used for administration of justice, law enforcement,
+          immigration or asylum processes, such as predicting an
+          individual will commit fraud/crime commitment (e.g. by text
+          profiling, drawing causal relationships between assertions
+          made in documents, indiscriminate and arbitrarily-targeted use);
+
+      14. To generate and/or disseminate malware (including – but not
+          limited to – ransomware) or any other content to be used for
+          the purpose of harming electronic systems;
+
+      15. To engage in, promote, incite, or facilitate discrimination
+          or other unlawful or harmful conduct in the provision of
+          employment, employment benefits, credit, housing, or other
+          essential goods and services;
+
+      16. To engage in, promote, incite, or facilitate the harassment,
+          abuse, threatening, or bullying of individuals or groups of
+          individuals;
+
+      17. For military, warfare, nuclear industries or applications,
+          weapons development, or any use in connection with activities
+          that may cause death, personal injury, or severe physical or
+          environmental damage;
+
+      18. For commercial use only: To train, improve, or fine-tune any
+          other machine learning model, artificial intelligence system,
+          or competing model, except for Derivatives of LTX-2 as
+          expressly permitted under this Agreement;
+
+      19. To circumvent, disable, or interfere with any technical
+          limitations, safety features, content filters, or use
+          restrictions implemented in LTX-2 by Licensor;
+
+      20. To use LTX-2 or Derivatives of LTX-2 in any product, service,
+          or application that directly competes with Licensor's
+          commercial products or services, or is designed to replace or
+          substitute Licensor's offerings in the market, without
+          obtaining a separate commercial license from Licensor.
 
 ```
-
-## Family `lykon/dreamshaper-xl-turbo`
-
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-turbo (6,879 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `huggingfacem4/idefics`
-
-- Representative repo: https://huggingface.co/HuggingFaceM4/idefics-9b (2,988 downloads)
-- Other repos: HuggingFaceM4/idefics-80b-instruct, HuggingFaceM4/idefics-9b-instruct
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
-
-The two pre-trained models are connected to each other with newly initialized parameters that we train. These are not based on any of the two base frozen models forming the composite model. We release the additional weights we trained under an MIT license.
+Dramabox is a Resemble AI fine-tune of [LTX-2](https://github.com/Lightricks/LTX-2). Distributed under the LTX-2 Community License Agreement — see [LICENSE](https://huggingface.co/ResembleAI/Dramabox/blob/main/LICENSE). Thanks again to Lightricks for releasing the base model.
 ```
 
-## Family `bakanayatsu/pony-diffusion-v6-xl-for-anime`
+## Family `yhavinga/gpt2-large-dutch`
 
-- Representative repo: https://huggingface.co/Bakanayatsu/Pony-Diffusion-V6-XL-for-Anime (6,794 downloads)
+- Representative repo: https://huggingface.co/yhavinga/gpt2-large-dutch (355 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -441,26 +416,9 @@ The two pre-trained models are connected to each other with newly initialized pa
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `bigcode/gpt-bigcode-santacoder`
+## Family `fastvideo/fastvideo-fasth3-trim-8-step-nvfp4`
 
-- Representative repo: https://huggingface.co/bigcode/gpt_bigcode-santacoder (6,777 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is licenses under the CodeML Open RAIL-M v0.1 license. You can find the full license [here](https://huggingface.co/spaces/bigcode/license).
-```
-
-## Family `facebook/mask2former-swin-tiny-ade-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic (6,752 downloads)
+- Representative repo: https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step-NVFP4 (346 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -469,24 +427,13 @@ The model is licenses under the CodeML Open RAIL-M v0.1 license. You can find th
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `shenzhi-wang/llama3.1`
+## Family `desert-ant-labs/clips`
 
-- Representative repo: https://huggingface.co/shenzhi-wang/Llama3.1-8B-Chinese-Chat (6,719 downloads)
+- Representative repo: https://huggingface.co/desert-ant-labs/clips (329 downloads)
 - Other repos: none
-- HF license tags in family: llama3.1
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/riva-translate`
-
-- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,625 downloads)
-- Other repos: nvidia/Riva-Translate-4B-Instruct-v1.1, nvidia/Riva-Translate-4B-Instruct
-- HF license tags in family: (none), other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Card license_link: https://license.desertant.com/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -494,16 +441,112 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/clips/blob/main/THIRD_PARTY_NOTICES.md).
 ```
 
-## Family `seesee21/anisee`
+## Family `searchium-ai/clip4clip-webvid150k`
 
-- Representative repo: https://huggingface.co/SeeSee21/AniSee (6,640 downloads)
+- Representative repo: https://huggingface.co/Searchium-ai/clip4clip-webvid150k (324 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `a-r-r-o-w/ltx-video-0.9.1-diffusers`
+
+- Representative repo: https://huggingface.co/a-r-r-o-w/LTX-Video-0.9.1-diffusers (323 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `model-hub/stable-video-diffusion-img2vid-xt`
+
+- Representative repo: https://huggingface.co/model-hub/stable-video-diffusion-img2vid-xt (311 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/model-hub/stable-video-diffusion-img2vid-xt/blob/main/LICENSE
+
+```text
+STABLE VIDEO DIFFUSION NON-COMMERCIAL COMMUNITY LICENSE AGREEMENT	
+Dated: November 21, 2023
+
+“AUP” means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may be updated from time to time.
+
+"Agreement" means the terms and conditions for use, reproduction, distribution and modification of the Software Products set forth herein.
+"Derivative Work(s)” means (a) any derivative work of the Software Products as recognized by U.S. copyright laws and (b) any modifications to a Model, and any other model created which is based on or derived from the Model or the Model’s output. For clarity, Derivative Works do not include the output of any Model.
+“Documentation” means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software.
+
+"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
+
+"Stability AI" or "we" means Stability AI Ltd. 
+
+"Software" means, collectively, Stability AI’s proprietary models and algorithms, including machine-learning models, trained model weights and other elements of the foregoing, made available under this Agreement.
+
+“Software Products” means Software and Documentation. 
+
+By using or distributing any portion or element of the Software Products, you agree to be bound by this Agreement.
+
+
+
+License Rights and Redistribution. 
+Subject to your compliance with this Agreement, the AUP (which is hereby incorporated herein by reference), and the Documentation, Stability AI grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license under Stability AI’s intellectual property or other rights owned by Stability AI embodied in the Software Products to reproduce, distribute, and create Derivative Works of the Software Products for purposes other than commercial or production use.     
+b.	If you distribute or make the Software Products, or any Derivative Works thereof, available to a third party, the Software Products, Derivative Works, or any portion thereof, respectively, will remain subject to this Agreement and you must (i) provide a copy of this Agreement to such third party, and (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "Stable Video Diffusion is licensed under the Stable Video Diffusion Research License, Copyright (c) Stability AI Ltd. All Rights Reserved.” If you create a Derivative Work of a Software Product, you may add your own attribution notices to the Notice file included with the Software Product, provided that you clearly indicate which attributions apply to the Software Product and you must state in the NOTICE file that you changed the Software Product and how it was modified.
+2. 	  Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE SOFTWARE PRODUCTS  AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE SOFTWARE PRODUCTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE SOFTWARE PRODUCTS AND ANY OUTPUT AND RESULTS. 
+3.   Limitation of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING. 
+3.   Intellectual Property.
+a. 	No trademark licenses are granted under this Agreement, and in connection with the Software Products, neither Stability AI nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Software Products. 
+Subject to Stability AI’s ownership of the Software Products and Derivative Works made by or for Stability AI, with respect to any Derivative Works that are made by you, as between you and Stability AI, you are and will be the owner of such Derivative Works. 
+If you institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Software Products or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to your use or distribution of the Software Products in violation of this Agreement. 
+4.   Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Software Products and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Software Products. Sections 2-4 shall survive the termination of this Agreement. 
+
+
+```
+
+## Family `jadechoghari/rt-detrv2`
+
+- Representative repo: https://huggingface.co/jadechoghari/RT-DETRv2 (304 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `guoyww/animatediff-sparsectrl-scribble`
+
+- Representative repo: https://huggingface.co/guoyww/animatediff-sparsectrl-scribble (303 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `vantagewithai/sulphur-2`
+
+- Representative repo: https://huggingface.co/vantagewithai/Sulphur-2-Base-Split (303 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

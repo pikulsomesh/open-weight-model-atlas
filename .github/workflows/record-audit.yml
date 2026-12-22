@@ -1,0 +1,45 @@
+name: record-audit
+# Compare every atlas record with the Hugging Face Hub (tools/record_audit.py): deleted or renamed
+# repositories, parameter counts, file sizes, quantized files that belong to another model.
+# About 1 h, one runner. Manual, or a push to a claude/** branch whose commit message has "[record-audit]"
+# (all records) or "[record-audit replacements]" (only models whose quantized file was rejected, minutes).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/record_audit.py", ".github/workflows/record-audit.yml"]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: record-audit-${{ github.ref }}
+jobs:
+  audit:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[record-audit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -q -e .
+      - id: raw
+        run: echo "name=$(jq -r .artifact data/live/raw_source.json)" >> "$GITHUB_OUTPUT"; echo "run=$(jq -r .run_id data/live/raw_source.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {name: '${{ steps.raw.outputs.name }}', path: raw/, run-id: '${{ steps.raw.outputs.run }}', github-token: '${{ github.token }}'}
+      - if: contains(github.event.head_commit.message, '[record-audit replacements]')
+        run: python tools/record_audit.py replacements --out replacements.json && mkdir -p audit_tmp && cp replacements.json audit_tmp/
+      - if: ${{ !contains(github.event.head_commit.message, '[record-audit replacements]') }}
+        run: python tools/record_audit.py fetch --out hub_facts.jsonl.gz && mkdir -p audit_tmp && cp hub_facts.jsonl.gz raw/models.parquet raw/variants.parquet audit_tmp/
+      - uses: actions/upload-artifact@v4
+        with: {name: record-audit, path: audit_tmp/, retention-days: 90}
+      # The branch that asked for the audit gets the facts and the Hub metadata tables back as files
+      # (sessions cannot download artifacts); they are removed before the branch is merged.
+      - if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f audit_tmp && git commit -q -m "record-audit: temporary Hub facts [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i*10)); done; exit 1

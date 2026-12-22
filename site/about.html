@@ -51,7 +51,7 @@
       <li><strong>Quality kept after quantization.</strong> Scores per quantization level, down to 2-bit and ternary, instead of only the full-precision number.</li>
       <li><strong>License tiers a deployer can act on.</strong> Five tiers, from "Open, commercial use OK" to "Not yet reviewed", read from the license text with the clause quoted and debatable cases classified strictly (<a href="#licenses">tier guide</a>). Guidance, not legal advice.</li>
       <li><strong>Scores relative to the best open model per task.</strong> "64%" means 64% of the current best open-weight model on that task's metrics, so numbers are comparable within a task.</li>
-      <li><strong>Evidence level on every number.</strong> MEASURED (run by this project on GitHub-hosted runners or by a community submitter), PUBLISHED (paper, model card, leaderboard), or PREDICTED (computed by us). They are never mixed silently.</li>
+      <li><strong>Evidence level on every number.</strong> MEASURED (run by this project on GitHub-hosted runners), PUBLISHED (paper, model card, leaderboard), or PREDICTED (computed by us). They are never mixed silently. Speeds people send from their own computers are USER-REPORTED and stay on <a href="speeds.html">a page of their own</a>.</li>
       <li><strong>Updated daily with new releases, fully rebuilt every week, and versioned monthly</strong>, with the <a href="downloads.html">data to download</a> under CC BY 4.0 (benchmark scores from others keep their own terms) and the code under MIT.</li>
     </ul>
 
@@ -130,6 +130,7 @@
   </footer>
   <script src="config.js"></script>
   <script>(function () { const u = window.ATLAS_CONFIG && window.ATLAS_CONFIG.paperUrl; if (!u) return; const a = document.getElementById("paper-link"); a.href = u; a.hidden = false; document.getElementById("paper-soon").hidden = true; })();</script>
+  <script src="labels.js"></script>
   <script src="counts.js"></script>
   <script src="coverage.js"></script>
   <script src="license.js"></script>

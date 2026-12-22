@@ -97,12 +97,16 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
   `data-refresh/` PR is open. The models wait for the next run.
 - If main gets other data while a live run is building, that run is dropped and the next one picks
   its models again.
-- The weekly PR lists every published model that is missing from the rebuild, with the reason.
+- The weekly PR lists every published model that is missing from the rebuild, with the reason. It also
+  counts the scores that would be lost per task: many in one task means a score source stopped answering.
 - A failed run, or data waiting for review, opens an issue assigned to the repository owner ("Daily
   atlas update needs attention" or "Weekly atlas rebuild needs attention"). The next good run closes it.
 - `.github/workflows/atlas-watchdog.yml` runs four times a day. It starts the weekly rebuild if none
   has started 5 hours after its slot, starts a live run if none ran for 30 hours, and opens an issue
   if no update has reached main for more than 3 days.
+- `.github/workflows/atlas-extras.yml` runs after an update has reached main. It reads the extra data
+  of the new models (files for bigger machines, extra tasks, languages) and commits only those files,
+  so a source that fails or is slow never holds up the update.
 
 ## The What's new page
 

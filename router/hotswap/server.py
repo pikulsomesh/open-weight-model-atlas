@@ -13,6 +13,7 @@ import base64
 import json
 import mimetypes
 import re
+import sys
 import tempfile
 import threading
 import time
@@ -23,6 +24,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .engine import Engine
+from .errors import task_name
 from .planner import INPUT_KIND
 from .session import STRATEGIES
 from .slots import POLICIES, PREFETCH
@@ -58,7 +60,7 @@ def _answer_text(res, sid: str) -> str:
     out = []
     for st in res.steps:
         if st.error:
-            out.append(f"({st.route} failed: {st.error})")
+            out.append(f"{task_name(st.route).capitalize()}: {st.error}")
         elif st.artifact:
             out.append(f"[{st.artifact['kind']} {st.artifact['id']}](/atlas/artifact/{sid}/{st.artifact['id']})")
         if st.text:
@@ -268,6 +270,12 @@ def make_handler(eng: Engine, origins: set[str], tmp: Path, static: Path | None 
     return H
 
 
+class _Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):     # a closed browser tab is not an error
+            super().handle_error(request, client_address)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1", help="bind address (keep it local)")
@@ -294,15 +302,24 @@ def main(argv=None):
     kit = None
     if a.profile:
         from .kit import load_profile
-        kit = load_profile(a.profile, budget_gb=a.budget_gb)
-        print(f"profile {a.profile}: {len(kit.routes)} routes, {len(kit.models)} models "
-              f"({len(getattr(kit, 'skipped', []))} entries skipped: runner not supported yet)", flush=True)
+        try:
+            kit = load_profile(a.profile, budget_gb=a.budget_gb, planner=a.planner)
+        except ValueError as e:
+            raise SystemExit(str(e)) from None
+        skipped = getattr(kit, "skipped", [])
+        print(f"profile {Path(a.profile).name}: {len(kit.routes)} tasks, {len(kit.models)} models"
+              + (f" ({len(skipped)} left out: the kit cannot run them yet)" if skipped else ""), flush=True)
     eng = Engine.create(kit=kit, mode="mock" if a.mock else "real", policy=a.policy, prefetch=a.prefetch, memory=a.memory,
                         planner=a.planner, sessions_dir=a.sessions, budget_gb=a.budget_gb,
                         **({"speed": a.mock_speed} if a.mock else {}))
     tmp = Path(tempfile.mkdtemp(prefix="atlas-hotswap-"))
     static = Path(a.static).resolve() if a.static else None
-    srv = ThreadingHTTPServer((a.host, a.port), make_handler(eng, set(a.allow_origin), tmp, static))
+    try:
+        srv = _Server((a.host, a.port), make_handler(eng, set(a.allow_origin), tmp, static))
+    except OSError as e:
+        eng.close()
+        raise SystemExit(f"Port {a.port} is already in use ({e.strerror}). Is the kit running in another window? "
+                         "Stop it there, or choose another port: ATLAS_LOCAL_PORT=8766 ./kit/atlas-local up") from None
     print(f"atlas hot-swap engine on http://{a.host}:{a.port} ({'mock' if a.mock else 'real'} workers, "
           f"policy={a.policy}, prefetch={a.prefetch}, memory={a.memory}, planner={a.planner})", flush=True)
     try:

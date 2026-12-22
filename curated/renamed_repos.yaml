@@ -1,0 +1,54 @@
+# Hub repositories that changed name or owner since a leaderboard recorded them: old id -> current id.
+# Only renames are listed (the Hub answers the old address with the new repository, or a whole organization
+# moved). Re-uploads and copies by other people are not renames and do not belong here.
+# Source: Hub lookups of 2026-12-09 (docs/reports/recall_sweep.tsv); reviewed 2026-12-22 (Claude).
+AI-MO/NuminaMath-7B-TIR: project-numina/NuminaMath-7B-TIR
+AIDC-AI/Marco-o1: ATH-MaaS/Marco-o1
+AIDC-AI/Ovis-U1-3B: ATH-MaaS/Ovis-U1-3B
+AIDC-AI/Ovis2-16B: ATH-MaaS/Ovis2-16B
+AIDC-AI/Ovis2-2B: ATH-MaaS/Ovis2-2B
+AIDC-AI/Ovis2-34B: ATH-MaaS/Ovis2-34B
+AIDC-AI/Ovis2.5-2B: ATH-MaaS/Ovis2.5-2B
+AIDC-AI/Ovis2.5-9B: ATH-MaaS/Ovis2.5-9B
+AIDC-AI/Ovis2.6-30B-A3B: ATH-MaaS/Ovis2.6-30B-A3B
+allenai/OLMo-1.7-7B-hf: allenai/OLMo-7B-0424-hf
+amazon/MegaBeam-Mistral-7B-300k: asp-prototyping/MegaBeam-Mistral-7B-300k
+aws-prototyping/MegaBeam-Mistral-7B-512k: asp-prototyping/MegaBeam-Mistral-7B-512k
+CohereForAI/aya-23-8B: CohereLabs/aya-23-8B
+CohereForAI/aya-expanse-8b: CohereLabs/aya-expanse-8b
+CohereForAI/c4ai-command-r-v01: CohereLabs/c4ai-command-r-v01
+cognitivecomputations/dolphin-2.9-llama3-8b: dphn/dolphin-2.9-llama3-8b
+cognitivecomputations/dolphin-2.9.1-llama-3-70b: dphn/dolphin-2.9.1-llama-3-70b
+cognitivecomputations/dolphin-2.9.1-yi-1.5-34b: dphn/dolphin-2.9.1-yi-1.5-34b
+cognitivecomputations/dolphin-2.9.1-yi-1.5-9b: dphn/dolphin-2.9.1-yi-1.5-9b
+cognitivecomputations/dolphin-2.9.2-Phi-3-Medium: dphn/dolphin-2.9.2-Phi-3-Medium
+cognitivecomputations/dolphin-2.9.2-qwen2-72b: dphn/dolphin-2.9.2-qwen2-72b
+cognitivecomputations/dolphin-2.9.2-qwen2-7b: dphn/dolphin-2.9.2-qwen2-7b
+cognitivecomputations/dolphin-2.9.3-Yi-1.5-34B-32k: dphn/dolphin-2.9.3-Yi-1.5-34B-32k
+cognitivecomputations/dolphin-2.9.3-mistral-7B-32k: dphn/dolphin-2.9.3-mistral-7B-32k
+cognitivecomputations/dolphin-2.9.3-mistral-nemo-12b: dphn/dolphin-2.9.3-mistral-nemo-12b
+cognitivecomputations/dolphin-2.9.4-gemma2-2b: dphn/dolphin-2.9.4-gemma2-2b
+cognitivecomputations/dolphin-2.9.4-llama3.1-8b: dphn/dolphin-2.9.4-llama3.1-8b
+cognitivecomputations/Dolphin3.0-Llama3.1-8B: dphn/Dolphin3.0-Llama3.1-8B
+cognitivecomputations/Dolphin3.0-Llama3.2-1B: dphn/Dolphin3.0-Llama3.2-1B
+cognitivecomputations/Dolphin3.0-Qwen2.5-0.5B: dphn/Dolphin3.0-Qwen2.5-0.5B
+cognitivecomputations/Dolphin3.0-R1-Mistral-24B: dphn/Dolphin3.0-R1-Mistral-24B
+ibm-granite/granite-3b-code-base: ibm-granite/granite-3b-code-base-2k
+ibm-granite/granite-3b-code-instruct: ibm-granite/granite-3b-code-instruct-2k
+ibm-granite/granite-8b-code-base: ibm-granite/granite-8b-code-base-4k
+ibm-granite/granite-8b-code-instruct: ibm-granite/granite-8b-code-instruct-4k
+ibm/PowerLM-3b: ibm-research/PowerLM-3b
+ibm/merlinite-7b: ibm-research/merlinite-7b
+ManiacLabs/miniac-embed: SyzygyResearch/miniac-embed
+meta-llama/Meta-Llama-3.1-70B-Instruct: meta-llama/Llama-3.1-70B-Instruct
+meta-llama/Meta-Llama-3.1-8B-Instruct: meta-llama/Llama-3.1-8B-Instruct
+THUDM/chatglm3-6b-128K: zai-org/chatglm3-6b-128k
+THUDM/codegeex4-all-9b: zai-org/codegeex4-all-9b
+THUDM/cogvlm-chat-hf: zai-org/cogvlm-chat-hf
+THUDM/cogvlm2-llama3-chat-19B: zai-org/cogvlm2-llama3-chat-19B
+THUDM/glm-4-9b: zai-org/glm-4-9b
+THUDM/glm-4-9b-chat: zai-org/glm-4-9b-chat
+THUDM/glm-4-9b-chat-1m: zai-org/glm-4-9b-chat-1m
+THUDM/glm-4-9b-chat-hf: zai-org/glm-4-9b-chat-hf
+THUDM/glm-4v-9b: zai-org/glm-4v-9b
+timm/rdnet_tiny.nv_in1k: naver-ai/rdnet_tiny.nv_in1k

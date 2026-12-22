@@ -1,5 +1,8 @@
-# Local kit (kit/atlas-local). The hot-swap engine (router/hotswap) and the profile builder.
+# Local kit (kit/atlas-local): chat, reasoning, code, summaries, photos, documents, transcription.
+# Speech, pictures and video need extra packages: ./kit/atlas-local add speech | images | video
 huggingface_hub>=0.26
+numpy>=1.26
 psutil>=5.9
 requests>=2.31
 pyyaml>=6.0
+soundfile>=0.12
