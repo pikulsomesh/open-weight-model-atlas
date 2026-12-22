@@ -395,7 +395,7 @@ def main() -> int:
     pins = json.loads((a.pins or PINS / f"{public['atlas_version']}.json").read_text())
     values, failed = collect(public, pins, sources, a.from_dir, a.save_dir)
     if failed:
-        print(f"\nNothing written: {len(failed)} source(s) no longer give the scores the snapshot used.")
+        print(f"\nNothing written: {len(failed)} source(s) could not be read or have changed; see the lines marked FAIL.")
         return 1
     beside = a.public.parent / "taxonomy.yaml"
     tax = a.taxonomy or (beside if beside.exists() else ROOT / "config" / "taxonomy.yaml")
