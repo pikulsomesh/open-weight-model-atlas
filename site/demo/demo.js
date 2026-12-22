@@ -491,6 +491,7 @@ async function sendKit(text, attach) {
     card.q(".swap").innerHTML = s.model ? `${ev("measured")} on your machine: ${s.hits?.[0] ? "already in memory" : `loaded in ${fmtMs(1000 * (s.load_s || 0))}`}${s.evicted?.length ? `; unloaded ${esc(s.evicted.join(", "))}` : ""}${s.prefetched?.length ? `; prefetched ${esc(s.prefetched.join(", "))}` : ""}` : "";
     if (s.error) card.q(".out").innerHTML = `<p class="error">${esc(s.error)}</p>`;
     else showText(card, s.text || "", true);
+    if (s.note) card.q(".out").insertAdjacentHTML("beforeend", `<p class="small muted">${esc(s.note)}</p>`);
     const art = s.artifact;
     if (art) {
       const url = kit.artifactUrl(a.session_id || session.id, art.id);

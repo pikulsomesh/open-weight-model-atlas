@@ -105,18 +105,22 @@ class LlamaWorker:
                   timeout=float(os.environ.get("HOTSWAP_STEP_TIMEOUT", 1800)))
         if "think" in req:
             kw["chat_template_kwargs"] = {"enable_thinking": bool(req["think"])}
-        # Thinking helps with maths, but a small computer can spend ten minutes on it. After the limit,
+        # Thinking helps with maths, but a small computer can spend 15 minutes on it. After the limit,
         # or when thinking used every token, ask for the answer directly, with the working so far.
-        limit = {"first_text_s": float(os.environ.get("HOTSWAP_THINK_S", 120))} if req.get("think") and kw["stream"] else {}
+        limit = {"first_text_s": float(os.environ.get("HOTSWAP_THINK_S", 300))} if req.get("think") and kw["stream"] else {}
+        note = None
         out = self.srv.chat(msgs, **kw, **limit)
         if not (out["text"] or "").strip() and req.get("think"):
             notes = (out.get("thinking") or "")[-4000:].strip()
+            took = time.perf_counter() - t0
+            note = f"Thinking was stopped after {took / 60:.0f} minutes to answer sooner, so check this result."
+            print(f"[think] stopped after {took:.0f} s with {len(out.get('thinking') or '')} characters of working", flush=True)
             if notes and isinstance(msgs[-1]["content"], str):
                 msgs[-1] = {**msgs[-1], "content": f"{msgs[-1]['content']}\n\nWorking so far (may be cut off):\n{notes}\n\n"
                                                    "Use this working to give the final answer."}
             out = self.srv.chat(msgs, **{**kw, "chat_template_kwargs": {"enable_thinking": False}, "max_tokens": 1024})
         return {"text": out["text"], "ttft_s": out.get("ttft_s"), "run_s": time.perf_counter() - t0,
-                "n_tokens": out.get("n_tokens")}
+                "n_tokens": out.get("n_tokens"), "note": note}
 
     def stop(self) -> None:
         if self.srv:

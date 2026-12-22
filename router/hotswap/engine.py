@@ -60,6 +60,7 @@ class StepResult:
     prefetched: list[str] = field(default_factory=list)
     packet_tokens: dict | None = None
     prompt_used: str | None = None
+    note: str | None = None                              # something the user should know about the answer
     error: str | None = None
 
 
@@ -320,6 +321,7 @@ class Engine:
             r.run_s += o.get("run_s", 0.0)
             if o.get("ttft_s") is not None:
                 r.ttft_s = o["ttft_s"]
+            r.note = o.get("note") or r.note
             prev_path = o.get("path")
             out = o
         last_run = out.get("run_s", 0.0)

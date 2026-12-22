@@ -54,7 +54,11 @@ def resolve_gguf(gguf: dict, token: str | None = None, mmproj: bool = False) -> 
     """
     from huggingface_hub import HfApi, hf_hub_download
 
-    repo, files = _pick(HfApi(token=token), gguf["repos"], gguf["quant"], mmproj)
+    quant = gguf["quant"] if isinstance(gguf["quant"], list) else [gguf["quant"]]
+    if not mmproj and len(quant) == 1 and quant[0].endswith(".gguf") and "-of-" not in quant[0]:
+        repo, files = gguf["repos"][0], quant          # exact file: no need to list the repository (that call is rate limited)
+    else:
+        repo, files = _pick(HfApi(token=token), gguf["repos"], gguf["quant"], mmproj)
     paths = [Path(hf_hub_download(repo, f, local_dir=MODELS_DIR / repo, token=token)) for f in files]
     return paths[0]
 
