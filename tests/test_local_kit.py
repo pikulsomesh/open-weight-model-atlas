@@ -151,6 +151,7 @@ def test_thinking_stops_after_the_limit_and_the_answer_is_asked_for_directly(mon
 def test_a_downloaded_model_starts_without_internet(monkeypatch, tmp_path):
     from types import SimpleNamespace
 
+    pytest.importorskip("psutil")            # a kit requirement; the data checks run without it
     from router import serve
     from router.hotswap.workers.llama import LlamaWorker
     (tmp_path / "g/b").mkdir(parents=True)
