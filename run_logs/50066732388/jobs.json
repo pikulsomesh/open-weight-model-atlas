@@ -1,0 +1,121 @@
+[
+ {
+  "id": 154351316638,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-17T13:42:44Z",
+  "completed_at": "2026-12-17T15:41:58Z"
+ },
+ {
+  "id": 154439168649,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-17T15:43:38Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154439168651,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-17T15:42:22Z",
+  "completed_at": "2026-12-17T15:42:35Z"
+ },
+ {
+  "id": 154439643898,
+  "name": "quality / ${{ matrix.task }} ${{ matrix.name }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:42:35Z",
+  "completed_at": "2026-12-17T15:42:35Z"
+ },
+ {
+  "id": 154439644084,
+  "name": "quality / data ${{ matrix.kind }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:42:35Z",
+  "completed_at": "2026-12-17T15:42:35Z"
+ },
+ {
+  "id": 154439645607,
+  "name": "quality / collect",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:42:35Z",
+  "completed_at": "2026-12-17T15:42:35Z"
+ },
+ {
+  "id": 154440574808,
+  "name": "speed / cat0 image 1 models from data-archetype/dflow_2b (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-17T15:56:34Z",
+  "completed_at": "2026-12-17T15:57:40Z"
+ },
+ {
+  "id": 154440575019,
+  "name": "speed / cat1 llm 1 models from Akahsizrr/voltron-1.4-mini (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-17T15:58:15Z",
+  "completed_at": "2026-12-17T16:02:43Z"
+ },
+ {
+  "id": 154440578687,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:43:50Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154440578782,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:43:50Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154440578818,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:43:50Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154440578941,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:43:50Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154440579202,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:43:50Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154440579649,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:43:50Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154440581666,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T15:43:50Z",
+  "completed_at": "2026-12-17T15:43:49Z"
+ },
+ {
+  "id": 154453780949,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-17T16:14:42Z",
+  "completed_at": "2026-12-17T16:14:54Z"
+ },
+ {
+  "id": 154462818366,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-17T16:23:17Z",
+  "completed_at": "2026-12-17T17:57:29Z"
+ }
+]

@@ -1,0 +1,191 @@
+[
+ {
+  "id": 157610651133,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-22T11:59:42Z",
+  "completed_at": "2026-12-22T11:59:54Z"
+ },
+ {
+  "id": 157625790945,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-22T13:14:26Z",
+  "completed_at": "2026-12-22T13:21:44Z"
+ },
+ {
+  "id": 157681538816,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-22T13:45:26Z",
+  "completed_at": "2026-12-22T13:45:39Z"
+ },
+ {
+  "id": 157681538840,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-22T14:19:02Z",
+  "completed_at": "2026-12-22T14:19:23Z"
+ },
+ {
+  "id": 157698649533,
+  "name": "speed / cat3 vlm 2 models from internlm/Sage-Decision-1.5-4B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-22T14:30:58Z",
+  "completed_at": "2026-12-22T14:57:11Z"
+ },
+ {
+  "id": 157698649713,
+  "name": "speed / cat0 image 4 models from DeepFloyd/IF-I-M-v1.0 (linux-x64)",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T16:40:04Z",
+  "completed_at": "2026-12-22T16:46:18Z"
+ },
+ {
+  "id": 157698649737,
+  "name": "speed / cat0 image 8 models from Linaqruf/animagine-xl-2.0 (linux-x64)",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T13:45:39Z",
+  "completed_at": "2026-12-22T16:46:00Z"
+ },
+ {
+  "id": 157698649843,
+  "name": "speed / cat1 tts 1 models from gradium/phonon-40m-it (linux-x64)",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T13:45:39Z",
+  "completed_at": "2026-12-22T16:46:00Z"
+ },
+ {
+  "id": 157698649897,
+  "name": "speed / cat1 llm 4 models from BioMistral/BioMistral-7B (linux-x64)",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T13:45:39Z",
+  "completed_at": "2026-12-22T16:46:00Z"
+ },
+ {
+  "id": 157698649938,
+  "name": "speed / cat2 video 1 models from FrancisRing/StableAvatar (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-22T14:57:14Z",
+  "completed_at": "2026-12-22T15:01:12Z"
+ },
+ {
+  "id": 157698650035,
+  "name": "speed / cat2 vision 1 models from Camais03/camie-tagger-v2 (linux-x64)",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T13:45:39Z",
+  "completed_at": "2026-12-22T16:46:00Z"
+ },
+ {
+  "id": 157698653632,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-22T13:45:40Z",
+  "completed_at": "2026-12-22T13:45:39Z"
+ },
+ {
+  "id": 157698654021,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-22T13:45:40Z",
+  "completed_at": "2026-12-22T13:45:39Z"
+ },
+ {
+  "id": 157698654121,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-22T13:45:40Z",
+  "completed_at": "2026-12-22T13:45:39Z"
+ },
+ {
+  "id": 157698654400,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-22T13:45:40Z",
+  "completed_at": "2026-12-22T13:45:39Z"
+ },
+ {
+  "id": 157698654492,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-22T13:45:40Z",
+  "completed_at": "2026-12-22T13:45:39Z"
+ },
+ {
+  "id": 157723714074,
+  "name": "quality / data t2i",
+  "conclusion": "success",
+  "started_at": "2026-12-22T14:28:43Z",
+  "completed_at": "2026-12-22T14:29:01Z"
+ },
+ {
+  "id": 157731178959,
+  "name": "quality / t2i linaqruf-hitokomoru-diffusion",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:46:01Z"
+ },
+ {
+  "id": 157731179068,
+  "name": "quality / t2i compvis-stable-diffusion-v1-1",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:45:59Z"
+ },
+ {
+  "id": 157731179155,
+  "name": "quality / t2i duchaiten-duchaitenaiart",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:46:00Z"
+ },
+ {
+  "id": 157731179220,
+  "name": "quality / t2i linaqruf-anything-v3-1",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:46:01Z"
+ },
+ {
+  "id": 157731179242,
+  "name": "quality / t2i linaqruf-animagine-xl-2-0",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:46:00Z"
+ },
+ {
+  "id": 157731179243,
+  "name": "quality / t2i alpha-vllm-lumina-image-2-0",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:46:00Z"
+ },
+ {
+  "id": 157731179289,
+  "name": "quality / t2i 0xjustin-dungeons-and-diffusion",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:46:01Z"
+ },
+ {
+  "id": 157731179328,
+  "name": "quality / t2i mitsua-mitsua-diffusion-one",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T14:29:01Z",
+  "completed_at": "2026-12-22T16:46:01Z"
+ },
+ {
+  "id": 157840656651,
+  "name": "quality / collect",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T16:46:03Z",
+  "completed_at": "2026-12-22T16:48:30Z"
+ },
+ {
+  "id": 157840858244,
+  "name": "speed / collect",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-22T16:46:18Z",
+  "completed_at": "2026-12-22T16:48:30Z"
+ }
+]

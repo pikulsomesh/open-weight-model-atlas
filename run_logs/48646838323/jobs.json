@@ -1,0 +1,121 @@
+[
+ {
+  "id": 149511213916,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-10T21:02:49Z",
+  "completed_at": "2026-12-10T22:25:57Z"
+ },
+ {
+  "id": 149566051693,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-10T22:50:13Z",
+  "completed_at": "2026-12-10T22:50:30Z"
+ },
+ {
+  "id": 149566051786,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-10T22:47:24Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149579159293,
+  "name": "speed / cat0 asr 2 models from CohereLabs/cohere-transcribe-2.0 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-10T23:06:37Z",
+  "completed_at": "2026-12-10T23:08:58Z"
+ },
+ {
+  "id": 149579159414,
+  "name": "speed / cat1 llm 2 models from Nanbeige/Nanbeige4.3-3B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-10T23:07:22Z",
+  "completed_at": "2026-12-10T23:19:14Z"
+ },
+ {
+  "id": 149579161333,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:47:44Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149579162636,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:47:44Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149579162682,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:47:44Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149579162914,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:47:44Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149579162965,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:47:44Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149579163163,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:47:44Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149579163373,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:47:44Z",
+  "completed_at": "2026-12-10T22:47:44Z"
+ },
+ {
+  "id": 149580788891,
+  "name": "quality / data ${{ matrix.kind }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:50:30Z",
+  "completed_at": "2026-12-10T22:50:30Z"
+ },
+ {
+  "id": 149580788913,
+  "name": "quality / ${{ matrix.task }} ${{ matrix.name }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:50:30Z",
+  "completed_at": "2026-12-10T22:50:30Z"
+ },
+ {
+  "id": 149580790188,
+  "name": "quality / collect",
+  "conclusion": "skipped",
+  "started_at": "2026-12-10T22:50:30Z",
+  "completed_at": "2026-12-10T22:50:30Z"
+ },
+ {
+  "id": 149597387981,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-10T23:19:17Z",
+  "completed_at": "2026-12-10T23:19:39Z"
+ },
+ {
+  "id": 149597623920,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-10T23:19:41Z",
+  "completed_at": "2026-12-11T00:25:10Z"
+ }
+]

@@ -1,0 +1,100 @@
+[
+ {
+  "id": 152213549792,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-15T02:46:54Z",
+  "completed_at": "2026-12-15T04:15:34Z"
+ },
+ {
+  "id": 152259722739,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-15T04:32:03Z",
+  "completed_at": "2026-12-15T04:32:21Z"
+ },
+ {
+  "id": 152259724671,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:15:35Z",
+  "completed_at": "2026-12-15T04:15:34Z"
+ },
+ {
+  "id": 152267252169,
+  "name": "speed / cat0 llm 4 models from iBimo-o/Bimo-7B-CyberAgent (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-15T04:57:10Z",
+  "completed_at": "2026-12-15T05:07:27Z"
+ },
+ {
+  "id": 152267253727,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152267253918,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152267253933,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152267254654,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152267254679,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152267254824,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152267254925,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152267255315,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T04:32:22Z",
+  "completed_at": "2026-12-15T04:32:22Z"
+ },
+ {
+  "id": 152282479256,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-15T05:18:07Z",
+  "completed_at": "2026-12-15T05:18:18Z"
+ },
+ {
+  "id": 152287356769,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-15T05:36:07Z",
+  "completed_at": "2026-12-15T07:00:13Z"
+ }
+]

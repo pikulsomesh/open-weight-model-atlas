@@ -1,0 +1,135 @@
+[
+ {
+  "id": 150393177692,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-11T23:52:38Z",
+  "completed_at": "2026-12-12T01:06:29Z"
+ },
+ {
+  "id": 150424514956,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:31Z",
+  "completed_at": "2026-12-12T01:06:43Z"
+ },
+ {
+  "id": 150424515188,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:32Z",
+  "completed_at": "2026-12-12T01:06:48Z"
+ },
+ {
+  "id": 150424603280,
+  "name": "speed / cat3 vlm 1 models from occ-ai/OCC-4B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:45Z",
+  "completed_at": "2026-12-12T01:19:34Z"
+ },
+ {
+  "id": 150424603305,
+  "name": "speed / cat1 llm 1 models from Zyphra/ZAYA1.5-8B-Diffusion (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:45Z",
+  "completed_at": "2026-12-12T01:11:17Z"
+ },
+ {
+  "id": 150424603307,
+  "name": "speed / cat2 rerank 2 models from perplexity-ai/pplx-decider-flash-v1.3 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:45Z",
+  "completed_at": "2026-12-12T01:08:09Z"
+ },
+ {
+  "id": 150424603451,
+  "name": "speed / cat0 image 1 models from Pinkstack/LiliPixel-V1-190M (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:45Z",
+  "completed_at": "2026-12-12T01:07:56Z"
+ },
+ {
+  "id": 150424604846,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T01:06:43Z",
+  "completed_at": "2026-12-12T01:06:43Z"
+ },
+ {
+  "id": 150424605039,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T01:06:43Z",
+  "completed_at": "2026-12-12T01:06:43Z"
+ },
+ {
+  "id": 150424605484,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T01:06:43Z",
+  "completed_at": "2026-12-12T01:06:43Z"
+ },
+ {
+  "id": 150424605766,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T01:06:43Z",
+  "completed_at": "2026-12-12T01:06:43Z"
+ },
+ {
+  "id": 150424605992,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T01:06:43Z",
+  "completed_at": "2026-12-12T01:06:43Z"
+ },
+ {
+  "id": 150424638609,
+  "name": "quality / data rerank",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:51Z",
+  "completed_at": "2026-12-12T01:07:31Z"
+ },
+ {
+  "id": 150424638633,
+  "name": "quality / data t2i",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:06:51Z",
+  "completed_at": "2026-12-12T01:07:25Z"
+ },
+ {
+  "id": 150424914353,
+  "name": "quality / t2i pinkstack-lilipixel-v1-190m",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:07:33Z",
+  "completed_at": "2026-12-12T01:11:04Z"
+ },
+ {
+  "id": 150424919801,
+  "name": "quality / rerank rayline-ai-arc-1-0",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:07:35Z",
+  "completed_at": "2026-12-12T01:12:24Z"
+ },
+ {
+  "id": 150426818898,
+  "name": "quality / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:12:27Z",
+  "completed_at": "2026-12-12T01:12:44Z"
+ },
+ {
+  "id": 150429580988,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:19:37Z",
+  "completed_at": "2026-12-12T01:19:57Z"
+ },
+ {
+  "id": 150429729448,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-12T01:20:00Z",
+  "completed_at": "2026-12-12T03:02:04Z"
+ }
+]

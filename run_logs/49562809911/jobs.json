@@ -1,0 +1,121 @@
+[
+ {
+  "id": 152606859695,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-15T15:01:48Z",
+  "completed_at": "2026-12-15T17:01:39Z"
+ },
+ {
+  "id": 152729445212,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-15T17:03:34Z",
+  "completed_at": "2026-12-15T17:03:50Z"
+ },
+ {
+  "id": 152729445420,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-15T17:02:12Z",
+  "completed_at": "2026-12-15T17:02:34Z"
+ },
+ {
+  "id": 152730182755,
+  "name": "quality / data ${{ matrix.kind }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:02:34Z",
+  "completed_at": "2026-12-15T17:02:34Z"
+ },
+ {
+  "id": 152730184082,
+  "name": "quality / ${{ matrix.task }} ${{ matrix.name }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:02:35Z",
+  "completed_at": "2026-12-15T17:02:34Z"
+ },
+ {
+  "id": 152730185739,
+  "name": "quality / collect",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:02:35Z",
+  "completed_at": "2026-12-15T17:02:34Z"
+ },
+ {
+  "id": 152731186819,
+  "name": "speed / cat1 rerank 1 models from Kreflux-AI/Kreflux-Reward-9B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-15T17:21:09Z",
+  "completed_at": "2026-12-15T17:21:59Z"
+ },
+ {
+  "id": 152731186821,
+  "name": "speed / cat2 vlm 1 models from microsoft/Sico-GUI-0.8B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-15T17:14:11Z",
+  "completed_at": "2026-12-15T17:19:57Z"
+ },
+ {
+  "id": 152731187262,
+  "name": "speed / cat0 llm 4 models from Lythri/Lythri-Gala-7B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-15T17:45:04Z",
+  "completed_at": "2026-12-15T17:53:37Z"
+ },
+ {
+  "id": 152731190905,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:03:50Z",
+  "completed_at": "2026-12-15T17:03:50Z"
+ },
+ {
+  "id": 152731191396,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:03:50Z",
+  "completed_at": "2026-12-15T17:03:50Z"
+ },
+ {
+  "id": 152731191737,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:03:50Z",
+  "completed_at": "2026-12-15T17:03:50Z"
+ },
+ {
+  "id": 152731192016,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:03:50Z",
+  "completed_at": "2026-12-15T17:03:50Z"
+ },
+ {
+  "id": 152731192735,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:03:50Z",
+  "completed_at": "2026-12-15T17:03:50Z"
+ },
+ {
+  "id": 152731192803,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-15T17:03:50Z",
+  "completed_at": "2026-12-15T17:03:50Z"
+ },
+ {
+  "id": 152769405087,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-15T18:01:55Z",
+  "completed_at": "2026-12-15T18:02:17Z"
+ },
+ {
+  "id": 152775899489,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-15T18:11:31Z",
+  "completed_at": "2026-12-15T19:28:41Z"
+ }
+]

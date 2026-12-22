@@ -1,0 +1,100 @@
+[
+ {
+  "id": 153935498769,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-17T00:54:19Z",
+  "completed_at": "2026-12-17T02:00:37Z"
+ },
+ {
+  "id": 153977715347,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-17T02:30:26Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153977718469,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:00:38Z",
+  "completed_at": "2026-12-17T02:00:37Z"
+ },
+ {
+  "id": 153992190146,
+  "name": "speed / cat0 video 1 models from Soul-AILab/Loxi-Edit (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-17T02:50:04Z",
+  "completed_at": "2026-12-17T02:52:57Z"
+ },
+ {
+  "id": 153992192579,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153992192740,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153992192826,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153992192935,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153992193075,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153992193428,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153992193573,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 153992193588,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-17T02:30:36Z",
+  "completed_at": "2026-12-17T02:30:35Z"
+ },
+ {
+  "id": 154002437280,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-17T03:08:56Z",
+  "completed_at": "2026-12-17T03:09:13Z"
+ },
+ {
+  "id": 154009794154,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-17T03:32:09Z",
+  "completed_at": "2026-12-17T05:20:02Z"
+ }
+]

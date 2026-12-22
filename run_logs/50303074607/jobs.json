@@ -1,0 +1,100 @@
+[
+ {
+  "id": 155161751765,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-18T13:40:28Z",
+  "completed_at": "2026-12-18T14:45:55Z"
+ },
+ {
+  "id": 155215933562,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-18T14:51:38Z",
+  "completed_at": "2026-12-18T14:51:55Z"
+ },
+ {
+  "id": 155215936193,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:45:55Z",
+  "completed_at": "2026-12-18T14:45:55Z"
+ },
+ {
+  "id": 155219793659,
+  "name": "speed / cat0 llm 1 models from HuggingFaceSwarms/SmolSwarm-9B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-18T15:42:56Z",
+  "completed_at": "2026-12-18T15:52:08Z"
+ },
+ {
+  "id": 155219796111,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155219796221,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155219796248,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155219796483,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155219796844,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155219797157,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155219797352,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155219798905,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-18T14:51:56Z",
+  "completed_at": "2026-12-18T14:51:56Z"
+ },
+ {
+  "id": 155259601047,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-18T15:53:27Z",
+  "completed_at": "2026-12-18T15:53:41Z"
+ },
+ {
+  "id": 155260617042,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-18T16:51:34Z",
+  "completed_at": "2026-12-18T18:09:51Z"
+ }
+]

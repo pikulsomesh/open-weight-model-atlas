@@ -1,0 +1,30 @@
+[
+ {
+  "id": 151260529417,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-13T22:10:23Z",
+  "completed_at": "2026-12-13T23:32:19Z"
+ },
+ {
+  "id": 151288158528,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-13T23:32:21Z",
+  "completed_at": "2026-12-14T01:42:12Z"
+ },
+ {
+  "id": 151288159703,
+  "name": "speed",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T23:32:20Z",
+  "completed_at": "2026-12-13T23:32:19Z"
+ },
+ {
+  "id": 151288159807,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T23:32:20Z",
+  "completed_at": "2026-12-13T23:32:19Z"
+ }
+]

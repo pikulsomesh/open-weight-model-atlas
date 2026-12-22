@@ -1,0 +1,100 @@
+[
+ {
+  "id": 150983227665,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-13T07:44:43Z",
+  "completed_at": "2026-12-13T08:49:57Z"
+ },
+ {
+  "id": 151001677779,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-13T08:50:00Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001679376,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:49:58Z",
+  "completed_at": "2026-12-13T08:49:57Z"
+ },
+ {
+  "id": 151001784580,
+  "name": "speed / cat0 llm 2 models from iBimo-o/Bimo-7B-CyberAgent (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-13T08:50:22Z",
+  "completed_at": "2026-12-13T09:00:37Z"
+ },
+ {
+  "id": 151001785777,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:19Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001785865,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:20Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001785943,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:20Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001786119,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:20Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001786190,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:20Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001786471,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:20Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001786483,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:20Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151001786800,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-13T08:50:20Z",
+  "completed_at": "2026-12-13T08:50:19Z"
+ },
+ {
+  "id": 151004693425,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-13T09:00:40Z",
+  "completed_at": "2026-12-13T09:00:51Z"
+ },
+ {
+  "id": 151004764771,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-13T09:00:53Z",
+  "completed_at": "2026-12-13T10:32:39Z"
+ }
+]

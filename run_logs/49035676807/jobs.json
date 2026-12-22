@@ -1,0 +1,100 @@
+[
+ {
+  "id": 150829831401,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-12T22:40:34Z",
+  "completed_at": "2026-12-12T23:46:39Z"
+ },
+ {
+  "id": 150850382052,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-12T23:46:41Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850383501,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:39Z",
+  "completed_at": "2026-12-12T23:46:39Z"
+ },
+ {
+  "id": 150850465370,
+  "name": "speed / cat0 vlm 1 models from kakaocorp/kanana-2-o-1.3b (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-12T23:46:57Z",
+  "completed_at": "2026-12-12T23:51:18Z"
+ },
+ {
+  "id": 150850466477,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850466634,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850466745,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850466857,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850467125,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850467163,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850467510,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150850467621,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T23:46:56Z",
+  "completed_at": "2026-12-12T23:46:55Z"
+ },
+ {
+  "id": 150851757978,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-12T23:51:20Z",
+  "completed_at": "2026-12-12T23:51:38Z"
+ },
+ {
+  "id": 150851854484,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-12T23:51:40Z",
+  "completed_at": "2026-12-13T01:25:27Z"
+ }
+]

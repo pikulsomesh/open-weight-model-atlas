@@ -1,0 +1,100 @@
+[
+ {
+  "id": 156914728822,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-21T16:06:19Z",
+  "completed_at": "2026-12-21T17:48:41Z"
+ },
+ {
+  "id": 156985944999,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-21T17:48:43Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156985948577,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:41Z",
+  "completed_at": "2026-12-21T17:48:41Z"
+ },
+ {
+  "id": 156986095286,
+  "name": "speed / cat0 llm 1 models from WarCollarIndustries/Nanbeige4.3-3B-Chiseled (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-21T17:48:57Z",
+  "completed_at": "2026-12-21T17:57:14Z"
+ },
+ {
+  "id": 156986098033,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156986098530,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156986098670,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156986098982,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156986099176,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156986099220,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156986099262,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156986099265,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-21T17:48:55Z",
+  "completed_at": "2026-12-21T17:48:55Z"
+ },
+ {
+  "id": 156991543259,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-21T17:57:17Z",
+  "completed_at": "2026-12-21T17:57:32Z"
+ },
+ {
+  "id": 156991732117,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-21T17:57:38Z",
+  "completed_at": "2026-12-21T19:27:35Z"
+ }
+]

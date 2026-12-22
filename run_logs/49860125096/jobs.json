@@ -1,0 +1,121 @@
+[
+ {
+  "id": 153642359702,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-16T18:22:38Z",
+  "completed_at": "2026-12-16T20:06:08Z"
+ },
+ {
+  "id": 153757448086,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-16T20:14:21Z",
+  "completed_at": "2026-12-16T20:14:37Z"
+ },
+ {
+  "id": 153757448227,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-16T20:11:50Z",
+  "completed_at": "2026-12-16T20:12:52Z"
+ },
+ {
+  "id": 153762353962,
+  "name": "speed / cat0 tts 1 models from gradium/phonon-40m-ko (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-16T20:34:20Z",
+  "completed_at": "2026-12-16T20:35:22Z"
+ },
+ {
+  "id": 153762354010,
+  "name": "speed / cat2 vlm 1 models from stockmark/Stockmark-OCR (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-16T20:37:08Z",
+  "completed_at": "2026-12-16T20:42:03Z"
+ },
+ {
+  "id": 153762354066,
+  "name": "speed / cat1 vision 1 models from ZhengPeng7/BiRefNet-V2-DIS5K (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-16T20:41:56Z",
+  "completed_at": "2026-12-16T20:43:05Z"
+ },
+ {
+  "id": 153762357234,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:12:52Z",
+  "completed_at": "2026-12-16T20:12:52Z"
+ },
+ {
+  "id": 153762357389,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:12:52Z",
+  "completed_at": "2026-12-16T20:12:52Z"
+ },
+ {
+  "id": 153762357452,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:12:52Z",
+  "completed_at": "2026-12-16T20:12:52Z"
+ },
+ {
+  "id": 153762358011,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:12:53Z",
+  "completed_at": "2026-12-16T20:12:52Z"
+ },
+ {
+  "id": 153762358018,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:12:53Z",
+  "completed_at": "2026-12-16T20:12:52Z"
+ },
+ {
+  "id": 153762358276,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:12:53Z",
+  "completed_at": "2026-12-16T20:12:52Z"
+ },
+ {
+  "id": 153763659300,
+  "name": "quality / data ${{ matrix.kind }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:14:37Z",
+  "completed_at": "2026-12-16T20:14:37Z"
+ },
+ {
+  "id": 153763660964,
+  "name": "quality / ${{ matrix.task }} ${{ matrix.name }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:14:37Z",
+  "completed_at": "2026-12-16T20:14:37Z"
+ },
+ {
+  "id": 153763663013,
+  "name": "quality / collect",
+  "conclusion": "skipped",
+  "started_at": "2026-12-16T20:14:38Z",
+  "completed_at": "2026-12-16T20:14:37Z"
+ },
+ {
+  "id": 153784840308,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-16T20:50:53Z",
+  "completed_at": "2026-12-16T20:51:05Z"
+ },
+ {
+  "id": 153790653470,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-16T20:54:21Z",
+  "completed_at": "2026-12-16T22:27:11Z"
+ }
+]

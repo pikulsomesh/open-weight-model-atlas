@@ -1,0 +1,121 @@
+[
+ {
+  "id": 150587839982,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-12T09:55:47Z",
+  "completed_at": "2026-12-12T11:54:45Z"
+ },
+ {
+  "id": 150622033972,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:54:48Z",
+  "completed_at": "2026-12-12T11:55:01Z"
+ },
+ {
+  "id": 150622034003,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:54:48Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622105542,
+  "name": "quality / data rerank",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:55:03Z",
+  "completed_at": "2026-12-12T11:55:14Z"
+ },
+ {
+  "id": 150622108520,
+  "name": "speed / cat0 rerank 1 models from hindsight-ai/hs-decide-1-flash (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:55:04Z",
+  "completed_at": "2026-12-12T11:56:33Z"
+ },
+ {
+  "id": 150622109571,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622109662,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622109852,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622109879,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622109933,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622109953,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622110013,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622110250,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-12T11:55:02Z",
+  "completed_at": "2026-12-12T11:55:02Z"
+ },
+ {
+  "id": 150622165591,
+  "name": "quality / rerank hindsight-ai-hs-decide-1-flash",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:55:16Z",
+  "completed_at": "2026-12-12T11:57:35Z"
+ },
+ {
+  "id": 150622543460,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:56:36Z",
+  "completed_at": "2026-12-12T11:56:57Z"
+ },
+ {
+  "id": 150622832336,
+  "name": "quality / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:57:38Z",
+  "completed_at": "2026-12-12T11:57:56Z"
+ },
+ {
+  "id": 150622929937,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-12T11:57:58Z",
+  "completed_at": "2026-12-12T13:23:54Z"
+ }
+]
