@@ -117,7 +117,7 @@ def fill(public: dict, values: dict[Key, float], taxonomy: dict) -> dict:
     for c in public["cells"]:
         for e in [c, *(x for x in c.get("alternatives") or [] if isinstance(x, dict))]:
             if e.pop("withheld", None):
-                rid = e.get("best_variant_id") or e.get("id") or e.get("variant_id")
+                rid = e.get("score_variant_id") or e.get("best_variant_id") or e.get("id") or e.get("variant_id")
                 e["norm_score"], e["norm_score_commercial"] = norm[(rid, c["sub_area"])]
     return public
 

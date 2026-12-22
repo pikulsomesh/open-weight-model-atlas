@@ -162,6 +162,10 @@
     const o = recs.find((r) => r.variant_repo_id === c.model_id && !r.id.endsWith("::torch-int8-dynamic"));
     return !o || o.id === c.best_variant_id ? null : o.norm_score?.[c.sub_area]?.value ?? null;
   }
+  // The file a cell's score belongs to. It can differ from the file to download: a published score is usually
+  // the original model's, while the file that suits the device is a compressed one (pipeline/build.py, pick_file).
+  const scoreId = (c) => c.score_variant_id || c.best_variant_id;
+  const scoreOwner = (c, r) => (!r || scoreId(c) === c.best_variant_id ? "" : r.quant_method === "none" ? "score of the original model" : `score of its ${esc(r.quant_type || "other")} file`);
   const FULL_SIZE = "Scored at full size, loss not measured";
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
 
@@ -205,9 +209,12 @@
     if (!x) return { ...c, feasibility: "no", best_variant_id: null, refit: true };
     const same = x.r.id === c.best_variant_id;
     const ns = x.r.norm_score?.[c.sub_area];
-    return { ...c, refit: true, need_gb: x.need, feasibility: x.need <= frac * u ? "fits" : "tight", best_variant_id: x.r.id,
+    // A score of another file stays as long as that file still fits too.
+    const keep = same ? c.score_variant_id : cands.some((y) => y.r.id === c.score_variant_id) && c.score_variant_id !== x.r.id ? c.score_variant_id : undefined;
+    const scoreStays = same ? !c.score_variant_id || cands.some((y) => y.r.id === c.score_variant_id) : !!keep;
+    return { ...c, refit: true, score_variant_id: scoreStays ? keep : undefined, need_gb: x.need, feasibility: x.need <= frac * u ? "fits" : "tight", best_variant_id: x.r.id,
       quant_label: same ? c.quant_label : String(x.r.quant_type || "").toUpperCase(),
-      norm_score: same ? c.norm_score : ns?.value ?? null,
+      norm_score: scoreStays ? c.norm_score : ns?.value ?? null,
       speed: same ? c.speed : (x.r.speed?.[c.compute_tier] || null),
       alternatives: cands.slice(1).map((y) => y.r.id) };
   }
@@ -628,7 +635,7 @@
       const c = hwCell(m.id), i = st._cells.indexOf(c);
       const r = recById()[c.best_variant_id] || m.rec;
       const full = fullSizeScore(c, st._recsByModel.get(m.id) || []);
-      const ns = r.norm_score?.[st.sub], need = c.need_gb ?? r.min_mem_gb;
+      const sr = recById()[scoreId(c)] || r, ns = sr.norm_score?.[st.sub], owner = scoreOwner(c, sr), need = c.need_gb ?? r.min_mem_gb;
       const raw = c.speed ? `${spNum(c.speed)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)}` : "";
       const plain = c.speed ? LAB.speed(c.speed.metric, c.speed.value) : "";
       return `<li class="pick">
@@ -636,7 +643,7 @@
           <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
           <div class="small muted">by ${esc(m.id.split("/")[0])}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we tested" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : full != null ? `${FULL_SIZE} <span class="raw">(the uncompressed model: ${Math.round(full)}%)</span>` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we tested" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}${owner ? `, ${owner}` : ""}</span>` : full != null ? `${FULL_SIZE} <span class="raw">(the uncompressed model: ${Math.round(full)}%)</span>` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
@@ -788,7 +795,7 @@
     }
     const r = recs.find((x) => x.id === c.best_variant_id) || {};
     const tier = st.meta.tiers.find((t) => t.id === c.compute_tier) || {};
-    const src = Object.fromEntries((r.sources || []).map((s) => [s.id, s]));
+    const src = Object.fromEntries([...(recs.find((x) => x.id === scoreId(c))?.sources || []), ...(r.sources || [])].map((s) => [s.id, s]));
     // "repo:<path>" = this project's own repo (kept out of site/data for anonymous review)
     const srcUrl = (u) => (u && u.startsWith("repo:") ? ((window.ATLAS_CONFIG && window.ATLAS_CONFIG.repoUrl) ? `${window.ATLAS_CONFIG.repoUrl}/${u.slice(5)}` : "") : u);
     const link = (sid) => {
@@ -796,8 +803,8 @@
       const u = srcUrl(src[sid].url), t = esc(src[sid].title || src[sid].kind);
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
     };
-    const ns = r.norm_score?.[c.sub_area], full = fullSizeScore(c, recs);
-    const raw = Object.values(r.raw_scores || {}).map((s) => `<tr><td>${esc(s.metric)}</td><td>${esc(s.value)}${s.unit ? " " + esc(s.unit) : ""}</td><td>${ev(s.evidence_level)}</td><td>${link(s.source)}${s.settings ? ` <span class="muted">(${esc(s.settings)})</span>` : ""}</td></tr>`).join("");
+    const sr = recs.find((x) => x.id === scoreId(c)) || r, ns = sr.norm_score?.[c.sub_area], full = fullSizeScore(c, recs), owner = scoreOwner(c, sr);
+    const raw = Object.values(sr.raw_scores || {}).map((s) => `<tr><td>${esc(s.metric)}</td><td>${esc(s.value)}${s.unit ? " " + esc(s.unit) : ""}</td><td>${ev(s.evidence_level)}</td><td>${link(s.source)}${s.settings ? ` <span class="muted">(${esc(s.settings)})</span>` : ""}</td></tr>`).join("");
     const machine = c.speed?.machine_id && st.meta.machines.find((m) => m.id === c.speed.machine_id);
     $("detail").hidden = false;
     $("detail").innerHTML = `<button type="button" class="close" aria-label="Close details">×</button>
@@ -810,7 +817,7 @@
           ${c.alternatives?.length ? `<p class="small">Other variants that fit: ${c.alternatives.map((a) => `<code>${esc(a.split("::")[1])}</code>`).join(", ")}</p>` : ""}
           ${c.run ? `<h3>How to run</h3><p class="small">${esc(c.run.backend)}</p>${c.run.command ? `<pre>${esc(c.refit ? c.run.command.replace(/-c 4096\b/, "-c " + st.ctx) + (st.kvq8 ? " -fa on -ctk q8_0 -ctv q8_0" : "") : c.run.command)}</pre>` : ""}` : ""}</div>
         <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : full != null ? `${FULL_SIZE}. The uncompressed model scores ${Math.round(full)}%, so this file may score lower.` : "No score"} ${c.norm_score != null ? ev(ns?.evidence_level) : ""}
-          ${ns ? `<span class="small muted">(method ${esc(ns.method)}, ${Math.round(ns.coverage * 100)}% of metric weight covered)</span>` : ""}</p>
+          ${ns ? `<span class="small muted">(method ${esc(ns.method)}, ${Math.round(ns.coverage * 100)}% of metric weight covered)</span>` : ""}${owner ? ` <span class="small">This is the ${owner}. The file named here is compressed and can do a little worse.</span>` : ""}</p>
           ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercially usable model (license tier A or B).</p>` : ""}
           ${r.quality_retained_pct ? `<p class="small">Quality retained after quantization: ${esc(r.quality_retained_pct.value ?? r.quality_retained_pct)}%</p>` : ""}
           ${raw ? `<table class="small"><thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Evidence</th><th scope="col">Source</th></tr></thead><tbody>${raw}</tbody></table>` : ""}</div>
