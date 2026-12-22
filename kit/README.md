@@ -23,11 +23,11 @@ from the official llama.cpp releases if you do not have it. When the kit answers
 downloads the first time a request needs it, so the first answer for each task takes a while.
 
 Chat, maths, code, summaries, photos, documents and transcription work after `up`. Three tasks need
-bigger packages, so they are separate:
+extra packages, so they are separate:
 
 ```bash
-./kit/atlas-local add speech    # read text aloud
-./kit/atlas-local add images    # make pictures
+./kit/atlas-local add speech    # read text aloud (about 100 MB)
+./kit/atlas-local add images    # make pictures (installs PyTorch, 1 to 3 GB)
 ./kit/atlas-local add video     # make short clips (needs a model whose license is not cleared for commercial use)
 ```
 

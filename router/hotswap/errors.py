@@ -12,7 +12,7 @@ TASK = {
     "video.i2v": "animating pictures", "video.t2v": "making clips",
 }
 # One package per group that is only present once `atlas-local add <group>` has run.
-EXTRA_NEEDS = {"speech": ["kittenml"], "images": ["torch", "diffusers"], "video": ["torch", "diffusers", "sentencepiece"]}
+EXTRA_NEEDS = {"speech": ["kittenml", "onnxruntime"], "images": ["torch", "diffusers"], "video": ["torch", "diffusers", "sentencepiece"]}
 
 
 class KitError(RuntimeError):

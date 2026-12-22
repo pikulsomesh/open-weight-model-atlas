@@ -1,3 +1,8 @@
 # Reading text aloud: ./kit/atlas-local add speech
-kittenml>=0.9.9
+# The voice model is a small ONNX file. The kittenml package also lists PyTorch and packages that
+# do not install on Python 3.13 or newer, which this model never uses, so atlas-local installs
+# kittenml itself without its dependency list and these are the ones it needs.
+espeakng_loader>=0.2.4
+onnxruntime>=1.20
+phonemizer>=3.4
 soundfile>=0.12

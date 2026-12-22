@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: kit-check-${{ github.ref }}
+  group: kit-check-${{ github.sha }}
   cancel-in-progress: false
 
 env:

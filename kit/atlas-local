@@ -97,10 +97,17 @@ add() {
   local name="${1:-}"
   case "$name" in speech|images|video) ;; *) die "usage: atlas-local add speech | images | video" ;; esac
   venv
+  if [[ "$name" == speech ]]; then
+    say "Adding speech (about 100 MB)."
+    pip_install "speech" -r "$KIT_DIR/requirements-speech.txt"
+    pip_install "speech" --no-deps "kittenml==0.9.9"   # see the note in requirements-speech.txt
+    say "Done. Start the kit with ./kit/atlas-local up (restart it if it is running)."
+    return
+  fi
   say "Adding $name. This installs PyTorch and can take several minutes (1 to 3 GB)."
   # On Linux the default PyTorch build carries several GB of GPU libraries this kit does not use.
   if [[ "$(uname)" == "Linux" ]] && ! "$VENV/bin/python" -c 'import torch' 2>/dev/null; then
-    pip_install "PyTorch" torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+    pip_install "PyTorch" torch --index-url https://download.pytorch.org/whl/cpu
   fi
   pip_install "$name" -r "$KIT_DIR/requirements-$name.txt"
   say "Done. Start the kit with ./kit/atlas-local up (restart it if it is running)."
