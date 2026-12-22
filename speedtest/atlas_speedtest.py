@@ -48,6 +48,7 @@ REPEATS = 3
 # SHA-256 values are the digests GitHub publishes for the release files.
 LLAMA_BUILD = "b13588"
 LLAMA_URL = "https://github.com/ggml-org/llama.cpp/releases/download/{b}/llama-{b}-bin-{k}"
+AMX_LIBRARIES = ("ggml-cpu-sapphirerapids.dll",)  # the only AMX one in this build; see drop_amx
 LLAMA_FILES = {  # (system, arch, wants graphics chip) -> (file suffix, sha256)
     ("Darwin", "arm64", True): ("macos-arm64.tar.gz",
         "9859dc6d63643cc77e4b0388290df715e792dd7cdf9773013f4318c158ddb695"),
@@ -314,9 +315,23 @@ def get_llama_bench(cache: Path, want_gpu: bool) -> Path:
         found = list(home.rglob(name))
     if not found:
         raise SystemExit("llama-bench is missing from the llama.cpp download.")
-    if system != "Windows":
+    if system == "Windows":
+        drop_amx(found[0].parent)
+    else:
         found[0].chmod(0o755)
     return found[0]
+
+
+def drop_amx(folder: Path) -> None:
+    """Remove the processor libraries that use Intel AMX, so llama.cpp picks the next best one.
+
+    On Windows, llama.cpp allocates the AMX weight buffer with _aligned_malloc but releases it with free()
+    (ggml/src/ggml-cpu/amx/amx.cpp, still so in b13588), which stops the program with 0xC0000374.
+    """
+    for name in AMX_LIBRARIES:
+        path = folder / name
+        if path.exists():
+            path.unlink()
 
 
 # --- the test ------------------------------------------------------------------------------------
