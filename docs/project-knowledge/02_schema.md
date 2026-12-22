@@ -60,7 +60,7 @@ Rules: every score and speed entry carries its own `evidence_level`. Scalar fiel
 | `license_decision` | enum | ✓ | `curated` (human audit, always wins) · `rule` (license_rules.yaml) · `default_e` | — |
 | `license_treatment_note` | string\|null | | set when the strict policy decided an edge case; shown as an asterisk on the tier | — |
 | `gated_access` | bool\|null | | download requires accepting terms or sharing contact details | — |
-| `raw_scores` | object | ✓ | metric id → `{metric, value, unit, higher_is_better, evidence_level, measured_by, settings, source, as_of}` | per entry |
+| `raw_scores` | object | ✓ | metric id → `{metric, value, unit, higher_is_better, evidence_level, measured_by, settings, source, as_of}`; scores from the atlas's own quality harness also carry `ci95` ([low, high], 95% bootstrap interval in the unit of `value`) and `n` (test items) | per entry |
 | `norm_score` | object | ✓ | sub-area id → `{value 0–100\|null, value_commercial 0–100\|null, evidence_level, coverage 0–1, method, components{}, proxy_of}` | per entry |
 | `quality_retained_pct` | object\|null | ✓ | `{value, evidence_level, vs, metric, source}`; null for originals | per entry |
 | `speed` | object | ✓ | compute tier id → `{value, metric, evidence_level, measured_by, machine_id, backend, context_tokens, hardware, source}`; `machine_id` names a reference machine in `compute_tiers.yaml` | per entry |
