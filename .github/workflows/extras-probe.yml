@@ -17,7 +17,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - run: pip install -e . lxml html5lib
-      - run: python tools/larger_machines.py --fetch
       - run: python tools/extra_probe.py
         continue-on-error: true
       - run: |

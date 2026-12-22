@@ -16,10 +16,10 @@ from pipeline.ingest_hf import is_adapter, is_quantized_repo, is_reupload
 OUT = Path("data/extra_probe")
 HF = "https://huggingface.co"
 TAGS = []
-SEARCH = {"hymt": {"search": "hy-mt"}, "tgemma": {"search": "translategemma"}, "openclip": {"filter": "open_clip"}}
+SEARCH = {}
 SPACES = []
-PAGES = {"hymt2": "https://arxiv.org/html/2605.22064v1"}
-CARDS = ["tencent/Hy-MT3-7B", "tencent/Hy-MT3-1.8B", "tencent/Hy-MT3-30B-A3B", "tencent/Hy-MT2-7B", "nvidia/Nemotron-3-Diarization", "OpenMOSS-Team/MOSS-Transcribe-Diarize", "pyannote-community/speaker-diarization-community-1", "google/translategemma-4b-it", "pfnet/plamo-3-translate-2b", "IndexTeam/Index-Translate-9B"]
+PAGES = {"hymt3": "https://arxiv.org/html/2611.27673", "hymt3v1": "https://arxiv.org/html/2611.27673v1", "tgemma1": "https://arxiv.org/html/2601.09012v1"}
+CARDS = ["tencent/Hy-MT3-30B-A3B-GGUF"]
 
 
 def slim(m: dict) -> dict:
@@ -40,7 +40,7 @@ def main() -> int:
         rows = http.get_json(f"{HF}/api/models", params=q) or []
         lists[key] = [slim(m) for m in rows]
         log(f"{key}: {len(rows)} listed, {sum((m.get('downloads') or 0) >= 500 and (m.get('likes') or 0) >= 5 for m in rows)} above 500 downloads and 5 likes")
-    (OUT / "lists2.json").write_text(json.dumps(lists, separators=(",", ":")))
+    (OUT / "lists3.json").write_text(json.dumps(lists, separators=(",", ":")))
     for sp in SPACES:
         info = http.get_json(f"{HF}/api/spaces/{sp}") or {}
         files = [s["rfilename"] for s in info.get("siblings") or []]
