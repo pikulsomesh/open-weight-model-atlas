@@ -2,6 +2,7 @@
 # benchmark's own code (pinned), on GitHub-hosted runners. Adapter: rail/run.py; merge: rail/merge.py.
 # Trigger: push to claude/** that changes rail/** and whose head commit message contains "[rail" with
 # options models=<key>[,<key>] (rail/models.json), limit=N (N items per task, smoke test, not committed),
+# per_task=N (a fixed random sample of N items per task, committed; the full 5,306 take 100-160 runner-hours a model),
 # prev=<run id>[,<run id>] (re-run only shards that did not succeed there and pool their results).
 name: rail
 
@@ -31,6 +32,7 @@ jobs:
     outputs:
       jobs: ${{ steps.m.outputs.jobs }}
       limit: ${{ steps.m.outputs.limit }}
+      per_task: ${{ steps.m.outputs.per_task }}
       prev: ${{ steps.m.outputs.prev }}
     steps:
       - uses: actions/checkout@v4
@@ -40,13 +42,13 @@ jobs:
           MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[rail {0}]', inputs.filters) }}
         run: |
           opt() { printf '%s' "$MSG" | grep -oE "$1=[A-Za-z0-9,._-]+" | head -1 | cut -d= -f2 || true; }
-          LIMIT=$(opt limit); PREV=$(opt prev)
+          LIMIT=$(opt limit); PREV=$(opt prev); PER_TASK=$(opt per_task)
           : > done.txt
           for P in ${PREV//,/ }; do
             gh api "repos/${{ github.repository }}/actions/runs/$P/jobs?per_page=100" \
               --jq '.jobs[]|select(.conclusion=="success")|.name' >> done.txt
           done
-          LIMIT=${LIMIT:-0} MODELS=$(opt models) python3 - > jobs.json <<'PY'
+          LIMIT=${LIMIT:-0} PER_TASK=${PER_TASK:-0} MODELS=$(opt models) python3 - > jobs.json <<'PY'
           import json, os
           models, want = json.load(open("rail/models.json")), [m for m in os.environ["MODELS"].split(",") if m]
           done = {l.strip() for l in open("done.txt")}
@@ -54,11 +56,13 @@ jobs:
           for key in want or models:
               m = models[key]
               n = 1 if int(os.environ["LIMIT"]) else m["shards"]
+              if int(os.environ["PER_TASK"]):  # shards are sized for all items, 166 per task on average
+                  n = max(1, -(-n * int(os.environ["PER_TASK"]) // 100))
               jobs += [{"key": key, "shard": f"{k}/{n}", **{f: m[f] for f in ("model_id", "repo", "file", "mmproj")}}
                        for k in range(n) if f"rail {key} {k}/{n}" not in done]
           print(json.dumps({"include": jobs}))
           PY
-          { echo "jobs=$(cat jobs.json)"; echo "limit=${LIMIT:-0}"; echo "prev=$PREV"; } >> "$GITHUB_OUTPUT"
+          { echo "jobs=$(cat jobs.json)"; echo "limit=${LIMIT:-0}"; echo "per_task=${PER_TASK:-${LIMIT:-0}}"; echo "prev=$PREV"; } >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
@@ -90,7 +94,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 4
       matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
@@ -115,7 +119,7 @@ jobs:
           SLUG=$(echo "${{ matrix.key }}_${{ matrix.shard }}" | tr '/' '_')
           python3 rail/run.py --rail /tmp/RAIL --server llama-bin/llama-server --model-id "${{ matrix.model_id }}" \
             --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" --mmproj "${{ matrix.mmproj }}" \
-            --shard "${{ matrix.shard }}" --limit-per-task ${{ needs.plan.outputs.limit }} --out "results/$SLUG"
+            --shard "${{ matrix.shard }}" --limit-per-task ${{ needs.plan.outputs.per_task }} --out "results/$SLUG"
       - name: Sample answers and server log
         if: always()
         run: |

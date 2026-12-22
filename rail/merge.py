@@ -3,7 +3,8 @@
   python rail/merge.py RAIL all-results docs/reports/rail_run<id>
 
 <prefix>.csv: per model file, the five capability scores as RAIL pools them (rule-based accuracy; B-AUC for
-processing efficiency), their mean, and the mean's 95% interval (items resampled within each task).
+processing efficiency), their mean, and the mean's 95% interval (items resampled within each task). For a
+sample (--limit-per-task) RAIL's item-weighted capabilities use each task's share of the full benchmark.
 <prefix>_items.csv: per item, whether it was correct, so that two models can be compared on the same items.
 A model with fewer than all 5,306 items, or with items that ended in an error, is marked complete=False.
 """
@@ -21,17 +22,31 @@ N_ITEMS = 5306
 BOOT = 1000
 
 
-def interval(scored: list[dict], aggregate, n: int = BOOT, seed: int = 0) -> tuple[float, float] | None:
+def scores(scored: list[dict], aggregate, sizes: dict[str, int]) -> dict[str, float]:
+    """Capability code -> score, pooled as in rail_eval.report but with full-benchmark task sizes as weights
+    (the same number as RAIL's own report when every item was run)."""
+    s = aggregate(scored)
+    out = {}
+    for c in s["capabilities"]:
+        tasks = [t for t in s["tasks"] if t["capability_code"] == c["code"]]
+        if c["pooling"] == "items":
+            out[c["code"]] = sum(t["acc"] * sizes[t["code"]] for t in tasks) / sum(sizes[t["code"]] for t in tasks)
+        else:
+            out[c["code"]] = c["headline"]
+    return out
+
+
+def interval(scored: list[dict], aggregate, sizes: dict[str, int], n: int = BOOT, seed: int = 0) -> tuple[float, float] | None:
     by_task = defaultdict(list)
     for r in scored:
         by_task[r["task_code"]].append(r)
     rng = random.Random(seed)
     vals = []
     for _ in range(n):
-        s = aggregate([r for rows in by_task.values() for r in rng.choices(rows, k=len(rows))])
-        if s["overall"]["headline_macro"] is None:
+        s = scores([r for rows in by_task.values() for r in rng.choices(rows, k=len(rows))], aggregate, sizes)
+        if len(s) < 5:
             return None
-        vals.append(s["overall"]["headline_macro"])
+        vals.append(sum(s.values()) / len(s))
     vals.sort()
     return vals[int(0.025 * n)], vals[int(0.975 * n) - 1]
 
@@ -40,7 +55,10 @@ def main(rail: str, src: str, prefix: str) -> int:
     root = Path(rail).resolve()
     sys.path.insert(0, str(root / "eval"))
     import run_rail_eval
+    from rail_eval.data import count_by_task, load_items
     from rail_eval.report import aggregate
+
+    sizes = count_by_task(load_items(str(root)))
 
     groups = defaultdict(list)
     for cfg in sorted(Path(src).rglob("run_config.json")):
@@ -60,13 +78,13 @@ def main(rail: str, src: str, prefix: str) -> int:
         scored = [json.loads(line) for line in (out / "scored.jsonl").open(encoding="utf-8")]
         s = json.loads((out / "summary.json").read_text())
         m, o = s["run"]["model"], s["overall"]
-        ci = interval(scored, aggregate)
+        caps, ci = scores(scored, aggregate, sizes), interval(scored, aggregate, sizes)
         rows.append({
             "model_id": mid, "file": fil, "repo": m["repo"], "revision": m["revision"], "mmproj": m["mmproj"],
             "n": o["n"], "errors": o["errors"], "complete": o["n"] == N_ITEMS and not o["errors"],
-            "mean_of_5": o["headline_macro"], "ci_lo": ci[0] if ci else "", "ci_hi": ci[1] if ci else "",
-            **{c["code"].replace("/", "_") + ("_bauc" if c["code"] == "Gs" else "_acc"): c["headline"]
-               for c in s["capabilities"]},
+            "sample_per_task": s["run"].get("limit_per_task") or "all",
+            "mean_of_5": sum(caps.values()) / 5 if len(caps) == 5 else "", "ci_lo": ci[0] if ci else "", "ci_hi": ci[1] if ci else "",
+            **{c.replace("/", "_") + ("_bauc" if c == "Gs" else "_acc"): v for c, v in caps.items()},
             "item_accuracy": o["acc_micro"],
             "hit_token_cap": sum(bool(r.get("hit_max_new_tokens")) for r in scored),
             "s_per_item": round(o["gen_seconds"] / max(1, o["n"]), 1), "scoring": "RAIL rules, no LLM judge",
