@@ -4,7 +4,7 @@
 .model-page h2 { font-size: 1.2em; margin: 0 0 6px; }
 .model-page h3 { font-size: 1em; margin: 14px 0 4px; }
 .model-page p { max-width: 76ch; }
-.model-page td, .model-page li, .model-page summary { overflow-wrap: anywhere; }
+.model-page td, .m-task, .model-page li, .model-page summary { overflow-wrap: anywhere; }
 .crumb { margin: 12px 0 0; }
 .m-sum { font-size: 1.05em; margin: 8px 0 10px; }
 .m-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; }
