@@ -6,17 +6,17 @@ every model stays in the catalog.
 | | All | Edge | Reference |
 |---|---|---|---|
 | Models listed | 6,010 | 4,303 | 1,707 |
-| Distinct models | 5,794 | 4,177 | 1,617 |
-| Duplicates of another listed model | 216 | 126 | 90 |
+| Distinct models | 5,795 | 4,177 | 1,618 |
+| Duplicates of another listed model | 215 | 126 | 89 |
 | Kind: original | 3,039 | 2,226 | 813 |
-| Kind: finetune | 2,455 | 1,739 | 716 |
+| Kind: finetune | 2,456 | 1,739 | 717 |
 | Kind: merge | 52 | 23 | 29 |
 | Kind: adapter | 8 | 7 | 1 |
 | Kind: copy | 123 | 47 | 76 |
-| Kind: reupload | 99 | 81 | 18 |
+| Kind: reupload | 98 | 81 | 17 |
 | Kind: unknown | 234 | 180 | 54 |
 | Fine-tunes by the base model's own publisher | 676 | 458 | 218 |
-| Fine-tunes with no base declared (found from weights) | 355 | 277 | 78 |
+| Fine-tunes with no base declared (found from weights) | 354 | 277 | 77 |
 
 ## Families with the most listed models
 

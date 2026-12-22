@@ -11,7 +11,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-WEIGHT_EXT = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".onnx", ".gguf", ".nemo", ".h5", ".msgpack",
+WEIGHT_EXT = (".safetensors", ".bin", ".pt", ".pth", ".pth.tar", ".ckpt", ".onnx", ".gguf", ".nemo", ".h5", ".msgpack",
               ".tflite", ".task", ".litertlm")
 MIN_FILE = 100_000      # smaller LFS files (tokenizers, optimizer stubs) say nothing about weights
 
