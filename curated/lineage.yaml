@@ -6,5 +6,6 @@ models:
     kind: copy
     base: thenlper/gte-small
     reason: Model card says it is a fork of thenlper/gte-small with ONNX weights added.
-sources: {}
+sources:
+  Lightricks/LTX-Video-0.9.1: First-party release; a-r-r-o-w/LTX-Video-0.9.1-diffusers is an earlier-created conversion.
 not_duplicates: []

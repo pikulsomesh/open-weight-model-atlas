@@ -15,6 +15,23 @@ WEIGHT_EXT = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".onnx", ".gguf", 
               ".tflite", ".task", ".litertlm")
 MIN_FILE = 100_000      # smaller LFS files (tokenizers, optimizer stubs) say nothing about weights
 
+# accounts that re-host other publishers' models under the same name
+MIRRORS = {"unsloth", "nousresearch", "alpindale", "deepseek-community", "florence-community", "litert-community"}
+# publisher accounts of the families in site/families.js; a repo named after a family by another
+# account, with nothing declared, is "unknown" rather than "original"
+HOME = {
+    "Nemotron": {"nvidia"}, "DeepSeek": {"deepseek-ai", "deepseek-community"}, "TinyLlama": {"tinyllama"},
+    "LLaVA": {"liuhaotian", "llava-hf", "lmms-lab"}, "Qwen": {"qwen"},
+    "Llama": {"meta-llama", "facebook", "huggyllama", "openlm-research"}, "Gemma": {"google"},
+    "Mistral": {"mistralai", "mistral-community"}, "Phi": {"microsoft"}, "Granite": {"ibm-granite", "ibm"},
+    "SmolLM / SmolVLM": {"huggingfacetb"}, "LFM (Liquid)": {"liquidai"}, "Falcon": {"tiiuae"}, "OLMo": {"allenai"},
+    "InternVL / InternLM": {"opengvlab", "internlm"}, "MiniCPM": {"openbmb"}, "Yi": {"01-ai"},
+    "GLM": {"zai-org", "thudm"}, "Pythia": {"eleutherai"}, "gpt-oss": {"openai"},
+    "GPT-2": {"openai-community", "distilbert"}, "Whisper": {"openai", "distil-whisper"},
+    "Wav2Vec2": {"facebook"}, "Kokoro": {"hexgrad"}, "FLUX": {"black-forest-labs"},
+    "Stable Diffusion": {"stabilityai", "runwayml", "compvis", "stable-diffusion-v1-5", "sd2-community"},
+}
+
 
 def weight_files(d: dict) -> list[list]:
     """[name, size, SHA-256 prefix] of every weight file in a Hub detail response (blobs=true)."""

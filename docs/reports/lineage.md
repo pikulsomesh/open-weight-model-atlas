@@ -8,15 +8,15 @@ every model stays in the catalog.
 | Models listed | 5,507 | 4,204 | 1,303 |
 | Distinct models | 5,316 | 4,091 | 1,225 |
 | Duplicates of another listed model | 191 | 113 | 78 |
-| Kind: original | 2,729 | 2,122 | 607 |
-| Kind: finetune | 2,183 | 1,632 | 551 |
+| Kind: original | 2,730 | 2,123 | 607 |
+| Kind: finetune | 2,182 | 1,631 | 551 |
 | Kind: merge | 45 | 23 | 22 |
 | Kind: adapter | 110 | 107 | 3 |
 | Kind: copy | 105 | 39 | 66 |
 | Kind: reupload | 96 | 79 | 17 |
 | Kind: unknown | 239 | 202 | 37 |
 | Fine-tunes by the base model's own publisher | 588 | 440 | 148 |
-| Fine-tunes with no base declared (found from weights) | 262 | 216 | 46 |
+| Fine-tunes with no base declared (found from weights) | 261 | 215 | 46 |
 
 ## Families with the most listed models
 

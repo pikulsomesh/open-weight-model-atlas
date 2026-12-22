@@ -154,3 +154,17 @@ def test_compare_reads_the_same_tensors_in_both_repos():
     v = {m: bl.pair_verdict(lf.compare_pair(w[m], w["o/base"])) for m in ("o/cast", "o/tuned", "o/other")}
     assert v == {"o/cast": "recast", "o/tuned": "related", "o/other": "different"}
     assert lf.compare_pair(w["o/cast"], w["o/base"])["sampled"] == 20      # all of them on the second pass
+
+
+def test_model_page_links_use_the_lineage():
+    import build_model_links as ml
+
+    recs = [{"model_id": m, "quant_method": "none", "sub_area": "text.chat", "family": m, "base_model": None}
+            for m in ("org/a", "me/a", "me/b")]
+    lin = {"org/a": {"kind": "original", "base": None, "evidence": "none"},
+           "me/a": {"kind": "reupload", "base": "org/a", "evidence": "hash"},
+           "me/b": {"kind": "finetune", "base": "org/a", "evidence": "declared"}}
+    links = ml.build_links(recs, lineage=lin)
+    assert links["me/a"]["origin"] == {"kind": "reupload", "base": "org/a", "evidence": "hash"}
+    assert "origin" not in links["me/b"] and links["me/b"]["base"][0][0] == "org/a"
+    assert links["org/a"]["derived"]["n"] == 2

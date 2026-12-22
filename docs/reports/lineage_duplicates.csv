@@ -22,7 +22,6 @@ JCTN/AnimateDiff-Lightning,ByteDance/AnimateDiff-Lightning,ByteDance/AnimateDiff
 KRAFTON/Raon-Speech-9B-FP8,KRAFTON/Raon-Speech-9B,KRAFTON/Raon-Speech-9B,copy,name,no,238
 Lightricks/LTX-2.3-fp8,Lightricks/LTX-2.3,Lightricks/LTX-2.3,copy,name,no,1352238
 Lightricks/LTX-2.3-nvfp4,Lightricks/LTX-2.3,Lightricks/LTX-2.3,copy,name,no,18152
-Lightricks/LTX-Video-0.9.1,a-r-r-o-w/LTX-Video-0.9.1-diffusers,a-r-r-o-w/LTX-Video-0.9.1-diffusers,reupload,hash,yes,747
 Lykon/dreamshaper-8,digiplay/DreamShaper_8,digiplay/DreamShaper_8,reupload,hash,yes,71237
 ML-Intern-lab/Qwen3.5-0.8B-weight-space-programming,JonathanColetti/Qwen3.5-0.8B-Astra-WeightEdit,JonathanColetti/Qwen3.5-0.8B-Astra-WeightEdit,reupload,hash,yes,685
 Manojb/stable-diffusion-2-1-base,sd2-community/stable-diffusion-2-1-base,sd2-community/stable-diffusion-2-1-base,reupload,hash,yes,18321
@@ -72,6 +71,7 @@ Systran/faster-whisper-tiny.en,openai/whisper-tiny.en,openai/whisper-tiny.en,cop
 TheBloke/Llama-2-7B-Chat-fp16,meta-llama/Llama-2-7b-chat-hf,meta-llama/Llama-2-7b-chat-hf,copy,hash,yes,992
 Zigeng/SlimSAM-uniform-50,nielsr/slimsam-50-uniform,nielsr/slimsam-50-uniform,reupload,hash,yes,15121
 Zigeng/SlimSAM-uniform-77,nielsr/slimsam-77-uniform,nielsr/slimsam-77-uniform,reupload,hash,yes,14573
+a-r-r-o-w/LTX-Video-0.9.1-diffusers,Lightricks/LTX-Video-0.9.1,Lightricks/LTX-Video-0.9.1,reupload,hash,yes,323
 a-r-r-o-w/LTX-Video-diffusers,Lightricks/LTX-Video,Lightricks/LTX-Video,reupload,hash,yes,158
 aaronkantrowitz/ai-image-detection,dima806/ai_vs_real_image_detection,dima806/ai_vs_real_image_detection,reupload,hash,yes,492
 adventists-ai/Sophon-Realtime-v1,adventists-ai/Sophon-Realtime-32B-Tag,adventists-ai/Sophon-Realtime-32B-Tag,reupload,hash,no,248

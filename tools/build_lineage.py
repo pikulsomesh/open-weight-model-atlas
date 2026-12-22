@@ -41,7 +41,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from lineage_fetch import norm_name, read_jsonl  # noqa: E402
 from pipeline.common import load_yaml  # noqa: E402
-from pipeline.duplicates import file_set, same_weights  # noqa: E402
+from pipeline.duplicates import HOME, MIRRORS, file_set, same_weights  # noqa: E402
 
 DERIVED_COS = 0.9
 MIN_SAMPLED = 6            # tensors compared before two repos are called equal or related
@@ -49,27 +49,11 @@ KINDS = ("original", "finetune", "merge", "adapter", "copy", "reupload", "unknow
 FORMAT = re.compile(
     r"[-_.](gguf|awq|gptq|mlx|exl[23]|onnx|onnx-web|openvino|ov|ct2|ctranslate2|coreml|litert(-lm)?|tflite|"
     r"bnb|nf4|[48]-?bits?|fp(8|4|16|32)|bf16|nvfp4|int[48]|w4a16|w8a8|df11|mxfp[48]|quantized|torchao)(?=$|[-_.])", re.I)
-# publisher accounts of the families in site/families.js; a repo named after a family by another
-# account, with nothing declared, is "unknown" rather than "original"
 # add-ons that need another model to run
 ADDON = re.compile(r"dflash|dspark|dspine|eagle-?3|-assistant$|aurora-spec|speculator|controlnet|ip-adapter|[-_]lora\b", re.I)
 # a declared "quantized" child named like this was changed, not only converted
 QUANTISH = re.compile(r"bpw|\bspark\b|quant|gguf|gsq|jang|convrot|1\.58bit", re.I)
 EDITED = re.compile(r"heretic|abliterat|uncensor|obliterat|derisked|decensor|styletune|wsp|weight-?edit|finetun", re.I)
-# accounts that re-host other publishers' models under the same name
-MIRRORS = {"unsloth", "nousresearch", "alpindale", "deepseek-community", "florence-community", "litert-community"}
-HOME = {
-    "Nemotron": {"nvidia"}, "DeepSeek": {"deepseek-ai", "deepseek-community"}, "TinyLlama": {"tinyllama"},
-    "LLaVA": {"liuhaotian", "llava-hf", "lmms-lab"}, "Qwen": {"qwen"},
-    "Llama": {"meta-llama", "facebook", "huggyllama", "openlm-research"}, "Gemma": {"google"},
-    "Mistral": {"mistralai", "mistral-community"}, "Phi": {"microsoft"}, "Granite": {"ibm-granite", "ibm"},
-    "SmolLM / SmolVLM": {"huggingfacetb"}, "LFM (Liquid)": {"liquidai"}, "Falcon": {"tiiuae"}, "OLMo": {"allenai"},
-    "InternVL / InternLM": {"opengvlab", "internlm"}, "MiniCPM": {"openbmb"}, "Yi": {"01-ai"},
-    "GLM": {"zai-org", "thudm"}, "Pythia": {"eleutherai"}, "gpt-oss": {"openai"},
-    "GPT-2": {"openai-community", "distilbert"}, "Whisper": {"openai", "distil-whisper"},
-    "Wav2Vec2": {"facebook"}, "Kokoro": {"hexgrad"}, "FLUX": {"black-forest-labs"},
-    "Stable Diffusion": {"stabilityai", "runwayml", "compvis", "stable-diffusion-v1-5", "sd2-community"},
-}
 
 
 def family_rules() -> list[tuple[str, re.Pattern]]:
@@ -211,8 +195,8 @@ def classify(atlas: dict, hub: dict[str, dict], pairs: list[dict], curated: dict
             return fixed[0]
         named = Counter(b for m in g for b in decl[m][1] if b in g)
         fam_home = {m for m in g if m.split("/")[0].lower() in HOME.get(family_of(rules, m) or "", ())}
-        return min(g, key=lambda m: (-named[m], any(b in g for b in decl[m][1]), bool(FORMAT.search(m.split("/")[-1])),
-                                     m not in fam_home, rows[m]["created_at"] or "9", -(rows[m]["downloads"] or 0), m))
+        return min(g, key=lambda m: (m not in fam_home, bool(FORMAT.search(m.split("/")[-1])), -named[m],
+                                     any(b in g for b in decl[m][1]), rows[m]["created_at"] or "9", -(rows[m]["downloads"] or 0), m))
 
     dup: dict[str, tuple[str, str, str]] = {}      # model -> (kind, source repo, evidence)
     for g in groups.values():
@@ -282,7 +266,7 @@ def classify(atlas: dict, hub: dict[str, dict], pairs: list[dict], curated: dict
             related = sorted(((o, p) for o, v, p in verdicts.get(m, []) if v == "related" and o in rows
                               and (rows[o]["created_at"] or "9") <= ((r or {}).get("created_at") or "9")
                               and not descends(o, m) and (m not in homes or o in homes)),
-                             key=lambda x: (x[0] not in homes, -(x[1]["cos_median"] or 0), x[0]))
+                             key=lambda x: (x[0] not in homes and x[0].split("/")[0].lower() not in MIRRORS, -(x[1]["cos_median"] or 0), x[0]))
             outside = [x for x in related if x[0].split("/")[0].lower() != m.split("/")[0].lower()]
             if mirror:
                 e.update({"kind": "copy" if "-community" in m else "reupload", "base": mirror[0], "evidence": "name"})
@@ -300,6 +284,12 @@ def classify(atlas: dict, hub: dict[str, dict], pairs: list[dict], curated: dict
                 if related:
                     e["related_to"] = related[0][0]
         out[m] = e
+
+    # a base found from weights may itself be a mirror: name the model it mirrors
+    for e in out.values():
+        b = out.get(e["base"] or "")
+        if e["evidence"] == "weights" and b and b["kind"] in ("reupload", "copy") and b["base"]:
+            e["base"] = b["base"]
 
     # ---- same_as: the cataloged model a duplicate stands for. One entry per group stays distinct.
     for m, e in out.items():

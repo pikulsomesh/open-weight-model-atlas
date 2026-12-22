@@ -14,7 +14,8 @@ SHA-256 of every weight file as the Hub stores it. Equal hashes mean the same fi
 Step 2, pairs.jsonl: sampled weights, for pairs that hashes cannot settle (a re-saved or re-cast copy
 has other hashes). Pairs compared, all safetensors: a model and its declared base with the same
 parameter count; two repos with the same name; and a model without a declared base against up to three
-others of exactly the same size (oldest, most downloaded, oldest with the most common publisher).
+others of exactly the same size (oldest, most downloaded, oldest with the most common publisher), plus up
+to four by the family's own publisher or a mirror account.
 Up to K tensors present in both are picked by a hash of the tensor name (so the pick is the same in every
 repo), and N consecutive values from the middle of each are read with HTTP range requests. If all K
 agree, every tensor (up to K2) is read before the pair is called equal, because an edit such as
@@ -42,12 +43,15 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline._env import get_key  # noqa: E402
 from pipeline.common import USER_AGENT, log  # noqa: E402
-from pipeline.duplicates import main_files, weight_files  # noqa: E402
+from pipeline.duplicates import HOME, MIRRORS, main_files, weight_files  # noqa: E402
 
 HF = "https://huggingface.co"
 K1, K2, N = 10, 3000, 2048            # tensors in the first sample and in the full check, values per tensor
 NP = {"F64": "<f8", "F32": "<f4", "F16": "<f2", "BF16": "<u2"}
 WIDTH = {"F64": 8, "F32": 4, "F16": 2, "BF16": 2}
+
+
+FIRST_PARTY = MIRRORS.union(*HOME.values())
 
 
 class Hub:
@@ -195,6 +199,8 @@ def candidate_pairs(hub_rows: dict[str, dict], catalog: set[str]) -> dict[tuple[
         pub = Counter(m.split("/")[0] for m in g).most_common(1)[0][0]
         anchors = list(dict.fromkeys([old[0], max(g, key=lambda m: rows[m]["downloads"] or 0),
                                       next(m for m in old if m.split("/")[0] == pub)]))
+        # the family's own publisher, or a mirror of it that can be read when the original is gated
+        anchors += [m for m in old if m.split("/")[0].lower() in FIRST_PARTY and m not in anchors][:4]
         for m in g:
             if m in catalog and m not in linked:
                 for o in anchors:
