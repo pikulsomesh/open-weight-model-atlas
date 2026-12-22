@@ -182,6 +182,8 @@ def main() -> int:
                 if k % 50 == 0:
                     print(f"[{v}] {k}/{len(items)} running WER={corpus_wer(pairs):.4f}", flush=True)
             wall = time.time() - t1
+            for i in sorted(range(len(items)), key=lambda i: -pairs[i][0])[:8]:  # shows replies that are not transcripts
+                print(f"[{v}] most errors {pairs[i]} REF {items[i]['text']!r}\n    HYP {hyps[i][:600]!r}", flush=True)
             prec = "int8dyn" if v == "int8dyn" else opts.get("precision", "fp32")
             row = dict(
                     model_id=a.model_id, metric="librispeech_clean_wer", unit="fraction",

@@ -173,7 +173,8 @@ def peft_to_gguf(repo: str) -> dict:
 
 
 def audio_transcriber(opts: dict):
-    """fn(audio) -> text with an audio LLM (GGUF + audio projector), greedy, one fixed instruction."""
+    """fn(audio) -> text with an audio LLM (GGUF + audio projector), greedy, one fixed instruction (`prompt`),
+    or the model's own transcription format (`raw_prompt`, {audio} marks the clip)."""
     files = {"model": fetch(opts["repo"], opts["file"], exclude="mmproj"),
              "mmproj": fetch(opts.get("mmproj_repo", opts["repo"]), opts["mmproj"])}
     if opts.get("peft_adapter"):
@@ -182,8 +183,20 @@ def audio_transcriber(opts: dict):
                        *(["--lora", files["adapter"]["path"]] if "adapter" in files else []),
                        "-c", str(opts.get("ctx", 4096)), "-np", "1", *opts.get("server_args", [])])
     stats = {"hit_token_limit": 0}
+    with urllib.request.urlopen(srv.base + "/props", timeout=60) as r:
+        marker = json.loads(r.read()).get("media_marker") or "<__media__>"
+
+    def raw(a) -> str:
+        """The model's own transcription prompt, which its chat template cannot express."""
+        r = srv.post("/completion", {
+            "prompt": {"prompt_string": opts["raw_prompt"].replace("{audio}", marker), "multimodal_data": [wav_b64(a)]},
+            "temperature": 0, "top_k": 1, "seed": 0, "n_predict": 400})
+        stats["hit_token_limit"] += r.get("stop_type") == "limit"
+        return r["content"]
 
     def run(a) -> str:
+        if "raw_prompt" in opts:
+            return raw(a)
         r = srv.post("/v1/chat/completions", {
             "messages": [{"role": "user", "content": [
                 {"type": "input_audio", "input_audio": {"data": wav_b64(a), "format": "wav"}},
