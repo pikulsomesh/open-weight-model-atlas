@@ -39,13 +39,14 @@ It does not record names, folders, serial numbers, network addresses or file con
 2. It asks whether to open GitHub's form with the report filled in. Saying no sends nothing.
 3. Opening the form passes the report to GitHub in the page address. It is posted when you press the
    button there. The form is public and shows your GitHub account name.
-4. An automatic check reads it (`check_report.py`):
-   - **Added:** stored in `data/user_speeds/reports.jsonl` with the issue number, not your account name.
-     The issue is closed and the site updates.
-   - **Held for a person to look at:** a speed above what the memory can deliver, a larger model faster
-     than a smaller one, results more than three times away from others on the same hardware, identical
-     repeats, an account under two weeks old, or more than five reports from one account in a week.
-   - **Sent back:** not a report this test can write, or an exact repeat. Edit the issue to try again.
+4. An automatic check reads it (`check_report.py`). Something this test cannot have written, or an exact
+   repeat, is sent back with the reason; edit the issue to try again.
+5. A maintainer looks at every report that passes, for now. The check points out what is odd: a speed above
+   what the memory can deliver, a larger model faster than a smaller one, results more than three times
+   away from others on the same hardware, identical repeats, an account under two weeks old, or more than
+   five reports from one account in a week.
+6. An approved report is stored in `data/user_speeds/reports.jsonl` with the issue number, not your account
+   name. The issue is closed and the site updates.
 
 If you run the test again on the same computer, the new report replaces your earlier one. To have a report taken out, open
 a [removal request](https://github.com/pikulsomesh/open-weight-model-atlas/issues/new?template=removal.yml).
@@ -60,8 +61,12 @@ checks catch mistakes and junk. They cannot prove that a plausible number is hon
 
 ## For maintainers
 
-- To add a held report, put the label `speed-approved` on its issue. If the sender edits the issue
-  before it is added, approve it again.
+- To add a report, put the label `speed-approved` on its issue. Approval counts only for the version whose
+  check code is in the last automatic comment; after an edit, look and approve again.
+- The repository variable `SPEED_REPORTS` (Settings > Secrets and variables > Actions > Variables) is the
+  switch: `off` stops everything, `auto` adds reports with nothing odd without waiting, and `review`, or no
+  variable, waits for the label.
+- Limits: 5 automatic replies per issue and 40 reports a day. Beyond that the workflow stays silent.
 - To remove one, delete its line from `data/user_speeds/reports.jsonl`.
 - `speedtest-check.yml` runs the quick test on Linux, macOS and Windows when this folder changes.
 - To move to a newer llama.cpp, change `LLAMA_BUILD` and every digest in `LLAMA_FILES`. Raise

@@ -50,6 +50,9 @@ def test_a_normal_report_is_accepted():
     lambda r: r["machine"].pop("vram_gb"),
     lambda r: r["machine"].update(cpu="<img src=x onerror=alert(1)>"),
     lambda r: r["machine"].update(cpu="@someone look"),
+    lambda r: r["machine"].update(cpu="+cmd(1)"),
+    lambda r: r["machine"].update(cpu="Apple M2\n@someone"),
+    lambda r: r["machine"].update(os="macOS 15 $(id) `id`"),
     lambda r: r["machine"].update(ram_gb=10 ** 400),
     lambda r: r["machine"].update(ram_gb=True),
     lambda r: r.update(date="2020-01-01"),
@@ -100,6 +103,49 @@ def test_sender_and_history_checks():
     for x in slow["results"]:
         x["tok_s"] = {k: [v / 5 for v in vs] for k, vs in x["tok_s"].items()}
     assert verdict(slow, [r])[0] == "hold"
+
+
+def test_decisions_wait_for_a_person_unless_switched_to_auto():
+    d, r = handle_issue.decide, report()
+    for mode in ("", "review", "anything"):
+        assert d("accept", [], r, mode, False, [], 0)[0] == "hold"
+    assert d("accept", [], r, "auto", False, [], 0) == ("accept", [])
+    assert d("hold", ["odd"], r, "auto", False, [], 0) == ("hold", ["odd"])
+    held = handle_issue.comment("hold", ["odd"], handle_issue.code_of(r))
+    assert d("hold", ["odd"], r, "", True, [held], 0)[0] == "accept"
+    changed = copy.deepcopy(r)
+    changed["results"][0]["tok_s"]["tg128"][0] += 1
+    assert d("accept", [], changed, "", True, [held], 0)[0] == "hold"   # edited after the check
+    assert d("accept", [], r, "", True, [], 0)[0] == "hold"             # approved before any check
+    assert d("reject", ["bad"], None, "", True, [held], 0)[0] == "reject"
+    assert d("accept", [], r, "auto", False, ["x"] * 5, 0)[0] == "ignore"
+    assert d("accept", [], r, "auto", False, [], 40)[0] == "ignore"
+
+
+def test_save_step_checks_again(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "result").mkdir()
+    bad = report(cpu="<b>")
+    (tmp_path / "result/verdict.json").write_text(json.dumps({"verdict": "accept", "issue": 1, "report": bad, "replaces": []}))
+    with pytest.raises(SystemExit):
+        handle_issue.do_add()
+
+
+def test_workflow_never_puts_issue_text_in_a_command():
+    import re
+
+    import yaml
+    text = (ROOT / ".github/workflows/speed-report.yml").read_text()
+    flow = yaml.safe_load(text)
+    assert flow["permissions"] == {} and "${{ secrets" not in text
+    assert flow["jobs"]["check"]["permissions"] == {"contents": "read", "issues": "write"}
+    assert flow["jobs"]["save"]["permissions"] == {"contents": "write"}
+    for job in flow["jobs"].values():
+        for step in job["steps"]:
+            assert "${{" not in step.get("run", "")
+        for expr in re.findall(r"\$\{\{(.*?)\}\}", json.dumps(job)):
+            assert expr.strip() in {"github.token", "github.repository", "github.event.issue.number", "vars.SPEED_REPORTS",
+                                    "steps.check.outputs.verdict"}, expr
 
 
 def test_store_replaces_the_same_computer_of_the_same_sender(tmp_path):

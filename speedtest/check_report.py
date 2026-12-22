@@ -2,8 +2,8 @@
 
 A report is text from a stranger: it is parsed as data, never run, and never echoed back. The
 result is one of
-  accept   goes into data/user_speeds/reports.jsonl
-  hold     valid, but odd enough that a maintainer should look (label `speed-approved` lets it in)
+  accept   valid and plausible
+  hold     valid, but odd enough that a maintainer should look
   reject   not a report this test can produce; the reasons are written on the issue
 No check can prove that a number is honest. They catch mistakes, junk and implausible values.
 """
@@ -21,9 +21,10 @@ except ImportError:  # run as a script from this folder
     from atlas_speedtest import BACKENDS, MODELS, MODES, REPEATS, SCHEMA
 
 MAX_CHARS = 60000
-HARDWARE = re.compile(r"[A-Za-z0-9 .,()+/_-]{2,80}\Z")
+# The first character is a letter or digit, so a spreadsheet never reads a name as a formula.
+HARDWARE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .,()+/_-]{1,79}\Z")
 OS = re.compile(r"(macOS|Windows|Linux)[A-Za-z0-9 .,()+/_-]{0,60}\Z")
-WORD = re.compile(r"[A-Za-z0-9_.-]{1,20}\Z")
+WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,19}\Z")
 
 # Published peak memory bandwidth of Apple chips, GB/s. Writing one token reads the whole file once,
 # so speed x file size cannot exceed it. Variants of one chip differ; the highest is listed.

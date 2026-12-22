@@ -3,9 +3,18 @@ name: speed-report
 # Checks speed reports people send through the "Share a speed test" form and stores the good ones
 # in data/user_speeds/reports.jsonl (label USER-REPORTED on the site). See speedtest/README.md.
 #
-# The report is untrusted text. It is read from the event file by Python as data, never pasted
-# into a shell command or run. The check job cannot write to the repository; the save job gets
-# only the re-parsed report. Both use main's code, not anything the sender controls.
+# Switch: repository variable SPEED_REPORTS (Settings > Secrets and variables > Actions > Variables)
+#   not set or "review"  every valid report waits until a maintainer adds the label speed-approved
+#   "auto"               reports with nothing odd are added at once
+#   "off"                nothing runs
+#
+# Security: anyone can open an issue, so the report is untrusted text.
+#   - Python reads it from the event file as data. No step puts issue text, title or account name into
+#     a shell command, an expression in `run`, a comment or a page.
+#   - No secrets. Each job has only the permission it needs; the job that reads the text cannot write
+#     to the repository, and the job that can write checks the report again.
+#   - `issues` events always run main's copy of this file and code, never the sender's.
+#   - Limits: 60,000 characters, 5 replies per issue, 40 reports a day, one check at a time per issue.
 on:
   issues:
     types: [opened, edited, labeled]
@@ -15,12 +24,16 @@ permissions: {}
 jobs:
   check:
     if: >-
+      vars.SPEED_REPORTS != 'off' &&
       github.event.issue.pull_request == null &&
       github.event.issue.state == 'open' &&
       contains(github.event.issue.body, 'atlas-speed-report/1') &&
       (github.event.action != 'labeled' || github.event.label.name == 'speed-approved')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    concurrency:   # repeated edits replace the waiting check instead of piling up
+      group: speed-report-${{ github.event.issue.number }}
+      cancel-in-progress: true
     permissions:
       contents: read
       issues: write
@@ -34,9 +47,11 @@ jobs:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - id: check
+        env:
+          MODE: ${{ vars.SPEED_REPORTS }}
         run: python3 -m speedtest.handle_issue check
       - name: Say what happened on the issue
-        if: steps.check.outputs.verdict != 'accept'
+        if: steps.check.outputs.verdict == 'hold' || steps.check.outputs.verdict == 'reject'
         env:
           V: ${{ steps.check.outputs.verdict }}
         run: |
@@ -65,11 +80,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-      issues: write
-      actions: write   # redeploy the site; pushes made with this token do not trigger pages.yml
     env:
-      GH_TOKEN: ${{ github.token }}
-      R: ${{ github.repository }}
       N: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
@@ -91,6 +102,21 @@ jobs:
             sleep $((RANDOM % 10 + i * 5))
           done
           exit 1
+
+  tell:
+    needs: [check, save]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      actions: write   # redeploy the site; pushes made with the workflow token do not trigger pages.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: speed-report, path: result}
       - run: gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main
       - name: Thank the sender and close
         run: |

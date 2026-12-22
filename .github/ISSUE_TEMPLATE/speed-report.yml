@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         This form and your GitHub account name are **public**. The report below is all that is sent. Please check it before you press the button.
-        An automatic check reads it, then the site shows it as **user-reported**, apart from the atlas's own measurements and without your account name.
+        An automatic check reads it, a person approves it, and then the site shows it as **user-reported**, apart from the atlas's own measurements and without your account name.
   - type: textarea
     id: report
     attributes:
