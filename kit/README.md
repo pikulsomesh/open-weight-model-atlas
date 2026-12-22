@@ -42,7 +42,7 @@ extra packages, so they are separate:
 
 Settings (environment variables): `ATLAS_LOCAL_PORT` (default 8765), `ATLAS_LOCAL_HOME` (where models
 are kept, default `~/.cache/atlas-local`), `ATLAS_LOCAL_PROFILE` (a model list to use), `PYTHON`
-(which Python), `HF_TOKEN` (for models that ask you to accept a license first).
+(which Python), `ATLAS_LOCAL_PLANNER` (`rules` or `model`, see below), `HF_TOKEN` (for models that ask you to accept a license first).
 
 ## What it needs
 
@@ -112,7 +112,13 @@ computer with a graphics card should be faster; that has not been measured yet.
 The kit decides which models a request needs with written rules, in under a millisecond. On 270
 requests that were kept aside and never looked at while the rules were written, it got the whole plan
 right for 174 (64%). The rules it replaces got 62 (23%). It does best on one-step requests and worst
-on requests with three steps. Naming each step ("describe this photo, then read it aloud") helps, and
+on requests with three steps.
+
+A 4B model does this better: 218 of the same 270 (81%), and 35 of 45 three-step requests against 19.
+It needs a 16 GB computer, takes about 4 GB of memory away from the other models, and adds time
+before each answer. To use it: `ATLAS_LOCAL_PLANNER=model ./kit/atlas-local up`
+
+With either one, naming each step ("describe this photo, then read it aloud") helps, and
 the Model menu on the page lets you choose yourself. Method and limits:
 [`docs/hotswap_design.md`](../docs/hotswap_design.md) §8.
 

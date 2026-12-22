@@ -249,9 +249,20 @@ deliberately misleading. A plan counts only if every step is right and in order.
   the kept-aside numbers are quoted.
 - The second round of tuning gained 11 of 270, so more rules of this kind will bring little.
 - By number of steps (v3, both test halves): one step 103/147, two steps 52/78, three steps 19/45.
-- A resident 1.5B model as planner (Qwen2.5-1.5B-Instruct, run 50954583040) gets
-  44/120 on `test` and 43/150 on `test2`: 87/270 (32.2%), at about 7 s per request on a 4-core runner.
-  It beats v1 but not v3, so the rules stay the default.
+
+A resident model instead of rules (4-bit files on 4-core runners, run 50954583040, one pass over each half):
+
+| Planner | test (120) | test2 (150) | both (270) | one / two / three steps | Median time per request |
+|---|---|---|---|---|---|
+| Rules v3 | 81 | 93 | 174 (64.4%) | 103/147, 52/78, 19/45 | under 1 ms |
+| Qwen2.5-1.5B-Instruct | 44 | 43 | 87 (32.2%) | 40/147, 37/78, 10/45 | about 7 s |
+| Qwen3-4B-Instruct-2507 | 98 | 120 | 218 (80.7%) | 117/147, 66/78, 35/45 | 21 s and 48 s |
+
+The 4B model plans better than the rules, most of all on requests with three steps. It costs about
+4 GB of memory that the other models then cannot use, and time before every answer. The times
+above processed the fixed instructions again for each request; the kit now keeps them in cache.
+The rules therefore stay the default, and the 4B planner is an option for 16 GB computers
+(`ATLAS_LOCAL_PLANNER=model`). The prompt of both models was written with the tuning halves in view only.
 
 Limits. Each batch has one author (a language model) and no second annotator, and all requests are
 English. The kept-aside halves were scored twice with totals visible (v2, v3), so v3 is slightly less
