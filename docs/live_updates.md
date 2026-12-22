@@ -84,7 +84,8 @@ ingest kept those stamps as real dates, and the scope check failed on 21 frontie
 Evidence levels are unchanged: Hub metadata and model-card scores are PUBLISHED, harness
 results are MEASURED, speed estimates are PREDICTED. Leaderboard scores (LMArena, MTEB,
 Open LLM Leaderboard and the others) are re-pulled only by the weekly full refresh, so a model
-released mid-week carries its model-card scores and its own measurements until then.
+released mid-week carries its model-card scores and its own measurements until then. The license texts
+in `curated/license_batches/` are also fetched only by the weekly refresh (about 13 minutes).
 
 ## Keeping runs apart, and alerts
 
