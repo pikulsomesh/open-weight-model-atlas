@@ -131,7 +131,7 @@ asr:
   - {id: canary-1b-flash, model_id: nvidia/canary-1b-flash, handler: nemo, record_id: ''}
   - {id: canary-180m-flash, model_id: nvidia/canary-180m-flash, handler: nemo, record_id: ''}
   - {id: parakeet-ctc-1-1b, model_id: nvidia/parakeet-ctc-1.1b, handler: nemo, record_id: ''}
-  # small models that have only an Open ASR Leaderboard score (2026-12-22)
+  # small models that had only an Open ASR Leaderboard score (2026-12-22)
   - {id: cohere-transcribe-2-0, model_id: CohereLabs/cohere-transcribe-2.0, handler: hf_transcribe, record_id: '', opts: {"auto_class": "AutoModelForSpeechSeq2Seq"}}
   - {id: cohere-transcribe-2-0-nano, model_id: CohereLabs/cohere-transcribe-2.0-nano, handler: hf_transcribe, record_id: '', opts: {"auto_class": "AutoModelForSpeechSeq2Seq"}}
   - {id: qwen3-asr-1-7b-hf, model_id: Qwen/Qwen3-ASR-1.7B-hf, handler: hf_transcribe, record_id: ''}
