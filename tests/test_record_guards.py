@@ -182,3 +182,16 @@ def test_one_repository_takes_one_leaderboard_row():
         ("LLaVA-InternLM2-7B (QLoRA)", hub + "xtuner/llava-internlm2-7b"),
     ], columns=["source_model", "match_hint"])
     assert wrong_links(rows) == {"MiniCPM-V-2.6", "360VL-70B", "valley2", "LLaVA-v1.5-7B (QLoRA)"}
+
+
+def test_family_named_model_with_its_own_family_license_is_not_a_lineage_suspect():
+    from tools.check_snapshot_rules import check
+    rec = {"id": "x/Llama-Tool::bf16", "model_id": "x/Llama-Tool", "variant_repo_id": "x/Llama-Tool", "quant_method": "none",
+           "params_total": 1e9, "role": "edge", "sub_area": "text.chat", "area": "text", "is_variant": False,
+           "license_tier": "B", "license_decision": "rule", "license_id": "apache-2.0", "base_model": None}
+
+    def suspects(**kw):
+        return check({"records": [{**rec, **kw}], "cells": [], "references": []})["R4_license_lineage_suspects"]
+    assert suspects()
+    assert not suspects(license_id="LicenseRef-llama3.1")
+    assert not suspects(license_treatment_note="* Also built from Llama 3.1 (llama3.1).")

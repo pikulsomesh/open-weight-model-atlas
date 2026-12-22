@@ -6,7 +6,8 @@ Exit code 1 if a rule has violations; R9, R10, R13, R16, R17, R18 and R19 are re
   R2 unknown size: no record with params_total null; no reference defined by such a model
   R3 GPU speeds: no CPU-model (llama_cpp_cpu) speed on a GPU tier, in records or cells
   R4 license lineage: no rule-derived tier A/B record whose name names a restrictively licensed
-     family (Llama, Gemma before Gemma 4) while base_model is empty
+     family (Llama, Gemma before Gemma 4) while base_model is empty,
+     unless the record's own license or license note already names that family
   R5 low-bit picks: no matrix cell picks a file below MIN_BITS bits per weight (natively low-bit models exempt)
   R6 license inheritance: no rule-derived A/B/C record is more permissive than its declared base model, when
      that base is in the snapshot with a tier other than E
@@ -102,7 +103,9 @@ def check(d):
                 if r.get("license_tier") in ("A", "B") and not r.get("base_model")
                 and r.get("license_decision") != "curated"
                 and RESTRICTED_FAMILY.search(r["model_id"].split("/")[-1])
-                and not re.search(r"gemma-?4", r["model_id"], re.I)})
+                and not re.search(r"gemma-?4", r["model_id"], re.I)
+                and not re.match(r"(LicenseRef-)?(llama|gemma)", r.get("license_id") or "", re.I)
+                and "Also built from" not in (r.get("license_treatment_note") or "")})
     out["R4_license_lineage_suspects"] = v
 
     v = []
