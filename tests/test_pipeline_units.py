@@ -252,3 +252,14 @@ def test_measured_scores_keep_their_interval():
     for f in (Path(__file__).resolve().parent.parent / "data/measured/quality").glob("*.csv"):
         for r in csv.DictReader(f.open()):
             assert score_interval(float(r["value"]), json.loads(r["extra"])), (f.name, r["source_model"], r["metric"])
+
+
+def test_atlas_size_check():
+    from pipeline import validate as v
+
+    got = []
+    for mb in (85, 97, 103):
+        r = v.Report()
+        v.check_size(r, int(mb * 1e6))
+        got.append((len(r.errors), len(r.warnings)))
+    assert got == [(0, 0), (0, 1), (1, 0)]
