@@ -1,4 +1,5 @@
 # Where each released snapshot comes from. tools/build_release.py and release-snapshot.yml read this.
+# Optional keys: patch (applied to the build commit), raw_artifact (default raw-<build_run>), extras (more tables).
 2026-12.2:
   file: snapshots/2026-12.2/atlas-2026-12.2.json
   # must equal the file's checksum: a snapshot never changes after it is cited

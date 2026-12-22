@@ -131,8 +131,9 @@ def snapshot_code(spec: dict, sources: dict, atlas: dict) -> dict[str, bytes]:
         tarball = subprocess.run(["git", "archive", spec["build_commit"], *have], cwd=ROOT, check=True,
                                  capture_output=True).stdout
         tarfile.open(fileobj=io.BytesIO(tarball)).extractall(t, filter="data")
-        subprocess.run(["git", "apply", str(ROOT / spec["patch"])], cwd=t, check=True,
-                       env={"PATH": "/usr/bin:/bin", "GIT_CEILING_DIRECTORIES": str(t.parent)})
+        if spec.get("patch"):
+            subprocess.run(["git", "apply", str(ROOT / spec["patch"])], cwd=t, check=True,
+                           env={"PATH": "/usr/bin:/bin", "GIT_CEILING_DIRECTORIES": str(t.parent)})
         files = {f.relative_to(t).as_posix(): f.read_bytes() for f in t.rglob("*") if f.is_file()}
     files = {k: v for k, v in files.items() if not CODE_EXCLUDE.search(k)}
     files["tools/check_release_rebuild.py"] = (ROOT / "tools" / "check_release_rebuild.py").read_bytes()

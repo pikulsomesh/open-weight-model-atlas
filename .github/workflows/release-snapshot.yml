@@ -59,12 +59,13 @@ jobs:
           s = yaml.safe_load(open("release/snapshots.yaml"))[os.environ["SNAP"]]
           for k in ("build_run", "build_commit", "build_date"):
               print(f"{k}={s[k]}")
+          print("raw_artifact=" + s.get("raw_artifact", f"raw-{s['build_run']}"))
           PY
       - name: Fetch the commit that built the snapshot
         run: git fetch -q --depth 1 origin "${{ steps.spec.outputs.build_commit }}"
       - uses: actions/download-artifact@v4
         with:
-          name: raw-${{ steps.spec.outputs.build_run }}
+          name: ${{ steps.spec.outputs.raw_artifact }}
           path: raw
           run-id: ${{ steps.spec.outputs.build_run }}
           github-token: ${{ github.token }}
