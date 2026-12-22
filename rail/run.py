@@ -159,7 +159,10 @@ def main() -> int:
     if bad:
         raise SystemExit(f"{len(bad)} of {len(clips)} clips missing, e.g. {bad[:3]}")
     sha = retry(lambda: HfApi().model_info(a.repo)).sha
-    model, mmproj = (retry(lambda f=f: hf_hub_download(a.repo, f, revision=sha)) for f in (a.file, a.mmproj))
+    model = retry(lambda: hf_hub_download(a.repo, a.file, revision=sha))
+    # "<repo>::<file>" names a projector kept in another repo (some repos ship one without the audio part)
+    mm_repo, _, mm_file = a.mmproj.rpartition("::")
+    mmproj = retry(lambda: hf_hub_download(mm_repo or a.repo, mm_file, revision=None if mm_repo else sha))
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -170,6 +173,10 @@ def main() -> int:
             "dataset_revision": data_sha, "rail_ref": os.environ.get("RAIL_REF", ""),
             "llama_ref": os.environ.get("LLAMA_REF", ""), "run_url": os.environ.get("RUN_URL", "")}
     register_adapter(server, info)
+    with urllib.request.urlopen(server.base + "/props", timeout=60) as r:
+        if not json.loads(r.read()).get("modalities", {}).get("audio"):
+            server.close()
+            raise SystemExit("this model and projector pair takes no audio input")
     sys.argv = ["run_rail_eval.py", "infer", "--out", str(out), "--data", str(root), "--model", a.model_id,
                 "--model-name", f"{a.model_id} ({a.file})", "--adapter", "llama_server",
                 "--num-shards", str(n), "--shard-index", str(k), "--log-every", "10",

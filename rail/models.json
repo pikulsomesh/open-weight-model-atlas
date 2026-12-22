@@ -1,11 +1,16 @@
 {
-  "qwen2-5-omni-7b-q8": {
-    "model_id": "Qwen/Qwen2.5-Omni-7B", "repo": "ggml-org/Qwen2.5-Omni-7B-GGUF",
-    "file": "Qwen2.5-Omni-7B-Q8_0.gguf", "mmproj": "mmproj-Qwen2.5-Omni-7B-Q8_0.gguf", "shards": 8
+  "qwen2-5-omni-7b-q4": {
+    "model_id": "Qwen/Qwen2.5-Omni-7B",
+    "repo": "ggml-org/Qwen2.5-Omni-7B-GGUF",
+    "file": "Qwen2.5-Omni-7B-Q4_K_M.gguf",
+    "mmproj": "mmproj-Qwen2.5-Omni-7B-Q8_0.gguf",
+    "shards": 12
   },
   "nemotron-3-nano-omni-30b-q3": {
     "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning",
     "repo": "unsloth/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-GGUF",
-    "file": "NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ3_S.gguf", "mmproj": "mmproj-F16.gguf", "shards": 12
+    "file": "NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ3_S.gguf",
+    "mmproj": "ggml-org/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-GGUF::mmproj-NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Q8_0.gguf",
+    "shards": 12
   }
 }
