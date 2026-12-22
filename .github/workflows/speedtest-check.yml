@@ -2,6 +2,8 @@ name: speedtest-check
 
 # Runs the real speed test on Linux, macOS and Windows whenever it changes, then puts its report
 # through the same checks a sent report gets. The runner speeds are not stored anywhere.
+# Known: on 2026-12-22 llama.cpp b13588 crashed (0xC0000374) on a Windows runner with an Intel Xeon 6973P,
+# where it loads its AMX library. Windows runs on three other hosts, without that library, were fine.
 on:
   pull_request:
     paths: ["speedtest/**", ".github/workflows/speedtest-check.yml"]
@@ -20,8 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-15, windows-latest]
-        copy: [1, 2]
-        exclude: [{os: ubuntu-latest, copy: 2}, {os: macos-15, copy: 2}]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -33,37 +33,6 @@ jobs:
       - name: Mac processor run, with the graphics chip switched off
         if: runner.os == 'macOS'
         run: python3 speedtest/atlas_speedtest.py --mode quick --cpu-only --yes --no-share --out cpu.json
-      - name: Diagnose (temporary)
-        if: always()
-        shell: bash
-        run: |
-          cat > d.py <<'PY'
-          import sys; sys.path.insert(0, "speedtest")
-          import json, os, platform, re, subprocess
-          from pathlib import Path
-          import atlas_speedtest as s
-          win = platform.system() == "Windows"
-          c = (Path(os.environ["LOCALAPPDATA"]) if win else Path.home() / ".cache") / "atlas-speedtest"
-          m = s.MODELS["qwen3-0.6b:Q4_K_M"]
-          s.fetch(f"https://huggingface.co/{m['repo']}/resolve/{m['revision']}/{m['file']}", c / "m.gguf", m["sha256"], "model")
-          exe = s.get_llama_bench(c, platform.system() == "Darwin")
-          print(s.machine_info()["cpu"])
-          def go(note):
-              p = subprocess.run([str(exe), "-m", str(c / "m.gguf"), "-ngl", "0", "-p", "512", "-n", "32", "-r", "1", "-o", "json", "-v"],
-                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-              e = p.stderr.decode("utf-8", "replace")
-              print("===", note, "exit", p.returncode)
-              if p.returncode: print(e[-1500:])
-              print("\n".join(l for l in e.splitlines() if re.search("buffer size|loaded CPU|mmap", l)))
-              return p
-          p = go("as shipped")
-          try: print(json.dumps(json.loads(p.stdout)[0]))
-          except ValueError: print("stdout:", p.stdout[-300:])
-          amx = exe.parent / "ggml-cpu-sapphirerapids.dll"
-          if p.returncode and amx.exists():
-              amx.rename(amx.with_suffix(".off")); go("without the AMX library")
-          PY
-          python3 d.py
       - name: The report passes the checks
         shell: bash
         run: |

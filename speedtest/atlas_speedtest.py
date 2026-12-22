@@ -353,11 +353,18 @@ def bench(exe: Path, args: list, timeout: int = 3600):
 
 def buffers(log: str) -> dict:
     """Memory llama.cpp says it reserved, in MiB, summed over processor and graphics chip."""
-    last = {}
+    model, last = [], {}
     for where, kind, size in re.findall(r"(\S+)\s+(model|KV|compute) buffer size\s*=\s*([\d.]+) MiB", log):
-        last[(where, kind.lower())] = float(size)
-    return {k: round(sum(v for (_, kind), v in last.items() if kind == k), 1)
-            for k in ("model", "kv", "compute") if any(kind == k for _, kind in last)}
+        if kind == "model":  # the weights are listed in many pieces
+            model.append(float(size))
+        else:  # the first context is the 512-token test; later ones are smaller
+            last.setdefault((where, kind.lower()), float(size))
+    found = {"model": round(sum(model), 1)} if model else {}
+    for kind in ("kv", "compute"):
+        sizes = [v for (_, k), v in last.items() if k == kind]
+        if sizes:
+            found[kind] = round(sum(sizes), 1)
+    return found
 
 
 def backend_of(row: dict, device: str) -> str:
@@ -381,7 +388,7 @@ def test_model(exe: Path, gguf: Path, key: str, device: str, depth: int, report:
     first = rows[0]
     report["engine"].update(llama_cpp_build=first.get("build_number"), commit=str(first.get("build_commit", ""))[:12])
     report["settings"].update({k: first.get(k) for k in ("n_batch", "n_ubatch", "type_k", "type_v")},
-                              flash_attn=first.get("flash_attn"), mmap=first.get("use_mmap"))
+                              flash_attn=first.get("flash_attn"))
     if device == "gpu" and not report["machine"]["gpu"]:
         report["machine"]["gpu"] = clean(str(first.get("gpu_info", ""))) or None
     model, quant = key.split(":")
@@ -392,7 +399,11 @@ def test_model(exe: Path, gguf: Path, key: str, device: str, depth: int, report:
         result["tok_s"][name] = [round(x, 2) for x in r["samples_ts"]]
     if not depth:  # a separate short run with the log on, so that logging cannot slow the timed run
         try:
-            result["buffers_mib"] = buffers(bench(exe, [*base, "-p", "512", "-n", "0", "-r", "1", "-v"])[2])
+            log = bench(exe, [*base, "-p", "512", "-n", "0", "-r", "1", "-v"])[2]
+            result["buffers_mib"] = buffers(log)
+            mode = re.search(r"load_mode = (\w+)", log)
+            if mode:
+                report["settings"]["mmap"] = mode.group(1) == "mmap"
         except (RuntimeError, ValueError):
             pass
     return result

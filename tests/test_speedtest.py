@@ -183,7 +183,10 @@ FAKE = """#!{py}
 import json, sys
 a = sys.argv
 if "-v" in a:
-    print("load_tensors:   CPU_Mapped model buffer size =   372.65 MiB", file=sys.stderr)
+    print("load_tensors: loading model tensors (load_mode = mmap)", file=sys.stderr)
+    print("load_tensors:   CPU_Mapped model buffer size =   121.72 MiB", file=sys.stderr)
+    print("load_tensors:   CPU_Mapped model buffer size =     3.28 MiB", file=sys.stderr)
+    print("load_tensors:   CPU_REPACK model buffer size =   204.75 MiB", file=sys.stderr)
     print("llama_kv_cache:        CPU KV buffer size =    56.00 MiB", file=sys.stderr)
     print("sched_reserve:        CPU compute buffer size =   298.50 MiB", file=sys.stderr)
 val = lambda f: int(a[a.index(f) + 1]) if f in a else 0
@@ -219,8 +222,8 @@ def test_whole_run_with_a_stand_in_for_llama_bench(tmp_path, monkeypatch, capsys
     query = urllib.parse.parse_qs(urllib.parse.urlsplit(opened[0]).query)
     sent = json.loads(query["report"][0])
     assert sent == json.loads((tmp_path / "r.json").read_text())
-    assert sent["results"][0]["buffers_mib"] == {"model": 372.6, "kv": 56.0, "compute": 298.5} or \
-        sent["results"][0]["buffers_mib"]["kv"] == 56.0
+    assert sent["results"][0]["buffers_mib"] == {"model": 329.8, "kv": 56.0, "compute": 298.5}
+    assert sent["settings"]["mmap"] is True
     assert not cr.errors(sent, dt.datetime.now(dt.timezone.utc).date())
     assert not list((tmp_path / "cache").glob("*.gguf"))  # models are deleted afterwards
 
