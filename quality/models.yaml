@@ -138,6 +138,7 @@ asr:
   - {id: musci-asr-qwen-1019-hf, model_id: Musci-research/Musci-ASR-qwen-1019-hf, handler: hf_transcribe, record_id: ''}
   - {id: oruk-fourier-2b, model_id: oruk/oruk-fourier-2b, handler: hf_transcribe, record_id: ''}
   - {id: fluid-speech-pro, model_id: FluidVoice-Labs/fluid-speech-pro, handler: hf_asr, record_id: ''}
+  # NeMo transducer
   - {id: ribbon-1, model_id: OpenWhispr/ribbon-1, handler: nemo, record_id: ''}
   - {id: thewhisper-large-v3-turbo, model_id: TheStageAI/thewhisper-large-v3-turbo, handler: hf_whisper, record_id: ''}
   - {id: whisper-medium, model_id: openai/whisper-medium, handler: hf_whisper, record_id: ''}
