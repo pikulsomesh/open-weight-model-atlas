@@ -1,0 +1,1001 @@
+# Source models and licenses that a model's Hub metadata does not state, found by reading its card, license
+# files and config (data/license_scan/, tools/license_scan.py). Read by pipeline/license_lineage.py, which
+# never lets a model be looser than a model it was built from. NOT LEGAL ADVICE.
+#
+#   license      id in curated/license_audit/licenses.yaml that is this model's own license
+#   note         replaces that license's treatment note
+#   parents      source models named by `quote`: id, role, and license (same ids) if the parent is not cataloged
+#   not_parents  declared base models that did not supply the weights
+#   card_limit   the card limits use where the license does not.
+#                research: the model is held to tier B at least; data: shown as a note, the tier stays
+#   quote        the words, copied from source_url (a config line is written "key: value")
+models:
+- model_id: ali-vilab/i2vgen-xl
+  license: LicenseRef-card-noncommercial
+  quote: This open-source model is trained with using [WebVid-10M](https://m-bain.github.io/webvid-dataset/) and
+    [LAION-400M](https://laion.ai/blog/laion-400-open-dataset/) datasets and is intended for <strong>RESEARCH/NON-COMMERCIAL
+    USE ONLY</strong>.
+  source_url: https://huggingface.co/ali-vilab/i2vgen-xl/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/Molmo2-4B
+  card_limit: data
+  quote: This model is trained on third party datasets that are subject to academic and non-commercial research
+    use only. Please review the sources to determine if this model is appropriate for your use case.
+  source_url: https://huggingface.co/allenai/Molmo2-4B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/Molmo2-8B
+  card_limit: data
+  quote: This model is trained on third party datasets that are subject to academic and non-commercial research
+    use only. Please review the sources to determine if this model is appropriate for your use case.
+  source_url: https://huggingface.co/allenai/Molmo2-8B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/Molmo2-O-7B
+  card_limit: data
+  quote: This model is trained on third party datasets that are subject to academic and non-commercial research
+    use only. Please review the sources to determine if this model is appropriate for your use case.
+  source_url: https://huggingface.co/allenai/Molmo2-O-7B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/Molmo2-VideoPoint-4B
+  card_limit: data
+  quote: This model is trained on third party datasets that are subject to academic and non-commercial research
+    use only. Please review the sources to determine if this model is appropriate for your use case.
+  source_url: https://huggingface.co/allenai/Molmo2-VideoPoint-4B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/Molmo3-4B
+  card_limit: data
+  quote: This model is trained on third-party datasets that are subject to academic and non-commercial research
+    use only. Please review the sources to determine if this model is appropriate for your use case.
+  source_url: https://huggingface.co/allenai/Molmo3-4B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/Molmo3-8B
+  card_limit: data
+  quote: This model is trained on third-party datasets that are subject to academic and non-commercial research
+    use only. Please review the sources to determine if this model is appropriate for your use case.
+  source_url: https://huggingface.co/allenai/Molmo3-8B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/MolmoPoint-8B
+  card_limit: data
+  quote: This model is licensed under Apache 2.0. It is intended for research and educational use in accordance
+    with Ai2’s Responsible Use Guidelines. This model is trained on third party datasets that are subject to academic
+    and non-commercial research use only. Please review the sources to determine if this model is appropriate for
+    your use case.
+  source_url: https://huggingface.co/allenai/MolmoPoint-8B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/MolmoPoint-Vid-4B
+  card_limit: data
+  quote: This model is licensed under Apache 2.0. It is intended for research and educational use in accordance
+    with Ai2’s Responsible Use Guidelines. This model is trained on third party datasets that are subject to academic
+    and non-commercial research use only. Please review the sources to determine if this model is appropriate for
+    your use case.
+  source_url: https://huggingface.co/allenai/MolmoPoint-Vid-4B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/OLMo-2-1124-7B-Instruct
+  parents:
+  - id: google/gemma-2-9b-it
+    role: training data
+  quote: 'This model has been fine-tuned using a dataset mix with outputs generated from third party models and
+    are subject to additional terms: [Gemma Terms of Use](https://ai.google.dev/gemma/terms).'
+  source_url: https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/OLMoE-1B-7B-0125-Instruct
+  parents:
+  - id: google/gemma-2-9b-it
+    role: training data
+  quote: 'This model has been fine-tuned using a dataset mix with outputs generated from third party models and
+    are subject to additional terms: [Gemma Terms of Use](https://ai.google.dev/gemma/terms).'
+  source_url: https://huggingface.co/allenai/OLMoE-1B-7B-0125-Instruct/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: allenai/specter3-small
+  parents:
+  - id: google/gemma-3-270m
+    role: base
+  quote: 'SPECTER3-small, -base and -large are decoder-only transformers fine-tuned as embedders: SPECTER3-small
+    is a Gemma 3 model (18 layers,'
+  source_url: https://huggingface.co/allenai/specter3-small/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Andreevai/f5-tts-russian-emotional
+  parents:
+  - id: SWivid/F5-TTS
+    role: base
+  quote: An advanced Russian Text-to-Speech (TTS) and voice cloning model based on the **DiT (Diffusion Transformer)
+    / Flow-Matching** architecture (F5-TTS). Fine-tuned on high-fidelity, expressive theatrical dialogues with lexical
+    stress annotation.
+  source_url: https://huggingface.co/Andreevai/f5-tts-russian-emotional/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ATH-MaaS/Ovis1.5-Gemma2-9B
+  parents:
+  - id: google/gemma-2-9b-it
+    role: language model
+  quote: 'llm_config._name_or_path: google/gemma-2-9b-it'
+  source_url: https://huggingface.co/ATH-MaaS/Ovis1.5-Gemma2-9B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: ATH-MaaS/Ovis1.5-Llama3-8B
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: language model
+  quote: 'llm_config._name_or_path: meta-llama/Meta-Llama-3-8B-Instruct'
+  source_url: https://huggingface.co/ATH-MaaS/Ovis1.5-Llama3-8B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: ATH-MaaS/Ovis1.6-Gemma2-27B
+  parents:
+  - id: google/gemma-2-27b-it
+    role: language model
+  quote: 'llm_config._name_or_path: google/gemma-2-27b-it'
+  source_url: https://huggingface.co/ATH-MaaS/Ovis1.6-Gemma2-27B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: ATH-MaaS/Ovis1.6-Gemma2-9B
+  parents:
+  - id: google/gemma-2-9b-it
+    role: language model
+  quote: 'llm_config._name_or_path: google/gemma-2-9b-it'
+  source_url: https://huggingface.co/ATH-MaaS/Ovis1.6-Gemma2-9B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: ATH-MaaS/Ovis1.6-Llama3.2-3B
+  parents:
+  - id: meta-llama/Llama-3.2-3B-Instruct
+    role: language model
+  quote: 'llm_config._name_or_path: meta-llama/Llama-3.2-3B'
+  source_url: https://huggingface.co/ATH-MaaS/Ovis1.6-Llama3.2-3B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: ATH-MaaS/Ovis2-4B
+  parents:
+  - id: Qwen/Qwen2.5-3B-Instruct
+    role: language model
+  quote: 'llm_config._name_or_path: Qwen/Qwen2.5-3B-Instruct'
+  source_url: https://huggingface.co/ATH-MaaS/Ovis2-4B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: BAAI/Bunny-v1_1-Llama-3-8B-V
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: language model
+  quote: 1-Llama-3-8B-V, which is built upon [SigLIP](https://huggingface.
+  source_url: https://huggingface.co/BAAI/Bunny-v1_1-Llama-3-8B-V/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: basant18/Smoking-detection-YOLO26s
+  parents:
+  - id: Ultralytics/YOLO26
+    role: base
+  quote: A fine-tuned **YOLO26s (Ultralytics)** object detection model trained to detect cigarettes in images and
+    video streams. Designed for real-world deployment with crash-resilient training and automatic checkpoint uploads
+    to Hugging Face.
+  source_url: https://huggingface.co/basant18/Smoking-detection-YOLO26s/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: berkeley-nest/Starling-LM-7B-alpha
+  license: LicenseRef-card-noncommercial
+  quote: The dataset, model and online demo is a research preview intended for non-commercial use only, subject
+    to the data distillation [License](https://github.
+  source_url: https://huggingface.co/berkeley-nest/Starling-LM-7B-alpha/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ByteDance/Ouro-1.4B
+  card_limit: research
+  quote: '**⚠️ IMPORTANT: This model is intended for research purposes only. It is provided as-is without warranties
+    for production use.**'
+  source_url: https://huggingface.co/ByteDance/Ouro-1.4B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ByteDance/Ouro-1.4B-Thinking
+  card_limit: research
+  quote: '**⚠️ IMPORTANT: This model is intended for research purposes only. It is provided as-is without warranties
+    for production use.**'
+  source_url: https://huggingface.co/ByteDance/Ouro-1.4B-Thinking/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ByteDance/Ouro-2.6B
+  card_limit: research
+  quote: '**⚠️ IMPORTANT: This model is intended for research purposes only. It is provided as-is without warranties
+    for production use.**'
+  source_url: https://huggingface.co/ByteDance/Ouro-2.6B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ByteDance/Ouro-2.6B-Thinking
+  card_limit: research
+  quote: '**⚠️ IMPORTANT: This model is intended for research purposes only. It is provided as-is without warranties
+    for production use. **'
+  source_url: https://huggingface.co/ByteDance/Ouro-2.6B-Thinking/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: cais/HarmBench-Llama-2-13b-cls
+  parents:
+  - id: meta-llama/Llama-2-7b-hf
+    role: base
+  quote: '_name_or_path: /data/private_models/cais_models/llama-2/llama/llama-2-13b-chat-hf/'
+  source_url: https://huggingface.co/cais/HarmBench-Llama-2-13b-cls/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: corzent/yolo11x_watermark_detection
+  parents:
+  - id: Ultralytics/YOLO11
+    role: base
+  quote: '- Base model: YOLO11x'
+  source_url: https://huggingface.co/corzent/yolo11x_watermark_detection/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+  parents:
+  - id: meta-llama/Llama-3.3-70B-Instruct
+    role: base
+  quote: '- DeepSeek-R1-Distill-Llama-70B is derived from Llama3.3-70B-Instruct and is originally licensed under
+    [llama3.3 license](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct/blob/main/LICENSE).'
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+  parents:
+  - id: meta-llama/Llama-3.1-8B
+    role: base
+  quote: '- DeepSeek-R1-Distill-Llama-8B is derived from Llama3.1-8B-Base and is originally licensed under [llama3.1
+    license](https://huggingface.co/meta-llama/Llama-3.1-8B/blob/main/LICENSE).'
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: dnhkng/RYS-Llama-3.1-8B-Instruct
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: base
+  quote: This model is based on Meta-Llama-3.1-8B.
+  source_url: https://huggingface.co/dnhkng/RYS-Llama-3.1-8B-Instruct/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: docling-project/ScreenParser
+  parents:
+  - id: Ultralytics/YOLO11
+    role: base
+  quote: ScreenParser is a [YOLO11-Large](https://docs.ultralytics.com/models/yolo11/) model fine-tuned at 1280px
+    resolution on ScreenParse v2. The v2 detector uses the filtered leaf-element annotations released with the current
+    dataset `main` branch.
+  source_url: https://huggingface.co/docling-project/ScreenParser/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Efficient-Large-Model/Sana_1600M_1024px_diffusers
+  parents:
+  - id: google/gemma-2-2b-it
+    role: text encoder
+  quote: '- **License:** [Apache License 2.0](./LICENSE). Additional Information: [Gemma Terms of Use | Google AI
+    for Developers](https://ai.google.dev/gemma/terms) for Gemma-2-2B-IT, [Gemma Prohibited Use Policy | Google
+    AI for Developers](https://ai.google.dev/gemma/prohibited_use_policy).'
+  source_url: https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Efficient-Large-Model/Sana_600M_512px_diffusers
+  parents:
+  - id: google/gemma-2-2b-it
+    role: text encoder
+  quote: '- **License:** [Apache License 2.0](./LICENSE). Additional Information: [Gemma Terms of Use | Google AI
+    for Developers](https://ai.google.dev/gemma/terms) for Gemma-2-2B-IT, [Gemma Prohibited Use Policy | Google
+    AI for Developers](https://ai.google.dev/gemma/prohibited_use_policy).'
+  source_url: https://huggingface.co/Efficient-Large-Model/Sana_600M_512px_diffusers/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: fixie-ai/ultravox-v0_2
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: language model
+  quote: 'text_config._name_or_path: meta-llama/Meta-Llama-3-8B-Instruct'
+  source_url: https://huggingface.co/fixie-ai/ultravox-v0_2/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: fixie-ai/ultravox-v0_3
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: language model
+  quote: 'text_config._name_or_path: meta-llama/Meta-Llama-3.1-8B-Instruct'
+  source_url: https://huggingface.co/fixie-ai/ultravox-v0_3/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: fixie-ai/ultravox-v0_4
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: language model
+  quote: 'text_config._name_or_path: meta-llama/Meta-Llama-3.1-8B-Instruct'
+  source_url: https://huggingface.co/fixie-ai/ultravox-v0_4/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: fixie-ai/ultravox-v0_4_1-llama-3_1-8b
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: language model
+  quote: Ultravox is a multimodal Speech LLM built around a pretrained [Llama3.1-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3.1-8B)
+    and [whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) backbone.
+  source_url: https://huggingface.co/fixie-ai/ultravox-v0_4_1-llama-3_1-8b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: fixie-ai/ultravox-v0_5-llama-3_1-8b
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: language model
+  quote: Ultravox is a multimodal Speech LLM built around a pretrained [Llama3.1-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3.1-8B)
+    and [whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) backbone.
+  source_url: https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: fixie-ai/ultravox-v0_5-llama-3_2-1b
+  parents:
+  - id: meta-llama/Llama-3.2-1B
+    role: language model
+  quote: Ultravox is a multimodal Speech LLM built around a pretrained [Llama3.2-1B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-1B)
+    and [whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) backbone.
+  source_url: https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_2-1b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: fixie-ai/ultravox-v0_5-llama-3_3-70b
+  parents:
+  - id: meta-llama/Llama-3.3-70B-Instruct
+    role: language model
+  quote: Ultravox is a multimodal Speech LLM built around a pretrained [Llama3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct)
+    and [whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) backbone.
+  source_url: https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_3-70b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: FlagAlpha/Llama3-Chinese-8B-Instruct
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: base
+  quote: '_name_or_path: /data/zhangzheng/model/Meta-Llama-3-8B-Instruct'
+  source_url: https://huggingface.co/FlagAlpha/Llama3-Chinese-8B-Instruct/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: flair/bueble-lm-2b
+  parents:
+  - id: google/gemma-2-2b
+    role: base
+  quote: '_name_or_path: pdelobelle/gemma-2-2b-de'
+  source_url: https://huggingface.co/flair/bueble-lm-2b/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: GeneralReasoning/Avalon-M1-Mini
+  card_limit: research
+  quote: '- **Research use only.** The model has not been tuned for production safety, and nothing has been done
+    to make it refuse harmful requests beyond what it inherited from the base model and the training environments.
+    Do not deploy it to end users.'
+  source_url: https://huggingface.co/GeneralReasoning/Avalon-M1-Mini/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: GeneZC/MiniChat-3B
+  parents:
+  - id: meta-llama/Llama-2-7b-hf
+    role: distilled from
+  quote: ❗ Must comply with LICENSE of LLaMA2 since it is derived from LLaMA2.
+  source_url: https://huggingface.co/GeneZC/MiniChat-3B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Hansung-Cho/yolov8-ppe-detection
+  parents:
+  - id: Ultralytics/YOLOv8
+    role: base
+  quote: '**Model:** YOLOv8n fine-tuned for PPE (Personal Protective Equipment) detection on construction-like scenes.'
+  source_url: https://huggingface.co/Hansung-Cho/yolov8-ppe-detection/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: HCedric/IMPACTSeg
+  card_limit: research
+  quote: '> Research use only, not a clinically validated device.'
+  source_url: https://huggingface.co/HCedric/IMPACTSeg/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Hexmon/vyra-yolo-ppe-detection
+  parents:
+  - id: Ultralytics/YOLOv8
+    role: base
+  quote: '- **Base model:** YOLOv8m (pretrained on COCO)'
+  source_url: https://huggingface.co/Hexmon/vyra-yolo-ppe-detection/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: HuggingFaceM4/Idefics3-8B-Llama3
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: language model
+  quote: 'The model is built on top of two pre-trained models: [google/siglip-so400m-patch14-384](https://huggingface.co/google/siglip-so400m-patch14-384)
+    and [meta-llama/Meta-Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct). We
+    release the Idefics3 checkpoints under the Apache 2.0 license.'
+  source_url: https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/CapRL-3B
+  parents:
+  - id: Qwen/Qwen2.5-VL-3B-Instruct
+    role: base
+  quote: By employing the CapRL training framework, initializing with the Qwen2.5-VL-3B model, and using a carefully
+  source_url: https://huggingface.co/internlm/CapRL-3B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/CapRL-Eval-3B
+  parents:
+  - id: Qwen/Qwen2.5-VL-3B-Instruct
+    role: base
+  quote: '**CapRL-Eval-3B** is the model used for answering questions based on captions, and it is a finetuned version
+    of Qwen2.5-VL-3B. When dealing with tasks such as ChartQA (not multiple-choice questions), it provides more
+    stable output formatting.'
+  source_url: https://huggingface.co/internlm/CapRL-Eval-3B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm-chat-7b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm-chat-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm-xcomposer2-4khd-7b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow free commercial usage. To apply for a commercial license, please fill in the application form (English)/申请表（中文）.
+    For other questions or collaborations, please contact internlm@pjlab.org.cn.
+  source_url: https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm-xcomposer2-vl-7b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow free commercial usage. To apply for a commercial license, please fill in the application form (English)/申请表（中文）.
+    For other questions or collaborations, please contact internlm@pjlab.org.cn.
+  source_url: https://huggingface.co/internlm/internlm-xcomposer2-vl-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm-xcomposer2d5-7b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow free commercial usage. To apply for a commercial license, please fill in the application form (English)/申请表（中文）.
+    For other questions or collaborations, please contact internlm@pjlab.org.cn.
+  source_url: https://huggingface.co/internlm/internlm-xcomposer2d5-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2-1_8b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm2-1_8b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2-chat-1_8b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm2-chat-1_8b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2-chat-7b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm2-chat-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2_5-1_8b-chat
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm2_5-1_8b-chat/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2_5-20b-chat
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm2_5-20b-chat/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2_5-7b
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm2_5-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2_5-7b-chat
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow free commercial usage. To apply for a commercial license, please fill in the application form (English)/申请表（中文）.
+    For other questions or collaborations, please contact internlm@pjlab.org.cn.
+  source_url: https://huggingface.co/internlm/internlm2_5-7b-chat/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/internlm2_5-7b-chat-1m
+  license: LicenseRef-internlm-weights
+  quote: The code is licensed under Apache-2.0, while model weights are fully open for academic research and also
+    allow **free** commercial usage. To apply for a commercial license, please fill in the [application form (English)](https://wj.qq.com/s2/12727483/5dba/)/[申请表（中文）](https://wj.qq.com/s2/12725412/f7c1/).
+    For other questions or collaborations, please contact <internlm@pjlab.org.cn>.
+  source_url: https://huggingface.co/internlm/internlm2_5-7b-chat-1m/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/Spark-VL-7B
+  license: cc-by-nc-4.0
+  quote: 'License: Attribution-NonCommercial 4.0 International It should abide by the policy of OpenAI: https://openai.com/policies/terms-of-use'
+  source_url: https://huggingface.co/internlm/Spark-VL-7B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/Spatial-SSRL-7B
+  card_limit: research
+  quote: '**Usage and License Notices**: The data and code are intended and licensed for research use only.'
+  source_url: https://huggingface.co/internlm/Spatial-SSRL-7B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: internlm/Spatial-SSRL-Qwen3VL-4B
+  card_limit: research
+  quote: '**Usage and License Notices**: The data and code are intended and licensed for research use only.'
+  source_url: https://huggingface.co/internlm/Spatial-SSRL-Qwen3VL-4B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: killjoyelite/anime-eye-yolov8
+  parents:
+  - id: Ultralytics/YOLOv8
+    role: base
+  quote: '- **Base model:** `yolov8n.pt` / `yolov8s.pt` (Ultralytics)'
+  source_url: https://huggingface.co/killjoyelite/anime-eye-yolov8/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: killuminati1/construction-ppe-yolov8
+  parents:
+  - id: Ultralytics/YOLOv8
+    role: base
+  quote: '- **Base model:** YOLOv8'
+  source_url: https://huggingface.co/killuminati1/construction-ppe-yolov8/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Lightricks/LTX-Video
+  license: LicenseRef-ltxv-rail-m-0.9
+  note: '* The repository holds several versions under three licenses. Versions 0.9 and 0.9.1 are for research only,
+    0.9.5 allows commercial use under use restrictions, and 0.9.6 and later need a paid license from companies with
+    at least US$10 million annual revenue. The atlas applies the strictest one to the repository.'
+  quote: '- 2B version 0.9.1 [license](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltx-video-2b-v0.9.1.license.txt)'
+  source_url: https://huggingface.co/Lightricks/LTX-Video/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Lin-Chen/ShareGPT4V-7B
+  license: LicenseRef-llama2
+  quote: Llama 2 is licensed under the LLAMA 2 Community License,
+  source_url: https://huggingface.co/Lin-Chen/ShareGPT4V-7B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: liuhaotian/llava-v1.5-7b
+  license: LicenseRef-llama2
+  quote: Llama 2 is licensed under the LLAMA 2 Community License,
+  source_url: https://huggingface.co/liuhaotian/llava-v1.5-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: liuhaotian/llava-v1.6-vicuna-7b
+  license: LicenseRef-llama2
+  quote: Llama 2 is licensed under the LLAMA 2 Community License,
+  source_url: https://huggingface.co/liuhaotian/llava-v1.6-vicuna-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: llava-hf/vip-llava-7b-hf
+  license: LicenseRef-llama2
+  quote: Llama 2 is licensed under the LLAMA 2 Community License,
+  source_url: https://huggingface.co/llava-hf/vip-llava-7b-hf/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Lyte/Llama-3.2-3B-Overthinker
+  parents:
+  - id: meta-llama/Llama-3.2-3B-Instruct
+    role: base
+  quote: '_name_or_path: unsloth/llama-3.2-3b-instruct-bnb-4bit'
+  source_url: https://huggingface.co/Lyte/Llama-3.2-3B-Overthinker/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: mattmdjaga/segformer_b0_clothes
+  parents:
+  - id: nvidia/mit-b0
+    role: base
+  quote: '# Segformer B0 fine-tuned for clothes segmentation'
+  source_url: https://huggingface.co/mattmdjaga/segformer_b0_clothes/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: base
+  quote: '_name_or_path: meta-llama/Meta-Llama-3-8B-Instruct'
+  source_url: https://huggingface.co/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: microsoft/llava-med-v1.5-mistral-7b
+  card_limit: research
+  quote: Any deployed use case of the model --- commercial or otherwise --- is out of scope. Although we evaluated
+    the models using a broad set of publicly-available research benchmarks, the models and evaluations are intended
+    for research use only and not intended for deployed use cases. Please refer to [the associated paper](https://aka.ms/llava-med)
+    for more details.
+  source_url: https://huggingface.co/microsoft/llava-med-v1.5-mistral-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: microsoft/wavecoder-ultra-6.7b
+  parents:
+  - id: deepseek-ai/deepseek-coder-6.7b-instruct
+    role: base
+  quote: The repository ships the DeepSeek license as LICENSE_DeepseekCoder
+  source_url: https://huggingface.co/microsoft/wavecoder-ultra-6.7b/blob/main/LICENSE_DeepseekCoder
+  checked: '2026-12-22'
+- model_id: NexaAI/OmniNeural-4B
+  license: cc-by-nc-4.0
+  quote: This model is released under the **Creative Commons Attribution–NonCommercial 4.0 (CC BY-NC 4.0)** license.
+  source_url: https://huggingface.co/NexaAI/OmniNeural-4B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Norm/nougat-latex-base
+  parents:
+  - id: facebook/nougat-base
+    role: base
+  quote: '- **Finetuned from:** [facebook/nougat-base](https://huggingface.co/facebook/nougat-base)'
+  source_url: https://huggingface.co/Norm/nougat-latex-base/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: NousResearch/Nous-Hermes-llama-2-7b
+  parents:
+  - id: meta-llama/Llama-2-7b-hf
+    role: base
+  quote: Nous-Hermes-Llama2-7b is a state-of-the-art language model fine-tuned on over 300,000 instructions. This
+    model was fine-tuned by Nous Research, with Teknium leading the fine tuning process and dataset curation, Redmond
+    AI sponsoring the compute, and several other contributors.
+  source_url: https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: nvidia/llama-nemotron-rerank-1b-v2
+  parents:
+  - id: meta-llama/Llama-3.2-1B
+    role: base
+  quote: '**Network Architecture:** Fine-tuned ranker model from the `meta-llama/Llama-3.2-1B` model.'
+  source_url: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: nyu-visionx/cambrian-13b
+  parents:
+  - id: meta-llama/Llama-2-7b-hf
+    role: language model
+  quote: '_name_or_path: lmsys/vicuna-13b-v1.5'
+  source_url: https://huggingface.co/nyu-visionx/cambrian-13b/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: nyu-visionx/cambrian-8b
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: language model
+  quote: '_name_or_path: ./Meta-Llama-3-8B-Instruct'
+  source_url: https://huggingface.co/nyu-visionx/cambrian-8b/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: openbmb/MiniCPM-Embedding
+  license: LicenseRef-minicpm-model
+  quote: '* The models and weights of MiniCPM-Embedding are completely free for academic research. After filling
+    out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration,
+    MiniCPM-Embedding weights are also available for free commercial use.'
+  source_url: https://huggingface.co/openbmb/MiniCPM-Embedding/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: openbmb/MiniCPM-Embedding-Light
+  license: LicenseRef-minicpm-model
+  quote: '* The models and weights of MiniCPM-Embedding-Light are completely free for academic research. After filling
+    out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration,
+    MiniCPM-Embedding-Light weights are also available for free commercial use.'
+  source_url: https://huggingface.co/openbmb/MiniCPM-Embedding-Light/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: openbmb/MiniCPM-Llama3-V-2_5
+  license: LicenseRef-minicpm-model
+  quote: '* The models and weights of MiniCPM are completely free for academic research. after filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g)
+    for registration, are also available for free commercial use.'
+  source_url: https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: openbmb/MiniCPM-V
+  license: LicenseRef-minicpm-model
+  quote: '* The models and weights of MiniCPM are completely free for academic research. after filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g)
+    for registration, are also available for free commercial use.'
+  source_url: https://huggingface.co/openbmb/MiniCPM-V/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: openbmb/MiniCPM-V-2
+  license: LicenseRef-minicpm-model
+  quote: '* The models and weights of MiniCPM are completely free for academic research. after filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g)
+    for registration, are also available for free commercial use.'
+  source_url: https://huggingface.co/openbmb/MiniCPM-V-2/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: openbmb/MiniCPM-V-2_6
+  license: LicenseRef-minicpm-model
+  quote: '* The models and weights of MiniCPM are completely free for academic research. After filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g)
+    for registration, MiniCPM-V 2.6 weights are also available for free commercial use.'
+  source_url: https://huggingface.co/openbmb/MiniCPM-V-2_6/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: OpenMOSS-Team/moss-video-preview-sft
+  parents:
+  - id: meta-llama/Llama-3.2-11B-Vision
+    role: base
+  quote: 'MOSS-Video-Preview is built on a **Llama-3.2-Vision** backbone, featuring a **Pioneering Image-Video Unified
+    Cross-Attention Architecture**:'
+  source_url: https://huggingface.co/OpenMOSS-Team/moss-video-preview-sft/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: OPI-PG/Qra-1b
+  parents:
+  - id: meta-llama/Llama-2-7b-hf
+    role: base
+  quote: The published versions of the Qra models were initialized with the weights of English LLama 2 checkpoints
+    and then further trained on a carefully cleaned, filtered, and deduplicated corpus of Polish texts, totaling
+    about 90 billion tokens.
+  source_url: https://huggingface.co/OPI-PG/Qra-1b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: pamixsun/segformer_for_optic_disc_cup_segmentation
+  parents:
+  - id: nvidia/mit-b0
+    role: base
+  quote: This SegFormer model has undergone specialized fine-tuning on the [REFUGE challenge dataset](https://refuge.grand-challenge.org/),
+  source_url: https://huggingface.co/pamixsun/segformer_for_optic_disc_cup_segmentation/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: PolyU-ChenLab/UniPixel-3B
+  parents:
+  - id: Qwen/Qwen2.5-VL-3B-Instruct
+    role: language model
+  quote: 'base_model_path: model_zoo/Qwen2.5-VL-3B-Instruct'
+  source_url: https://huggingface.co/PolyU-ChenLab/UniPixel-3B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: QCRI/Fanar-1-9B-Instruct
+  parents:
+  - id: google/gemma-2-9b
+    role: base
+  quote: We continually pretrain the `google/gemma-2-9b` model on 1T Arabic and English tokens.
+  source_url: https://huggingface.co/QCRI/Fanar-1-9B-Instruct/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: qihoo360/360LayoutAnalysis
+  parents:
+  - id: Ultralytics/YOLOv8
+    role: base
+  quote: 2)轻量化推理快速【基于yolov8训练，单模型6.23MB】；
+  source_url: https://huggingface.co/qihoo360/360LayoutAnalysis/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: RoyRud1902/yolo11n-text
+  parents:
+  - id: Ultralytics/YOLO11
+    role: base
+  quote: '- **Base Model**: YOLO11n (nano)'
+  source_url: https://huggingface.co/RoyRud1902/yolo11n-text/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: SalahALHaismawi/yolov26-fire-detection
+  parents:
+  - id: Ultralytics/YOLO26
+    role: base
+  quote: Real-time fire and smoke detection model based on YOLOv26 (Ultralytics). Achieves **94.9% mAP@50** on fire/smoke
+    detection tasks.
+  source_url: https://huggingface.co/SalahALHaismawi/yolov26-fire-detection/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip-image-captioning-base
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/blip-image-captioning-base/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip-image-captioning-large
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/blip-image-captioning-large/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip-vqa-base
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/blip-vqa-base/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip-vqa-capfilt-large
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/blip-vqa-capfilt-large/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip2-flan-t5-xl
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/blip2-flan-t5-xl/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip2-opt-2.7b
+  parents:
+  - id: facebook/opt-2.7b
+    role: language model
+  quote: BLIP-2 model, leveraging [OPT-2.7b](https://huggingface.co/facebook/opt-2.7b) (a large language model with
+    2.7 billion parameters).
+  source_url: https://huggingface.co/Salesforce/blip2-opt-2.7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip2-opt-6.7b
+  parents:
+  - id: facebook/opt-6.7b
+    role: language model
+  quote: BLIP-2 model, leveraging [OPT-6.7b](https://huggingface.co/facebook/opt-6.7b) (a large language model with
+    6.7 billion parameters).
+  source_url: https://huggingface.co/Salesforce/blip2-opt-6.7b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/blip2-opt-6.7b-coco
+  parents:
+  - id: facebook/opt-6.7b
+    role: language model
+  quote: BLIP-2 model, leveraging [OPT-6.7b](https://huggingface.co/facebook/opt-6.7b) (a large language model with
+    6.7 billion parameters).
+  source_url: https://huggingface.co/Salesforce/blip2-opt-6.7b-coco/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/codegen2-16B_P
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/codegen2-16B_P/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/instructblip-flan-t5-xl
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/instructblip-flan-t5-xl/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/xgen-mm-phi3-mini-instruct-dpo-r-v1.5
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/xgen-mm-phi3-mini-instruct-dpo-r-v1.5/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: Salesforce/xgen-mm-phi3-mini-instruct-interleave-r-v1.5
+  card_limit: research
+  quote: This release is for research purposes only in support of an academic paper.
+  source_url: https://huggingface.co/Salesforce/xgen-mm-phi3-mini-instruct-interleave-r-v1.5/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: sapoepsilon/yolov11s-drone-detector
+  parents:
+  - id: Ultralytics/YOLO11
+    role: base
+  quote: A YOLOv11s model fine-tuned to detect drones from RGB camera footage. Trained
+  source_url: https://huggingface.co/sapoepsilon/yolov11s-drone-detector/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: sayeed99/segformer_b3_clothes
+  parents:
+  - id: nvidia/mit-b3
+    role: base
+  quote: '_name_or_path: nvidia/mit-b3'
+  source_url: https://huggingface.co/sayeed99/segformer_b3_clothes/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: segmind/Segmind-Vega
+  parents:
+  - id: stabilityai/stable-diffusion-xl-base-1.0
+    role: distilled from
+  quote: The Segmind-Vega Model is a distilled version of the Stable Diffusion XL (SDXL), offering a remarkable
+    **70% reduction in size** and an impressive **100% speedup** while retaining high-quality text-to-image generation
+    capabilities. Trained on diverse datasets, including Grit and Midjourney scrape data, it excels at creating
+    a wide range of visual content based on textual prompts.
+  source_url: https://huggingface.co/segmind/Segmind-Vega/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: segmind/SSD-1B
+  parents:
+  - id: stabilityai/stable-diffusion-xl-base-1.0
+    role: distilled from
+  quote: The Segmind Stable Diffusion Model (SSD-1B) is a **distilled 50% smaller** version of the Stable Diffusion
+    XL (SDXL), offering a **60% speedup** while maintaining high-quality text-to-image generation capabilities.
+    It has been trained on diverse datasets, including Grit and Midjourney scrape data, to enhance its ability to
+    create a wide range of visual content based on textual prompts.
+  source_url: https://huggingface.co/segmind/SSD-1B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ShadowB/Manga109-panel-balloon-text-yolov26-segmentation
+  parents:
+  - id: Ultralytics/YOLO26
+    role: base
+  quote: 'This is a YOLO26s segmentation model with a YOLO-style detection backbone/head and segmentation mask output.
+    The training objective optimizes object detection and instance segmentation losses to predict:'
+  source_url: https://huggingface.co/ShadowB/Manga109-panel-balloon-text-yolov26-segmentation/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: SimianLuo/LCM_Dreamshaper_v7
+  parents:
+  - id: Lykon/dreamshaper-7
+    role: distilled from
+  quote: Distilled from [Dreamshaper v7](https://huggingface.co/Lykon/dreamshaper-7) fine-tune of [Stable-Diffusion
+    v1-5](https://huggingface.co/runwayml/stable-diffusion-v1-5) with only 4,000 training iterations (~32 A100 GPU
+    Hours).
+  source_url: https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: sovthpaw/omnistep-12a3b
+  parents:
+  - id: Qwen/Qwen2.5-Omni-3B
+    role: speech and audio parts
+  quote: 'thinker_config._name_or_path: Qwen2.5-Omni-3B/thinker'
+  source_url: https://huggingface.co/sovthpaw/omnistep-12a3b/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: stephenlzc/dolphin-llama3-zh-cn-uncensored
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B
+    role: base
+  quote: '_name_or_path: cognitivecomputations/dolphin-2.9-llama3-8b'
+  source_url: https://huggingface.co/stephenlzc/dolphin-llama3-zh-cn-uncensored/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: suno/bark
+  card_limit: research
+  quote: This model is meant for research purposes only.
+  source_url: https://huggingface.co/suno/bark/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: suno/bark-small
+  card_limit: research
+  quote: This model is meant for research purposes only.
+  source_url: https://huggingface.co/suno/bark-small/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: teknium/OpenHermes-13B
+  parents:
+  - id: meta-llama/Llama-2-7b-hf
+    role: base
+  quote: '_name_or_path: NousResearch/Llama-2-13b-hf'
+  source_url: https://huggingface.co/teknium/OpenHermes-13B/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: thelamapi/next-1b
+  parents:
+  - id: google/gemma-3-1b-it
+    role: base
+  quote: '**Next-1B** is a **1-billion parameter causal language model** based on **Gemma 3**, designed for **efficiency,
+    low-resource deployment, and reasoning-focused natural language understanding**.'
+  source_url: https://huggingface.co/thelamapi/next-1b/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: TIGER-Lab/MAmmoTH2-8B-Plus
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B
+    role: base
+  quote: The models are fine-tuned with the WEBINSTRUCT dataset using the original Llama-3, Mistral and Mistal models
+    as base models. The training procedure varies for different models based on their sizes. Check out our paper
+    for more details.
+  source_url: https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: timbrooks/instruct-pix2pix
+  parents:
+  - id: stable-diffusion-v1-5/stable-diffusion-v1-5
+    role: base
+  quote: Portions of code and models (such as pretrained checkpoints, which are fine-tuned starting from released
+    Stable Diffusion checkpoints) are derived from the Stable Diffusion codebase (https://github.com/CompVis/stable-diffusion).
+    Further restrictions may apply.
+  source_url: https://github.com/timothybrooks/instruct-pix2pix/blob/main/LICENSE
+  checked: '2026-12-22'
+- model_id: UCLA-AGI/Llama-3-Instruct-8B-SPPO-Iter3
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: base
+  quote: '- Finetuned from model: meta-llama/Meta-Llama-3-8B-Instruct'
+  source_url: https://huggingface.co/UCLA-AGI/Llama-3-Instruct-8B-SPPO-Iter3/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: unsloth/gemma-2b
+  parents:
+  - id: google/gemma-2b
+    role: copy of
+  quote: '_name_or_path: unsloth/gemma-2b'
+  source_url: https://huggingface.co/unsloth/gemma-2b/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: unsloth/llama-2-7b
+  parents:
+  - id: meta-llama/Llama-2-7b-hf
+    role: copy of
+  quote: '_name_or_path: unsloth/llama-2-7b'
+  source_url: https://huggingface.co/unsloth/llama-2-7b/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: vicgalle/Configurable-Llama-3-8B-v0.3
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: base
+  quote: '_name_or_path: meta-llama/Meta-Llama-3-8B-Instruct'
+  source_url: https://huggingface.co/vicgalle/Configurable-Llama-3-8B-v0.3/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: vicgalle/Configurable-Llama-3.1-8B-Instruct
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: base
+  quote: '_name_or_path: unsloth/Meta-Llama-3.1-8B-Instruct'
+  source_url: https://huggingface.co/vicgalle/Configurable-Llama-3.1-8B-Instruct/blob/main/config.json
+  checked: '2026-12-22'
+- model_id: vil-uob/sam3-litetext-s0
+  parents:
+  - id: facebook/sam3
+    role: image encoder
+  quote: SAM3-LiteText is a lightweight variant of SAM3 that replaces the heavy SAM3 text encoder (353M parameters)
+    with a compact MobileCLIP-based text encoder optimized through knowledge distillation. The SAM3 ViT-H image
+    encoder is kept intact. This reduces text encoder parameters by up to 88% while maintaining segmentation performance
+    comparable to the original model.
+  source_url: https://huggingface.co/vil-uob/sam3-litetext-s0/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: vrgamedevgirl84/Wan14BT2VFusioniX
+  license: LicenseRef-card-noncommercial
+  quote: All merged models are provided for research and non-commercial use only.
+  source_url: https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: wannaphong/wav2vec2-large-xlsr-53-th-cv8-newmm
+  parents:
+  - id: airesearch/wav2vec2-large-xlsr-53-th
+    role: base
+  quote: This model trained with CommonVoice V8 dataset by increase data from CommonVoice V7 dataset that It was
+    use in [airesearch/wav2vec2-large-xlsr-53-th](https://huggingface.co/airesearch/wav2vec2-large-xlsr-53-th).
+    It was finetune [wav2vec2-large-xlsr-53](https://huggingface.co/facebook/wav2vec2-large-xlsr-53).
+  source_url: https://huggingface.co/wannaphong/wav2vec2-large-xlsr-53-th-cv8-newmm/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: xinsir/controlnet-canny-sdxl-1.0
+  parents:
+  - id: stabilityai/stable-diffusion-xl-base-1.0
+    role: base
+  quote: '- **Finetuned from model [optional]:** stabilityai/stable-diffusion-xl-base-1.0'
+  source_url: https://huggingface.co/xinsir/controlnet-canny-sdxl-1.0/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: xinsir/controlnet-openpose-sdxl-1.0
+  parents:
+  - id: stabilityai/stable-diffusion-xl-base-1.0
+    role: base
+  quote: '- **Finetuned from model [optional]:** stabilityai/stable-diffusion-xl-base-1.0'
+  source_url: https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: xinsir/controlnet-scribble-sdxl-1.0
+  parents:
+  - id: stabilityai/stable-diffusion-xl-base-1.0
+    role: base
+  quote: '- **Finetuned from model [optional]:** stabilityai/stable-diffusion-xl-base-1.0'
+  source_url: https://huggingface.co/xinsir/controlnet-scribble-sdxl-1.0/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: yifanzhang114/SliME-Llama3-8B
+  license: LicenseRef-llama3
+  quote: Llama 3 is licensed under the LLAMA 3 Community License,
+  source_url: https://huggingface.co/yifanzhang114/SliME-Llama3-8B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: yifanzhang114/SliME-vicuna-13B
+  license: LicenseRef-llama2
+  quote: Llama 2 is licensed under the LLAMA 2 Community License,
+  source_url: https://huggingface.co/yifanzhang114/SliME-vicuna-13B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: yifanzhang114/SliME-vicuna-7B
+  license: LicenseRef-llama2
+  quote: Llama 2 is licensed under the LLAMA 2 Community License,
+  source_url: https://huggingface.co/yifanzhang114/SliME-vicuna-7B/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ZhengPeng7/BiRefNet-V2-DIS5K
+  parents:
+  - id: facebook/dinov3-vits16-pretrain-lvd1689m
+    role: backbone
+    license: LicenseRef-dinov3
+  quote: 'BiRefNet-V2 with a [DINOv3-L](https://github.com/facebookresearch/dinov3) backbone for dichotomous image
+    segmentation (DIS), trained on [DIS5K-TR](https://xuebinqin.github.io/dis/index.html). It is one of the checkpoints
+    of the paper "BiRefNet-V2: Rethinking Bilateral Reference for High-Resolution Dichotomous Image Segmentation"
+    ([arXiv:2611.11272](https://arxiv.org/pdf/2611.11272)).'
+  source_url: https://huggingface.co/ZhengPeng7/BiRefNet-V2-DIS5K/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ZhengPeng7/BiRefNet-V2-HRSOD
+  parents:
+  - id: facebook/dinov3-vits16-pretrain-lvd1689m
+    role: backbone
+    license: LicenseRef-dinov3
+  quote: com/facebookresearch/dinov3) backbone for high-resolution salient object detection (HRSOD), trained on
+    [DUTS-TR](https://saliencydetection.
+  source_url: https://huggingface.co/ZhengPeng7/BiRefNet-V2-HRSOD/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: ZhengPeng7/BiRefNet-V2_lite-DIS5K
+  parents:
+  - id: facebook/dinov3-vits16-pretrain-lvd1689m
+    role: backbone
+    license: LicenseRef-dinov3
+  quote: 'BiRefNet-V2 with a [DINOv3-S+](https://github.com/facebookresearch/dinov3) backbone for dichotomous image
+    segmentation (DIS), trained on [DIS5K-TR](https://xuebinqin.github.io/dis/index.html). It is one of the checkpoints
+    of the paper "BiRefNet-V2: Rethinking Bilateral Reference for High-Resolution Dichotomous Image Segmentation"
+    ([arXiv:2611.11272](https://arxiv.org/pdf/2611.11272)).'
+  source_url: https://huggingface.co/ZhengPeng7/BiRefNet-V2_lite-DIS5K/blob/main/README.md
+  checked: '2026-12-22'

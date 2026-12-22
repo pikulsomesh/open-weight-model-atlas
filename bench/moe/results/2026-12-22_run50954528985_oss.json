@@ -1,0 +1,219 @@
+{
+ "measured_on": "2026-12-22",
+ "evidence_level": "MEASURED",
+ "run_id": "50954528985",
+ "job_id": "157317649696",
+ "llama_sha": "3f463db4e79139350ce5ab235de63bcc4bb5efdd",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "cores": 4,
+  "mem_total_gb": 16.46,
+  "mem_available_gb": 15.1,
+  "disk_dev": "dm-0",
+  "disk_free_gb": 94,
+  "seq_1m_mb_s": 503,
+  "rand_128k_mb_s": 477
+ },
+ "context": 4096,
+ "gen_tokens": 64,
+ "cases": [
+  {
+   "model_id": "openai/gpt-oss-20b",
+   "dense": false,
+   "repo": "ggml-org/gpt-oss-20b-GGUF",
+   "file": "gpt-oss-20b-MXFP4.gguf",
+   "quant": "MXFP4",
+   "file_gb": 12.11,
+   "expert_gb": 10.18,
+   "mem_limit_gib": null,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 77,
+     "prompt_tok_s": 16.369,
+     "gen_n": 64,
+     "gen_tok_s": 6.094,
+     "wall_s": 15.0,
+     "disk_mb_per_token": 0.0,
+     "text": "<|channel|>analysis<|message|>The user asks: \"Explain in simple words why the sky is blue.\" They want a simple explanation. So we should explain Rayleigh scatte"
+    },
+    {
+     "prompt_n": 81,
+     "prompt_tok_s": 16.1,
+     "gen_n": 64,
+     "gen_tok_s": 6.063,
+     "wall_s": 15.4,
+     "disk_mb_per_token": 0.0,
+     "text": "<|channel|>analysis<|message|>We need to write a short email asking a landlord to repair a leaking kitchen tap. Should be polite, concise, mention the issue, re"
+    },
+    {
+     "prompt_n": 85,
+     "prompt_tok_s": 15.804,
+     "gen_n": 64,
+     "gen_tok_s": 6.145,
+     "wall_s": 15.6,
+     "disk_mb_per_token": 0.0,
+     "text": "<|channel|>analysis<|message|>We need to write a Python function that returns the n-th Fibonacci number. Then explain how it works. We should provide code and e"
+    },
+    {
+     "prompt_n": 82,
+     "prompt_tok_s": 16.039,
+     "gen_n": 64,
+     "gen_tok_s": 6.086,
+     "wall_s": 15.5,
+     "disk_mb_per_token": 0.0,
+     "text": "<|channel|>analysis<|message|>The user wants a summary of the main causes of WWI in one paragraph. We need to produce a concise paragraph covering the main caus"
+    },
+    {
+     "prompt_n": 91,
+     "prompt_tok_s": 16.296,
+     "gen_n": 64,
+     "gen_tok_s": 6.082,
+     "wall_s": 15.9,
+     "disk_mb_per_token": 0.0,
+     "text": "<|channel|>analysis<|message|>We need to answer: shop sells pens at 3 for 2 euros. So price per pen is 2/3 euros. For 12 pens, cost = 12 * (2/3) = 8 euros. Show"
+    }
+   ],
+   "load_s": 25.0,
+   "mem_peak_gb": 12.45,
+   "first_gen_tok_s": 6.094,
+   "gen_tok_s": 6.094,
+   "gen_tok_s_std": 0.035,
+   "n_repeats": 4,
+   "prompt_tok_s": 16.06,
+   "disk_mb_per_token": 0.0
+  },
+  {
+   "model_id": "openai/gpt-oss-20b",
+   "dense": false,
+   "repo": "ggml-org/gpt-oss-20b-GGUF",
+   "file": "gpt-oss-20b-MXFP4.gguf",
+   "quant": "MXFP4",
+   "file_gb": 12.11,
+   "expert_gb": 10.18,
+   "mem_limit_gib": 9,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 77,
+     "prompt_tok_s": 7.596,
+     "gen_n": 64,
+     "gen_tok_s": 5.162,
+     "wall_s": 22.4,
+     "disk_mb_per_token": 49.7,
+     "text": "<|channel|>analysis<|message|>The user asks: \"Explain in simple words why the sky is blue.\" They want a simple explanation. So we should explain Rayleigh scatte"
+    },
+    {
+     "prompt_n": 81,
+     "prompt_tok_s": 12.491,
+     "gen_n": 64,
+     "gen_tok_s": 5.099,
+     "wall_s": 18.9,
+     "disk_mb_per_token": 23.9,
+     "text": "<|channel|>analysis<|message|>We need to write a short email asking a landlord to repair a leaking kitchen tap. Should be polite, concise, mention the issue, re"
+    },
+    {
+     "prompt_n": 85,
+     "prompt_tok_s": 10.935,
+     "gen_n": 64,
+     "gen_tok_s": 4.533,
+     "wall_s": 21.7,
+     "disk_mb_per_token": 44.7,
+     "text": "<|channel|>analysis<|message|>We need to write a Python function that returns the n-th Fibonacci number. Then explain how it works. We should provide code and e"
+    },
+    {
+     "prompt_n": 82,
+     "prompt_tok_s": 11.428,
+     "gen_n": 64,
+     "gen_tok_s": 5.173,
+     "wall_s": 19.4,
+     "disk_mb_per_token": 26.9,
+     "text": "<|channel|>analysis<|message|>The user wants a summary of the main causes of WWI in one paragraph. We need to produce a concise paragraph covering the main caus"
+    },
+    {
+     "prompt_n": 91,
+     "prompt_tok_s": 11.88,
+     "gen_n": 64,
+     "gen_tok_s": 4.697,
+     "wall_s": 21.1,
+     "disk_mb_per_token": 32.7,
+     "text": "<|channel|>analysis<|message|>We need to answer: shop sells pens at 3 for 2 euros. So price per pen is 2/3 euros. For 12 pens, cost = 12 * (2/3) = 8 euros. Show"
+    }
+   ],
+   "load_s": 27.1,
+   "mem_peak_gb": 9.66,
+   "first_gen_tok_s": 5.162,
+   "gen_tok_s": 4.876,
+   "gen_tok_s_std": 0.31,
+   "n_repeats": 4,
+   "prompt_tok_s": 11.684,
+   "disk_mb_per_token": 32.0
+  },
+  {
+   "model_id": "openai/gpt-oss-20b",
+   "dense": false,
+   "repo": "ggml-org/gpt-oss-20b-GGUF",
+   "file": "gpt-oss-20b-MXFP4.gguf",
+   "quant": "MXFP4",
+   "file_gb": 12.11,
+   "expert_gb": 10.18,
+   "mem_limit_gib": 7,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 77,
+     "prompt_tok_s": 4.33,
+     "gen_n": 64,
+     "gen_tok_s": 3.436,
+     "wall_s": 36.1,
+     "disk_mb_per_token": 108.3,
+     "text": "<|channel|>analysis<|message|>The user asks: \"Explain in simple words why the sky is blue.\" They want a simple explanation. So we should explain Rayleigh scatte"
+    },
+    {
+     "prompt_n": 81,
+     "prompt_tok_s": 6.901,
+     "gen_n": 64,
+     "gen_tok_s": 3.593,
+     "wall_s": 29.3,
+     "disk_mb_per_token": 86.9,
+     "text": "<|channel|>analysis<|message|>We need to write a short email asking a landlord to repair a leaking kitchen tap. Should be polite, concise, mention the issue, re"
+    },
+    {
+     "prompt_n": 85,
+     "prompt_tok_s": 6.171,
+     "gen_n": 64,
+     "gen_tok_s": 2.683,
+     "wall_s": 37.3,
+     "disk_mb_per_token": 117.9,
+     "text": "<|channel|>analysis<|message|>We need to write a Python function that returns the n-th Fibonacci number. Then explain how it works. We should provide code and e"
+    },
+    {
+     "prompt_n": 82,
+     "prompt_tok_s": 6.311,
+     "gen_n": 64,
+     "gen_tok_s": 3.881,
+     "wall_s": 29.2,
+     "disk_mb_per_token": 79.2,
+     "text": "<|channel|>analysis<|message|>The user wants a summary of the main causes of WWI in one paragraph. We need to produce a concise paragraph covering the main caus"
+    },
+    {
+     "prompt_n": 91,
+     "prompt_tok_s": 7.147,
+     "gen_n": 64,
+     "gen_tok_s": 2.82,
+     "wall_s": 35.1,
+     "disk_mb_per_token": 103.7,
+     "text": "<|channel|>analysis<|message|>We need to answer: shop sells pens at 3 for 2 euros. So price per pen is 2/3 euros. For 12 pens, cost = 12 * (2/3) = 8 euros. Show"
+    }
+   ],
+   "load_s": 29.1,
+   "mem_peak_gb": 7.52,
+   "first_gen_tok_s": 3.436,
+   "gen_tok_s": 3.244,
+   "gen_tok_s_std": 0.584,
+   "n_repeats": 4,
+   "prompt_tok_s": 6.633,
+   "disk_mb_per_token": 96.9
+  }
+ ]
+}

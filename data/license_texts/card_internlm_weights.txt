@@ -1,0 +1,3 @@
+Source: https://huggingface.co/internlm/internlm2_5-7b-chat (README.md, license statement, read 2026-12-22)
+
+The code is licensed under Apache-2.0, while model weights are fully open for academic research and also allow free commercial usage. To apply for a commercial license, please fill in the application form (English)/申请表（中文）. For other questions or collaborations, please contact internlm@pjlab.org.cn.

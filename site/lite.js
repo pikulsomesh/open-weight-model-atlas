@@ -37,7 +37,9 @@
     rec.norm_score = lvl == null ? {} : { [sub]: { value, evidence_level: S[lvl] } };
     return rec;
   }
-  const speed = (s, S) => (s ? { value: s[0], metric: S[s[1]], evidence_level: S[s[2]], std: s[3] } : null);
+  const speed = (s, S) => (s ? { value: s[0], metric: S[s[1]], evidence_level: S[s[2]], std: s[3], ...(s[4] != null && { low: s[4], high: s[5] }) } : null);
+  // tools/build_lite.py NO_REASON: a "no" cell is tier + 100 * reason.
+  const NO_REASON = ["memory", "format", "low_bit_only"];
 
   function unpack(d) {
     const S = d.s, sub = d.sub_area, records = [], cells = [];
@@ -50,11 +52,12 @@
       for (const c of rows) {
         const cell = { sub_area: sub, model_id: model.model_id };
         if (typeof c === "number") { // no file for this device: -1 - tier = memory need unknown
-          cells.push({ ...cell, compute_tier: d.tiers[c < 0 ? -1 - c : c], feasibility: c < 0 ? "unknown" : "no", best_variant_id: null, norm_score: null, speed: null });
+          cells.push({ ...cell, compute_tier: d.tiers[c < 0 ? -1 - c : c % 100], feasibility: c < 0 ? "unknown" : "no", ...(c >= 0 && { no_reason: NO_REASON[Math.floor(c / 100)] }), best_variant_id: null, norm_score: null, speed: null });
           continue;
         }
         cells.push({ ...cell, compute_tier: d.tiers[c[0]], feasibility: FEAS[c[1]], best_variant_id: recs[c[2]].id,
-          quant_label: c[3] == null ? null : S[c[3]], norm_score: c[4] ?? null, speed: speed(c[5], S), evidence_level: c[6] == null ? null : S[c[6]] });
+          quant_label: c[3] == null ? null : S[c[3]], norm_score: c[4] ?? null, speed: speed(c[5], S), evidence_level: c[6] == null ? null : S[c[6]],
+          ...(c[7] == null ? {} : { score_variant_id: recs[c[7]].id }) }); // only when the score belongs to another file
       }
     }
     return { records, cells };

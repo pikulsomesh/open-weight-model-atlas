@@ -21,12 +21,15 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 
+from .rules import find_steps, set_aside
+
 # What each route reads and writes. Text routes read text and write text.
 INPUT_KIND = {
     "vision.vqa": "image", "vision.ocr_document": "image", "vision.caption": "image",
     "speech.asr": "audio", "video.i2v": "image", "speech.tts": "text",
 }
 OUTPUT_KIND = {"imagegen.t2i": "image", "video.i2v": "video", "video.t2v": "video", "speech.tts": "audio"}
+READS_FILE = {"speech.asr", "vision.ocr_document", "vision.vqa", "vision.caption"}
 GENERATIVE = {"imagegen.t2i", "video.i2v", "video.t2v", "speech.tts"}
 
 ROUTE_TEXT = {
@@ -131,10 +134,14 @@ def extract_facts(text: str) -> list[str]:
 def _resolve_input(route: str, idx: int, steps: list[Step], attachments: list[str], clause: str) -> tuple[str, list[str]]:
     kind = INPUT_KIND.get(route)
     if kind is None:
+        # A text or picture step after one that read the user's file works on what was read.
+        src = next((s for s in reversed(steps) if OUTPUT_KIND.get(s.route, "text") == "text"), None)
+        if src and src.route in READS_FILE:
+            return f"step:{src.id}", [src.id]
         # text routes: chain on the previous step if the clause points back ("summarize it")
         if PRONOUN.search(clause):
-            if steps and OUTPUT_KIND.get(steps[-1].route, "text") == "text":
-                return f"step:{steps[-1].id}", [steps[-1].id]
+            if src:
+                return f"step:{src.id}", [src.id]
             if not steps:
                 return "last:text", []
         return "none", []
@@ -166,6 +173,14 @@ def _finish(routes_clauses: list[tuple[str, str]], attachments: list[str]) -> li
     return steps
 
 
+def last_route(session) -> str | None:
+    """Route of the newest assistant turn, so "make it darker" goes back to the image model."""
+    for t in reversed(getattr(session, "turns", None) or []):
+        if t.role == "assistant":
+            return t.route
+    return None
+
+
 def _attachment_default(attachments: list[str]) -> str | None:
     if "audio" in attachments:
         return "speech.asr"
@@ -181,14 +196,11 @@ class RulePlanner:
     def plan(self, text: str, attachments: list[str] | None = None, session=None) -> Plan:
         t0 = time.perf_counter()
         att = list(attachments or [])
-        rc = []
-        for i, c in enumerate(split_clauses(text)):
-            r = cue_route(c) or (_attachment_default(att) if i == 0 else None)
-            if r is None and rc:              # no cue: a modifier of the previous request ("Answer yes or no")
-                rc[-1] = (rc[-1][0], rc[-1][1] + ". " + c)
-                continue
-            rc.append((r or "text.chat", c))
-        return Plan(_finish(rc, att), extract_facts(text), self.name, (time.perf_counter() - t0) * 1e3)
+        rc = find_steps(text, att, last_route(session))
+        steps = _finish(rc, att)
+        if steps[0].input == "last:text" and set_aside(text)[1]:
+            steps[0].input = "none"           # work on the pasted words, not the last answer
+        return Plan(steps, extract_facts(text), self.name, (time.perf_counter() - t0) * 1e3)
 
 
 class EmbedPlanner:
@@ -225,19 +237,38 @@ class EmbedPlanner:
         return Plan(_finish(rc, att), extract_facts(text), self.name, (time.perf_counter() - t0) * 1e3)
 
 
-LLM_SYSTEM = """You plan which local AI models handle a user's message. Split the message into the steps it asks for, in order. Each step has one route from this list:
+LLM_SYSTEM = """You plan which local AI models handle a user's message. List the steps needed to fulfil it, in order. Each step has one route from this list:
 {routes}
-Rules: use video.i2v when the user wants an existing or just-made image animated; imagegen.t2i when they want a new picture; speech.tts when they want something read aloud; vision.vqa when they ask about a photo they attached; speech.asr when they attached audio and want the words. Most messages are one step. Also list facts to remember for later turns: names, styles, preferences, constraints (short phrases). Answer with JSON only."""
+Rules:
+- Attached audio always starts with speech.asr. If the user wants more than the words, add the step that does it: a question or a reply is text.chat, a short version is text.summarization, a calculation is text.reasoning.
+- An attached image starts with vision.ocr_document when the useful part is writing (sign, receipt, letter, screenshot, menu), otherwise vision.vqa. Add a text step when the writing must be translated, explained, summarized, answered or calculated with.
+- Animating an attached or just-made picture is only video.i2v. A clip from a description is only video.t2v.
+- Something to be heard ends with speech.tts. If the words do not exist yet, a text step comes first.
+- A new version of the last picture ("make it darker") is imagegen.t2i again.
+- Words can mislead: "paint a picture of the economy" and "draw a conclusion" are text.chat.
+- Most messages need one step. Do not add steps for background information.
+Also list facts to remember for later turns: names, styles, preferences, constraints (short phrases). Answer with JSON only."""
+
+
+def _ex(text: str, steps: list[tuple[str, str]], facts: tuple[str, ...] = ()) -> tuple[str, dict]:
+    return text, {"steps": [{"route": r, "instruction": i} for r, i in steps], "facts": list(facts)}
+
 
 LLM_EXAMPLES = [
-    ("Describe this photo, then read the description aloud. [attached: image]",
-     {"steps": [{"route": "vision.vqa", "instruction": "Describe this photo"},
-                {"route": "speech.tts", "instruction": "read the description aloud"}], "facts": []}),
-    ("My cat is called Miso. Write a haiku about her, in a calm tone.",
-     {"steps": [{"route": "text.chat", "instruction": "Write a haiku about Miso the cat, in a calm tone"}],
-      "facts": ["the user's cat is named Miso", "calm tone"]}),
-    ("Great, now make that picture, and keep it in pixel-art style", {"steps": [
-        {"route": "imagegen.t2i", "instruction": "make that picture in pixel-art style"}], "facts": ["style: pixel-art"]}),
+    _ex("Describe this photo, then read the description aloud. [attached: image]",
+        [("vision.vqa", "Describe this photo"), ("speech.tts", "read the description aloud")]),
+    _ex("My cat is called Miso. Write a haiku about her, in a calm tone.",
+        [("text.chat", "Write a haiku about Miso the cat, in a calm tone")], ("the user's cat is named Miso", "calm tone")),
+    _ex("Great, now make that picture, and keep it in pixel-art style",
+        [("imagegen.t2i", "make that picture in pixel-art style")], ("style: pixel-art",)),
+    _ex("When is the plumber coming? [attached: audio]",
+        [("speech.asr", "transcribe the recording"), ("text.chat", "When is the plumber coming?")]),
+    _ex("this is the parking sign, can I stay here on sunday? [attached: image]",
+        [("vision.ocr_document", "read the parking sign"), ("text.chat", "Can I park here on Sunday?")]),
+    _ex("If 3 pens cost 4.20, what do 11 cost? Tell me out loud.",
+        [("text.reasoning", "If 3 pens cost 4.20, what do 11 cost?"), ("speech.tts", "say the answer")]),
+    _ex("a short clip of snow falling on a harbour", [("video.t2v", "snow falling on a harbour")]),
+    _ex("How do painters mix a natural skin tone?", [("text.chat", "How do painters mix a natural skin tone?")]),
 ]
 
 
@@ -267,15 +298,15 @@ class LLMPlanner:
         msgs = [{"role": "system", "content": self.system}]
         for u, a in LLM_EXAMPLES:
             msgs += [{"role": "user", "content": u}, {"role": "assistant", "content": json.dumps(a)}]
-        if session is not None and session.turns:
-            prev = session.turns[-1]
-            msgs.append({"role": "user", "content": f"(Context: the previous turn was routed to {prev.route or 'text.chat'}.)"})
-            msgs.append({"role": "assistant", "content": "OK."})
+        prev = last_route(session)
+        if prev:
+            msg = f"[previous answer came from: {prev}] {msg}"
         msgs.append({"role": "user", "content": msg})
         raw = None
         try:
             out = self.server.chat(msgs, max_tokens=256, stream=False,
-                                   response_format={"type": "json_object", "schema": self.schema})
+                                   response_format={"type": "json_object", "schema": self.schema},
+                                   chat_template_kwargs={"enable_thinking": False})
             raw = out["text"]
             d = json.loads(raw)
             rc = [(s["route"], s.get("instruction") or text) for s in d.get("steps", []) if s.get("route") in ROUTE_TEXT]

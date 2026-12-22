@@ -34,9 +34,9 @@ OUT = ROOT / "curated" / "license_audit.yaml"
 
 TIERS = {"A", "B", "C", "D", "E"}
 CONDITIONS = {"mau_cap", "attribution", "naming_restriction", "aup", "maas_restriction",
-              "region_exclusion", "output_use_restriction", "copyleft_scope", "non_commercial"}
+              "region_exclusion", "output_use_restriction", "copyleft_scope", "non_commercial", "registration"}
 B_CONDS = {"mau_cap", "naming_restriction", "aup", "maas_restriction", "region_exclusion",
-           "output_use_restriction"}
+           "output_use_restriction", "registration"}
 USE_CASES = ("internal_tool", "saas", "on_device", "finetune_redistribute", "api_resale")
 VERDICTS = {"allowed", "conditional", "prohibited", "unclear"}
 
@@ -176,6 +176,12 @@ def build(licenses: dict, families: list) -> dict:
                             "the decision. Deployers must read the license and consult counsel.",
         "generated_by": "tools/build_license_audit.py from curated/license_audit/{licenses,families}.yaml",
         "tier_counts": counts,
+        # every audited license text, for models outside the audited families that carry it
+        "licenses": {lid: {k: v for k, v in {
+            "license_id": lic.get("spdx") or lid, "license_name": lic["name"], "license_url": lic["url"], "tier": lic["tier"],
+            "conditions": [{"type": c["type"], "clause": " ".join(c["clause"].split())} for c in lic.get("conditions") or []],
+            "use_cases": dict(lic["use_cases"]), "use_case_notes": lic.get("use_case_notes"),
+            "treatment_note": lic.get("treatment_note")}.items() if v not in (None, {})} for lid, lic in licenses.items()},
         "families": out,
         "open_questions": open_q,
     }

@@ -2,10 +2,9 @@
 # which taxonomy metric it feeds, the setting a score must match to be normalized
 # (05_normalization.md §2.2), and its reuse terms.
 #
-#   redistributable: true  -> raw rows may be cached/mirrored in this repo or its releases.
-#   redistributable: false -> link out only: the atlas stores only the per-model value it
-#                             cites (with URL), never a mirror of the source's data.
-#   null                   -> terms not found; treated as false until verified.
+#   redistributable: true          -> scores may be shared in the repository, the downloads and the releases.
+#   redistributable: false or null -> not allowed, or no terms found. The repository keeps the score of each
+#                                     listed model with its link. Downloads and releases leave it empty.
 #
 #   terms_status: VERIFIED (terms text read on the date in verified_on, quoted in `terms`)
 #                 UNVERIFIED (no terms found / not yet read; treated as non-redistributable)
@@ -1004,6 +1003,8 @@ sources:
       - {benchmark: "MTEB(eng, v2)", metric: mteb_mean, sub_areas: [retrieval.embeddings]}
     canonical_settings:
       mteb_mean: "MTEB(eng, v2), mean of 41 task main scores, test split, English subsets; all 41 tasks required"
+    # Results of one model can sit under several revisions; the adapter joins them task by task, as the
+    # MTEB leaderboard does, and lists the revisions in settings (2026-12-21).
     # Task list pinned from mteb/benchmarks/benchmarks/benchmarks.py (MTEB_EN), read 2026-11-30.
     # [task, subset filter]; subset null = all English-only subsets of the task.
     pinned_tasks:
@@ -1115,6 +1116,7 @@ sources:
     canonical_settings:
       ruler_128k: "RULER README table, 13-task average accuracy at 128K"
     aliases:
+      "FILM-7B (7B)": In2Training/FILM-7B
       meta-llama/Meta-Llama-3.1-8B-Instruct: meta-llama/Llama-3.1-8B-Instruct
       meta-llama/Meta-Llama-3.1-70B-Instruct: meta-llama/Llama-3.1-70B-Instruct
     notes: >
@@ -1162,6 +1164,8 @@ sources:
     canonical_settings:
       videomme: "Video-MME leaderboard, overall accuracy without subtitles"
     aliases:
+      "Kangaroo (8B)": KangarooGroup/kangaroo
+      "SliME (8B)": yifanzhang114/SliME-Llama3-8B
       "MiniCPM-o 2.6 (8B)": openbmb/MiniCPM-o-2_6
       "MiniCPM-V 2.6 (8B)": openbmb/MiniCPM-V-2_6
       "VideoLLaMA 3 (7B)": DAMO-NLP-SG/VideoLLaMA3-7B
@@ -1194,6 +1198,7 @@ sources:
     canonical_settings:
       mmau: "MMAU v1.5 leaderboard, test split, average accuracy (sound, music, speech)"
     aliases:
+      "Audio Reasoner (8.2B)": zhifeixie/Audio-Reasoner
       "Audio Flamingo 3 (8.2B)": nvidia/audio-flamingo-3
       "Step-Audio-2-mini (8.3B)": stepfun-ai/Step-Audio-2-mini
       "DeSTA2.5-Audio (8B)": DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B
@@ -1226,6 +1231,7 @@ sources:
     canonical_settings:
       voicebench: "VoiceBench leaderboard, overall score (mean of subsets, GPT-scored subsets scaled to 0-100)"
     aliases:
+      "Ola": THUdyh/Ola-7b
       MiniCPM-o: openbmb/MiniCPM-o-2_6
       Phi-4-multimodal: microsoft/Phi-4-multimodal-instruct
       Kimi-Audio: moonshotai/Kimi-Audio-7B-Instruct
@@ -1406,6 +1412,150 @@ sources:
     matching: name
     verified_on: 2026-12-06
 
+  # ---- 2026-12-21: published scores for thin tasks (OCR, object detection)
+  - id: omnidocbench
+    name: OmniDocBench end-to-end document parsing results
+    url: https://github.com/opendatalab/OmniDocBench
+    data_url: https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/README.md
+    access: github_raw
+    adapter: omnidocbench
+    refresh: irregular (README table; last update 2026-12-17 when checked)
+    feeds:
+      - {metric: omnidocbench, sub_areas: [vision.ocr_document]}
+    canonical_settings:
+      omnidocbench: "OmniDocBench README end-to-end table (v1.6 data and code or later), Overall = mean of (1 - text edit distance), table TEDS and formula CDM"
+    # The README's own weights table supplies most repo ids. Aliases: rows it does not link, and repos
+    # renamed since (the old Hub address now opens the listed one; checked 2026-12-21).
+    aliases:
+      "PaddleOCR-VL-1.6": PaddlePaddle/PaddleOCR-VL-1.6
+      "MiniCPM-OCR 1.0": openbmb/MiniCPM-OCR-1.0
+      "MinerU-2.5": opendatalab/MinerU2.5-2509-1.2B
+      "DeepSeek-OCR 2": deepseek-ai/DeepSeek-OCR-2
+      "Qwen3-VL-235B": Qwen/Qwen3-VL-235B-A22B-Instruct
+      "dots.ocr": dots-studio/dots.ocr
+      "TeleOCR": XingChen-AGI/TeleOCR
+      "Youtu-Parsing-Omni": tencent/Youtu-Parsing-Omni
+    notes: >
+      Page-level document parsing (text, tables, formulas), so it scores the dedicated OCR models that
+      OCRBench does not cover. Rows are run by the benchmark authors or added by them for submitters; the
+      README does not mark which. Not matched on purpose: olmOCR (the README names no checkpoint) and
+      MonkeyOCR V2 (no size given; several sizes exist).
+    terms: "Repository license: Apache License 2.0 (LICENSE). The page images are for research use only; the atlas stores no images."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "Ouyang et al., OmniDocBench, CVPR 2025; opendatalab/OmniDocBench, Apache-2.0."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-21
+
+  - id: roboflow_coco
+    name: Roboflow computer vision model leaderboard (COCO)
+    url: https://leaderboard.roboflow.com/
+    data_url: https://raw.githubusercontent.com/roboflow/model-leaderboard/main/static/aggregate_results.js
+    access: github_raw
+    adapter: roboflow_coco
+    refresh: irregular (runs dated 2025-06 to 2025-07 when checked)
+    feeds:
+      - {metric: coco_box_map, sub_areas: [vision.classification_detection]}
+    canonical_settings:
+      coco_box_map: "Roboflow model leaderboard, COCO val2017 box mAP@[.50:.95], one harness (supervision)"
+    aliases:
+      "RT-DETRv1 r18vd": PekingU/rtdetr_r18vd
+      "RT-DETRv1 r34vd": PekingU/rtdetr_r34vd
+      "RT-DETRv1 r50vd": PekingU/rtdetr_r50vd
+      "RT-DETRv1 r101vd": PekingU/rtdetr_r101vd
+      "RT-DETRv2-S": PekingU/rtdetr_v2_r18vd
+      "RT-DETRv2-M*": PekingU/rtdetr_v2_r34vd
+      "RT-DETRv2-L": PekingU/rtdetr_v2_r50vd
+      "RT-DETRv2-X": PekingU/rtdetr_v2_r101vd
+      "RF-DETR-B": Roboflow/rf-detr-base
+      "D-FINE-N": ustc-community/dfine-nano-coco
+      "D-FINE-S": ustc-community/dfine-small-coco
+      "D-FINE-M": ustc-community/dfine-medium-coco
+      "D-FINE-L": ustc-community/dfine-large-coco
+      "D-FINE-X": ustc-community/dfine-xlarge-coco
+      "D-FINE-S-Objects365+COCO": ustc-community/dfine-small-obj2coco
+      "D-FINE-M-Objects365+COCO": ustc-community/dfine-medium-obj2coco
+      "D-FINE-L-Objects365+COCO": ustc-community/dfine-large-obj2coco-e25
+      "D-FINE-X-Objects365+COCO": ustc-community/dfine-xlarge-obj2coco
+      "yolov10n": jameslahm/yolov10n
+      "yolov10s": jameslahm/yolov10s
+      "yolov10m": jameslahm/yolov10m
+      "yolov10b": jameslahm/yolov10b
+      "yolov10l": jameslahm/yolov10l
+      "yolov10x": jameslahm/yolov10x
+    alias_params:
+      "RF-DETR-B": 32174530
+    notes: >
+      Third-party runs, unlike the self-reported COCO numbers on model cards, which stay unscored. Repos that
+      hold several sizes in one place (Ultralytics/YOLOv8, YOLO11) are not matched: no single row is "the"
+      model. RF-DETR-L is not matched: the board ran a 135.6M-parameter checkpoint, the Hub repo now holds a
+      33.9M one. The board's DEIM-D-FINE-N row repeats DEIM-D-FINE-S and is not matched. The best open score
+      here is the best on this board, which has no result after 2025-07.
+    terms: "Repository license: MIT License, Copyright (c) 2024 Roboflow."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "Roboflow model leaderboard (github.com/roboflow/model-leaderboard), MIT."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-21
+
+  - id: open_asr
+    name: Open ASR Leaderboard
+    url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
+    data_url: https://hf-audio-open-asr-leaderboard.hf.space/config
+    access: api
+    adapter: open_asr
+    refresh: several times a month
+    feeds:
+      - {metric: open_asr_wer, sub_areas: [speech.asr]}
+    canonical_settings:
+      open_asr_wer: "Open ASR Leaderboard, English short-form, average WER; AMI-Cleaned, Earnings22-Cleaned-AA-chunked, Gigaspeech-Cleaned, SPGISpeech, URGENT24, Voice Arena Monsoon, Voxpopuli-AA-Cleaned, Private (scripted), Private (conversational)"
+    notes: >
+      Read from the table the public page shows. The separate results dataset
+      (hf-audio/open-asr-leaderboard-results) is private and is not used. The scores that model pages
+      carry for the same leaderboard are not used either: they come from different dates and test sets.
+      The page tags models that combine several networks ("Ensemble"); the tag is kept in `extra`.
+    terms: "Evaluation code: Apache-2.0 (github.com/huggingface/open_asr_leaderboard). No license stated for the results table."
+    terms_status: UNVERIFIED
+    redistributable: null
+    attribution: "Hugging Face Audio, Open ASR Leaderboard; arXiv:2510.06961."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-22
+
+  - id: gruber_rerank_2026
+    name: "Decision Models as Rerankers (Gruber 2026), Table 3"
+    url: https://arxiv.org/abs/2611.35121
+    access: manual
+    adapter: paper_table
+    refresh: never (one preprint)
+    published_on: 2026-11-25
+    feeds:
+      - {metric: beir8_ndcg10, sub_areas: [retrieval.reranking]}
+    canonical_settings:
+      beir8_ndcg10: "Gruber 2026 (arXiv:2611.35121v1) Table 3, mean nDCG@10 over 8 BEIR sets, BM25 top 100, passages cut to 512 tokens"
+    # value = BEIR mean; trec_dl and bright are the other two family means of the same table, kept for display.
+    # config: C = one multiple-choice question per query (decision models only).
+    rows:
+      - {name: "Perplexity Decider v1.3 (C)", hf_id: perplexity-ai/pplx-decider-v1.3, value: 0.529, trec_dl: 0.712, bright: 0.263, config: C, served: hosted API}
+      - {name: "Perplexity Decider Flash v1.3 (C)", hf_id: perplexity-ai/pplx-decider-flash-v1.3, value: 0.519, trec_dl: 0.704, bright: 0.230, config: C, served: hosted API}
+      - {name: "Nemotron 3.5 Rerank 8B", hf_id: nvidia/Nemotron-3.5-Rerank-8B-BF16, value: 0.552, trec_dl: 0.718, bright: 0.205, served: hosted API}
+      - {name: "Qwen3 Reranker 8B", hf_id: Qwen/Qwen3-Reranker-8B, value: 0.542, trec_dl: 0.702, bright: 0.204, served: hosted API}
+      - {name: "bge-reranker-v2-m3", hf_id: BAAI/bge-reranker-v2-m3, value: 0.493, trec_dl: 0.702, bright: 0.127, served: self-hosted}
+      - {name: "MiniLM-L6 cross-encoder", hf_id: cross-encoder/ms-marco-MiniLM-L6-v2, value: 0.471, trec_dl: 0.701, bright: 0.121, served: self-hosted}
+    notes: >
+      Single-author preprint, not peer reviewed; the paper names systems, not repositories, so hf_id is our
+      match by name and size. Decider v1.3 was run with two prompts and only the better one is listed. Models
+      reached through a hosted API may have run at a precision the paper does not state.
+    terms: "arXiv license: CC BY 4.0."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "J. Gruber, Decision Models as Rerankers, arXiv:2611.35121, CC BY 4.0."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-22
+
   - id: hf_model_index
     name: Model-card evaluation results (model-index)
     url: https://huggingface.co/docs/hub/model-cards#evaluation-results
@@ -1432,12 +1582,7 @@ linked_only:
     name: COCO detection / ADE20K segmentation (papers, model cards)
     url: https://cocodataset.org/
     sub_areas: [vision.classification_detection, vision.segmentation]
-    reason: "No maintained cross-model leaderboard with uniform settings; only self-reported model-card numbers (raw, not normalized)."
-  - id: open_asr_leaderboard
-    name: Open ASR Leaderboard
-    url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
-    sub_areas: [speech.asr]
-    reason: "The Space reads its results from hf-audio/open-asr-leaderboard-results, which returned 401 (private) to anonymous and token requests on 2026-11-30. Link out; ask the maintainers about a public export."
+    reason: "Self-reported COCO and ADE20K numbers on model cards stay raw. COCO detection is scored from roboflow_coco (one harness) since 2026-12-21; ADE20K is measured by the atlas."
   - id: tts_arena
     name: TTS Arena V2
     url: https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2
@@ -1452,4 +1597,4 @@ linked_only:
     name: Artificial Analysis
     url: https://artificialanalysis.ai/
     sub_areas: [text.reasoning, imagegen.t2i]
-    reason: "Requires an API key (AA_API_KEY) and attribution; adapter skipped while no key is configured."
+    reason: "Its terms of use (read 2026-12-22) allow personal, noncommercial use and bar copying or redistributing site content; its API page asks people to contact it for redistribution rights. Link out only."

@@ -59,3 +59,8 @@ vbench,AnimateDiff-V1,,,human,,FIX,guoyww/animatediff-motion-adapter-v1-5,video 
 vbench,ModelScope,,,human,,FIX,ali-vilab/text-to-video-ms-1.7b,video v1 review 2026-12-07: row links damo-vilab/modelscope-damo-text-to-video-synthesis (not in inventory); ali-vilab/text-to-video-ms-1.7b is the Diffusers release of the same weights
 vbench,I2VGen-XL,,,human,,FIX,ali-vilab/i2vgen-xl,video v1 review 2026-12-07: official HF release; the trim-last-two-frames row is a variant protocol and stays unmatched
 openvlm,MiniCPM-V-2.6,openbmb/MiniCPM-V-2_6,0.6,name,,FIX,openbmb/MiniCPM-V-2_6,OpenVLM links this row to TIGER-Lab/Mantis-8B-siglip-llama3 (checked by Claude 2026-12-22)
+lmarena,Vicuna 7B,,,human,,FIX,lmsys/vicuna-7b-v1.5,"match review 2026-12-22 (Claude): the board lists the Llama 2 license, so this is v1.5 (v1.3 is built on Llama 1)"
+lmarena,Ministral 8B (2410),,,human,,FIX,mistralai/Ministral-8B-Instruct-2410,match review 2026-12-22 (Claude): same release
+lmarena,Mistral 7B Instruct,,,human,,FIX,mistralai/Mistral-7B-Instruct-v0.1,match review 2026-12-22 (Claude): v0.2 has its own row
+lmarena,HiDream-O1-Image,,,human,,FIX,HiDream-ai/HiDream-O1-Image,match review 2026-12-22 (Claude): same name and publisher; repo has another pipeline tag
+epoch_benchmarks,Ministral 8B,,,human,,FIX,mistralai/Ministral-8B-Instruct-2410,match review 2026-12-22 (Claude): release date 2024-10-16 on the board
