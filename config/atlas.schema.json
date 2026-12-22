@@ -40,7 +40,7 @@
     },
     "cells": {
       "type": "array",
-      "description": "Matrix cells: one per sub-area x model x compute tier (see 04_compute_tiers.md, cell rule).",
+      "description": "Matrix cells: one per sub-area x model x compute tier (see 04_compute_tiers.md, cell rule). Optional fields are left out when empty: a missing field means null, or an empty list for alternatives.",
       "items": {
         "$ref": "#/$defs/cell"
       }
