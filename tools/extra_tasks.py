@@ -1,4 +1,4 @@
-"""Extra tasks, kept beside the atlas's own 24 (config/extra_tasks.yaml).
+"""Extra tasks, kept beside the atlas's own 24 (data/extra/tasks.yaml).
 
     python tools/extra_tasks.py --fetch     # runner only: read the leaderboards and the Hub
     python tools/extra_tasks.py             # build site/data/extra_tasks.json, no network
@@ -26,10 +26,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline.common import load_config, log, now_iso, today  # noqa: E402
+from pipeline.common import load_config, load_yaml, log, now_iso, today  # noqa: E402
 from tools.larger_machines import usable_gb, write_atomic  # noqa: E402
 
 ATLAS = ROOT / "site/data/atlas.json"
+CONFIG_FILE = ROOT / "data/extra/tasks.yaml"      # not in config/: a change there starts a full catalog build
 SCORES = ROOT / "data/extra/scores.json"
 HUB = ROOT / "data/extra/hub.json"
 OUT = ROOT / "site/data/extra_tasks.json"
@@ -283,7 +284,7 @@ def main() -> int:
     ap.add_argument("--max-age-days", type=int, default=None, help="re-read model pages older than this")
     a = ap.parse_args()
     from pipeline.classify import Licenser
-    cfg = load_config("extra_tasks.yaml")
+    cfg = load_yaml(CONFIG_FILE)
     if a.fetch:
         fetch(cfg, a.max_age_days)
     out = build(cfg, read_json(SCORES, {}), read_json(HUB, {"lists": {}, "models": {}}), json.loads(ATLAS.read_text()),

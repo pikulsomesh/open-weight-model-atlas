@@ -1,4 +1,4 @@
-"""24 GB and 32 GB machines, kept beside the 16 GB atlas (config/larger_machines.yaml).
+"""24 GB and 32 GB machines, kept beside the 16 GB atlas (data/larger/machines.yaml).
 
     python tools/larger_machines.py --fetch     # runner only: read GGUF file lists from the Hub
     python tools/larger_machines.py             # build site/data/larger.json, no network
@@ -22,9 +22,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline.common import load_config, log, now_iso, today  # noqa: E402
+from pipeline.common import load_config, load_yaml, log, now_iso, today  # noqa: E402
 
 ATLAS = ROOT / "site/data/atlas.json"
+CONFIG_FILE = ROOT / "data/larger/machines.yaml"      # not in config/: a change there starts a full catalog build
 FILES = ROOT / "data/larger/files.json"
 OUT = ROOT / "site/data/larger.json"
 HF = "https://huggingface.co"
@@ -253,7 +254,7 @@ def main() -> int:
     ap.add_argument("--fetch", action="store_true", help="read missing file lists from the Hub first")
     ap.add_argument("--max-age-days", type=int, default=None, help="re-read lists older than this (weekly run)")
     a = ap.parse_args()
-    cfg = load_config("larger_machines.yaml")
+    cfg = load_yaml(CONFIG_FILE)
     if a.fetch:
         fetch(cfg, a.max_age_days)
     stored = json.loads(FILES.read_text())["models"] if FILES.exists() else {}

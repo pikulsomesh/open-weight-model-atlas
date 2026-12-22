@@ -80,7 +80,7 @@ def test_build_leaves_out_tasks_below_the_bar(scored, listed):
 
 
 def test_curated_tables_cite_a_source_and_a_date():
-    for t in x.load_config("extra_tasks.yaml")["tasks"]:
+    for t in x.load_yaml(x.CONFIG_FILE)["tasks"]:
         assert t["tables"], t["id"]
         for tb in t["tables"]:
             assert tb["url"].startswith("https://") and tb["run_by"] and tb["explain"]

@@ -3,13 +3,13 @@ import importlib.util
 import json
 from pathlib import Path
 
-from pipeline.common import load_config
+from pipeline.common import load_config, load_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("larger_machines", ROOT / "tools/larger_machines.py")
 lm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lm)
-CFG, PIPE = load_config("larger_machines.yaml"), load_config("pipeline.yaml")
+CFG, PIPE = load_yaml(lm.CONFIG_FILE), load_config("pipeline.yaml")
 
 
 def rec(mid, params, disk, mem, role="reference", score=80.0, **kw):
