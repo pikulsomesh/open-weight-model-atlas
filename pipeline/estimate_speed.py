@@ -44,14 +44,26 @@ CALIB_JSON = CALIB_DIR / "backend_efficiency.json"
 DEFAULT_GLOBS = ["bench/results/*.csv", "bench/results/community/*.csv"]
 
 
+def half_precision_rows() -> set[tuple[str, str]]:
+    """(run_id, model_id) of PyTorch rows labelled FP32 that ran in the checkpoint's FP16/BF16 (06_speed_protocol.md,
+    2026-12-22 change). They are not FP32 speeds, so load_rows drops them. The list is added with the re-runs."""
+    f = ROOT / "bench" / "half_precision_runs.csv"
+    return {(r["run_id"], r["model_id"]) for r in csv.DictReader(open(f))} if f.exists() else set()
+
+
 def load_rows(globs: list[str]) -> list[dict]:
-    rows = []
+    rows, half = [], half_precision_rows()
     for g in globs:
         for f in sorted(glob.glob(str(ROOT / g))):
             if Path(f).name.upper().startswith(("TEMPLATE", "CALIBRATION")):
                 continue
             for r in csv.DictReader(open(f)):
                 r["_file"] = Path(f).name
+                if (r.get("backend") or "").startswith("pytorch_cpu"):
+                    if r.get("quant") == "AS-STORED":   # diagnosis variant of hf_bench.py
+                        continue
+                    if r.get("quant") == "FP32" and (r.get("run_id"), r["model_id"]) in half:
+                        continue
                 rows.append(r)
     return rows
 

@@ -66,6 +66,20 @@ QUANT_NAME = ("-gguf", "-awq", "-gptq", "-mlx", "-exl2", "-4bit", "-8bit", "-bnb
               "-int8", "-w4a16", "-w8a8", "-nvfp4", "-fp4", "-quantized")
 
 
+def released_low_precision(m: dict, tags: set[str]) -> bool:
+    """An original whose publisher released the weights in FP8 / MXFP4 / INT4 (openai/gpt-oss-120b,
+    deepseek-ai/DeepSeek-V4-Flash). The Hub tags such repos "8-bit" or "4-bit" exactly like a
+    repackage, so until 2026-12-22 they never entered the catalog. Told apart by: no repackaging
+    toolkit tag, no declared quantization parent, and no base model from another publisher."""
+    if not tags & {"8-bit", "4-bit"} or tags & (set(QUANT_TAGS) - {"8-bit", "4-bit"}):
+        return False
+    if any(t.startswith("base_model:quantized:") for t in tags):
+        return False
+    author = m["id"].split("/")[0].lower()
+    parents = [t.split(":")[-1] for t in tags if t.startswith("base_model:")]
+    return "safetensors" in tags and all(p.split("/")[0] == author for p in parents)
+
+
 def is_quantized_repo(m: dict) -> str | None:
     """Quant method of a repackaged checkpoint, None for an original.
 
@@ -80,6 +94,8 @@ def is_quantized_repo(m: dict) -> str | None:
             return k.strip("-").replace("4bit", "bnb").replace("8bit", "bnb")
     hits = [v for k, v in QUANT_TAGS.items() if k in tags]
     full_weights = "safetensors" in tags and not tags & {"compressed-tensors", "fp8", "8-bit", "4-bit"}
+    if released_low_precision(m, tags):
+        return None
     if hits and not (set(hits) == {"gguf"} and full_weights):
         return hits[0]
     if any(t.startswith("base_model:quantized:") for t in tags) and not full_weights:
