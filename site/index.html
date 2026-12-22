@@ -7,6 +7,7 @@
   <meta name="description" content="Which open-weight model to use for your task, hardware and license: compute tier by model matrices with quantization, speed and license tiers.">
   <script src="theme.js"></script>
   <script src="counter.js" defer></script>
+  <link rel="preload" href="data/meta.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="kit.css">
@@ -85,12 +86,13 @@
     <section id="search-results" class="search-results" aria-label="Search results" hidden></section>
     <section id="sub-info" class="info"></section>
     <div id="result-bar" class="result-bar">
-      <span id="count" class="count" role="status"></span>
+      <span id="count" class="count"></span>
       <label>Sort by <select id="sort"></select></label>
       <button type="button" id="copy-link" class="link copy">Copy link to these results</button>
     </div>
     <div id="chips" class="chips" hidden></div>
-    <section id="shortlist" class="shortlist" aria-live="polite"></section>
+    <p id="status" class="sr-only" role="status"></p>
+    <section id="shortlist" class="shortlist" aria-label="Top picks"></section>
     <section id="notes" class="shortlist notes" aria-label="Notes on these picks"></section>
     <section id="score-info" class="notes"></section>
 
@@ -104,7 +106,7 @@
     <p class="muted small" id="legend"></p>
     </details>
 
-    <section id="detail" class="detail" hidden aria-live="polite"></section>
+    <section id="detail" class="detail" hidden aria-labelledby="detail-title"></section>
 
     <p class="small muted more-in-paper">Learn <a href="guide.html#scores">how to read a score</a>, <a href="guide.html#fit-rule">how fit is decided</a> and <a href="about.html#licenses">what the license types mean</a>. License types are guidance, not legal advice.</p>
   </main>
@@ -117,6 +119,8 @@
     Data: CC BY 4.0. Code: MIT.
     <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
   </footer>
+  <script src="lite.js"></script>
+  <script src="modeldata.js"></script>
   <script src="config.js"></script>
   <script src="license.js"></script>
   <script src="families.js"></script>

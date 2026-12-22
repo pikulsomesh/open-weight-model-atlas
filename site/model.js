@@ -122,7 +122,7 @@
         </dl>
         ${p.larger ? `<p class="small">Have room to spare? The ${ext(fileUrl(p.larger), esc(fileLabel(p.larger)))} file (${gb(p.larger.disk_gb)}) also fits${p.larger.compute_fit[st.hw] === "tight" ? ", just," : ""} and stays closer to the original${p.larger.speed?.[st.hw] ? `, at ${speedText(p.larger.speed[st.hw])}` : ""}.</p>` : ""}
         ${p.faster ? `<p class="small">This is the 8-bit file, because step-by-step reasoning loses the most in smaller ones (<a href="guide.html#eight-bit">why</a>). Too slow? The ${ext(fileUrl(p.faster), esc(fileLabel(p.faster)))} file (${gb(p.faster.disk_gb)}) also fits${p.faster.speed?.[st.hw] ? `, at ${speedText(p.faster.speed[st.hw])}` : ""}.</p>` : ""}
-        <details class="small m-run"><summary>How to run it</summary>${window.ATLAS_RUN.html(r, st.hw, st.task, st.hasDemo, false)}
+        <details class="small m-run"><summary>How to run it</summary>${window.ATLAS_RUN.html(r, st.hw, st.task, st.hasDemo, false, 2)}
         ${cmd ? `<p>Or, with ${esc(p.cell.run.backend)}:</p><pre>${esc(cmd)}</pre>` : ""}</details>`;
     }
     return `<section class="m-device" id="device" aria-label="On your device"><label>Will it run on <select id="hw">${opts}</select></label>
