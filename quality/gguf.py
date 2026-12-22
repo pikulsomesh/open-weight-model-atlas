@@ -180,7 +180,7 @@ def audio_transcriber(opts: dict):
         files["adapter"] = peft_to_gguf(opts["peft_adapter"])
     srv = LlamaServer(["-m", files["model"]["path"], "--mmproj", files["mmproj"]["path"], "--jinja",
                        *(["--lora", files["adapter"]["path"]] if "adapter" in files else []),
-                       "-c", str(opts.get("ctx", 4096)), "-np", "1"])
+                       "-c", str(opts.get("ctx", 4096)), "-np", "1", *opts.get("server_args", [])])
     stats = {"hit_token_limit": 0}
 
     def run(a) -> str:
