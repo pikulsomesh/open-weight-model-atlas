@@ -28,10 +28,12 @@
     <fieldset class="f-group">
       <legend class="f-head">What do you want to do?</legend>
       <ul id="areas" class="f-tree"></ul>
+      <a class="small" href="tasks.html">More tasks: translation, forecasting, who spoke when</a>
     </fieldset>
     <fieldset class="f-group">
       <legend class="f-head">Your device</legend>
       <div id="hw" class="f-list"></div>
+      <a class="small" href="bigger.html">Have 24 GB or 32 GB of memory?</a>
     </fieldset>
     <fieldset class="f-group">
       <legend class="f-head">What will you use it for?</legend>
@@ -53,6 +55,7 @@
     </fieldset>
     <details class="f-group f-more">
       <summary class="f-head">More options</summary>
+      <label class="f-sub" id="lang-group">Language <select id="lang"><option value="">Any language</option></select></label>
       <label class="f-sub">Model size <select id="size"></select></label>
       <label class="f-sub">Released <select id="since"></select></label>
       <label class="opt"><input type="checkbox" id="fits-only"> Only models that fit some device</label>
@@ -90,6 +93,7 @@
       <button type="button" id="copy-link" class="link copy">Copy link to these results</button>
     </div>
     <div id="chips" class="chips" hidden></div>
+    <p id="lang-note" class="small muted lang-note" hidden></p>
     <p id="status" class="sr-only" role="status"></p>
     <section id="shortlist" class="shortlist" aria-label="Top picks"></section>
     <section id="notes" class="shortlist notes" aria-label="Notes on these picks"></section>
@@ -128,6 +132,7 @@
   <script src="labels.js"></script>
   <script src="runhelp.js"></script>
   <script src="search.js"></script>
+  <script src="languages.js"></script>
   <script src="compare_tray.js"></script>
   <script src="mobile.js"></script>
   <script src="closecalls.js"></script>

@@ -21,10 +21,10 @@
   // When the edge set is defined by a fit tier, max_params is only a hard ceiling, so the copy
   // gives the practical size at 4-bit instead (about 9B on a 16 GB machine).
   const edgeSizeText = (e) => (e?.fit_tiers?.length ? "about 9B parameters at 4-bit" : fmtB(e?.max_params ?? EDGE_MAX) + " parameters");
-  const LAB = window.ATLAS_LABELS;
+  const LAB = window.ATLAS_LABELS, LANG = window.ATLAS_LANG;
   const UNIT = { images_s: "images/s", texts_s: "texts/s", pairs_s: "pairs/s", gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
   const LOWER_IS_FASTER = new Set(["rtf", "s_per_image", "s_per_video"]);
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", size: "", since: "", sort: "quality", hw: "all", fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40, index: null, cache: {}, demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", lang: "", size: "", since: "", sort: "quality", hw: "all", fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
@@ -75,6 +75,7 @@
     st.sub = p.get("task") && subs.includes(p.get("task")) ? p.get("task") : st.sub || subs[0];
     st.lic = new Set(p.get("lic") === "none" ? "" : (p.get("lic") || "ABCDE").toUpperCase().split("").filter((t) => "ABCDE".includes(t)));
     st.q = (p.get("find") || "").trim().toLowerCase();
+    st.lang = /^[a-z]{2,3}$/.test(p.get("lang") || "") ? p.get("lang") : "";
     st.size = FIND.SIZES.some((x) => x.id === p.get("size")) ? p.get("size") : "";
     st.since = FIND.SINCE.some((x) => x.id === p.get("since")) ? p.get("since") : "";
     st.sort = FIND.SORTS.some((x) => x.id === p.get("sort")) ? p.get("sort") : "quality";
@@ -91,6 +92,7 @@
     const p = new URLSearchParams({ task: st.sub });
     if (st.q) p.set("find", st.q);
     if (st.lic.size < 5) p.set("lic", [...st.lic].sort().join("") || "none");
+    if (st.lang) p.set("lang", st.lang);
     if (st.size) p.set("size", st.size);
     if (st.since) p.set("since", st.since);
     if (st.sort !== "quality") p.set("sort", st.sort);
@@ -229,11 +231,14 @@
     $("fam").onchange = (e) => { if (e.target.name !== "fam") return; st.fam = e.target.value; st.limit = 40; render(); };
     $("fam").onclick = (e) => { if (e.target.closest("[data-fam-more]")) { st.famOpen = !st.famOpen; fillFamilies(st._famModels || []); } };
     $("reset").onclick = () => {
-      Object.assign(st, { lic: new Set("ABCDE"), fitsOnly: false, showLarge: false, q: "", size: "", since: "", sort: "quality", hw: defaultHw(), fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40 });
+      Object.assign(st, { lic: new Set("ABCDE"), fitsOnly: false, showLarge: false, q: "", lang: "", size: "", since: "", sort: "quality", hw: defaultHw(), fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40 });
       syncControls(); render();
     };
     $("size").innerHTML = '<option value="">Any size</option>' + FIND.SIZES.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
     $("since").innerHTML = '<option value="">Any time</option>' + FIND.SINCE.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
+    $("lang").onchange = (e) => { st.lang = e.target.value; st.limit = 40; render(); };
+    // The language list is its own file: fetched when the options open (or a link asks for a language).
+    document.querySelector(".f-more").addEventListener("toggle", async (e) => { if (e.target.open && !LANG.ready()) { await LANG.load(); fillLanguages(); } });
     $("size").onchange = (e) => { st.size = e.target.value; st.limit = 40; render(); };
     $("since").onchange = (e) => { st.since = e.target.value; st.limit = 40; render(); };
     $("sort").onchange = (e) => { st.sort = e.target.value; st.limit = 40; render(); };
@@ -312,14 +317,22 @@
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
     $("ev-filter").value = st.evf;
+    fillLanguages();
     $("size").value = st.size;
     $("since").value = st.since;
-    if (st.size || st.since || st.fitsOnly || st.showLarge || st.evf !== "all") document.querySelector(".f-more").open = true;
+    if (st.lang || st.size || st.since || st.fitsOnly || st.showLarge || st.evf !== "all") document.querySelector(".f-more").open = true;
     if ($("search").value.trim().toLowerCase() !== st.q) $("search").value = st.q;
+  }
+  function fillLanguages() {
+    $("lang-group").hidden = !LANG.applies(st.sub);
+    if (!LANG.ready()) return;
+    const sel = $("lang");
+    sel.innerHTML = LANG.options(new Set(st.atlas.records.filter((r) => r.role !== "reference" && (r.sub_area === st.sub || r.secondary_sub_areas?.includes(st.sub))).map((r) => r.model_id)), st.lang);
+    sel.value = st.lang;
   }
   // "See scores" on a search result: open its task, filtered to that model, on a device it fits.
   async function showModel(id, task) {
-    Object.assign(st, { sub: task, q: id.toLowerCase(), lic: new Set("ABCDE"), fam: "", size: "", since: "", evf: "all", fitsOnly: false, sort: "quality", ctx: 4096, kvq8: false, limit: 40 });
+    Object.assign(st, { sub: task, q: id.toLowerCase(), lic: new Set("ABCDE"), fam: "", lang: "", size: "", since: "", evf: "all", fitsOnly: false, sort: "quality", ctx: 4096, kvq8: false, limit: 40 });
     syncControls(); await render();
     const on = () => st._cells.findIndex((c) => c.model_id === id && c.compute_tier === st.hw && c.best_variant_id);
     if (on() < 0) { // too big for the chosen device, or a comparison-only model: show every device
@@ -333,7 +346,7 @@
   // Mobile "Filters" button label and the "Clear all filters" link follow the state.
   function syncSummary() {
     const key = [...st.lic].sort().join("");
-    const n = (st.fam ? 1 : 0) + (key !== "ABCDE" ? 1 : 0) + (st.fitsOnly ? 1 : 0) + (st.showLarge ? 1 : 0) + (st.evf !== "all" ? 1 : 0) + (st.q ? 1 : 0) + (st.size ? 1 : 0) + (st.since ? 1 : 0) + (st.sort !== "quality" ? 1 : 0) + (st.ctx !== 4096 ? 1 : 0) + (st.kvq8 ? 1 : 0);
+    const n = (st.fam ? 1 : 0) + (key !== "ABCDE" ? 1 : 0) + (st.fitsOnly ? 1 : 0) + (st.showLarge ? 1 : 0) + (st.evf !== "all" ? 1 : 0) + (st.q ? 1 : 0) + (st.lang && LANG.applies(st.sub) ? 1 : 0) + (st.size ? 1 : 0) + (st.since ? 1 : 0) + (st.sort !== "quality" ? 1 : 0) + (st.ctx !== 4096 ? 1 : 0) + (st.kvq8 ? 1 : 0);
     $("reset").hidden = !n;
     const tier = st.meta.tiers.find((t) => t.id === st.hw);
     $("filters-toggle").textContent = `Filters: ${subMeta(st.sub).name} · ${tier ? tier.name : "all devices"}${n ? ` · ${n} more` : ""}`;
@@ -384,6 +397,9 @@
         return;
       } finally { clearTimeout(wait); if (my === seqR) box.removeAttribute("aria-busy"); }
     }
+    // A link with a language never shows the unfiltered list first.
+    if (st.lang && !LANG.ready()) { await LANG.load(); if (my !== seqR) return; }
+    keepFocus(fillLanguages);
     draw();
   }
 
@@ -468,9 +484,12 @@
     st._cells = cells;
 
     drawBar(models, filters, sort);
+    const langNote = LANG.on(st.lang, st.sub) || (st.lang && LANG.failed());
+    $("lang-note").hidden = !langNote;
+    $("lang-note").innerHTML = langNote ? LANG.note(st.lang, pass("lang").filter((m) => !m.large)) : "";
     if (models.length) drawShortlist(models, hwCell, sort); else drawEmpty(filters, pass);
     if (!st.q) drawLicenseGap(allInfo, hwCell);
-    drawMoeOffload(allInfo.filter((m) => filters.every((f) => !["q", "fam", "since", "size"].includes(f.key) || f.test(m))));
+    drawMoeOffload(allInfo.filter((m) => filters.every((f) => !["q", "fam", "since", "size", "lang"].includes(f.key) || f.test(m))));
     FIND.renderResults($("search-results"), { q: st.q, sub: st.sub, hw: st.hw, tier: st.meta.tiers.find((t) => t.id === st.hw)?.name, atlas: st.index ? null : st.atlas,
       tasks: withData().map((id) => ({ id, name: subMeta(id).name, tech: subMeta(id).tech })), mobile: st.meta.tiers.find((t) => t.id === st.hw)?.class === "mobile", badge: LIC.badge, fmtParams, fmtDate });
     $("all-models").hidden = !models.length;
@@ -523,6 +542,7 @@
       add("lic", `License: ${preset ? preset.label : [...st.lic].sort().map((t) => LIC.TIERS[t].short).join(", ") || "none chosen"}`, "Allow any license", (x) => st.lic.has(x.lic || "E"), () => (st.lic = new Set("ABCDE")));
     }
     if (st.fam) add("fam", `Family: ${st.fam}`, "Any model family", (x) => x.fam === st.fam, () => (st.fam = ""));
+    if (LANG.on(st.lang, st.sub)) add("lang", `Language: ${LANG.name(st.lang)}`, "Any language", (x) => LANG.claims(x.id).includes(st.lang), () => (st.lang = ""));
     if (st.size) { const z = FIND.SIZES.find((x) => x.id === st.size); add("size", `Size: ${z.chip}`, "Any size", (x) => z.test(x.params), () => (st.size = "")); }
     if (st.since) { const d = FIND.sinceDate(st.since, st.atlas.generated_at); add("since", `Released since ${fmtDate(d)}`, "Any release date", (x) => (x.rec.release_date || "") >= d, () => (st.since = "")); }
     if (st.evf !== "all") add("ev", EV_TEXT[st.evf], "Include models not measured by this project", (x) => {
@@ -599,7 +619,7 @@
           <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
           <div class="small muted">by ${esc(m.id.split("/")[0])}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we tested" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
