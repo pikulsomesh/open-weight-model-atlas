@@ -1,5 +1,6 @@
 """Release package: nothing withheld may leak, a cited snapshot never changes, the DOI lands everywhere."""
 import copy
+import gzip
 import hashlib
 import json
 import subprocess
@@ -146,3 +147,13 @@ def test_set_doi_reaches_every_citation_and_the_checksums(tmp_path):
     for line in (tmp_path / "SHA256SUMS").read_text().splitlines():
         want, name = line.split("  ")
         assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == want
+
+
+@pytest.mark.parametrize("gz", [False, True])
+def test_load_snapshot_writes_back_left_out_cell_fields(tmp_path, gz):
+    body = json.dumps({"cells": [{"model_id": "a", "alternatives": ["x"], "speed": 1}, {"model_id": "b"}]}).encode()
+    path = tmp_path / ("s.json.gz" if gz else "s.json")
+    path.write_bytes(gzip.compress(body, mtime=0) if gz else body)
+    a, b = build_release.load_snapshot(path)["cells"]
+    assert a.keys() == b.keys() >= {"quant_label", "norm_score", "norm_score_commercial"}
+    assert b["alternatives"] == [] and b["speed"] is None and a["speed"] == 1

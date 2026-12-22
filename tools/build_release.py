@@ -65,6 +65,16 @@ def sha256(path: Path) -> str:
     return build_croissant.sha256(path)
 
 
+def load_snapshot(path: Path) -> dict:
+    """A snapshot from .json or .json.gz, with the empty cell fields that newer builds leave out written back.
+    Croissant can only describe fields that every row has."""
+    atlas = json.loads(gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes())
+    keys = list(dict.fromkeys(k for c in atlas["cells"] for k in c))
+    keys += [k for k in ("quant_label", "norm_score", "norm_score_commercial") if k not in keys]
+    atlas["cells"] = [{k: c.get(k, [] if k == "alternatives" else None) for k in keys} for c in atlas["cells"]]
+    return atlas
+
+
 def write_json(path: Path, data, **kw) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, **kw) + "\n")
 
@@ -249,7 +259,7 @@ def build(snap: str, raw: Path | None, out: Path, release_date: str) -> dict:
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"{out} is not empty")
     out.mkdir(parents=True, exist_ok=True)
-    sources, atlas = load_sources(), json.loads(src.read_text())
+    sources, atlas = load_sources(), load_snapshot(src)
     public = redact(atlas, sources)
     if bad := leaks(public, sources):
         raise SystemExit(f"withheld values would be published: {bad[:5]} ({len(bad)})")
