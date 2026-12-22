@@ -1,0 +1,43 @@
+name: demo-live
+
+# Tests the in-browser demo (site/demo) with real models: downloads every demo
+# model from Hugging Face, runs it on the WebAssembly backend in headless
+# Chromium and uploads the page's own measurements.
+# Runs only when the demo's code or model list changes. Page text and links
+# (site/demo/index.html) are covered by the offline tests in demo-browser.yml.
+on:
+  pull_request:
+    paths: ["site/demo/*.js", "site/data/demo_models.json", "tests/browser/demo_live.mjs", "ci/workflows/demo-live.yml"]
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Comma-separated model ids (empty = all)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-live-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node tests/browser/demo_live.mjs demo_live_results.json
+        env:
+          DEMO_MODELS: ${{ github.event.inputs.models }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-live
+          path: |
+            demo_live_results.json
+            demo_live_results.png

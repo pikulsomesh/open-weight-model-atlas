@@ -9,6 +9,7 @@ Every network call in the pipeline goes through `Http.get`, which
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import hashlib
 import json
 import re
@@ -84,6 +85,7 @@ def sub_areas(scope: set[str] | None = None) -> dict[str, dict]:
     return out
 
 
+@functools.lru_cache(maxsize=1)   # size_band() runs several times per model; parsing the file each time took minutes
 def edge_cfg() -> dict:
     return taxonomy().get("edge") or {"max_params": 4e9, "size_bands": []}
 

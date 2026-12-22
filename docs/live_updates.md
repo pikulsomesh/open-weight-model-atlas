@@ -43,8 +43,12 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
    passes the same download and like bar the full ingest would apply to it, or comes from
    a known publisher and has at least 5 likes. Ids on `hf_inventory.allowlist` (for example models
    a leaderboard scored) that are not in the atlas yet are admitted whatever their age or
-   popularity, up to 10 a day. At most 25 a day in all: forced ids, then allowlist, then most liked. Nothing
-   admitted: the run ends here.
+   popularity, up to 100 a run. At most 150 a run in all: forced ids, then allowlist, then most liked. Nothing
+   admitted: the run ends here. A model that qualified but that the build then left out (no size,
+   no usable task) is listed with the reason in `data/live/not_added.json` and not picked again for
+   14 days, unless it gets an entry in `curated/model_overrides.yaml` or is forced. (Until
+   2026-12-22 the cap was 25 and such models were picked again on every run: on 2026-12-21 they
+   took 11 of the 25 places while 93 qualifying models waited.)
 2. **Ingest only those models** (`tools/live_ingest.py`). Start from the raw snapshot that the
    atlas on main was built from (`data/live/raw_source.json` names the run and artifact; every
    data build and refresh rewrites it, and raw artifacts are kept 90 days), add
@@ -56,7 +60,10 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
 4. **Scope check** (`tools/live_locality.py`). The affected sub-areas are those of the new
    models. A new model can become the best open model of its sub-area, so its whole sub-area
    is renormalized; every record, cell and frontier reference outside the affected sub-areas
-   must be identical to main. If so the update is LOCAL.
+   must be identical to a baseline: the same raw snapshot, code and measurements, built without
+   the new models. (Comparing with main itself also flagged pipeline fixes already merged on main,
+   and small shifts of the predicted speeds after new speed runs.) No model published on main may be
+   missing. If both hold, the update is LOCAL.
 5. **Publish.** A PR `data-live/<date>-<run>` with the changelog and the scope check. A LOCAL
    update is merged by the workflow and the site is redeployed (`pages.yml` is dispatched,
    since merges made with the workflow token trigger no workflows). A non-local update waits
@@ -77,7 +84,25 @@ ingest kept those stamps as real dates, and the scope check failed on 21 frontie
 Evidence levels are unchanged: Hub metadata and model-card scores are PUBLISHED, harness
 results are MEASURED, speed estimates are PREDICTED. Leaderboard scores (LMArena, MTEB,
 Open LLM Leaderboard and the others) are re-pulled only by the weekly full refresh, so a model
-released mid-week carries its model-card scores and its own measurements until then.
+released mid-week carries its model-card scores and its own measurements until then. The license texts
+in `curated/license_batches/` are also fetched only by the weekly refresh (about 13 minutes).
+
+## Keeping runs apart, and alerts
+
+`tools/update_watch.py` does all of this; the thresholds are at the top of the file.
+
+- Live and full runs queue separately, so a waiting full rebuild is never cancelled by a live run.
+- A full rebuild waits for live runs that already started, so it starts from every model they added.
+  Live runs do not start while a full rebuild is running, or (scheduled ones) while a `data-live/` or
+  `data-refresh/` PR is open. The models wait for the next run.
+- If main gets other data while a live run is building, that run is dropped and the next one picks
+  its models again.
+- The weekly PR lists every published model that is missing from the rebuild, with the reason.
+- A failed run, or data waiting for review, opens an issue assigned to the repository owner ("Daily
+  atlas update needs attention" or "Weekly atlas rebuild needs attention"). The next good run closes it.
+- `ci/workflows/atlas-watchdog.yml` runs four times a day. It starts the weekly rebuild if none
+  has started 5 hours after its slot, starts a live run if none ran for 30 hours, and opens an issue
+  if no update has reached main for more than 3 days.
 
 ## The What's new page
 
@@ -132,7 +157,7 @@ archive, so they outlive the 90 days.
 
 - Add specific models now: Actions > monthly-refresh > Run workflow, mode `live`,
   `force_ids` = `org/model,org/model2` (skips every filter and bar; still counts toward the
-  daily cap of 25).
+  cap of 150).
 - Test from a `claude/**` branch: push a commit whose message contains
   `[refresh mode=live max_admit=2]` (optionally `force_ids=...`, `reuse_run=<run id>`); the
   result is committed back onto that branch and no PR is opened.
