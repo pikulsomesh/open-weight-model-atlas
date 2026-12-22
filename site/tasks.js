@@ -7,7 +7,7 @@
   const LIC = window.ATLAS_LIC;
   const HF = "https://huggingface.co/";
   const PAGE = 15;
-  const st = { d: null, task: null, lic: "any", fit: false, limit: {} };
+  const st = { d: null, task: null, lic: "any", fit: true, limit: {} };
   const FIT = { yes: "Fits", compressed: "Fits if compressed to 4 bits", no: "Too big" };
   const size = (n) => (!n ? "size unknown" : n >= 1e9 ? `${+(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)}B parameters` : `${+(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M parameters`);
   const file = (gb) => (gb == null ? "Size unknown" : gb >= 1 ? `${+gb.toFixed(1)} GB` : `${Math.max(1, Math.round(gb * 1000))} MB`);
@@ -17,7 +17,7 @@
   const rowsOf = (tb) => {
     const tiers = LIC.USE_PRESETS.find((u) => u.id === st.lic).tiers;
     return tb.rows.map((r) => ({ id: r.model_id, score: r.score, m: st.d.models[r.model_id] }))
-      .filter((x) => tiers.includes(x.m.license) && (!st.fit || ["yes", "compressed"].includes(x.m.fits_16gb)));
+      .filter((x) => tiers.includes(x.m.license) && !(st.fit && x.m.fits_16gb === "no"));
   };
   const score = (tb, x) => `<strong>${x.score.toFixed(tb.digits)}</strong>${tb.unit.startsWith("%") ? "%" : ""}`;
   const badge = (m) => LIC.badge(m.license, m.license_note);
@@ -46,7 +46,7 @@
   function draw() {
     const t = st.d.tasks.find((x) => x.id === st.task), p = new URLSearchParams({ task: st.task });
     if (st.lic !== "any") p.set("lic", st.lic);
-    if (st.fit) p.set("fit", "1");
+    if (!st.fit) p.set("fit", "0");
     history.replaceState(null, "", "#" + p);
     $("results").innerHTML = `<p><strong>${esc(t.name)}.</strong> ${esc(t.plain)}</p>${t.tables.map(table).join("")}
       <p class="small muted">We found ${t.counts.open_models} well-used open models for this task on Hugging Face; ${t.counts.scored} of them have a score here.</p>`;
@@ -55,7 +55,7 @@
     const p = new URLSearchParams(location.hash.slice(1)), d = st.d;
     st.task = d.tasks.some((t) => t.id === p.get("task")) ? p.get("task") : st.task || d.tasks[0].id;
     st.lic = LIC.USE_PRESETS.some((u) => u.id === p.get("lic")) ? p.get("lic") : "any";
-    st.fit = p.get("fit") === "1";
+    st.fit = p.get("fit") !== "0";
     $("task").value = st.task; $("lic").value = st.lic; $("fit").checked = st.fit;
   }
   async function init() {
