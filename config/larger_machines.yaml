@@ -1,0 +1,29 @@
+# Bigger machines (24 GB and 32 GB), shown beside the 16 GB atlas and never mixed into it.
+#
+# The atlas's own scope does not change: a "small model" is still a model with role: edge in
+# config/taxonomy.yaml (16 GB, 4-core CPU), and no count, reference, cell or snapshot reads this
+# file. tools/larger_machines.py reads the published site/data/atlas.json and writes the separate
+# file site/data/larger.json.
+#
+# A bigger-machine model = a catalog model with no version that fits cpu_4c_16g and with a version
+# of at least min_cell_bits bits per weight that fits the bigger machine. 32 GB includes 24 GB.
+
+version: 0.1.0
+max_params: 8.0e+10        # above this no version of 3.5 bits or more fits 32 GB
+min_cell_bits: 3.5         # same rule as pipeline/build.py MIN_CELL_BITS
+memory_model: "Same as config/pipeline.yaml: weights + 4,096-token conversation + runtime overhead (PREDICTED), plus the image encoder file for image models."
+usable_memory: "Same reserves per class as config/pipeline.yaml fit_fallback (ASSUMPTION)."
+fits_fraction: 0.9         # same as compute_tiers.yaml fit_rule
+
+tiers:
+  - {id: pc_24g, name: "PC, 24 GB RAM", class: cpu, memory_gb: 24, examples: "Laptop or mini PC with 24 GB of memory, no graphics card needed"}
+  - {id: pc_32g, name: "PC, 32 GB RAM", class: cpu, memory_gb: 32, examples: "Laptop or desktop with 32 GB of memory, no graphics card needed"}
+  - {id: apple_24g, name: "Mac, 24 GB memory", class: apple, memory_gb: 24, examples: "MacBook Air, MacBook Pro or Mac mini with 24 GB"}
+  - {id: apple_32g, name: "Mac, 32 GB memory", class: apple, memory_gb: 32, examples: "MacBook Air, MacBook Pro or Mac mini with 32 GB"}
+  - {id: gpu_24g, name: "Graphics card, 24 GB", class: gpu, memory_gb: 24, examples: "NVIDIA GeForce RTX 3090 or 4090"}
+  - {id: gpu_32g, name: "Graphics card, 32 GB", class: gpu, memory_gb: 32, examples: "NVIDIA GeForce RTX 5090"}
+
+files:
+  # one GGUF repository per model, same preference as hf_inventory.variants in sources.yaml
+  max_age_days: 30         # the weekly run re-reads entries older than this
+  time_limit_s: 900
