@@ -11,4 +11,4 @@ Run the queue on GitHub-hosted runners by pushing to a `claude/**` branch with
 `queue=<path>` points at another list; `areas=` narrows it to some sub-areas.
 
 Hand-written lists: `speed_backfill_2026-12-22.txt` (models left without a usable speed by the whole-size rebuild) and
-`fp32_reruns_2026-12-22.txt` (speeds labelled FP32 that may be half precision; run with `hf_variants=FP32`).
+`fp32_reruns_2026-12-22.txt` (speeds labelled FP32 that may be half precision; run with `hf_variants=FP32`; 303 of 367 are still in the catalog).
