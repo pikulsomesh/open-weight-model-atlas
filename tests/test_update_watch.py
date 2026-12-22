@@ -1,0 +1,119 @@
+"""Unit tests for tools/update_watch.py (run gate, alerts, watchdog) and tools/live_not_added.py."""
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+import live_not_added  # noqa: E402
+import update_watch as uw  # noqa: E402
+
+SAT = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)
+
+
+def run(i, name, status="completed", conclusion="success", at="2026-12-26T06:00:00Z"):
+    return {"id": i, "display_title": name, "status": status, "created_at": at,
+            "conclusion": conclusion if status == "completed" else None}
+
+
+def test_workflow_matches_the_constants():
+    wf = (Path(__file__).resolve().parents[1] / ".github/workflows/monthly-refresh.yml").read_text()
+    assert f'cron: "{uw.FULL_MINUTE} {uw.FULL_HOUR} * * 6"' in wf and uw.FULL_WEEKDAY == 5
+    assert "run-name: monthly-refresh $" in wf and "'(full)' || '(live)'" in wf
+    assert all(f'B="{p}' in wf for p in uw.PR_PREFIXES)
+
+
+def test_gate_live():
+    pr = {"number": 7, "head": {"ref": "data-refresh/2026-12-26-1"}}
+    assert uw.gate_live([run(1, uw.LIVE_NAME, "in_progress")], [], "1", False) is None
+    for st in ("queued", "in_progress", "pending"):
+        assert "full rebuild" in uw.gate_live([run(2, uw.FULL_NAME, st)], [], "1", True)
+    assert "#7" in uw.gate_live([run(2, uw.FULL_NAME)], [pr], "1", False)
+    assert uw.gate_live([], [pr], "1", True) is None
+    assert uw.gate_live([], [{"number": 8, "head": {"ref": "claude/x"}}], "1", False) is None
+
+
+def test_last_full_slot():
+    f = lambda *a: uw.last_full_slot(datetime(*a, tzinfo=timezone.utc)).strftime("%m-%d %H:%M")  # noqa: E731
+    assert f(2026, 12, 26, 5, 16) == "12-19 05:17"
+    assert f(2026, 12, 26, 5, 17) == "12-26 05:17"
+    assert f(2027, 1, 1, 23, 0) == "12-26 05:17"
+
+
+def test_full_already_ran():
+    now = SAT
+    assert uw.full_already_ran([run(1, uw.FULL_NAME, "in_progress")], "2", now)["id"] == 1
+    assert uw.full_already_ran([run(1, uw.FULL_NAME)], "1", now) is None
+    assert uw.full_already_ran([run(1, uw.FULL_NAME, conclusion="failure")], "2", now) is None
+    assert uw.full_already_ran([run(1, uw.FULL_NAME, at="2026-12-25T06:00:00Z")], "2", now) is None
+
+
+def test_watchdog():
+    live = run(1, uw.LIVE_NAME)
+    assert uw.watchdog([live], "2026-12-25", SAT) == {"dispatch": "full", "stale": None}
+    assert uw.watchdog([live, run(2, uw.FULL_NAME, conclusion="cancelled")], None, SAT)["dispatch"] == "full"
+    # a failed rebuild is reported by its own alert, not restarted every few hours
+    assert uw.watchdog([live, run(2, uw.FULL_NAME, conclusion="failure")], None, SAT)["dispatch"] is None
+    assert uw.watchdog([live], None, SAT.replace(hour=8))["dispatch"] is None
+    wed = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+    assert uw.watchdog([live], None, wed)["dispatch"] == "live"
+    assert uw.watchdog([live, run(2, uw.FULL_NAME, "in_progress")], None, wed)["dispatch"] is None
+    assert uw.watchdog([], "2026-12-27", wed)["stale"] is None
+    assert "4 days" in uw.watchdog([], "2026-12-26", wed)["stale"]
+
+
+@pytest.mark.parametrize("results,landed,want", [
+    ({"gate": "success", "catalog": "success", "publish": "success"}, "merged", None),
+    ({"gate": "success", "catalog": "success", "publish": "skipped"}, "nochange", None),
+    ({"gate": "success", "catalog": "skipped", "publish": "skipped"}, "", None),
+    ({"gate": "success", "catalog": "success", "publish": "success"}, "superseded", None),
+    ({"gate": "success", "catalog": "failure", "publish": "skipped"}, "", "catalog job"),
+    ({"gate": "success", "catalog": "success", "publish": "success"}, "review", "review"),
+    ({"gate": "success", "catalog": "success", "publish": "success"}, "unmerged", "could not be merged"),
+    ({"gate": "success", "catalog": "success", "publish": "success"}, "", "without saying"),
+])
+def test_problem(results, landed, want):
+    got = uw.problem("live", results, landed)
+    assert got is None if want is None else want in got
+
+
+def test_report_opens_once_and_closes(monkeypatch):
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    issues, calls = [], []
+
+    def fake(path, method="GET", body=None):
+        calls.append((method, path))
+        if path.startswith("issues?"):
+            return [i for i in issues if i["state"] == "open"]
+        if method == "GET":
+            return []
+        if (method, path) == ("POST", "issues"):
+            issues.append({"number": 1, "state": "open", **body})
+            return issues[-1]
+        if method == "PATCH":
+            issues[0].update(body)
+        return {}
+
+    monkeypatch.setattr(uw, "gh", fake)
+    uw.report("live", "It broke.", "u")
+    assert issues[0]["assignees"] == ["o"]
+    calls.clear()
+    uw.report("live", "It broke.", "u2")
+    assert not [c for c in calls if c[0] != "GET"]
+    uw.report("live", "Something else.", "u3")
+    assert ("POST", "issues/1/comments") in calls
+    uw.report("live", None, "u4")
+    assert issues[0]["state"] == "closed"
+
+
+def test_not_added_ledger():
+    led = {"a/in": {"first_tried": "2026-12-01", "last_tried": "2026-12-01", "tries": 1, "reason": "x"},
+           "a/again": {"first_tried": "2026-12-01", "last_tried": "2026-12-01", "tries": 1, "reason": "x"}}
+    got = live_not_added.update(led, ["a/again", "a/gone", "a/ok"], {"a/in", "a/ok"}, {"a/again"},
+                                {"a/again": "unknown size"}, "2026-12-22")
+    assert set(got) == {"a/again", "a/gone"}
+    assert got["a/again"] == {"first_tried": "2026-12-01", "last_tried": "2026-12-22", "tries": 2, "reason": "unknown size",
+                              "had_override": False}
+    assert "no details" in got["a/gone"]["reason"]

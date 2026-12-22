@@ -417,13 +417,12 @@ areas:
         inclusion_rule: Cross-encoder or LLM-based rerankers with a published reranking result.
         hf_pipeline_tags: [text-ranking, text-classification]
         primary_metrics:
-          - {id: rerank_ndcg10, name: nDCG@10 on a fixed reranking suite (MEASURED by the atlas), kind: ranking, higher_is_better: true, weight: 0.5}
-          - {id: beir8_ndcg10, name: Mean nDCG@10 over 8 BEIR sets (one published comparison), kind: ranking, higher_is_better: true, weight: 0.5}
+          - {id: rerank_ndcg10, name: nDCG@10 on a fixed reranking suite, kind: ranking, higher_is_better: true, weight: 1.0}
         sources:
           - {name: "Decision Models as Rerankers (Gruber 2026)", url: "https://arxiv.org/abs/2611.35121", status: VERIFIED}
           - {name: MTEB reranking tasks, url: "https://github.com/embeddings-benchmark/results", status: UNVERIFIED}
         benchmark_gap: false
-        notes: In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers.
+        notes: In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers. Published BEIR means (Gruber 2026) are shown as context, not scored - only two models have both tests, so ranking on either one would compare different tests.
 
   - id: audio
     name: Audio (non-speech)

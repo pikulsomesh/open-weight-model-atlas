@@ -274,3 +274,25 @@ def test_compressed_files_follow_their_model_into_tasks():
     base = [rec(False, {"gpqa": sc()}, is_base_checkpoint=True), rec(True, {})]
     join_tasks_by_evidence(base, tax, owner)
     assert not base[0]["secondary_sub_areas"] and not base[1]["secondary_sub_areas"]
+
+def test_atlas_size_check():
+    from pipeline import validate as v
+
+    got = []
+    for mb in (85, 97, 103):
+        r = v.Report()
+        v.check_size(r, int(mb * 1e6))
+        got.append((len(r.errors), len(r.warnings)))
+    assert got == [(0, 0), (0, 1), (1, 0)]
+
+
+def test_tasks_scored_on_different_tests_are_flagged():
+    from tools.build_site_meta import mixed_tests
+
+    def rec(i, sub, *tests):
+        return {"model_id": f"a/{i}", "variant_repo_id": f"a/{i}",
+                "norm_score": {sub: {"value": 50.0, "components": {t: 50.0 for t in tests}}}}
+    apart = [rec(i, "asr", "x") for i in range(3)] + [rec(i, "asr", "y") for i in range(3, 6)] + [rec(9, "asr", "x", "y")]
+    shared = [rec(i, "chat", "x", "y") for i in range(5)] + [rec(i, "chat", "x") for i in range(5, 7)] + [rec(8, "chat", "y"), rec(9, "chat", "y")]
+    one = [rec(i, "ocr", "x") for i in range(3)] + [rec(4, "ocr", "y")]
+    assert mixed_tests(apart + shared + one) == ["asr"]

@@ -414,6 +414,7 @@
       <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `<span class="lic-part">, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong></span>` : ""}</p>
       <p class="task-def"><span class="def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}</span>
         ${sm.proxy_of ? `<strong>These scores come from ${esc(subMeta(sm.proxy_of).name.toLowerCase())} tests</strong>, not from a test of this task, so use them as a rough guide.` : ""}
+        ${sm.mixed_tests && !sm.proxy_of ? "Models here did not all take the same test, so a small gap between two scores may come from the test, not the model." : ""}
         ${sm.benchmark_gap && !sm.proxy_of ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
     $("score-info").innerHTML = `      <details class="how-scored"><summary>How the score works for this task</summary>
       <p class="small">On each benchmark below, the best open-weight model at full precision counts as 100% and every other model is a share of it. With two benchmarks, the score is their weighted average. <a href="guide.html#scores">More on reading a score</a>.</p>
