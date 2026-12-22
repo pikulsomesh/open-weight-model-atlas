@@ -3,11 +3,14 @@
 # Then tools/build_lineage.py writes site/data/lineage.json and docs/reports/lineage.*. It never adds or
 # removes a catalog model.
 #
-# Triggers: manual dispatch and pushes to claude/** whose head commit message contains "[lineage"
+# Schedule: Sundays, after the Saturday full refresh, so models added during the week get their labels.
+# Only new or changed repos are read again. Other triggers: manual dispatch and pushes to claude/** whose head commit message contains "[lineage"
 # (options: "[lineage full]", "[lineage limit=50]"). Results are committed back to the branch that ran it.
 name: lineage
 
 on:
+  schedule:
+    - cron: "23 11 * * 0"
   workflow_dispatch:
     inputs:
       full: {description: 'Fetch every repo again', type: boolean, default: false}
@@ -17,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # dispatch pages.yml after a commit on main
 
 concurrency:
   group: lineage-${{ github.ref }}
@@ -51,7 +55,10 @@ jobs:
         if: always()
         with: {name: lineage, path: data/lineage, retention-days: 30}
       - name: Commit
-        if: always()
+        # a branch keeps the evidence of a failed build; main only takes a complete result
+        if: always() && (github.ref_name != 'main' || success())
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -60,7 +67,12 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -qm "data: lineage evidence (run ${GITHUB_RUN_ID})"
           for i in 1 2 3; do
-            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            if git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"; then
+              if [ "${GITHUB_REF_NAME}" = main ]; then
+                gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" -f ref=main
+              fi
+              exit 0
+            fi
             sleep $((i * 10))
           done
           exit 1
