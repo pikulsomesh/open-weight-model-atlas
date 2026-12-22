@@ -1,0 +1,46 @@
+/* One-model page (model.html). Colours come from styles.css. */
+.model-page section { margin: 26px 0; }
+.model-page h1 { overflow-wrap: anywhere; margin: 6px 0 4px; }
+.model-page h2 { font-size: 1.2em; margin: 0 0 6px; }
+.model-page h3 { font-size: 1em; margin: 14px 0 4px; }
+.model-page p { max-width: 76ch; }
+.model-page td, .m-task, .model-page li, .model-page summary { overflow-wrap: anywhere; }
+.crumb { margin: 12px 0 0; }
+.m-sum { font-size: 1.05em; margin: 8px 0 10px; }
+.m-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; }
+.m-actions button { padding: 6px 12px; }
+.m-device { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; background: var(--panel); }
+.m-device label { font-weight: 600; }
+.m-device select { max-width: 100%; margin-left: 6px; background: var(--bg); }
+.m-verdict { font-size: 1.1em; margin: 10px 0 4px; }
+.m-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 18px; margin: 10px 0; }
+.m-facts dt { font-size: 0.85em; color: var(--muted); }
+.m-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.m-facts dd .small { font-weight: 400; }
+.m-device pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 8px 10px; border-radius: 6px; font-size: 0.85em; margin: 6px 0; }
+.m-device details summary, .model-page details > summary { cursor: pointer; }
+.model-page table tr.mine > * { background: var(--panel); }
+.model-page tr.mine th { box-shadow: inset 3px 0 0 var(--accent); }
+.model-page tbody th { color: var(--fg); font-weight: 500; }
+.model-page td.file { overflow-wrap: anywhere; min-width: 150px; }
+.fit { white-space: nowrap; }
+.fit.no, .fit.unknown { color: var(--muted); }
+.m-tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.m-task { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.m-task h3 { margin: 0 0 4px; }
+.m-task p { margin: 4px 0; }
+.m-rel { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 18px; }
+.m-rel li { padding: 5px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  /* Tables become stacked rows, each value with its column name. */
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.stack, table.stack tbody, table.stack tr { display: block; }
+  table.stack tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  table.stack th { display: block; border: 0; padding: 2px 8px; }
+  table.stack td { display: inline-block; border: 0; padding: 1px 4px 1px 8px; font-size: 0.94em; }
+  table.stack td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+  .model-page tr.mine { background: var(--panel); box-shadow: inset 3px 0 0 var(--accent); }
+  .model-page tr.mine th { box-shadow: none; }
+  .m-device select { margin: 4px 0 0; width: 100%; }
+  table.stack td:empty { display: none; }
+}

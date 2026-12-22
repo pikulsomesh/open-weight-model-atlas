@@ -23,6 +23,12 @@ cache/
 
 # built by tools/split_atlas.py in the pages workflow
 site/data/atlas/
+site/data/models/
+site/data/links/
+
+# built by tools/atlas_changes.py in the pages workflow (its source, data/changes/, is committed)
+site/data/changes/
+site/feed.xml
 
 # Paper build outputs (regenerate with paper/figures.py and latexmk)
 paper/generated/

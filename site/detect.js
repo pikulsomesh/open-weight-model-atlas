@@ -31,9 +31,15 @@
   }
   const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const save = (t) => { try { localStorage.setItem(KEY, t); } catch { /* storage blocked */ } };
-  // Plain example for a device class. The data's own example for the 4-core, 16 GB tier names the
-  // benchmark runner, which means little to a visitor, so it gets an everyday description here.
-  const PLAIN = { cpu_4c_16g: "A typical laptop or desktop with 16 GB of memory" };
+  // Plain example for a device class, where the data's own example names a test machine
+  // or a chip that means little to a visitor.
+  const PLAIN = {
+    cpu_4c_16g: "A typical laptop or desktop with 16 GB of memory",
+    cpu_4c_8g: "An entry-level laptop with 8 GB of memory",
+    apple_16g: "MacBook or Mac mini with an M1 chip or newer, 16 GB of memory",
+    apple_8g: "MacBook Air with an M1 chip or newer, 8 GB of memory",
+    phone_8g: "A recent high-end phone with 8 GB of memory",
+  };
   const example = (t) => (t ? PLAIN[t.id] || t.representative || "" : "");
   window.ATLAS_DEVICE = { guess, saved, save, example };
 })();

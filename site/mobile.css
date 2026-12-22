@@ -1,0 +1,144 @@
+/* Phones and small tablets. Loaded last on every page; every rule sits inside a media query,
+   so the desktop view does not change. 860px is where the filter sidebar folds away (atlas.css). */
+.sheet-head, .sheet-foot { display: none; }
+
+@media (max-width: 860px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* iOS zooms the page when a field with text under 16px gets focus. */
+  select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { font-size: 16px !important; }
+
+  /* Tap targets: about 44px for controls, more line space for links in lists. */
+  button, select, input[type="search"], input:not([type]), input[type="number"], a.btn-primary, a.btn-secondary { min-height: 44px; }
+  a.btn-primary, a.btn-secondary { padding: 9px 14px; }
+  button.link { min-height: 44px; padding: 0; }
+  .theme-toggle { width: 44px; height: 44px; }
+  header.top .brand, header.top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  header.top { padding-bottom: 2px; row-gap: 0; }
+  summary { padding-top: 10px; padding-bottom: 10px; }
+  .f-more > summary.f-head { padding: 10px 0; margin: 0; }
+  .lic-legend a { display: inline-block; padding: 11px 0; }
+  input[type="range"] { height: 32px; }
+  .opt { min-height: 44px; align-content: center; align-items: center; padding: 6px; font-size: 1.05em; }
+  .opt input[type="radio"], .opt input[type="checkbox"], .lic-set input { width: 20px; height: 20px; transform: none; }
+  .f-area { min-height: 44px; font-size: 1.05em; }
+  fieldset.lic-set label { min-height: 40px; }
+  .pick-actions { gap: 4px 20px; }
+  .pick-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+  .viz-legend button { min-height: 40px; padding: 4px 12px; }
+  a.pill { padding: 9px 12px; }
+  .doc-nav a { min-height: 44px; }
+  .doc-steps li { margin: 0; }
+  .doc-steps li a, #g-tasklist li a, .g-ex .open a { display: inline-block; padding: 9px 0; }
+  .chip { min-height: 40px; padding: 4px 14px; margin: 4px 4px 4px 0; }
+  label.file { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; }
+  .pick-name { display: inline-block; padding: 6px 0; margin: -6px 0; }
+  .cmp-tray .chip { min-height: 0; margin: 0; }
+  .cmp-tray .chip button { min-width: 40px; }
+  .pin .x { min-width: 40px; min-height: 36px; }
+
+  /* Smallest text. */
+  .ev { font-size: 11px; }
+  .lic .lic-code { font-size: 11px; }
+  .badge { font-size: 12px; }
+  #matrix td .q, #matrix td .sp { font-size: 12px; }
+  #matrix td .ev { font-size: 0; border: 0; padding: 0 2px; }
+  #matrix td .ev::before { font-size: 12px; margin: 0; }
+  .lic, .small .lic { font-size: 12px; }
+  #matrix th .small { font-size: 12px; }
+  #matrix .lic, .detail .lic, table .lic { display: inline-block; }
+
+  /* Wide tables scroll inside their box; a shadow at the edge shows there is more. */
+  .table-wrap {
+    overflow-x: auto; overscroll-behavior-x: contain;
+    position: relative; /* keeps screen-reader-only text in the cells inside the scroll box */
+    background:
+      linear-gradient(to right, var(--sheet-bg, var(--bg)) 30%, transparent) left / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--sheet-bg, var(--bg)) 30%, transparent) right / 32px 100% no-repeat local,
+      linear-gradient(to right, color-mix(in srgb, var(--fg) 22%, transparent), transparent) left / 12px 100% no-repeat scroll,
+      linear-gradient(to left, color-mix(in srgb, var(--fg) 22%, transparent), transparent) right / 12px 100% no-repeat scroll;
+  }
+  .panel, .detail, .research-box { --sheet-bg: var(--panel); }
+
+  /* Filter button stays in reach while the results scroll. */
+  .filters-toggle { position: sticky; top: 0; z-index: 5; font-size: 0.95em; line-height: 1.35; }
+  .shortlist, #sub-info, .run-panel { scroll-margin-top: 72px; }
+
+  /* Filters and model details open as a sheet over the page (mobile.js adds .sheet). */
+  html.sheet-open, html.sheet-open body { overflow: hidden; }
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / 0.45); }
+  .sheet { position: fixed !important; inset: 0 auto 0 0; z-index: 40; width: min(100%, 440px); max-height: none; margin: 0;
+    overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 0; background: var(--bg); }
+  .filters.sheet { padding: 0 16px; }
+  .filters.sheet .sheet-head, .filters.sheet .sheet-foot { display: flex; align-items: center; gap: 12px; position: sticky; z-index: 2;
+    background: var(--bg); margin: 0 -16px; padding: 6px 16px; }
+  .filters.sheet .sheet-head { top: 0; margin-bottom: 14px; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .filters.sheet .sheet-foot { bottom: 0; border-top: 1px solid var(--line); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .sheet-head strong { font-size: 1.15em; }
+  .sheet-head button { width: 44px; padding: 0; font-size: 1.3em; line-height: 1; }
+  .sheet-foot button { flex: 1; font-weight: 600; }
+  .detail.sheet { inset: 0; width: 100%; padding: 12px 16px calc(24px + env(safe-area-inset-bottom)); --sheet-bg: var(--bg); }
+  .detail.sheet .close { position: sticky; float: right; top: 0; z-index: 2; }
+  .detail .close { min-width: 44px; font-size: 1.2em; }
+  .detail h2 { margin-right: 52px; overflow-wrap: anywhere; word-break: normal; }
+  .detail .grid { grid-template-columns: minmax(0, 1fr); }
+  .detail .grid > div { min-width: 0; }
+  .detail td, .detail th { overflow-wrap: anywhere; }
+  /* Score table: metric, then value and evidence, then the source on its own line. */
+  .detail .grid > div > table thead { display: none; }
+  .detail .grid > div > table tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .detail .grid > div > table td { padding: 0; border: 0; }
+  .detail .grid > div > table td:first-child, .detail .grid > div > table td:last-child { grid-column: 1 / -1; }
+  .detail .grid > div > table td:first-child { font-weight: 600; }
+}
+
+@media (max-width: 640px) {
+  /* The menu shares one row where it fits (430px and up). */
+  header.top nav { flex-wrap: nowrap; justify-content: space-between; gap: 8px; font-size: 0.94em; }
+  .prose p, .prose li, .doc-main p { overflow-wrap: break-word; }
+  details.q-section { padding-left: 12px; padding-right: 12px; }
+
+  /* Compare-all-devices table: a narrower first column leaves room for two devices. */
+  #matrix tbody th { min-width: 132px; max-width: 148px; font-size: 0.92em; }
+  #matrix thead th { min-width: 88px; max-width: 112px; font-size: 12px; }
+  #matrix td { min-width: 88px; }
+
+  /* "What can your device run": one card per task instead of five squeezed columns. */
+  table.kit, table.kit tbody { display: block; }
+  table.kit thead { display: none; }
+  table.kit tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.kit td { display: block; width: auto; padding: 0; border: 0; }
+  table.kit td.task, table.kit td:nth-child(2) { grid-column: 1 / -1; width: auto; }
+  table.kit td.task { font-size: 0.95em; color: var(--muted); }
+  table.kit td:nth-child(2) a { font-size: 1.08em; font-weight: 600; }
+  table.kit td.mem, table.kit td.alt { display: none; }
+
+  table.g-devices { font-size: 13px; }
+  table.g-devices th, table.g-devices td { padding-right: 4px; }
+  table.g-devices thead th.num { max-width: 6.6em; }
+  table.g-devices a.pill { padding: 9px 8px; }
+  #g-tasklist ul { columns: 1; }
+  .g-examples, .cu-grid, .fam-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* Findings charts are drawn narrower on phones (findings_more.js, findings_router.js), so labels stay readable. */
+  svg.fchart .tick, svg.fchart .axis, .cu-chart .tick, .cu-chart .axis { font-size: 11.5px; }
+  text.dlabel { font-size: 11px; }
+  td.hm { font-size: 11px; }
+
+  /* Try it live. */
+  fieldset { padding-left: 10px; padding-right: 10px; }
+  fieldset > * { min-width: 0; max-width: 100%; }
+  fieldset .row label { min-width: 0; flex: 1 1 100%; }
+  .composer .row > label.small { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; }
+  .composer .row > label.small select { flex: 1; min-width: 0; max-width: none; }
+  .composer .row .grow { display: none; }
+  .composer #run { flex: 1; }
+  .convo { min-height: 0; }
+  #add-model label, #add-model input, #add-model select { width: 100%; }
+  .share { overflow-wrap: anywhere; }
+
+  /* Model page: one highlight for the whole stacked row of the visitor's device. */
+  .model-page table.stack tr.mine > * { background: none; }
+}
+
+/* Phones: the five menu items use two rows rather than shrink further. */
+@media (max-width: 430px) { header.top nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; } }

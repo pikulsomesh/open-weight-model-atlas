@@ -16,9 +16,19 @@ if [ -f site/data/atlas.json ]; then
   python3 tools/annotate_demo_models.py site/data/atlas.json "$OUT/data/demo_models.json"
   # Every published count, from the snapshot being published (definitions in the script).
   python3 tools/atlas_counts.py site/data/atlas.json "$OUT/data/counts.json"
+  # Family links for the model pages (base, derived and sibling models).
+  python3 tools/build_model_links.py site/data/atlas.json "$OUT/data/links"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
 fi
+rm -rf "$OUT/data/changes" "$OUT/feed.xml"   # left over from a local render
+# What's new page: weekly change summaries and the RSS feed (from data/changes, see docs/live_updates.md).
+if [ -f data/changes/state.json ] && [ -f site/data/atlas.json ]; then
+  CONFIG=site/config.js; [ "$ANON" = "--anonymous" ] && CONFIG=site/config.anonymous.js
+  python3 tools/atlas_changes.py render --out "$OUT/data/changes" --feed "$OUT/feed.xml" --config "$CONFIG"
+fi
+# No feed (anonymous copy): drop the tag that advertises it to feed readers.
+[ -f "$OUT/feed.xml" ] || sed -i '/type="application\/rss+xml"/d' "$OUT/whats-new.html"
 # Hot-swap router results for the Findings page (newest complete bench/hotswap run; copies numbers only).
 if [ -d bench/hotswap/results ]; then python3 tools/build_router_findings.py "" "$OUT/data/router.json"; fi
 if [ "$ANON" = "--anonymous" ]; then
