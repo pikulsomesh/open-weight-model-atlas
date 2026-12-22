@@ -1,0 +1,27 @@
+name: Share a speed test
+description: Send the result of the atlas speed test (speedtest/atlas_speedtest.py) from your own computer
+title: "[speed] "
+labels: ["speed-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form and your GitHub account name are **public**. The report below is all that is sent. Please check it before you press the button.
+        An automatic check reads it, a person approves it, and then the site shows it as **user-reported**, apart from the atlas's own measurements and without your account name.
+  - type: textarea
+    id: report
+    attributes:
+      label: Speed report
+      description: Filled in by the speed test. If it is empty, paste the whole contents of `atlas-speed-report.json` here.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you send
+      options:
+        - label: I ran this test myself and did not change the numbers.
+          required: true
+        - label: The report may be published as open data under CC BY 4.0.
+          required: true

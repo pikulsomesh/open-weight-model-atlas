@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test your computer's speed · Open-Weight Model Atlas</title>
+  <meta name="description" content="Time open models on your own computer with one command, and see the speeds other people reported.">
+  <script src="theme.js"></script>
+  <script src="counter.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="speeds.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="whats-new.html">What's new</a> <a href="about.html">Research</a></nav>
+  </header>
+  <main class="prose wide">
+    <h1>How fast is your computer?</h1>
+    <p class="lede">
+      One command times a few open models on your own computer. You see the result first, and you decide whether to share it.
+      Shared results help people with the same computer know what to expect.
+    </p>
+
+    <section id="run">
+      <h2>Run the test</h2>
+      <p>You need <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.8 or newer. Open a terminal and paste:</p>
+      <div class="os-pick" role="group" aria-label="Your system">
+        <button type="button" data-os="unix" aria-pressed="true">Mac or Linux</button>
+        <button type="button" data-os="win" aria-pressed="false">Windows</button>
+      </div>
+      <pre class="cmd" id="cmd" tabindex="0"></pre>
+      <p><button type="button" id="copy">Copy the command</button> <span id="copied" class="muted small" role="status"></span></p>
+      <p class="small muted" id="modes"></p>
+    </section>
+
+    <section class="two">
+      <div>
+        <h2>What it records</h2>
+        <ul>
+          <li>Processor, graphics chip and memory size</li>
+          <li>System name and version, such as macOS 15.1</li>
+          <li>Memory free at the start, and whether you are on battery</li>
+          <li>The speeds, the memory the test used, and the date</li>
+        </ul>
+        <p class="small">Add <code>--what</code> to the command to see these for your computer without running the test.</p>
+      </div>
+      <div>
+        <h2>What it leaves out</h2>
+        <ul>
+          <li>Your name, computer name and folders</li>
+          <li>Serial numbers and network address</li>
+          <li>Your files and anything you typed</li>
+        </ul>
+        <p class="small">Sharing uses a public GitHub form, so you need a GitHub account, and that account shows on the form.
+          The table below leaves it out. The form is posted only when you press the button there.</p>
+      </div>
+    </section>
+
+    <section id="reported">
+      <h2>Speeds people reported <span class="ev user">USER-REPORTED</span></h2>
+      <p>These come from people's own computers. The atlas did not see the runs, so they stay apart from its
+        <a href="measured.html">own measurements</a> and do not change any score or pick.</p>
+      <p id="empty" hidden>No one has shared a result yet. Yours would be the first.</p>
+      <div id="table" hidden>
+        <label>Find your computer <input type="search" id="q" placeholder="for example M2 or RTX 4060"></label>
+        <p class="small muted" id="count" role="status"></p>
+        <div class="table-wrap"><table class="speeds">
+          <thead><tr><th>Computer</th><th>Model</th><th>Runs on</th><th class="num">Writes</th><th class="num">Reads</th><th class="num">Reports</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <p class="small muted">Speeds are tokens per second; a token is about three quarters of a word. "Writes" is how fast the answer appears,
+          "Reads" is how fast the model takes in your text. With several reports, the middle value is shown.
+          <a href="data/user_speeds.csv" download>Download the data</a> (CC BY 4.0).</p>
+      </div>
+      <details>
+        <summary>How reports are checked</summary>
+        <p>An automatic check sends back anything the test could not have written, and exact repeats. It also points out results
+          that look wrong, such as a speed the computer's memory could not deliver, a larger model beating a smaller one, or a
+          result far from others on the same hardware. A person then approves each report before it is shown.
+          These checks catch mistakes and junk. They cannot prove that a plausible number is honest.</p>
+      </details>
+    </section>
+  </main>
+  <footer id="footer">
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="speeds.js"></script>
+</body>
+</html>

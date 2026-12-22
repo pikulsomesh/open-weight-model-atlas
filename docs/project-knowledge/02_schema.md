@@ -20,7 +20,7 @@
 
 | Level | Meaning | Examples |
 |---|---|---|
-| `MEASURED` | We ran it with the `bench/` harness, or a community member did (`measured_by: project \| community`). Requires `hardware` and `backend` for speed. | tok/s on a GitHub-hosted runner |
+| `MEASURED` | We ran it with the `bench/` harness (`measured_by: project`). Speeds sent in by other people are USER-REPORTED and are not atlas entries (`speedtest/README.md`). Requires `hardware` and `backend` for speed. | tok/s on a GitHub-hosted runner |
 | `PUBLISHED` | Taken from a paper, model card, leaderboard or provider metadata (incl. HF API fields such as safetensors param counts and file sizes). | Open ASR Leaderboard WER; HF file size |
 | `PREDICTED` | Computed by us from other quantities. | bandwidth-based tok/s; retention from `curated/quant_retention.csv`; `min_mem_gb` |
 
