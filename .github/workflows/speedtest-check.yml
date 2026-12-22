@@ -28,6 +28,32 @@ jobs:
         shell: bash
       - run: python3 speedtest/atlas_speedtest.py --mode quick --yes --no-share --out report.json
         shell: bash
+      - name: Mac processor run, with the graphics chip switched off
+        if: runner.os == 'macOS'
+        run: python3 speedtest/atlas_speedtest.py --mode quick --cpu-only --yes --no-share --out cpu.json
+      - name: Diagnose (temporary)
+        if: always() && runner.os == 'Windows'
+        shell: bash
+        run: |
+          H="$LOCALAPPDATA/atlas-speedtest"
+          cat > d.py <<'PY'
+          import sys; sys.path.insert(0, "speedtest")
+          from pathlib import Path
+          import atlas_speedtest as s, os
+          c = Path(os.environ["LOCALAPPDATA"]) / "atlas-speedtest"
+          m = s.MODELS["qwen3-0.6b:Q4_K_M"]
+          s.fetch(f"https://huggingface.co/{m['repo']}/resolve/{m['revision']}/{m['file']}", c / "m.gguf", m["sha256"], "model")
+          v, p = s.get_llama_bench(c, True), s.get_llama_bench(c, False)
+          Path("exes.txt").write_text(f"{v}\n{p}\n")
+          PY
+          python3 d.py
+          while read -r exe; do exe="${exe%$'\r'}"
+            for extra in "" "-dev none" "-v"; do
+              echo "=== $exe [$extra]"
+              rc=0; "$exe" -m "$H/m.gguf" -ngl 0 -p 64 -n 8 -r 1 -o json $extra > o.txt 2> e.txt || rc=$?
+              echo "exit $rc, output bytes $(wc -c < o.txt)"; tail -4 e.txt
+            done
+          done < exes.txt
       - name: The report passes the checks
         shell: bash
         run: |

@@ -372,7 +372,9 @@ def backend_of(row: dict, device: str) -> str:
 
 
 def test_model(exe: Path, gguf: Path, key: str, device: str, depth: int, report: dict) -> dict:
-    where = ["-ngl", "99"] if device == "gpu" else ["-ngl", "0", "-dev", "none"]
+    where = ["-ngl", "99" if device == "gpu" else "0"]
+    if device == "cpu" and platform.system() == "Darwin":
+        where += ["-dev", "none"]  # the only Mac build has Metal in it; elsewhere a processor-only build is used
     base = ["-m", str(gguf), *where]
     tests = ["-p", "0", "-n", "128", "-d", str(depth)] if depth else ["-p", "512", "-n", "128"]
     rows, peak, _ = bench(exe, [*base, *tests, "-r", str(REPEATS)])
@@ -486,23 +488,27 @@ def main(argv=None) -> int:
 
     vulkan = machine["gpu"] or list(Path("/dev/dri").glob("renderD*")) or platform.system() == "Windows"
     want_gpu = not a.cpu_only and bool(vulkan if platform.system() != "Darwin" else machine["gpu"])
-    exe = Path(a.llama_bench) if a.llama_bench else get_llama_bench(cache, want_gpu)
+    programs = {}
     report = {"schema": SCHEMA, "test_version": TEST_VERSION, "mode": a.mode,
               "date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "machine": machine,
               "engine": {"llama_cpp_build": None, "commit": "", "own_build": bool(a.llama_bench)},
               "settings": {}, "results": []}
-    if want_gpu and platform.system() != "Darwin":
-        # A graphics build also runs without a usable graphics chip; then the test uses the processor.
-        listed = run([str(exe), "--list-devices"], 120)
-        want_gpu = bool(re.search(r"^\s*(Vulkan|CUDA|ROCm|HIP|SYCL)\d+:", listed, re.M | re.I))
-    devices = (["gpu"] if want_gpu else []) + (["cpu"] if not want_gpu or a.mode == "full" else [])
+    if want_gpu:
+        programs["gpu"] = Path(a.llama_bench) if a.llama_bench else get_llama_bench(cache, True)
+        if platform.system() != "Darwin":  # is there a graphics chip that this build can use?
+            listed = run([str(programs["gpu"]), "--list-devices"], 120)
+            if not re.search(r"^\s*(Vulkan|CUDA|ROCm|HIP|SYCL)\d+:", listed, re.M | re.I):
+                say("No usable graphics chip was found, so the test uses the processor.")
+                del programs["gpu"]
+    if "gpu" not in programs or a.mode == "full":
+        programs["cpu"] = Path(a.llama_bench) if a.llama_bench else get_llama_bench(cache, False)
     out = Path(a.out or "atlas-speed-report.json").resolve()
     for key in keys:
         spec = MODELS[key]
         name = key.replace(":", " ")
         gguf = fetch(f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{spec['file']}",
                      cache / spec["file"], spec["sha256"], f"{name} ({spec['bytes'] / 1e9:.1f} GB)")
-        for device in devices:
+        for device, exe in programs.items():
             for depth in ([0, 4096] if a.mode == "full" else [0]):
                 say(f"Timing {name} on the {'graphics chip' if device == 'gpu' else 'processor'}"
                     + (" with a long text before it" if depth else ""))
