@@ -30,3 +30,15 @@ aliases:
   - model_id: nvidia/Nemotron-Orchestrator-8B
     repos: [bartowski/nvidia_Orchestrator-8B-GGUF]
     reason: "The uploader left out 'Nemotron'; publisher and size agree"
+  - model_id: MBZUAI/AIN
+    repos: [zachq2122/MBZUAI-AIN-7B]
+    reason: "The uploader shortened or extended the name; the repository declares this model as its base and the parameter counts are identical"
+  - model_id: llm-jp/llm-jp-4-vl-9b
+    repos: [tokinasin/llm-jp-4-vl-9b-GGUF-v0.1]
+    reason: "The uploader shortened or extended the name; the repository declares this model as its base and the parameter counts are identical"
+  - model_id: datalab-to/chandra
+    repos: [prithivMLmods/chandra-OCR-GGUF]
+    reason: "The uploader shortened or extended the name; the repository declares this model as its base and the parameter counts are identical"
+  - model_id: ZERO-POINT-AI/MARTHA-LXVII.8B_QWEN-3.5-3.6_prune_9b-3.6_base
+    repos: [mradermacher/MARTHA-LXVII.8b-i1-GGUF]
+    reason: "The uploader shortened or extended the name; the repository declares this model as its base and the parameter counts are identical"

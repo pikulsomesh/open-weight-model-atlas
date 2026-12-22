@@ -27,6 +27,7 @@ import pandas as pd
 
 from pipeline._env import get_key
 from pipeline.classify import hub_params, settle_params
+from pipeline.helper_repos import helper_kind, refused
 from pipeline.variant_match import helper_file, same_model
 from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today
 
@@ -559,7 +560,11 @@ def main() -> int:
 
     def excluded(mid: str) -> bool:
         return (mid in deny or mid.split("/")[0].lower() in ex_authors
-                or any(p.search(mid.split("/")[-1]) for p in ex_pats))
+                or any(p.search(mid.split("/")[-1]) for p in ex_pats)
+                or (mid not in allow and refused(mid, mid in in_catalog)))
+
+    prev = previous_atlas()
+    in_catalog = prev["models"]
 
     # ---- 1. candidate listing: top-by-downloads per tag, then the extra listings
     picked: dict[str, dict] = {}
@@ -580,6 +585,9 @@ def main() -> int:
         for m in rows:
             mid = m["id"]
             if excluded(mid) or m.get("private") or m.get("disabled"):
+                if refused(mid, mid in in_catalog) and (m.get("downloads") or 0) >= 10000:
+                    filtered_log.append({"listing": label, "model_id": mid, "downloads": m.get("downloads"),
+                                         "likes": m.get("likes"), "reason": f"helper_{helper_kind(mid)}"})
                 continue
             if label.startswith("trending") and is_quantized_repo(m):
                 # a trending quant (e.g. a new ternary GGUF) points at an original worth listing
@@ -608,7 +616,6 @@ def main() -> int:
     # dip under a listing bar or the Hub listing order shifts (a rebuild on 2026-12-09 otherwise dropped
     # 133 cataloged models, some with MEASURED rows). It leaves only if the Hub detail call fails
     # (deleted, renamed, private) or a filter rule now rejects it.
-    prev = previous_atlas()
     for mid in sorted(prev["models"] - set(picked)):
         if not excluded(mid):
             picked[mid] = {"listing": {"id": mid}, "tags_from": ["previous_atlas"]}
@@ -640,7 +647,8 @@ def main() -> int:
         if i % 50 == 0:
             log(f"ingest_hf: details {i}/{len(picked)} (calls {http.calls}, cache {http.cache_hits})")
 
-    mdf = pd.DataFrame(models)
+    # the Hub answers a renamed repository under its new id, which the catalog may already hold
+    mdf = pd.DataFrame(models).drop_duplicates("model_id", ignore_index=True)
 
     # ---- 3. quantized variants for top text / VLM originals
     vdf = pd.DataFrame(fetch_variants(http, mdf, cfg["variants"], args.max_variants_models,

@@ -117,3 +117,27 @@ def test_file_pick_follows_the_guide():
     assert pick_file([v("Q4_K_M", 4.89)], "text.chat", "pc")[1] is None
     # no GGUF files: score, then speed
     assert best([v("f32", 32, "none", speed=1), v("INT8", 8, "torch_dynamic", speed=2)]) == "INT8"
+
+
+def test_helper_repositories_are_told_apart_from_models():
+    from pipeline.helper_repos import helper_kind
+
+    assert helper_kind("someone/Qwen5-9B-DFlash2") == "draft"
+    assert helper_kind("someone/FLUX.3-ControlNet-Canny") == "addon"
+    assert helper_kind("someone/bigvgan_v3") == "part"
+    for full in ("SG161222/Realistic_Vision_V5.1_noVAE", "fixie-ai/ultravox-v0_5-llama-3_2-1b",
+                 "NVEagle/Eagle-X5-7B", "mlabonne/NeuralBeagle14-7B", "Qwen/Qwen3-8B",
+                 "Lykon/AnyLoRA", "Uminosachi/realisticVisionV51_v51VAE-inpainting"):
+        assert helper_kind(full) is None, full
+
+
+def test_cataloged_helper_leaves_only_with_approval(monkeypatch):
+    from pipeline import helper_repos as h
+
+    listed = {"a/x-DFlash": "draft"}
+    monkeypatch.setattr(h, "_curated", lambda: (listed, frozenset(), False))
+    assert not h.refused("a/x-DFlash", in_catalog=True)
+    assert h.refused("a/x-DFlash", in_catalog=False)
+    monkeypatch.setattr(h, "_curated", lambda: (listed, frozenset(), True))
+    assert h.refused("a/x-DFlash", in_catalog=True)
+    assert not h.refused("a/y-DFlash", in_catalog=True)
