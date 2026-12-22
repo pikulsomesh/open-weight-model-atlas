@@ -174,25 +174,23 @@
 
   // What the model's own files say it can do. Stated, not tested: every row names where it was read.
   function features() {
-    const f = st.links?.features;
-    if (!f) return "";
+    const f = st.links?.features, lang = st.links?.languages;
     const from = (k) => ({ template: `says its ${ext(hf(st.id) + "/tree/main", "chat template")}`, tags: `says its ${ext(hf(st.id), "model page")}` }[f.from?.[k]] || "");
     const row = (name, what, val, src) => `<tr><th scope="row">${name}<div class="small muted">${what}</div></th><td data-l="Stated">${val}</td><td data-l="Where" class="small">${src}</td></tr>`;
     const unk = '<span class="muted">Not stated</span>', rows = [];
-    if (/^(text|vision|multimodal)$/.test(st.orig.area) || f.tools || f.thinking || f.json) {
+    if (f) {
       rows.push(row("Tool calling", "can ask your program to run a function, such as a search", f.tools ? "✓ Yes" : f.tools === false ? "✗ Not in its chat template" : unk, from("tools")));
       rows.push(row("Thinking mode", "works through a problem step by step before it answers", { switch: "✓ Yes, can be turned on or off", yes: "✓ Yes" }[f.thinking] || unk, from("thinking")));
       rows.push(row("Structured output", "answers in a format you define, such as JSON", f.json ? "✓ Yes" : unk, f.json ? from("json") : "Many programs that run models can enforce a format themselves"));
     }
-    if (f.languages?.length) {
-      let names; try { names = new Intl.DisplayNames(["en"], { type: "language" }); } catch { /* old browser */ }
-      const say = (c) => { try { return names?.of(c) || c; } catch { return c; } };
-      const l = f.languages.map(say);
-      rows.push(row("Languages", "", esc(l.slice(0, 12).join(", ")) + (l.length > 12 ? ` and ${l.length - 12} more` : ""), `says its ${ext(hf(st.id), "model page")}`));
+    if (lang) {
+      const l = lang.names, page = ext(hf(st.id), "model page");
+      rows.push(row("Languages", "", esc(l.slice(0, 12).join(", ")) + (l.length > 12 ? ` and ${l.length - 12} more` : ""),
+        { listed: `listed on its ${page}`, text: `named in the text of its ${page}`, base: "stated by the model it is built on, not by this one" }[lang.from]));
     }
     if (!rows.length) return "";
     return `<section id="features"><h2>What it says it can do</h2><div class="table-wrap"><table class="stack"><thead><tr><th>Feature</th><th>Stated?</th><th>Where</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
-      <p class="small muted">${ev("PUBLISHED")} These are the maker's own statements, read ${esc(f.read)}. The atlas has not tested how well they work.</p></section>`;
+      <p class="small muted">${ev("PUBLISHED")} These are the maker's own statements${f ? `, read ${esc(f.read)}` : ""}. The atlas has not tested how well they work.</p></section>`;
   }
 
   // Best score of a task among this model's files: the original first, else the highest file score.

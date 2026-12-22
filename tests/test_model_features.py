@@ -5,8 +5,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 from fetch_model_features import features  # noqa: E402
 
 
-def entry(tpl=None, tags=(), **card):
-    return {"config": {"tokenizer_config": {"chat_template": tpl}} if tpl else {}, "tags": list(tags), "cardData": card}
+def entry(tpl=None, tags=()):
+    return {"config": {"tokenizer_config": {"chat_template": tpl}} if tpl else {}, "tags": list(tags)}
 
 
 def test_tools_come_from_template_code_not_prompt_text():
@@ -17,13 +17,12 @@ def test_tools_come_from_template_code_not_prompt_text():
     assert features(entry(tags=["function-calling"]))["from"] == {"tools": "tags"}
 
 
-def test_thinking_json_and_languages():
+def test_thinking_and_json():
     assert features(entry("{% if enable_thinking %}<think>{% endif %}"))["thinking"] == "switch"
     assert features(entry("<think>{{ messages }}"))["thinking"] == "yes"
     assert features(entry("{{ messages }}"))["thinking"] is None
     assert features(entry("{{ messages }}"))["json"] is None
     assert features(entry("{% if response_format %}{% endif %}"))["json"] is True
-    assert features(entry(language="en"))["languages"] == ["en"]
 
 
 def test_named_templates_and_gguf_fallback():

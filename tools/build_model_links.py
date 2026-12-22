@@ -5,8 +5,9 @@ Writes <out>/<shard>.json (same shards as tools/split_atlas.py, read by site/mod
   {model_id: {"base": [row, ...],            # nearest first: base, base of the base, ...
               "derived": {"n": 40, "top": [row, ...]},
               "siblings": {"n": 12, "top": [row, ...]}}}
-  plus "features": tool calling, thinking mode, JSON output and languages as stated by the model's
-  own files (data/features/model_features.json, tools/fetch_model_features.py), when read.
+  plus "features": tool calling, thinking mode and JSON output as stated by the model's own files
+  (data/features/model_features.json, tools/fetch_model_features.py), and "languages": the ones its
+  card claims (languages.json beside the atlas file, tools/language_claims.py), when read.
 A row is [model_id, params_total, license_tier, main task, score, evidence level, role]; a base
 model the atlas does not list is a row with only its id. Models without any link are left out.
 The base model is the one named on the Hugging Face model card (base_model), so "built on" covers
@@ -41,7 +42,22 @@ def summarize(records: list[dict]) -> dict:
     }
 
 
-def build_links(records: list[dict], features: dict | None = None) -> dict:
+def claimed_languages(data: dict) -> dict:
+    """languages.json -> {model_id: {"names": [...], "from": "listed" | "text" | "base"}}.
+
+    "listed" = the card's language list (plus any the text adds), "text" = only the card's text names
+    them, "base" = only the base model's card does. Models with no claim are left out."""
+    names, out = data.get("names", {}), {}
+    for m, e in data.get("models", {}).items():
+        own = [*e.get("l", []), *e.get("s", [])]
+        codes = own or e.get("b", [])
+        if codes:
+            out[m] = {"names": [names.get(c, c) for c in dict.fromkeys(codes)],
+                      "from": "listed" if e.get("l") else "text" if own else "base"}
+    return out
+
+
+def build_links(records: list[dict], features: dict | None = None, languages: dict | None = None) -> dict:
     by_model = defaultdict(list)
     for r in records:
         by_model[r["model_id"]].append(r)
@@ -84,6 +100,8 @@ def build_links(records: list[dict], features: dict | None = None) -> dict:
             entry["siblings"] = top(siblings, by_size=True)
         if features and m in features:
             entry["features"] = features[m]
+        if languages and m in languages:
+            entry["languages"] = languages[m]
         if entry:
             links[m] = entry
     return links
@@ -91,7 +109,9 @@ def build_links(records: list[dict], features: dict | None = None) -> dict:
 
 def main(src: str = "site/data/atlas.json", out: str = "site/data/links") -> None:
     features = json.loads(FEATURES.read_text())["models"] if FEATURES.exists() else {}
-    links = build_links(json.loads(Path(src).read_text())["records"], features)
+    lang = Path(src).parent / "languages.json"
+    claims = json.loads(lang.read_text()) if lang.exists() else {}
+    links = build_links(json.loads(Path(src).read_text())["records"], features, claimed_languages(claims))
     outdir = Path(out)
     outdir.mkdir(parents=True, exist_ok=True)
     shards = {f"{i:02x}": {} for i in range(N_MODEL_SHARDS)}
@@ -99,7 +119,7 @@ def main(src: str = "site/data/atlas.json", out: str = "site/data/links") -> Non
         shards[shard_of(m)][m] = links[m]
     for name, body in shards.items():
         (outdir / f"{name}.json").write_text(json.dumps(body, separators=(",", ":")))
-    print(f"model links: {len(links)} models with family links or features")
+    print(f"model links: {len(links)} models with family links, features or languages")
 
 
 if __name__ == "__main__":

@@ -43,7 +43,8 @@ const index = { atlas_version: "2026-12", generated_at: "2026-12-21T00:00:00Z", 
   references: [{ sub_area: "text.chat", frontier: "overall", model_id: "acme/Big-90B", reference_scope: "open_sota" }],
   models: [["acme/Tiny-1B", "text", 1e9, "edge", "text.chat", 1], ["acme/Big-90B", "text", 9e10, "reference", "text.chat", 0]] };
 const links = { "acme/Tiny-1B": { base: [["gone/Base"]], derived: { n: 14, top: [["x/Tune", 1e9, "D", "text.chat", null, null, "edge"]] },
-  features: { tools: true, thinking: null, json: null, languages: ["en", "de"], from: { tools: "template" }, read: "2026-12-22" } } };
+  features: { tools: true, thinking: null, json: null, from: { tools: "template" }, read: "2026-12-22" },
+  languages: { names: ["English", "German"], from: "base" } } };
 
 const browser = await chromium.launch();
 try {
@@ -88,7 +89,7 @@ try {
   const need = await text("#machine");
   if (!/Raspberry Pi or similar: 4 GB, with the Q3_K_M/.test(need) || !/graphics card: 16 GB, with the Q8_0/.test(need) || /Phone/.test(need)) fail("smallest machines: " + need);
   const feat = await text("#features");
-  if (!/✓ Yes/.test(feat) || !/Not stated/.test(feat) || !/English, German/.test(feat) || !/not tested/.test(feat)) fail("features: " + feat);
+  if (!/✓ Yes/.test(feat) || !/Not stated/.test(feat) || !/English, German/.test(feat) || !/stated by the model it is built on/.test(feat) || !/not tested/.test(feat)) fail("features: " + feat);
   await page.setViewportSize({ width: 375, height: 800 });
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);

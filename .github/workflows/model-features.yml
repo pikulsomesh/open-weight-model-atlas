@@ -1,6 +1,6 @@
-# Reads what each atlas model says it can do (tool calling, thinking mode, structured output,
-# languages) from its Hugging Face entry and commits data/features/model_features.json, which the
-# model pages show. One small call per model, only for models new to the atlas or last read more
+# Reads what each atlas model says it can do (tool calling, thinking mode, structured output)
+# from its Hugging Face entry and commits data/features/model_features.json, which the
+# model pages show. One small call per model that answers in text, only for models new to the atlas or last read more
 # than 30 days ago, so a normal run takes a few minutes. Rules: docs/model_features.md.
 #
 # Schedule: Sundays, after the Saturday full refresh. Manual dispatch any time. A push to a claude/**

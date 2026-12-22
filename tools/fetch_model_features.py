@@ -1,7 +1,7 @@
-"""What each model says it can do: tool calling, thinking mode, structured output, languages.
+"""What each model says it can do: tool calling, thinking mode, structured output.
 
-Reads the Hugging Face Hub entry of every atlas model (one call each: chat template, card metadata,
-tags) and writes data/features/model_features.json, which tools/build_model_links.py hands to the
+Reads the Hugging Face Hub entry of every atlas model that answers in text (CHAT_TASKS; one call each:
+chat template and tags) and writes data/features/model_features.json, which tools/build_model_links.py hands to the
 model pages. Everything here is PUBLISHED: a claim by the model's own files, not a test of how well
 it works. Rules (docs/model_features.md):
   tools     true  = the chat template uses the caller's `tools` list, or a tag says so
@@ -9,7 +9,7 @@ it works. Rules (docs/model_features.md):
             null  = no chat template to read (shown as "not stated")
   thinking  "switch" = the template has an on/off setting; "yes" = it handles <think> blocks; else null
   json      true  = the template takes a JSON schema / response format, or a tag says so; else null
-  languages = the `language` list of the model card
+Languages are read by tools/language_claims.py, not here.
 Runs on GitHub runners only (.github/workflows/model-features.yml): the cloud sandbox cannot reach the Hub.
     python tools/fetch_model_features.py [--limit N] [--max-age-days 30] [--out data/features/model_features.json]
 """
@@ -27,6 +27,9 @@ OUT = ROOT / "data" / "features" / "model_features.json"
 
 JINJA = re.compile(r"\{%.*?%\}|\{\{.*?\}\}", re.S)
 LITERAL = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"", re.S)
+# Main tasks whose models are used through a chat template. The others (image generation, speech, search...) are not read.
+CHAT_TASKS = {"text.chat", "text.summarization", "multimodal.generalist", "vision.vqa", "vision.ocr_document",
+              "video.understanding", "audio.understanding"}
 TOOL_TAGS = {"function-calling", "function calling", "tool-use", "tool-calling", "tool calling", "function_calling"}
 JSON_TAGS = {"structured-output", "structured-outputs", "json-mode", "json-schema", "structured output"}
 
@@ -68,9 +71,7 @@ def features(d: dict) -> dict:
         js, src["json"] = True, "template"
     elif tags & JSON_TAGS:
         js, src["json"] = True, "tags"
-    lang = (d.get("cardData") or {}).get("language")
-    lang = [lang] if isinstance(lang, str) else [x for x in lang or [] if isinstance(x, str)]
-    return {"tools": tools, "thinking": thinking, "json": js, "languages": lang, "from": src}
+    return {"tools": tools, "thinking": thinking, "json": js, "from": src}
 
 
 def main() -> None:
@@ -83,7 +84,8 @@ def main() -> None:
     sys.path.insert(0, str(ROOT))
     from pipeline.common import Http
 
-    ids = sorted({r["model_id"] for r in json.loads(Path(a.atlas).read_text())["records"]})
+    ids = sorted({r["model_id"] for r in json.loads(Path(a.atlas).read_text())["records"]
+                  if r["sub_area"] in CHAT_TASKS})
     out = Path(a.out)
     old = json.loads(out.read_text())["models"] if out.exists() else {}
     today = dt.date.today()
@@ -92,7 +94,7 @@ def main() -> None:
     due.sort(key=lambda m: old.get(m, {}).get("read", ""))  # never read first, then oldest
     due = due[:a.limit] if a.limit else due
     http = Http(token=os.environ.get("HF_TOKEN"), min_interval_s=0.1)
-    params = [("expand[]", x) for x in ("config", "gguf", "cardData", "tags")]
+    params = [("expand[]", x) for x in ("config", "gguf", "tags")]
     models = {m: old[m] for m in ids if m in old}  # models that left the atlas are dropped
     missed = 0
     for m in due:
@@ -107,11 +109,10 @@ def main() -> None:
     rows = ",\n".join(f"{json.dumps(m)}:{json.dumps(models[m], separators=(',', ':'))}" for m in sorted(models))
     out.write_text('{"evidence_level":"PUBLISHED","models":{\n' + rows + "\n}}\n")
     n = len(models)
-    print(f"read {len(due) - missed} of {len(due)} due ({missed} not readable); {n} of {len(ids)} atlas models covered; "
+    print(f"read {len(due) - missed} of {len(due)} due ({missed} not readable); {n} of {len(ids)} text-answering models covered; "
           f"tools stated by {sum(x['tools'] is True for x in models.values())}, "
           f"thinking by {sum(bool(x['thinking']) for x in models.values())}, "
-          f"JSON by {sum(bool(x['json']) for x in models.values())}, "
-          f"languages by {sum(bool(x['languages']) for x in models.values())}")
+          f"JSON by {sum(bool(x['json']) for x in models.values())}")
 
 
 if __name__ == "__main__":
