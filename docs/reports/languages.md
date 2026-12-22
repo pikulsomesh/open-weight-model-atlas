@@ -71,8 +71,8 @@ Models per claimed language (top 40), all tasks and three common ones:
 | Slovak | 151 | 31 | 43 | 9 |
 | Norwegian | 148 | 33 | 35 | 12 |
 | Lithuanian | 147 | 30 | 43 | 7 |
-| Telugu | 145 | 24 | 37 | 18 |
 | Estonian | 145 | 30 | 41 | 6 |
+| Telugu | 145 | 24 | 37 | 18 |
 | Latvian | 144 | 26 | 43 | 7 |
 | Hebrew | 143 | 25 | 34 | 18 |
 | Slovenian | 142 | 27 | 41 | 6 |

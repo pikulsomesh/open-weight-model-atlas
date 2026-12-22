@@ -401,7 +401,7 @@ def report(models: dict[str, dict], data: dict, store: dict, today: str) -> str:
                  f"| {pct(none, n)} | {pct(p['non_english'], n)} | {pct(p['tested_en'], n)} | {pct(p['tested_other'], n)} |")
     L += ["", "Models per claimed language (top 40), all tasks and three common ones:", "",
           "| Language | All | Chat | Speech to text | Text to speech |", "|---|---|---|---|---|"]
-    for c, n in langs.most_common(40):
+    for c, n in sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))[:40]:
         L.append(f"| {name_of(c)} | {n} | {asr_tts['text.chat'][c]} | {asr_tts['speech.asr'][c]} | {asr_tts['speech.tts'][c]} |")
     return "\n".join(L) + "\n"
 
