@@ -182,6 +182,20 @@ def test_quantized_filter_keeps_misdeclared_originals():
     assert is_quantized_repo({"id": "x/M", "tags": ["gguf", "base_model:quantized:o/M"]}) == "gguf"
 
 
+def test_originals_released_in_low_precision_are_kept():
+    # the Hub tags FP8 / MXFP4 originals "8-bit" / "4-bit"; these flagships were dropped as repackages
+    for r in ({"id": "openai/gpt-oss-120b", "tags": ["safetensors", "8-bit", "mxfp4"]},
+              {"id": "deepseek-ai/DeepSeek-V3.1", "tags": ["safetensors", "8-bit", "fp8",
+               "base_model:deepseek-ai/DeepSeek-V3.1-Base", "base_model:finetune:deepseek-ai/DeepSeek-V3.1-Base"]},
+              {"id": "moonshotai/Kimi-K3", "tags": ["safetensors", "compressed-tensors", "4-bit"]}):
+        assert is_quantized_repo(r) is None, r["id"]
+    # someone else's low-bit copy, a declared quantization, and toolkit outputs stay filtered
+    assert is_quantized_repo({"id": "x/DeepSeek-V3.1", "tags": ["safetensors", "8-bit",
+                              "base_model:finetune:deepseek-ai/DeepSeek-V3.1"]}) == "bnb"
+    assert is_quantized_repo({"id": "o/M-small", "tags": ["safetensors", "8-bit", "base_model:quantized:o/M"]}) == "bnb"
+    assert is_quantized_repo({"id": "x/M", "tags": ["safetensors", "4-bit", "bitsandbytes"]}) == "bnb"
+
+
 def test_infer_pipeline_tag():
     from pipeline.ingest_hf import infer_pipeline_tag
     assert infer_pipeline_tag(["mistral"], {"architectures": ["MistralForCausalLM"]}) == "text-generation"
