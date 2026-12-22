@@ -31,6 +31,8 @@
 # the pushed branch and opens no PR. reuse_run=<run id> (dispatch input or push option) skips the ~2 h
 # ingest and rebuilds from that run's refresh-raw artifact (kept 14 days).
 name: monthly-refresh
+# tools/update_watch.py finds full and live runs by this title
+run-name: monthly-refresh ${{ (github.event.schedule == '17 5 * * 6' || inputs.mode == 'full') && '(full)' || '(live)' }}
 
 on:
   schedule:
@@ -58,16 +60,39 @@ permissions:
   issues: write
   actions: write   # live: dispatch pages.yml after an unattended merge
 
+# Full and live runs queue separately: in one shared group a newly queued live run would cancel a
+# waiting full rebuild (GitHub keeps one pending run per group). The gate job keeps them apart.
 concurrency:
-  group: monthly-refresh-${{ github.ref }}
+  group: monthly-refresh-${{ github.ref }}-${{ (github.event.schedule == '17 5 * * 6' || inputs.mode == 'full') && 'full' || 'live' }}
   cancel-in-progress: false
 
 env:
   PYTHONUNBUFFERED: "1"
 
 jobs:
-  catalog:
+  gate:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh')
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FULL: ${{ github.event.schedule == '17 5 * * 6' || inputs.mode == 'full' }}
+    outputs:
+      go: ${{ github.event_name == 'push' && 'true' || steps.gate.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - id: gate
+        if: github.event_name != 'push'
+        run: |
+          SCHED=""; [ "${{ github.event_name }}" = schedule ] && SCHED=--scheduled
+          FORCED=""; [ -n "${{ inputs.force_ids }}" ] && FORCED=--forced
+          if [ "$FULL" = true ]; then python3 tools/update_watch.py gate --mode full $SCHED
+          else python3 tools/update_watch.py gate --mode live $FORCED; fi
+
+  catalog:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
@@ -79,8 +104,10 @@ jobs:
       has_quality: ${{ steps.pick.outputs.has_quality }}
       bench_filters: ${{ steps.opts.outputs.bench_filters }}
     steps:
+      # the branch as it is now: a run can start hours after its trigger, and the trigger's commit
+      # may miss a data update merged since (PR #86 conflicted that way)
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
+        with: {fetch-depth: 0, ref: '${{ github.ref_name }}'}
       - id: opts
         env:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
@@ -109,6 +136,7 @@ jobs:
           git show origin/main:bench/catalog.json > refresh/old/catalog.json 2>/dev/null || cp bench/catalog.json refresh/old/catalog.json
           cp site/data/atlas.json refresh/old/atlas.json
           cp docs/reports/coverage.json refresh/old/coverage.json || true
+          cp data/live/raw_source.json refresh/old/raw_source.json || echo '{}' > refresh/old/raw_source.json
       - name: Restore HTTP response cache
         uses: actions/cache/restore@v4
         with:
@@ -120,29 +148,14 @@ jobs:
       - name: Watch the Hub for new releases (live)
         id: watch
         if: steps.opts.outputs.mode == 'live'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          # A live update that failed the scope check waits as a data-live/* PR, and main's raw
-          # snapshot does not advance, so every later run would re-admit the same models (PRs
-          # 126-128 in Dec 2026). While such a PR is open, scheduled runs stop here; forced ids still run.
-          if [ "${{ github.event_name }}" = schedule ] && [ -z "${{ steps.opts.outputs.force_ids }}" ]; then
-            OPEN=$(gh api "repos/${{ github.repository }}/pulls?state=open&base=main&per_page=100" \
-                     --jq '[.[]|select(.head.ref|startswith("data-live/"))|.number]|map(tostring)|join(", ")')
-            if [ -n "$OPEN" ]; then
-              echo "has_new=false" >> "$GITHUB_OUTPUT"
-              echo "::warning::Live update skipped: data-live PR(s) #${OPEN} wait for review. Merge or close them to resume."
-              echo "### Live check skipped: data-live PR(s) #${OPEN} wait for review" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-          fi
           MA=""; [ -n "${{ steps.opts.outputs.max_admit }}" ] && MA="--max-admit ${{ steps.opts.outputs.max_admit }}"
           python tools/watch_releases.py --atlas site/data/atlas.json --out refresh/watch \
             --force-ids "${{ steps.opts.outputs.force_ids }}" $MA
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json; w = json.load(open("refresh/watch/watch.json"))
           print(f"### Live check {w['checked_at']}\n\nListed {w['listed']} recent or trending Hub repos; "
-                f"admitted {len(w['admitted'])}; skipped {w['skipped']}.\n")
+                f"admitted {len(w['admitted'])}; {len(w['deferred'])} wait for the next run; skipped {w['skipped']}.\n")
           for r in w["admitted"]:
               print(f"- `{r['model_id']}` ({r.get('pipeline_tag')}, {r.get('downloads')} downloads, {r.get('likes')} likes; {r['reason']})")
           PY
@@ -166,6 +179,7 @@ jobs:
           set -- $A
           [ -n "${1:-}" ] && [ -n "${2:-}" ] || { echo "::error::no raw snapshot artifact found"; exit 1; }
           echo "name=$1" >> "$GITHUB_OUTPUT"; echo "run=$2" >> "$GITHUB_OUTPUT"; echo "raw snapshot: $1 from run $2"
+          echo "$1 $2" > refresh/raw_base.txt   # publish rebuilds it as the scope check's baseline
       - name: Raw data of an earlier run
         if: steps.raw.outputs.name != ''
         uses: actions/download-artifact@v4
@@ -199,6 +213,15 @@ jobs:
           cp refresh/catalog_speed.json refresh/speed/catalog.json
           cp refresh/catalog_quality.json refresh/quality/catalog.json
           python -c "import json; d=json.load(open('refresh/new_models.json')); print('speed:', *d['speed'][:50]); print('quality:', *d['quality'][:50])"
+      - name: Keep the inventory for the publish job
+        if: steps.pick.outcome == 'success'
+        run: |
+          # the ingest rewrites these tracked files, and publish starts from a fresh checkout
+          mkdir -p refresh/tracked
+          for f in docs/project-knowledge/20_model_inventory.csv docs/reports/ingest_filtered_top.csv; do
+            [ -f "$f" ] && cp "$f" refresh/tracked/
+          done
+          true
       # 90 days: the next live runs start from this snapshot once its PR is on main
       - uses: actions/upload-artifact@v4
         if: steps.pick.outcome == 'success'
@@ -250,12 +273,15 @@ jobs:
       pull-requests: write
       issues: write
       actions: write
-    timeout-minutes: 300   # the rebuild alone takes ~1 h (build) + ~10 min (license batches)
+    timeout-minutes: 300
+    outputs:
+      landed: ${{ steps.current.outputs.superseded == 'true' && 'superseded' || steps.land.outputs.landed }}
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -271,6 +297,16 @@ jobs:
         with: {name: refresh-raw, path: raw/}
       - uses: actions/download-artifact@v4
         with: {name: refresh-meta, path: refresh/}
+      - name: Is main still what this run started from?
+        id: current
+        run: |
+          cp site/data/atlas.json refresh/main_atlas.json
+          cmp -s data/live/raw_source.json refresh/old/raw_source.json && exit 0
+          [ -f data/live/raw_source.json ] || exit 0
+          if [ "${{ needs.catalog.outputs.mode }}" = live ]; then
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Another data update reached main during this run. Its models are picked again by the next run."
+          fi
       - name: Speed results of this run
         if: needs.speed.result != 'skipped'
         continue-on-error: true
@@ -284,6 +320,8 @@ jobs:
       - name: Add them to the data
         id: add
         run: |
+          [ -f refresh/tracked/20_model_inventory.csv ] && cp refresh/tracked/20_model_inventory.csv docs/project-knowledge/
+          [ -f refresh/tracked/ingest_filtered_top.csv ] && cp refresh/tracked/ingest_filtered_top.csv docs/reports/
           D=$(date -u +%F); echo "date=$D" >> "$GITHUB_OUTPUT"
           SPEED=""
           if ls parts/speed/*.csv >/dev/null 2>&1; then
@@ -297,6 +335,27 @@ jobs:
           fi
           echo "speed=$SPEED" >> "$GITHUB_OUTPUT"; echo "quality=$QUAL" >> "$GITHUB_OUTPUT"
           echo "speed: ${SPEED:-none}; quality: ${QUAL:-none}; speed job ${{ needs.speed.result }}, quality job ${{ needs.quality.result }}"
+      - name: Raw snapshot main was built from (live)
+        id: base
+        if: needs.catalog.outputs.mode == 'live'
+        run: |
+          read -r A RUN < refresh/raw_base.txt
+          echo "name=$A" >> "$GITHUB_OUTPUT"; echo "run=$RUN" >> "$GITHUB_OUTPUT"
+      - name: Download it (live)
+        if: needs.catalog.outputs.mode == 'live'
+        uses: actions/download-artifact@v4
+        with: {name: '${{ steps.base.outputs.name }}', path: raw_base/, run-id: '${{ steps.base.outputs.run }}', github-token: '${{ github.token }}'}
+      - name: Baseline build without the new models (live)
+        if: needs.catalog.outputs.mode == 'live'
+        run: |
+          # in a copy of the checkout, so nothing it writes reaches the update (tools/live_locality.py)
+          mkdir ../baseline
+          tar --exclude=./.git --exclude=./raw --exclude=./raw_base --exclude=./cache --exclude=./refresh -cf - . | tar -xf - -C ../baseline
+          mv raw_base ../baseline/raw
+          [ -f ../baseline/raw/ingest_date.txt ] || cp raw/ingest_date.txt ../baseline/raw/ 2>/dev/null || true
+          (cd ../baseline && python -m pipeline.ingest_benchmarks --only atlas_measured --append && make build)
+          cp ../baseline/site/data/atlas.json refresh/baseline_atlas.json
+          rm -rf ../baseline
       - name: Rebuild atlas.json and the site data
         run: |
           python -m pipeline.ingest_benchmarks --only atlas_measured --append
@@ -310,8 +369,26 @@ jobs:
         id: scope
         if: needs.catalog.outputs.mode == 'live'
         run: |
-          python tools/live_locality.py --old refresh/old/atlas.json --new site/data/atlas.json \
-            --ids refresh/watch/admitted.txt --out refresh/locality.json --md refresh/locality.md
+          python tools/live_locality.py --old refresh/baseline_atlas.json --new site/data/atlas.json \
+            --main refresh/main_atlas.json --ids refresh/watch/admitted.txt \
+            --out refresh/locality.json --md refresh/locality.md
+          python tools/live_not_added.py --ids refresh/watch/admitted.txt --atlas site/data/atlas.json --raw raw
+      - name: Models that would disappear (full)
+        if: needs.catalog.outputs.mode == 'full'
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "tools")
+          from live_locality import lost_models
+          lost = lost_models(json.load(open("refresh/main_atlas.json")), json.load(open("site/data/atlas.json")))
+          why = json.load(open("raw/dropped_models.json"))
+          with open("refresh/lost.md", "w") as fh:
+              fh.write(f"## Published models missing from this rebuild: {len(lost)}\n\n")
+              for m in lost:
+                  fh.write(f"- `{m}`: {why.get(m, 'the Hub returned no details, or a filter now rejects it')}\n")
+          if lost:
+              print(f"::warning::{len(lost)} published models are missing from this rebuild; check the list in the PR")
+          PY
       - name: Changelog
         id: log
         run: |
@@ -319,12 +396,13 @@ jobs:
           if [ "${{ needs.catalog.outputs.mode }}" = live ]; then mkdir -p docs/changelog/live; OUT="docs/changelog/live/${D}.md"
           else OUT="docs/changelog/${D}.md"; fi
           python tools/refresh_changelog.py --date "$D" --mode "${{ needs.catalog.outputs.mode }}" \
-            --old-atlas refresh/old/atlas.json --new-atlas site/data/atlas.json \
+            --old-atlas refresh/main_atlas.json --new-atlas site/data/atlas.json \
             --old-coverage refresh/old/coverage.json --new-coverage docs/reports/coverage.json \
             --new-models refresh/new_models.json \
             --speed-csv ${{ steps.add.outputs.speed }} --quality-csv ${{ steps.add.outputs.quality }} \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --out "$OUT"
+          [ -f refresh/lost.md ] && { echo; cat refresh/lost.md; } >> "$OUT"
           [ -f refresh/locality.md ] && { echo; cat refresh/locality.md; } >> "$OUT"
           # the raw snapshot this build came from: the next live run starts from it once this is on main
           mkdir -p data/live
@@ -333,6 +411,8 @@ jobs:
           echo "file=$OUT" >> "$GITHUB_OUTPUT"
           cat "$OUT" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit to a refresh branch and open a PR
+        id: land
+        if: steps.current.outputs.superseded != 'true'
         env:
           MODE: ${{ needs.catalog.outputs.mode }}
           LOCAL: ${{ steps.scope.outputs.local }}
@@ -354,7 +434,7 @@ jobs:
           git checkout -b "$B"
           git add site/data bench/catalog.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
                   docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog data/live
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          if git diff --cached --quiet; then echo "no changes"; echo "landed=nochange" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -q -m "data: ${TITLE} (run ${{ github.run_id }})"
           if [ "${{ github.event_name }}" = push ]; then
             # Test push: a new branch cut from a claude/** branch carries its workflow edits, which
@@ -380,20 +460,28 @@ jobs:
           [ "$MODE" = live ] && [ "$LOCAL" = true ] && [ "$AUTOMERGE" = true ] && [ "$BASE" = main ] && UNATTENDED=true
           if [ -n "$PR" ]; then
             echo "PR #$PR"
+            LANDED=review
             if [ "$UNATTENDED" = true ]; then
-              if gh api -X PUT "repos/$R/pulls/$PR/merge" -f merge_method=squash -f commit_title="data: ${TITLE} (#$PR)" --jq .sha; then
-                gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main && echo "site redeploy dispatched"
-              else
-                echo "::warning::Could not merge PR #$PR (main moved or a conflict); it waits for review."
-              fi
+              LANDED=unmerged
+              # GitHub refuses a merge while it is still computing mergeability or when main just moved
+              for i in 1 2 3 4 5; do
+                if gh api -X PUT "repos/$R/pulls/$PR/merge" -f merge_method=squash -f commit_title="data: ${TITLE} (#$PR)" --jq .sha; then
+                  LANDED=merged
+                  gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main && echo "site redeploy dispatched"
+                  break
+                fi
+                sleep $((i * 15))
+              done
+              [ "$LANDED" = merged ] || echo "::warning::Could not merge PR #$PR (a conflict); it waits for review."
             fi
+            echo "landed=$LANDED" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if [ "$UNATTENDED" = true ]; then
             # Actions may not open PRs in this repo: a LOCAL live update goes straight onto main instead.
             for i in 1 2 3; do
               git pull --rebase -q origin main && git push -q origin "HEAD:main" && \
-                { gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main; exit 0; }
+                { echo "landed=merged" >> "$GITHUB_OUTPUT"; gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main; exit 0; }
               sleep $((i * 10))
             done
           fi
@@ -402,3 +490,25 @@ jobs:
             --arg body "Actions could not open the PR. Compare and open it here: ${{ github.server_url }}/$R/compare/${BASE}...${B}?expand=1" \
             '{title:$t, body:$body}' > issue.json
           gh api "repos/$R/issues" --input issue.json --jq .html_url
+          echo "landed=review" >> "$GITHUB_OUTPUT"
+
+  alert:
+    needs: [gate, catalog, speed, quality, publish]
+    if: always() && github.event_name != 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - name: Open, update or close the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ (github.event.schedule == '17 5 * * 6' || inputs.mode == 'full') && 'full' || 'live' }}
+          LANDED: ${{ needs.publish.outputs.landed || (needs.catalog.result == 'success' && needs.catalog.outputs.proceed != 'true' && 'nochange') || '' }}
+        run: |
+          # single speed and quality jobs may fail (a model that does not load); the update goes on without them
+          python3 tools/update_watch.py alert --mode "$MODE" --landed "$LANDED" \
+            --results "gate=${{ needs.gate.result }},catalog=${{ needs.catalog.result }},publish=${{ needs.publish.result }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
