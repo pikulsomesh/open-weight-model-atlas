@@ -116,8 +116,11 @@
   const BENCH = { hellaswag: "HellaSwag", winogrande: "WinoGrande", arc_challenge: "ARC-Challenge", arc_easy: "ARC-Easy", mmlu: "MMLU", piqa: "PIQA" };
   const metricText = (m) => { const x = /^mean_chance_adjusted\((.*)\)$/.exec(m || ""); return x ? "chance-adjusted mean accuracy on " + x[1].split(",").map((b) => BENCH[b] || b).join(", ") : m; };
   const fmtNum = (v) => (v == null ? "" : v === 0 ? "0" : v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
-  // In-job spread of a MEASURED speed: "± std" over n repeats on one runner.
-  const pm = (s) => (s && s.evidence_level === "MEASURED" && s.std != null ? ` ± ${fmtNum(s.std)}` : "");
+  // Spread of a speed. MEASURED: "± std" over n repeats on one runner. PREDICTED: the likely range (pipeline/speed_model.py).
+  const pm = (s) => (!s ? "" : s.evidence_level === "MEASURED" ? (s.std != null ? ` ± ${fmtNum(s.std)}` : "") : s.low != null && s.high != null ? ` (${s.low} to ${s.high})` : "");
+  // Why a model has no entry on a device (cells[].no_reason; older data files have none).
+  const WHY_NO = { memory: "Does not fit in this hardware's memory", format: "Small enough, but no file this device can run is listed", low_bit_only: "Only very low-quality files (under 3.5 bits per weight) fit" };
+  const whyNo = (c) => (c.no_reason === "format" && c.compute_tier.startsWith("phone") ? "Small enough, but no phone-ready file is listed" : WHY_NO[c.no_reason] || WHY_NO.memory);
   // GitHub's x64 runner label mixes CPU types, so speeds there vary more between runs than within one
   // (docs/project-knowledge/06_speed_protocol.md, replica run 46553878408).
   const HOST_SPREAD = { gh_ubuntu_x64_4c: "Between runners of this label (five CPU types), generation speed varied with a coefficient of variation of 17–27%, much more than the in-job ± shown here." };
@@ -511,8 +514,8 @@
 
   function cellHtml(c, i) {
     if (!c) return '<td class="na" title="Not assessed">·</td>';
-    if (c.feasibility === "no" || !c.best_variant_id) return '<td class="no" title="Does not fit in this hardware\'s memory">–</td>';
-    const sp = c.speed ? `${c.speed.value >= 100 ? Math.round(c.speed.value) : c.speed.value.toFixed(1)}${pm(c.speed)} ${UNIT[c.speed.metric] || ""}` : "";
+    if (c.feasibility === "no" || !c.best_variant_id) return `<td class="no" title="${esc(whyNo(c))}">–</td>`;
+    const sp = c.speed ? `${c.speed.low != null ? c.speed.value : c.speed.value >= 100 ? Math.round(c.speed.value) : c.speed.value.toFixed(1)}${pm(c.speed)} ${UNIT[c.speed.metric] || ""}` : "";
     return `<td data-cell="${i}" tabindex="0" class="fit-${c.feasibility} ${scoreClass(c.norm_score)}">
       <div class="q">${esc(c.quant_label || "")}</div>
       <div class="score">${c.norm_score != null ? Math.round(c.norm_score) + "%" : "<span class=muted>no score</span>"}</div>
@@ -549,8 +552,8 @@
           ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercially usable model (license tier A or B).</p>` : ""}
           ${r.quality_retained_pct ? `<p class="small">Quality retained after quantization: ${esc(r.quality_retained_pct.value ?? r.quality_retained_pct)}%</p>` : ""}
           ${raw ? `<table class="small"><thead><tr><th>Metric</th><th>Value</th><th></th><th>Source</th></tr></thead><tbody>${raw}</tbody></table>` : ""}</div>
-        <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
-          <p class="small">${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
+        <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.low != null ? ' <span class="small muted">(likely range)</span>' : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
+          <p class="small">${c.speed.basis ? (c.speed.evidence_level === "PREDICTED" ? "Based on " : "") + esc(c.speed.basis.replace(/\.$/, "")) + ". " : ""}${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
         <div class="lic-block"><h3>License</h3><div class="lic-card">${LIC.card(r, null)}</div></div>
       </div>
       ${ladderHtml(c.model_id)}

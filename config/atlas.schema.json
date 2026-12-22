@@ -398,6 +398,20 @@
           ],
           "minimum": 0,
           "description": "Number of repeated measurements behind value and std."
+        },
+        "low": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Low end of the likely range (PREDICTED entries)."
+        },
+        "high": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "High end of the likely range (PREDICTED entries)."
+        },
+        "basis": {
+          "type": "string",
+          "description": "What a PREDICTED value was fitted on, or a caveat on a MEASURED value (e.g. weight precision not recorded)."
         }
       },
       "allOf": [
@@ -898,6 +912,14 @@
         "feasibility": {
           "$ref": "#/$defs/fit",
           "description": "Best fit among the model's variants on this tier."
+        },
+        "no_reason": {
+          "enum": [
+            "memory",
+            "format",
+            "low_bit_only"
+          ],
+          "description": "Only on cells marked no. memory = too large; format = small enough, but no file in a format this tier runs is listed (phones need GGUF, ONNX, Core ML, LiteRT or ExecuTorch files); low_bit_only = only files below 3.5 bits per weight fit."
         },
         "best_variant_id": {
           "type": [
