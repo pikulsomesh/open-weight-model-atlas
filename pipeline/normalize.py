@@ -25,6 +25,7 @@ from collections import defaultdict
 
 import pandas as pd
 
+from pipeline.atlas_file import present
 from pipeline.common import CURATED, RAW, SITE_DATA, load_config, log, none_nan, raw_ingest_date, sub_areas, today, write_json
 
 METHOD = "ratio_v1"
@@ -206,7 +207,7 @@ def main() -> int:
     # ---- references
     prev_refs = {}
     prev = SITE_DATA / "atlas.json"
-    if prev.exists():
+    if present(prev):
         try:
             for ref in json.loads(prev.read_text()).get("references", []):
                 prev_refs[(ref["sub_area"], ref["metric"], ref["frontier"])] = ref["model_id"]

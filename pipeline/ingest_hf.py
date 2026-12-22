@@ -26,6 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
+from pipeline.atlas_file import present
 from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today
 
 HF = "https://huggingface.co"
@@ -284,7 +285,7 @@ def previous_atlas() -> dict:
     """Model ids and GGUF repos of the published atlas (site/data/atlas.json in the checkout)."""
     path = ROOT / "site" / "data" / "atlas.json"
     out = {"models": set(), "gguf_repo": {}}
-    if not path.exists():
+    if not present(path):
         return out
     for r in json.loads(path.read_text()).get("records", []):
         out["models"].add(r["model_id"])

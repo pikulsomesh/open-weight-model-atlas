@@ -11,7 +11,9 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Pipeline outputs (regenerated; atlas.json is committed by the refresh PR)
+# Pipeline outputs (regenerated; site/data/atlas.json.gz is the committed copy of atlas.json, see pipeline/atlas_file.py)
+site/data/atlas.json
+site/data/atlas.json*.tmp
 raw/
 cache/
 *.parquet

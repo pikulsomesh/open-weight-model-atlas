@@ -32,6 +32,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install --quiet -e .
+      - name: Unpack the atlas
+        run: python3 -m pipeline.atlas_file unpack
       - run: python tools/fetch_model_features.py --max-age-days "${MAX_AGE:-30}"
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

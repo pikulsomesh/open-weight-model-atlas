@@ -22,9 +22,13 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atlas_counts import is_original  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline.atlas_file import packed  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/pikulsomesh/open-weight-model-atlas"
 RAW = REPO + "/raw/main/"
+LIVE = ROOT / "site" / "data" / "atlas.json"
 
 CONTEXT = {
     "@language": "en",
@@ -191,6 +195,8 @@ def build(atlas_path: Path, version: str, tax_path: Path | None = None) -> dict:
                          f"atlas.json (same file and checksum), read for the {rs} record set ($.{root}[*])."))
     distribution = []
     for fid, path, fmt, desc in files:
+        if path.resolve() == LIVE and packed(LIVE).exists():   # committed as .gz only; mlcroissant opens it as JSON
+            path, desc = packed(LIVE), desc + " Compressed with gzip."
         rel = path.resolve()
         rel = rel.relative_to(ROOT).as_posix() if rel.is_relative_to(ROOT) else rel.name
         distribution.append({

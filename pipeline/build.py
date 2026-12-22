@@ -16,6 +16,7 @@ import datetime as dt
 import json
 from collections import Counter, defaultdict
 
+from pipeline.atlas_file import pack
 from pipeline.common import RAW, ROOT, SITE_DATA, edge_cfg, load_config, log, now_iso, today, write_json
 
 SCHEMA_VERSION = "0.4.0"
@@ -247,6 +248,7 @@ def main() -> int:
              "records": out_records, "cells": [compact_cell(c) for c in cells]}
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     (SITE_DATA / "atlas.json").write_text(anonymize_repo_urls(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"))))
+    pack(SITE_DATA / "atlas.json")   # the committed copy, atlas.json.gz
 
     # ---- coverage report (edge scope: targets count role=edge models)
     targets = load_config("pipeline.yaml")["coverage_targets"]

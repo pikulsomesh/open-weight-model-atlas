@@ -1,7 +1,7 @@
 # Data downloads
 
 `site/downloads.html` offers the atlas as CSV and JSON tables under `data/v1/`. `tools/build_site.sh` rebuilds
-them from `site/data/atlas.json` on every deploy; they are not committed.
+them from `site/data/atlas.json` (unpacked from `atlas.json.gz`) on every deploy; they are not committed.
 
     python tools/build_downloads.py <atlas.json> <output folder>
 

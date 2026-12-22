@@ -5,6 +5,8 @@
 set -euo pipefail
 OUT="${1:-_site}"
 ANON="${2:-}"
+# The atlas is committed compressed. Stops here if it is missing, so the sample data is never deployed.
+python3 -m pipeline.atlas_file unpack
 rm -rf "$OUT" && mkdir -p "$OUT" && cp -r site/. "$OUT"/
 touch "$OUT/.nojekyll"
 python3 tools/build_site_meta.py && cp site/data/meta.json site/data/licenses.json "$OUT/data/"
@@ -25,7 +27,7 @@ if [ -f site/data/atlas.json ]; then
   # Data page: CSV and JSON tables, data dictionary and checksums (docs/data_downloads.md).
   python3 tools/build_downloads.py site/data/atlas.json "$OUT/data/v1"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
-  python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
+  python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json" "$OUT/data/atlas.json.gz"
   # The home page's own small files (list and cards), made from the per-task files.
   python3 tools/build_lite.py "$OUT/data/atlas"
 fi

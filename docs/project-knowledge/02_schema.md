@@ -10,6 +10,8 @@
 
 ## File layout
 
+The repository holds it compressed, as `site/data/atlas.json.gz`; `make unpack` writes the plain file.
+
 `site/data/atlas.json` = `{schema_version, atlas_version, generated_at, references[], records[], cells[]}`.
 
 - `references[]` stores the reference model per sub-area × metric × **frontier** (`overall` = best open-weight model of any license tier; `commercial` = best A/B-tier model) at build time, so a reader can see what every normalized score is relative to, and the monthly diff can flag reference changes.

@@ -59,7 +59,7 @@ Name and lineage matching; unit conversion; normalization against the best open-
 
 ## Distribution
 
-In the code repository (`site/data/atlas.json` plus the raw measurement files), with the Croissant record (`paper/metadata/croissant.json`). During review, reviewers get an anonymized mirror of the repository and an anonymous copy of the website, both regenerated from the same commits. A Zenodo deposit with a DOI per release follows the review period, because Zenodo records name their creators. Data license CC BY 4.0; code MIT. Third-party values keep their sources' terms, recorded per source.
+In the code repository (`site/data/atlas.json.gz` plus the raw measurement files), with the Croissant record (`paper/metadata/croissant.json`). During review, reviewers get an anonymized mirror of the repository and an anonymous copy of the website, both regenerated from the same commits. A Zenodo deposit with a DOI per release follows the review period, because Zenodo records name their creators. Data license CC BY 4.0; code MIT. Third-party values keep their sources' terms, recorded per source.
 
 ## Maintenance
 

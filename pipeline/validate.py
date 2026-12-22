@@ -5,6 +5,7 @@ the build in the draft phase; flip STRICT_UNVERIFIED once Phase 1 is frozen.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import sys
@@ -12,6 +13,8 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
+
+from pipeline.atlas_file import packed, present
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config"
@@ -41,11 +44,22 @@ SIZE_ERROR_MB, SIZE_WARN_MB = 102, 95
 
 def check_size(r: Report, size_bytes: int) -> None:
     mb = size_bytes / 1e6
-    msg = f"site/data/atlas.json is {mb:.1f} MB; GitHub refuses files over 104.86 MB. Shrink or split it"
+    msg = f"site/data/atlas.json.gz is {mb:.1f} MB; GitHub refuses files over 104.86 MB. Shrink or split it"
     if mb > SIZE_ERROR_MB:
         r.err(msg)
     elif mb > SIZE_WARN_MB:
         r.warn(msg)
+
+
+def check_packed(r: Report, atlas: Path) -> None:
+    """The committed .gz must hold exactly the atlas that is validated here."""
+    gz = packed(atlas)
+    if not gz.exists():
+        r.err(f"{gz.name} is missing; run 'python -m pipeline.atlas_file pack'")
+        return
+    check_size(r, gz.stat().st_size)
+    if gzip.decompress(gz.read_bytes()) != atlas.read_bytes():
+        r.err(f"{gz.name} and {atlas.name} differ; run 'python -m pipeline.atlas_file pack' or 'unpack --force'")
 
 
 def load_yaml(name: str) -> dict:
@@ -261,8 +275,8 @@ def main() -> int:
     check_license_rules(r)
     machines = check_compute_tiers(r, schema)
     check_atlas(r, FIXTURE, validator, sub_areas, machines)
-    if ATLAS.exists():
-        check_size(r, ATLAS.stat().st_size)
+    if present(ATLAS):
+        check_packed(r, ATLAS)
         check_atlas(r, ATLAS, validator, sub_areas, machines)
         check_coverage(r, ATLAS, strict_cov)
         check_plausibility(r, ATLAS)
