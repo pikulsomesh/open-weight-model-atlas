@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare models · Open-Weight Model Atlas</title>
+  <meta name="description" content="Put two to four open-weight models side by side: quality on the same tests, memory, speed on your device, license and release date.">
+  <script src="theme.js"></script>
+  <script src="counter.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="compare.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="about.html">Research</a></nav>
+  </header>
+  <main>
+    <!-- AUTHOR-REWRITE: headline, intro and row labels are a draft; rework in your own words. -->
+    <h1>Compare models side by side</h1>
+    <p class="lede">Pick two to four models. You see what each needs, how fast it runs on your device, how it did on the same tests, and what its license allows.</p>
+    <div id="sample-banner" class="banner" hidden>Sample data: these models and numbers are fictitious placeholders.</div>
+
+    <section class="cmp-picker" aria-label="Choose models">
+      <label for="cmp-q">Add a model</label>
+      <div class="cmp-combo">
+        <input type="search" id="cmp-q" placeholder="Type a name, for example Qwen3 4B" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="false" aria-controls="cmp-list" aria-autocomplete="list" aria-describedby="cmp-msg">
+        <ul id="cmp-list" role="listbox" aria-label="Matching models" hidden></ul>
+      </div>
+      <p id="cmp-msg" class="small muted" role="status"></p>
+    </section>
+
+    <section id="cmp-examples" hidden></section>
+
+    <section id="cmp-result" hidden>
+      <div class="cmp-controls">
+        <label>Your device <select id="cmp-hw"></select></label>
+        <label>Task <select id="cmp-task"></select></label>
+        <label id="cmp-file-wrap">File to compare <select id="cmp-file">
+          <option value="best">The file the atlas picks for this device</option>
+          <option value="q4">The same 4-bit file (Q4_K_M) for each</option>
+        </select></label>
+        <button type="button" id="cmp-copy" class="primary">Copy link</button>
+      </div>
+      <div id="cmp-summary" aria-live="polite"></div>
+      <div class="table-wrap cmp-wrap" id="cmp-scroll" tabindex="0" role="region" aria-label="Comparison table"><table id="cmp-table"></table></div>
+      <p class="small muted" id="cmp-key"></p>
+    </section>
+  </main>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    License types are guidance, not legal advice; read the license itself before you rely on it.
+    Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="license.js"></script>
+  <script src="families.js"></script>
+  <script src="detect.js"></script>
+  <script src="labels.js"></script>
+  <script src="modeldata.js"></script>
+  <script src="compare_tray.js"></script>
+  <script src="compare_rules.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

@@ -21,12 +21,12 @@ async function open(url, width, height = 800) {
   page.errors = [];
   page.on("pageerror", (e) => { if (!/dynamically imported module/.test(e.message)) page.errors.push(e.message); });
   // The fictitious sample keeps the atlas page independent of the snapshot; nothing leaves the machine.
-  await page.route(/\/data\/atlas(\.json|\/index\.json)$/, (r) => r.fulfill({ status: 404, body: "" }));
+  await page.route(/\/data\/(atlas(\.json|\/)|models\/|links\/)/, (r) => r.fulfill({ status: 404, body: "" }));
   await page.route((u) => u.hostname !== "localhost", (r) => r.abort());
   await page.goto(base + url);
   return page;
 }
-const READY = { "index.html#hw=all": "#matrix thead th", "guide.html": "#g-devices td", "kit.html#tier=cpu_4c_16g&lic=any": "table.kit td", "findings.html": ".cu-chart svg", "about.html": "#coverage svg", "measured.html": "h1", "demo/": "#examples .chip" };
+const READY = { "index.html#hw=all": "#matrix thead th", "guide.html": "#g-devices td", "kit.html#tier=cpu_4c_16g&lic=any": "table.kit td", "findings.html": ".cu-chart svg", "about.html": "#coverage svg", "measured.html": "h1", "compare.html#m=example-org/chat-1b,example-org/chat-3b,example-org/chat-8b": "#cmp-table td", "model.html": "h1", "demo/": "#examples .chip" };
 
 try {
   await Promise.all(Object.entries(READY).map(async ([url, sel]) => {
@@ -106,7 +106,7 @@ try {
 
   // Desktop: no sheet parts, details stay in the page.
   const d = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await d.route(/\/data\/atlas(\.json|\/index\.json)$/, (r) => r.fulfill({ status: 404, body: "" }));
+  await d.route(/\/data\/(atlas(\.json|\/)|models\/|links\/)/, (r) => r.fulfill({ status: 404, body: "" }));
   await d.goto(base + "index.html#hw=all");
   await d.waitForSelector("#matrix td[data-cell]");
   if ((await d.isVisible(".sheet-head")) || (await d.isVisible(".sheet-foot"))) fail("sheet title and button should not show on desktop");

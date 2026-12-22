@@ -10,7 +10,7 @@
   /* Tap targets: about 44px for controls, more line space for links in lists. */
   button, select, input[type="search"], input:not([type]), input[type="number"], a.btn-primary, a.btn-secondary { min-height: 44px; }
   a.btn-primary, a.btn-secondary { padding: 9px 14px; }
-  button.link { min-height: 44px; padding: 0 4px; }
+  button.link { min-height: 44px; padding: 0; }
   .theme-toggle { width: 44px; height: 44px; }
   header.top .brand, header.top nav a { display: inline-flex; align-items: center; min-height: 44px; }
   header.top { padding-bottom: 2px; row-gap: 0; }
@@ -31,6 +31,9 @@
   .doc-steps li a, #g-tasklist li a, .g-ex .open a { display: inline-block; padding: 9px 0; }
   .chip { min-height: 40px; padding: 4px 14px; margin: 4px 4px 4px 0; }
   label.file { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; }
+  .pick-name { display: inline-block; padding: 6px 0; margin: -6px 0; }
+  .cmp-tray .chip { min-height: 0; margin: 0; }
+  .cmp-tray .chip button { min-width: 40px; }
   .pin .x { min-width: 40px; min-height: 36px; }
 
   /* Smallest text. */
@@ -45,7 +48,7 @@
   #matrix .lic, .detail .lic, table .lic { display: inline-block; }
 
   /* Wide tables scroll inside their box; a shadow at the edge shows there is more. */
-  .table-wrap, .ladder-chart {
+  .table-wrap {
     overflow-x: auto; overscroll-behavior-x: contain;
     position: relative; /* keeps screen-reader-only text in the cells inside the scroll box */
     background:
@@ -58,17 +61,17 @@
 
   /* Filter button stays in reach while the results scroll. */
   .filters-toggle { position: sticky; top: 0; z-index: 5; font-size: 0.95em; line-height: 1.35; }
-  .shortlist, #sub-info { scroll-margin-top: 72px; }
+  .shortlist, #sub-info, .run-panel { scroll-margin-top: 72px; }
 
   /* Filters and model details open as a sheet over the page (mobile.js adds .sheet). */
   html.sheet-open, html.sheet-open body { overflow: hidden; }
-  .sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / 0.45); }
-  .sheet { position: fixed !important; inset: 0 auto 0 0; z-index: 21; width: min(100%, 440px); max-height: none; margin: 0;
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / 0.45); }
+  .sheet { position: fixed !important; inset: 0 auto 0 0; z-index: 40; width: min(100%, 440px); max-height: none; margin: 0;
     overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 0; background: var(--bg); }
   .filters.sheet { padding: 0 16px; }
   .filters.sheet .sheet-head, .filters.sheet .sheet-foot { display: flex; align-items: center; gap: 12px; position: sticky; z-index: 2;
     background: var(--bg); margin: 0 -16px; padding: 6px 16px; }
-  .filters.sheet .sheet-head { top: 0; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .filters.sheet .sheet-head { top: 0; margin-bottom: 14px; justify-content: space-between; border-bottom: 1px solid var(--line); }
   .filters.sheet .sheet-foot { bottom: 0; border-top: 1px solid var(--line); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
   .sheet-head strong { font-size: 1.15em; }
   .sheet-head button { width: 44px; padding: 0; font-size: 1.3em; line-height: 1; }
@@ -86,7 +89,6 @@
   .detail .grid > div > table td { padding: 0; border: 0; }
   .detail .grid > div > table td:first-child, .detail .grid > div > table td:last-child { grid-column: 1 / -1; }
   .detail .grid > div > table td:first-child { font-weight: 600; }
-  .ladder-chart svg { max-width: none; }
 }
 
 @media (max-width: 640px) {
@@ -133,6 +135,9 @@
   .convo { min-height: 0; }
   #add-model label, #add-model input, #add-model select { width: 100%; }
   .share { overflow-wrap: anywhere; }
+
+  /* Model page: one highlight for the whole stacked row of the visitor's device. */
+  .model-page table.stack tr.mine > * { background: none; }
 }
 
 /* Very small phones: let the menu use two rows rather than shrink further. */
