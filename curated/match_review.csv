@@ -1,53 +1,57 @@
 source,source_model,proposed_model_id,confidence,method,reason,decision,fixed_model_id,reviewer_note
-epoch_benchmarks,Gemma 4 31B IT,google/gemma-4-31B-it,0.7,name_ambiguous,"2 candidates: google/gemma-4-31B-it, google/gemma-4-31B",,,
-epoch_benchmarks,Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,0.7,name_ambiguous,"2 candidates: Qwen/Qwen4-35B-A3B, unsloth/Qwen4-35B-A3B",,,
-epoch_benchmarks,Qwen2.5-7B,Qwen/Qwen2.5-7B-Instruct,0.7,name_ambiguous,"2 candidates: Qwen/Qwen2.5-7B, Qwen/Qwen2.5-7B-Instruct",,,
-epoch_benchmarks,Llama 3.2 1B,meta-llama/Llama-3.2-1B-Instruct,0.7,name_ambiguous,"3 candidates: NousResearch/Llama-3.2-1B, meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-1B-Instruct",,,
-epoch_benchmarks,Gemma 3 1B,google/gemma-3-1b-it,0.7,name_ambiguous,"2 candidates: google/gemma-3-1b-it, litert-community/Gemma3-1B-IT",,,
-epoch_benchmarks,Llama 3.1-8B,meta-llama/Llama-3.1-8B-Instruct,0.7,name_ambiguous,"2 candidates: meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-8B-Instruct",,,
 epoch_benchmarks,Gemma 4 26B A4B,google/gemma-4-26B-A4B-it,0.7,name_ambiguous,"2 candidates: google/gemma-4-26B-A4B, google/gemma-4-26B-A4B-it",,,
-epoch_benchmarks,Gemma 2 27B,google/gemma-2-27b-it,0.7,name_ambiguous,"2 candidates: google/gemma-2-27b, google/gemma-2-27b-it",,,
-epoch_benchmarks,Gemma 2 9B,google/gemma-2-9b-it,0.7,name_ambiguous,"4 candidates: google/gemma-2-9b, unsloth/gemma-2-9b, google/gemma-2-9b-it, unsloth/gemma-2-9b-it",,,
 epoch_benchmarks,Llama 3-8B,unsloth/llama-3-8b-Instruct,0.7,name_ambiguous,"2 candidates: unsloth/llama-3-8b, unsloth/llama-3-8b-Instruct",,,
-epoch_benchmarks,Qwen3-235B-A22B-Thinking (Jul 2025),Qwen/Qwen3-VL-235B-A22B-Thinking,0.69,fuzzy,"fuzzy ratio 0.95, same version/size numbers",,,
-epoch_benchmarks,Qwen3-30B-A3B-Thinking (Jul 2025),Qwen/Qwen3-Omni-30B-A3B-Thinking,0.65,fuzzy,"fuzzy ratio 0.90, same version/size numbers",,,
-epoch_benchmarks,Gemma 4 31B IT QAT,google/gemma-4-31B-it,0.63,fuzzy,"fuzzy ratio 0.88, same version/size numbers",,,
-epoch_benchmarks,DeepSeek V4 Flash 0731,0xSero/deepseek-v4-flash-0731-spark,0.63,fuzzy,"fuzzy ratio 0.88, same version/size numbers",,,
-epoch_benchmarks,Flint (Q4_1 GGUF),RecursiveSI/flint,0.6,name_exact,quantized build named on leaderboard,,,
-epoch_benchmarks,Yi-34B,01-ai/Yi-VL-34B,0.58,fuzzy,"fuzzy ratio 0.83, same version/size numbers",,,
 epoch_benchmarks,Llama 3-70B,meta-llama/Meta-Llama-3-70B,0.57,fuzzy,"fuzzy ratio 0.82, same version/size numbers",,,
-lmarena,DeepSeek-V3.2,deepseek-ai/DeepSeek-V3.2,0.8,name_exact,repo has no chat-template tag; check it is the chat model,ACCEPT,,match review 2026-12-22 (Claude): the board names one chat model and only this repo carries it; the Hub entry just lacks a chat-template tag
-lmarena,DeepSeek-V3.2 (Thinking),deepseek-ai/DeepSeek-V3.2,0.8,name_exact,repo has no chat-template tag; check it is the chat model,ACCEPT,,match review 2026-12-22 (Claude): the board names one chat model and only this repo carries it; the Hub entry just lacks a chat-template tag
-lmarena,StripedHyena Nous 7B,togethercomputer/StripedHyena-Nous-7B,0.8,name_exact,repo has no chat-template tag; check it is the chat model,ACCEPT,,match review 2026-12-22 (Claude): the board names one chat model and only this repo carries it; the Hub entry just lacks a chat-template tag
-lmarena,ChatGLM3 6B,zai-org/chatglm3-6b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,ACCEPT,,match review 2026-12-22 (Claude): the board names one chat model and only this repo carries it; the Hub entry just lacks a chat-template tag
-lmarena,ChatGLM2 6B,zai-org/chatglm2-6b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,ACCEPT,,match review 2026-12-22 (Claude): the board names one chat model and only this repo carries it; the Hub entry just lacks a chat-template tag
-lmarena,ChatGLM 6B,zai-org/chatglm-6b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,ACCEPT,,match review 2026-12-22 (Claude): the board names one chat model and only this repo carries it; the Hub entry just lacks a chat-template tag
-lmarena,StableLM Tuned Alpha 7B,stabilityai/stablelm-tuned-alpha-7b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,ACCEPT,,match review 2026-12-22 (Claude): the board names one chat model and only this repo carries it; the Hub entry just lacks a chat-template tag
-lmarena,Llama 3.1 Tulu 3 70B,allenai/Llama-3.1-Tulu-3-70B,0.7,name_ambiguous,"3 candidates: allenai/Llama-3.1-Tulu-3-70B, allenai/Llama-3.1-Tulu-3-70B-DPO, allenai/Llama-3.1-Tulu-3-70B-SFT",ACCEPT,,match review 2026-12-22 (Claude): the released model; the -SFT and -DPO repos are intermediate checkpoints
-lmarena,Gemma 2 9B IT,google/gemma-2-9b-it,0.7,name_ambiguous,"2 candidates: google/gemma-2-9b-it, unsloth/gemma-2-9b-it",,,
-lmarena,Llama 3.1 Tulu 3 8B,allenai/Llama-3.1-Tulu-3-8B,0.7,name_ambiguous,"3 candidates: allenai/Llama-3.1-Tulu-3-8B, allenai/Llama-3.1-Tulu-3-8B-DPO, allenai/Llama-3.1-Tulu-3-8B-SFT",ACCEPT,,match review 2026-12-22 (Claude): the released model; the -SFT and -DPO repos are intermediate checkpoints
-lmarena,Gemma 2 2B IT,google/gemma-2-2b-it,0.7,name_ambiguous,"2 candidates: google/gemma-2-2b-it, unsloth/gemma-2-2b-it",,,
-lmarena,Qwen1.5-7B-Chat,Qwen/Qwen1.5-7B,0.7,name_ambiguous,"2 candidates: Qwen/Qwen1.5-7B-Chat, Qwen/Qwen1.5-7B",,,
-lmarena,Phi-3 Mini 4K Instruct (June 2024),microsoft/Phi-3-mini-4k-instruct,0.7,name_ambiguous,"2 candidates: microsoft/Phi-3-mini-4k-instruct, unsloth/Phi-3-mini-4k-instruct",FIX,microsoft/Phi-3-mini-4k-instruct,match review 2026-12-22 (Claude): the repo holds the June 2024 update
-lmarena,Phi-3 Mini 4K Instruct,microsoft/Phi-3-mini-4k-instruct,0.7,name_ambiguous,"2 candidates: microsoft/Phi-3-mini-4k-instruct, unsloth/Phi-3-mini-4k-instruct",REJECT,,"match review 2026-12-22 (Claude): April 2024 weights, since replaced in the repo; the June 2024 row is used"
-lmarena,Qwen1.5-4B-Chat,Qwen/Qwen1.5-4B-Chat,0.7,name_ambiguous,"2 candidates: Qwen/Qwen1.5-4B-Chat, Qwen/Qwen1.5-4B",,,
-lmarena,Qwen-Image-2.1,unsloth/Qwen-Image-2.1,0.7,name_ambiguous,"2 candidates: Qwen/Qwen-Image-2.1, unsloth/Qwen-Image-2.1",,,
-lmarena,Qwen2-72B-Instruct,Qwen/Qwen2-VL-72B-Instruct,0.69,fuzzy,"fuzzy ratio 0.94, same version/size numbers",,,
+lmarena,DeepSeek-V4-Pro,deepseek-ai/DeepSeek-V4-Pro,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,"DeepSeek-V4-Pro (High, 20260813)",deepseek-ai/DeepSeek-V4-Pro,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,DeepSeek-V4-Flash,deepseek-ai/DeepSeek-V4-Flash,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,DeepSeek-V3.2,deepseek-ai/DeepSeek-V3.2,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,DeepSeek-V3.2 (Thinking),deepseek-ai/DeepSeek-V3.2,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,Mistral Small 24B Instruct (2501),mistralai/Mistral-Small-24B-Instruct-2501,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,Mixtral 8x22B Instruct v0.1,mistralai/Mixtral-8x22B-Instruct-v0.1,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,Mixtral 8x7B Instruct v0.1,mistralai/Mixtral-8x7B-Instruct-v0.1,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,Qwen-14B-Chat,Qwen/Qwen-14B-Chat,0.8,name_settled,repo has no chat-template tag; check it is the chat model,,,
+lmarena,StripedHyena Nous 7B,togethercomputer/StripedHyena-Nous-7B,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,ChatGLM3 6B,zai-org/chatglm3-6b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,ChatGLM2 6B,zai-org/chatglm2-6b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,ChatGLM 6B,zai-org/chatglm-6b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,StableLM Tuned Alpha 7B,stabilityai/stablelm-tuned-alpha-7b,0.8,name_exact,repo has no chat-template tag; check it is the chat model,,,
+lmarena,Llama 3.1 Tulu 3 70B,allenai/Llama-3.1-Tulu-3-70B,0.7,name_ambiguous,"3 candidates: allenai/Llama-3.1-Tulu-3-70B, allenai/Llama-3.1-Tulu-3-70B-DPO, allenai/Llama-3.1-Tulu-3-70B-SFT",,,
+lmarena,Llama 3.1 Tulu 3 8B,allenai/Llama-3.1-Tulu-3-8B,0.7,name_ambiguous,"3 candidates: allenai/Llama-3.1-Tulu-3-8B, allenai/Llama-3.1-Tulu-3-8B-DPO, allenai/Llama-3.1-Tulu-3-8B-SFT",,,
+lmarena,Llama 3.3 Nemotron Super 49B v1.5,nvidia/Llama-3_3-Nemotron-Super-49B-v1_5,0.69,fuzzy,"fuzzy ratio 0.96, same version/size numbers",,,
+lmarena,Llama 3.1 Nemotron Ultra 253B v1,nvidia/Llama-3_1-Nemotron-Ultra-253B-v1,0.69,fuzzy,"fuzzy ratio 0.98, same version/size numbers",,,
+lmarena,Llama 3.3 Nemotron Super 49B v1,nvidia/Llama-3_3-Nemotron-Super-49B-v1,0.69,fuzzy,"fuzzy ratio 0.98, same version/size numbers",,,
+lmarena,Llama 3.1 Nemotron 51B Instruct,nvidia/Llama-3_1-Nemotron-51B-Instruct,0.69,fuzzy,"fuzzy ratio 0.98, same version/size numbers",,,
 lmarena,InternLM2.5 20B Chat,internlm/internlm2_5-20b-chat,0.69,fuzzy,"fuzzy ratio 0.97, same version/size numbers",,,
 lmarena,FLUX.2 [dev],Comfy-Org/Flux-2-Dev,0.69,fuzzy,"fuzzy ratio 0.94, same version/size numbers",,,
 lmarena,FLUX.2 [klein] 9B,Comfy-Org/Flux-2-Klein-9B,0.69,fuzzy,"fuzzy ratio 0.96, same version/size numbers",,,
 lmarena,FLUX.2 [klein] 4B,Comfy-Org/Flux-2-Klein-4B,0.69,fuzzy,"fuzzy ratio 0.96, same version/size numbers",,,
 lmarena,FLUX.1 Kontext [dev],Comfy-Org/Flux-1-Kontext-Dev,0.69,fuzzy,"fuzzy ratio 0.97, same version/size numbers",,,
-lmarena,GLM-4.6V,zai-org/GLM-4.6,0.67,fuzzy,"fuzzy ratio 0.92, same version/size numbers",,,
-lmarena,GLM-4.5V,zai-org/GLM-4.5,0.67,fuzzy,"fuzzy ratio 0.92, same version/size numbers",,,
+lmarena,MiMo-V2.6-Flash,XiaomiMiMo/MiMo-V2.6-Flash-RL,0.68,fuzzy,"fuzzy ratio 0.93, same version/size numbers",,,
+lmarena,MiMo-V2.6-Pro,XiaomiMiMo/MiMo-V2.6-Pro-RL,0.67,fuzzy,"fuzzy ratio 0.92, same version/size numbers",,,
+lmarena,Ring-flash-2.0,inclusionAI/Ling-flash-2.0,0.67,fuzzy,"fuzzy ratio 0.92, same version/size numbers",,,
 lmarena,Llama 3 70B Instruct,meta-llama/Meta-Llama-3-70B-Instruct,0.64,fuzzy,"fuzzy ratio 0.89, same version/size numbers",,,
 lmarena,Kimi K2 Thinking Turbo,moonshotai/Kimi-K2-Thinking,0.6,fuzzy,"fuzzy ratio 0.85, same version/size numbers",,,
+lmarena,Llama 3.1 405B Instruct (FP8),meta-llama/Llama-3.1-405B-Instruct,0.6,name_exact,quantized build named on leaderboard,,,
 lmarena,FLUX.1 [dev] (FP8),black-forest-labs/FLUX.1-dev,0.6,name_exact,quantized build named on leaderboard,,,
 lmarena,Llama 3.1 Nemotron 70B Instruct,meta-llama/Llama-3.1-70B-Instruct,0.58,fuzzy,"fuzzy ratio 0.83, same version/size numbers",,,
-lmarena,Trinity Large Preview,arcee-ai/Trinity-Nano-Preview,0.56,fuzzy,"fuzzy ratio 0.81, same version/size numbers",,,
-openvlm,DeepSeek-VL-1.3B,deepseek-ai/deepseek-vl-1.3b-chat,0.7,name_ambiguous,"2 candidates: deepseek-ai/deepseek-vl-1.3b-chat, deepseek-community/deepseek-vl-1.3b-chat",,,
-openvlm,DeepSeek-VL2,deepseek-ai/deepseek-vl2-tiny,0.6,fuzzy,"fuzzy ratio 0.85, same version/size numbers",REJECT,,"match review 2026-12-22 (Claude): the board lists the full model, not deepseek-vl2-tiny"
-openvlm,InstructBLIP-7B,Salesforce/instructblip-vicuna-7b,0.57,fuzzy,"fuzzy ratio 0.82, same version/size numbers",ACCEPT,,match review 2026-12-22 (Claude): the 7B InstructBLIP is the Vicuna one
+lmarena,DeepSeek-V4-Flash Preview (High),deepseek-ai/DeepSeek-V4-Flash,0.56,fuzzy,"fuzzy ratio 0.81, same version/size numbers",,,
+lmarena,Mistral Large (2411),mistralai/Mistral-Large-Instruct-2411,0.55,fuzzy,"fuzzy ratio 0.80, same version/size numbers",,,
+lmarena,OLMo 2 32B Instruct (0325),allenai/OLMo-2-0325-32B-Instruct,0.55,fuzzy,"fuzzy ratio 0.80, same version/size numbers",,,
+openvlm,InternVL2-8B-MPO-CoT,OpenGVLab/InternVL2-8B-MPO,0.65,fuzzy,"fuzzy ratio 0.90, same version/size numbers",,,
+epoch_benchmarks,Gemma 4 31B IT,google/gemma-4-31B-it,0.7,name_ambiguous,"2 candidates: google/gemma-4-31B-it, google/gemma-4-31B",ACCEPT,,source name says IT (checked by Claude 2026-12-22)
+epoch_benchmarks,Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,0.7,name_ambiguous,"2 candidates: Qwen/Qwen4-35B-A3B, unsloth/Qwen4-35B-A3B",ACCEPT,,publisher's own repo; the other candidate is a mirror (checked by Claude 2026-12-22)
+epoch_benchmarks,Gemma 3 1B,google/gemma-3-1b-it,0.7,name_ambiguous,"2 candidates: google/gemma-3-1b-it, litert-community/Gemma3-1B-IT",ACCEPT,,other candidate is a re-packaged copy (checked by Claude 2026-12-22)
+epoch_benchmarks,Qwen3-235B-A22B-Thinking (Jul 2025),Qwen/Qwen3-VL-235B-A22B-Thinking,0.69,fuzzy,"fuzzy ratio 0.95, same version/size numbers",FIX,Qwen/Qwen3-235B-A22B-Thinking-2507,"text model released July 2025, not the VL model (checked by Claude 2026-12-22)"
+epoch_benchmarks,Qwen3-30B-A3B-Thinking (Jul 2025),Qwen/Qwen3-Omni-30B-A3B-Thinking,0.65,fuzzy,"fuzzy ratio 0.90, same version/size numbers",FIX,Qwen/Qwen3-30B-A3B-Thinking-2507,"text model released July 2025, not the Omni model (checked by Claude 2026-12-22)"
+epoch_benchmarks,Gemma 4 31B IT QAT,google/gemma-4-31B-it,0.63,fuzzy,"fuzzy ratio 0.88, same version/size numbers",REJECT,,"score belongs to a separate quantized build, not to the original weights (checked by Claude 2026-12-22)"
+epoch_benchmarks,DeepSeek V4 Flash 0731,0xSero/deepseek-v4-flash-0731-spark,0.63,fuzzy,"fuzzy ratio 0.88, same version/size numbers",FIX,deepseek-ai/DeepSeek-V4-Flash-0731,the named model itself; its Hub id was confirmed in PR 153 (checked by Claude 2026-12-22)
+epoch_benchmarks,Flint (Q4_1 GGUF),RecursiveSI/flint,0.6,name_exact,quantized build named on leaderboard,REJECT,,"score belongs to a separate quantized build, not to the original weights (checked by Claude 2026-12-22)"
+epoch_benchmarks,Ministral 8B,,,human,,FIX,mistralai/Ministral-8B-Instruct-2410,match review 2026-12-22 (Claude): release date 2024-10-16 on the board
+openvlm,DeepSeek-VL-1.3B,deepseek-ai/deepseek-vl-1.3b-chat,0.7,name_ambiguous,"2 candidates: deepseek-ai/deepseek-vl-1.3b-chat, deepseek-community/deepseek-vl-1.3b-chat",ACCEPT,,publisher's own repo; the other candidate is a mirror (checked by Claude 2026-12-22)
+openvlm,MiniCPM-V-2.6,openbmb/MiniCPM-V-2_6,0.6,name,,FIX,openbmb/MiniCPM-V-2_6,OpenVLM links this row to TIGER-Lab/Mantis-8B-siglip-llama3 (checked by Claude 2026-12-22)
+openvlm,DeepSeek-VL2,deepseek-ai/deepseek-vl2-tiny,0.6,fuzzy,"fuzzy ratio 0.85, same version/size numbers",FIX,deepseek-ai/deepseek-vl2,the named model itself; its Hub id was confirmed in PR 153 (checked by Claude 2026-12-22)
+openvlm,InstructBLIP-7B,Salesforce/instructblip-vicuna-7b,0.57,fuzzy,"fuzzy ratio 0.82, same version/size numbers",ACCEPT,,the 7B InstructBLIP is the Vicuna-7B one (checked by Claude 2026-12-22)
 vbench,Wan2.2-T2V-A14B (Qwen prompt-optimized),,,human,,REJECT,,video v1 review 2026-12-07: prompt rewriting by an extra LLM; the w/o prompt-optimized row of the same model is used
 vbench,CogVideoX1.5-5B (5s SAT prompt-optimized),,,human,,REJECT,,video v1 review 2026-12-07: prompt-optimized SAT run; the plain CogVideoX1.5-5B row is used
 vbench,Open-Sora-2.0,,,human,,FIX,hpcai-tech/Open-Sora-v2,video v1 review 2026-12-07: row links hpcaitech.github.io/Open-Sora; HF weights hpcai-tech/Open-Sora-v2; the dated (2025-03-18) row is a later resubmission and stays unmatched
@@ -58,8 +62,3 @@ vbench,LTX-Video (5s 768×512),,,human,,FIX,Lightricks/LTX-Video,video v1 review
 vbench,AnimateDiff-V1,,,human,,FIX,guoyww/animatediff-motion-adapter-v1-5,video v1 review 2026-12-07: Diffusers conversion of mm_sd_v15 (AnimateDiff v1 motion module)
 vbench,ModelScope,,,human,,FIX,ali-vilab/text-to-video-ms-1.7b,video v1 review 2026-12-07: row links damo-vilab/modelscope-damo-text-to-video-synthesis (not in inventory); ali-vilab/text-to-video-ms-1.7b is the Diffusers release of the same weights
 vbench,I2VGen-XL,,,human,,FIX,ali-vilab/i2vgen-xl,video v1 review 2026-12-07: official HF release; the trim-last-two-frames row is a variant protocol and stays unmatched
-lmarena,Vicuna 7B,,,human,,FIX,lmsys/vicuna-7b-v1.5,"match review 2026-12-22 (Claude): the board lists the Llama 2 license, so this is v1.5 (v1.3 is built on Llama 1)"
-lmarena,Ministral 8B (2410),,,human,,FIX,mistralai/Ministral-8B-Instruct-2410,match review 2026-12-22 (Claude): same release
-lmarena,Mistral 7B Instruct,,,human,,FIX,mistralai/Mistral-7B-Instruct-v0.1,match review 2026-12-22 (Claude): v0.2 has its own row
-lmarena,HiDream-O1-Image,,,human,,FIX,HiDream-ai/HiDream-O1-Image,match review 2026-12-22 (Claude): same name and publisher; repo has another pipeline tag
-epoch_benchmarks,Ministral 8B,,,human,,FIX,mistralai/Ministral-8B-Instruct-2410,match review 2026-12-22 (Claude): release date 2024-10-16 on the board

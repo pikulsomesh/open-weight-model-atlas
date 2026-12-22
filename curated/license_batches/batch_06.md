@@ -4,7 +4,7 @@
 
 ## Family `resembleai/chatterbox`
 
-- Representative repo: https://huggingface.co/ResembleAI/chatterbox (4,281,186 downloads)
+- Representative repo: https://huggingface.co/ResembleAI/chatterbox (4,362,876 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -13,9 +13,53 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese`
+
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (4,257,718 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `alibaba-nlp/gte-large-en-v1.5`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (4,133,120 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/vit`
+
+- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (3,829,547 downloads)
+- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `systran/faster-whisper`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,751,583 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen2.5-coder`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct (1,176,547 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct (1,139,848 downloads)
 - Other repos: Qwen/Qwen2.5-Coder-7B-Instruct, Qwen/Qwen2.5-Coder-32B-Instruct, Qwen/Qwen2.5-Coder-7B, Qwen/Qwen2.5-Coder-3B-Instruct, Qwen/Qwen2.5-Coder-1.5B, Qwen/Qwen2.5-Coder-1.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B, Qwen/Qwen2.5-Coder-3B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -230,32 +274,10 @@ Source: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/blob/main/LICENSE
    limitations under the License.
 ```
 
-## Family `zai-org/glm-5.3-flash`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (3,665,375 downloads)
-- Other repos: zai-org/GLM-5.3-Flash-BF16
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE
-
-## Family `alibaba-nlp/gte-large-en-v1.5`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (3,730,330 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `google/gemma-4-e4b`
 
-- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,322,778 downloads)
-- Other repos: google/gemma-4-E4B, google/gemma-4-E4B-it-qat-q4_0-unquantized, google/gemma-4-E4B-it-assistant, google/gemma-4-E4B-it-qat-q4_0-unquantized-assistant
+- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,247,217 downloads)
+- Other repos: google/gemma-4-E4B, google/gemma-4-E4B-it-qat-q4_0-unquantized
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -263,10 +285,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `qwen/qwen3-tts-12hz`
+## Family `mistralai/mistral`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice (1,324,580 downloads)
-- Other repos: Qwen/Qwen3-TTS-12Hz-0.6B-Base, Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
+- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3 (1,449,813 downloads)
+- Other repos: mistralai/Mistral-7B-v0.3, mistralai/Mistral-7B-Instruct-v0.2, mistralai/Mistral-7B-Instruct-v0.1, mistralai/Mistral-7B-v0.1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -274,47 +296,25 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `systran/faster-whisper`
+## Family `lightricks/ltx-video`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,582,491 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video (3,584,257 downloads)
 - Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): D
+- Card license_link: https://huggingface.co/Lightricks/LTX-Video-0.9.1/blob/main/ltx-video-2b-v0.9.1.license.txt
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `baidu/unlimited-ocr`
+## Family `lightricks/ltx-2.5`
 
-- Representative repo: https://huggingface.co/baidu/Unlimited-OCR (3,567,908 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.5 (3,497,587 downloads)
 - Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/baidu/Unlimited-OCR/blob/main/LICENSE
-
-## Family `qwen/qwen3.8`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen3.8-27B (3,506,486 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
-
-## Family `timm/efficientnetv2-rw-s.ra2-in1k`
-
-- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (3,419,739 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
+- HF license tags in family: other
+- Current atlas tier (pre-audit): B
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

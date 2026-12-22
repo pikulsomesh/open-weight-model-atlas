@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def scores(atlas: dict) -> dict[tuple[str, str], dict]:
     out = {}
     for r in atlas["records"]:
-        if r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic":
+        if r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic" and not r.get("variant_file"):
             for sid, n in (r.get("norm_score") or {}).items():
                 out[(sid, r["model_id"])] = {"value": n.get("value"), "ev": n.get("evidence_level"), "role": r["role"]}
     return out

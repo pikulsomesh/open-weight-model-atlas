@@ -1,4 +1,6 @@
 # Manual fixes to ingested metadata: area, sub_area, family, base_model, params_total.
+# base_weight_bytes: size (fp16) of the separate base model that an adapter or audio front end needs to run;
+# it is added to the repository's own files for disk and memory.
 # Each override needs a reason and a source URL.
 version: 0.1.0
 overrides:
@@ -58,10 +60,6 @@ overrides:
     set: {sub_area: audio.understanding}
     reason: "Qwen2-Audio-based audio reasoning model with no pipeline tag on the Hub; scored on MMAU (catalog recall sweep 2026-12-09)"
     source: https://huggingface.co/zhifeixie/Audio-Reasoner
-  - model_id: Qwen/Qwen2.5-Omni-7B
-    set: {params_total: 8930000000}
-    reason: "Audio/vision understanding uses the Thinker (Qwen2.5-7B LM) plus its audio and vision encoders, about 8.9B parameters (ggml-org GGUF: 7.6B LM in the Q8_0 file + 1.3B in the f16 mmproj). The Hub count (10.7B) adds the Talker and token2wav speech-output modules, which MMAU and the other understanding metrics do not use. llama.cpp supports this model's audio input (docs/multimodal.md, 'Qwen2.5 Omni: audio input, vision input'). Catalog recall / audio-understanding gap, 2026-12-09."
-    source: https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF
   - model_id: mistralai/NemoChonk-Nano-95B-A7B-Preview
     set: {sub_area: vision.vqa, params_total: 95200000000}
     reason: "Mistral 5 Nano: text and image input, text output, with no pipeline tag on the Hub, so classify dropped it (live update run 50233298834). Same sub-area as Hub-tagged image-text-to-text peers; model card gives 95.2B total, 6.7B active"
@@ -70,6 +68,143 @@ overrides:
     set: {sub_area: vision.vqa, params_total: 422100000000}
     reason: "Mistral 5 Flash: text and image input, text output, with no pipeline tag on the Hub, so classify dropped it (live update run 50233298834). Model card gives 422.1B total, 24.1B active"
     source: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+  - model_id: DFloat11/Wan2.2-T2V-A14B-DF11
+    set: {params_total: 14288000000}
+    reason: "DFloat11 stores compressed bytes, so the Hub counts only 0.23B; the repo holds one of the two 14.3B experts of Wan-AI/Wan2.2-T2V-A14B-Diffusers (19.5 GB, about 70% of BF16). Record audit, 2026-12-22"
+    source: https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers
+  - model_id: DFloat11/Wan2.2-I2V-A14B-DF11
+    set: {params_total: 14288000000}
+    reason: "DFloat11 stores compressed bytes, so the Hub counts only 0.23B; the repo holds one of the two 14.3B experts of Wan-AI/Wan2.2-I2V-A14B-Diffusers (19.5 GB, about 70% of BF16). Record audit, 2026-12-22"
+    source: https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers
+  - model_id: DFloat11/Wan2.2-I2V-A14B-2-DF11
+    set: {params_total: 14288000000}
+    reason: "DFloat11 stores compressed bytes, so the Hub counts only 0.23B; the repo holds one of the two 14.3B experts of Wan-AI/Wan2.2-I2V-A14B-Diffusers (19.5 GB, about 70% of BF16). Record audit, 2026-12-22"
+    source: https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers
+  - model_id: FastVideo/FastVideo-FastH3-Trim-8-Step-NVFP4
+    set: {params_total: 18688516864}
+    reason: "The 4-bit denoiser is one packed file that the Hub does not count (0.9B); same model as the unquantized FastVideo-FastH3-Trim-8-Step. Record audit, 2026-12-22"
+    source: https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step
+  - model_id: prompthero/openjourney
+    set: {params_total: 859520964}
+    reason: "Fine-tune of Stable Diffusion v1.5; the Hub count (0.12B) is the text encoder alone. UNet size as for the other Stable Diffusion v1 models. Record audit, 2026-12-22"
+    source: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5
+  - model_id: microsoft/bitnet-b1.58-2B-4T
+    set: {params_total: 2412820480}
+    reason: "Ternary weights are packed four to a byte: 521,011,200 bytes x 4 + 328,775,680 BF16 weights; the Hub counts each byte as one parameter. Record audit, 2026-12-22"
+    source: https://huggingface.co/microsoft/bitnet-b1.58-2B-4T
+  - model_id: zai-org/cogvlm-chat-hf
+    set: {sub_area: vision.vqa}
+    reason: "CogVLMForCausalLM is an image question-answering model; the Hub task tag says text-generation"
+    source: https://huggingface.co/zai-org/cogvlm-chat-hf
+  - model_id: lmms-lab/LLaVA-Video-72B-Qwen2
+    set: {sub_area: video.understanding}
+    reason: "Video question-answering model, like the 7B version that the atlas lists under video understanding; the Hub task tag says text-generation"
+    source: https://huggingface.co/lmms-lab/LLaVA-Video-72B-Qwen2
+  # Sizes that left out the part that does most of the work (size check, 2026-12-22)
+  - model_id: fixie-ai/ultravox-v0_4_1-llama-3_1-8b
+    set: {params_total: 8080607232}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of meta-llama/Llama-3.1-8B-Instruct (8.03B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_4_1-llama-3_1-8b
+  - model_id: fixie-ai/ultravox-v0_4_1-mistral-nemo
+    set: {params_total: 12300226560}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of mistralai/Mistral-Nemo-Instruct-2407 (12.25B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_4_1-mistral-nemo
+  - model_id: fixie-ai/ultravox-v0_5-llama-3_1-8b
+    set: {params_total: 8717574144}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of meta-llama/Llama-3.1-8B-Instruct (8.03B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b
+  - model_id: fixie-ai/ultravox-v0_5-llama-3_2-1b
+    set: {params_total: 1918932992, base_weight_bytes: 2471645608}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of meta-llama/Llama-3.2-1B-Instruct (1.24B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_2-1b
+  - model_id: fixie-ai/ultravox-v0_5-llama-3_3-70b
+    set: {params_total: 71249408000}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of meta-llama/Llama-3.3-70B-Instruct (70.55B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_3-70b
+  - model_id: fixie-ai/ultravox-v0_6-gemma-3-27b
+    set: {params_total: 28122340976}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of google/gemma-3-27b-it (27.43B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_6-gemma-3-27b
+  - model_id: fixie-ai/ultravox-v0_6-llama-3_1-8b
+    set: {params_total: 8717574144}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of meta-llama/Llama-3.1-8B-Instruct (8.03B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_6-llama-3_1-8b
+  - model_id: fixie-ai/ultravox-v0_6-llama-3_3-70b
+    set: {params_total: 71249408000}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of meta-llama/Llama-3.3-70B-Instruct (70.55B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_6-llama-3_3-70b
+  - model_id: fixie-ai/ultravox-v0_6-qwen-3-32b
+    set: {params_total: 33451533312}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of Qwen/Qwen3-32B (32.76B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_6-qwen-3-32b
+  - model_id: fixie-ai/ultravox-v0_7-glm-4_6
+    set: {params_total: 357523171136}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of zai-org/GLM-4.6 (356.79B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/fixie-ai/ultravox-v0_7-glm-4_6
+  - model_id: DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B
+    set: {params_total: 8161801472}
+    reason: "The repository holds only an adapter or audio front end; it runs on top of meta-llama/Llama-3.1-8B-Instruct (8.03B), so the size counts both. Size check, 2026-12-22"
+    source: https://huggingface.co/DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B
+  - model_id: HuggingFaceTB/SmolVLM-Instruct-DPO
+    set: {params_total: 2246272880, base_weight_bytes: 4492630912}
+    reason: "The repository holds only a LoRA adapter for SmolVLM-Instruct (2.25B), which it needs to run. Size check, 2026-12-22"
+    source: https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct-DPO
+  - model_id: xtuner/llava-internlm2-7b
+    set: {params_total: 8041708544}
+    reason: "The repository holds only adapters; the model runs on internlm2-chat-7b (7.74B) and the CLIP ViT-L/14-336 image encoder (0.30B). Size check, 2026-12-22"
+    source: https://huggingface.co/xtuner/llava-internlm2-7b
+  - model_id: AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF
+    set: {params_total: 56823261843}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen4-35B-A3B. Size check, 2026-12-22"
+    source: https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF
+  - model_id: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
+    set: {params_total: 56823261843}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen4-35B-A3B. Size check, 2026-12-22"
+    source: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
+  - model_id: SC117/Qwen4-35B-A3B-abliterated-Basalt
+    set: {params_total: 56823261843}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen4-35B-A3B. Size check, 2026-12-22"
+    source: https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Basalt
+  - model_id: jadaspecialist/Qwen4-35B-A3B-Swift-DeepSeekV4.1-FLASH-1214-Distill-Uncensored-Q8_0-BF16PLE
+    set: {params_total: 56823261843}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen4-35B-A3B. Size check, 2026-12-22"
+    source: https://huggingface.co/jadaspecialist/Qwen4-35B-A3B-Swift-DeepSeekV4.1-FLASH-1214-Distill-Uncensored-Q8_0-BF16PLE
+  - model_id: LittleBitLLM/littlebit-qwen3-8b-0.55bpw
+    set: {params_total: 8190735360}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen3-8B. Size check, 2026-12-22"
+    source: https://huggingface.co/LittleBitLLM/littlebit-qwen3-8b-0.55bpw
+  - model_id: fraserprice/Ternary-Bonsai-2-27B-vllm
+    set: {params_total: 27781427952}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen3.8-27B. Size check, 2026-12-22"
+    source: https://huggingface.co/fraserprice/Ternary-Bonsai-2-27B-vllm
+  - model_id: orcarouter/OrcaSAQ-2-27B
+    set: {params_total: 27781427952}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen3.8-27B. Size check, 2026-12-22"
+    source: https://huggingface.co/orcarouter/OrcaSAQ-2-27B
+  - model_id: OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED
+    set: {params_total: 95200000000}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of mistralai/NemoChonk-Nano-95B-A7B-Preview. Size check, 2026-12-22"
+    source: https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED
+  - model_id: OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored
+    set: {params_total: 95200000000}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of mistralai/NemoChonk-Nano-95B-A7B-Preview. Size check, 2026-12-22"
+    source: https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored
+  - model_id: black-forest-labs/FLUX.2-klein-4b-nvfp4
+    set: {params_total: 3875544576}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of black-forest-labs/FLUX.2-klein-4B. Size check, 2026-12-22"
+    source: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-nvfp4
+  - model_id: wraps/FLUX.2-klein-9B-Blitz-ComfyUI
+    set: {params_total: 9078581248}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of black-forest-labs/FLUX.2-klein-9B. Size check, 2026-12-22"
+    source: https://huggingface.co/wraps/FLUX.2-klein-9B-Blitz-ComfyUI
+  - model_id: jica98/qwen3.5-4B-super-coder
+    set: {params_total: 4659865088}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen3.5-4B. Size check, 2026-12-22"
+    source: https://huggingface.co/jica98/qwen3.5-4B-super-coder
+  - model_id: sinhal/SageV2-8B-LongContext-NSFW-RP
+    set: {params_total: 8030261248}
+    reason: "The Hub count covers a small or packed part of the files; the network is that of mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated. Size check, 2026-12-22"
+    source: https://huggingface.co/sinhal/SageV2-8B-LongContext-NSFW-RP
   - model_id: mistralai/Mistral-Small-3.2-24B-Instruct-2506
     set: {sub_area: vision.vqa}
     reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
@@ -203,8 +338,8 @@ overrides:
     reason: "Takes an image and splits it into editable RGBA layers; tagged image-text-to-image (no v1 tag) (Hub sweep 2026-12-22)"
     source: https://huggingface.co/Qwen/Qwen-Image-Layered
   - model_id: circlestone-labs/Anima
-    set: {sub_area: imagegen.t2i, params_total: 2000000000}
-    reason: "Text-to-image model with no pipeline tag on the Hub; the card gives 2B parameters, while the repo holds several checkpoints (Hub sweep 2026-12-22)"
+    set: {sub_area: imagegen.t2i}
+    reason: "Text-to-image model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
     source: https://huggingface.co/circlestone-labs/Anima
   - model_id: MiniMaxAI/MiniMax-H3
     set: {sub_area: video.t2v}

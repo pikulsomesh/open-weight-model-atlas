@@ -331,6 +331,19 @@ MODEL_INDEX_MAP = [  # (regex on dataset name/type, metric id)
 ]
 
 
+# Metrics the leaderboards report as fractions; model cards give the same scores in percent.
+FRACTION_METRICS = {"ifeval", "gpqa_diamond", "livecodebench", "swebench_verified", "aime"}
+
+
+def card_score(metric: str, v: float) -> tuple[float, str]:
+    """A model card's score on the scale the other sources use for that metric."""
+    if metric == "ocrbench":
+        return v, "points_0_1000"
+    if metric in FRACTION_METRICS:
+        return (v / 100 if v > 1 else v), "fraction"
+    return v, "percent" if v > 1 else "fraction"
+
+
 def adapter_model_index(http: Http, src: dict) -> list[dict]:
     p = RAW / "models.parquet"
     if not p.exists():
@@ -356,9 +369,10 @@ def adapter_model_index(http: Http, src: dict) -> list[dict]:
                     v = mt.get("value")
                     if not isinstance(v, (int, float)):
                         continue
+                    value, unit = card_score(metric, float(v))
                     out.append(row(
                         source=src["id"], source_model=m["model_id"], match_hint=m["model_id"],
-                        metric=metric, value=float(v), unit="percent" if v > 1 else "fraction",
+                        metric=metric, value=value, unit=unit,
                         higher_is_better=True,
                         settings=f"self-reported (model card): {ds.get('name')} / {mt.get('type')}",
                         as_of=m["last_modified"], url=f"https://huggingface.co/{m['model_id']}"))
@@ -391,6 +405,9 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
     from pipeline.common import ROOT
     base = ROOT / src["path"]
     out = []
+    # runs that did not test the model they name (reason per row in the curated file)
+    excl = {(r["model_id"], r["metric"]) for _, r in
+            pd.read_csv(ROOT / "curated" / "measurement_exclusions.csv", dtype=str).iterrows()}
     for f in sorted(base.rglob("*.csv")) if base.exists() else []:
         df = pd.read_csv(f, dtype=str, keep_default_na=False)
         missing = [c for c in ("source_model", "match_hint", "metric", "value", "settings") if c not in df.columns]
@@ -399,6 +416,8 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
             continue
         for _, r in df.iterrows():
             if r.get("evidence_level", "MEASURED") != "MEASURED" or not r["value"]:
+                continue
+            if (r["source_model"], r["metric"]) in excl:
                 continue
             extra = r.get("extra") or "{}"
             out.append(row(

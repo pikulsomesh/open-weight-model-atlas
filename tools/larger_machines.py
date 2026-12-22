@@ -43,7 +43,7 @@ def write_atomic(path: Path, obj) -> None:
 
 
 def is_original(r: dict) -> bool:
-    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
+    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic" and not r.get("variant_file")
 
 
 def bits_of(r: dict) -> float:

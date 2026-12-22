@@ -1,0 +1,209 @@
+model_id,params_total,parts,added_encoder_gb,added_other_gb,source,status,note,checked
+2121-8/japanese-parler-tts-large-bate,,,,,https://huggingface.co/2121-8/japanese-parler-tts-large-bate,complete,the files hold every part,2026-12-22
+2121-8/japanese-parler-tts-mini-bate,,,,,https://huggingface.co/2121-8/japanese-parler-tts-mini-bate,complete,the files hold every part,2026-12-22
+2Noise/ChatTTS,,,,,https://huggingface.co/2Noise/ChatTTS,complete,the files hold every part,2026-12-22
+ACE-Music/Ace-Step1.5,,,,,https://huggingface.co/ACE-Music/Ace-Step1.5,complete,the files hold every part,2026-12-22
+ACE-Music/acestep-5Hz-lm-0.6B,3820000000,"planner 0.66B, denoiser 2.4B, text encoder 0.6B, VAE 0.17B",5.98,0.34,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-5Hz-lm-4B,7350000000,"planner 4.2B, denoiser 2.4B, text encoder 0.6B, VAE 0.17B",5.98,0.34,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-base,3160000000,"denoiser 2.4B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-sft,3160000000,"denoiser 2.4B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-turbo-continuous,3160000000,"denoiser 2.4B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-turbo-shift1,3160000000,"denoiser 2.4B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-turbo-shift3,3160000000,"denoiser 2.4B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-xl-base,5760000000,"denoiser 5.0B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-xl-sft,5760000000,"denoiser 5.0B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+ACE-Music/acestep-v15-xl-turbo,5760000000,"denoiser 5.0B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+acvlab/ABot-World-0-5B-LF,11400000000,"denoiser 5.0B, UMT5-XXL text encoder 5.7B, VAE 0.7B",11.36,2.8,https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers,counted,,2026-12-22
+aidealab/AIdeaLab-VideoJP,3800000000,"denoiser 1.7B, llm-jp-3-1.8b text encoder 1.9B, VAE 0.2B",3.7,0.4,https://huggingface.co/aidealab/AIdeaLab-VideoJP,counted,,2026-12-22
+ali-vilab/VACE-Wan2.1-1.3B-Preview,7960000000,"denoiser 2.2B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.1-Fun-1.3B-Control,8560000000,"denoiser 1.6B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B",11.36,5.279999999999999,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.1-Fun-1.3B-InP,8560000000,"denoiser 1.6B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B",11.36,5.279999999999999,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control,8560000000,"denoiser 1.6B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B",11.36,5.279999999999999,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera,8560000000,"denoiser 1.6B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B",11.36,5.279999999999999,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.1-Fun-V1.1-1.3B-InP,8560000000,"denoiser 1.6B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B",11.36,5.279999999999999,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.2-Fun-5B-Control,11400000000,"denoiser 5.0B, UMT5-XXL text encoder 5.7B, VAE 0.7B",11.36,2.8,https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.2-Fun-5B-Control-Camera,11400000000,"denoiser 5.0B, UMT5-XXL text encoder 5.7B, VAE 0.7B",11.36,2.8,https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers,counted,,2026-12-22
+alibaba-pai/Wan2.2-Fun-5B-InP,11400000000,"denoiser 5.0B, UMT5-XXL text encoder 5.7B, VAE 0.7B",11.36,2.8,https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers,counted,,2026-12-22
+alimama-creative/FLUX.1-Turbo-Alpha,17200000000,"adapter 0.35B, FLUX.1-dev denoiser 11.9B, T5-XXL 4.8B, CLIP-L 0.12B, VAE 0.08B",9.77,23.9,https://huggingface.co/black-forest-labs/FLUX.1-dev,counted,,2026-12-22
+allenai/RobotDLSS,5170000000,"adapter 1.2B, FLUX.2-klein denoiser 3.9B, VAE 0.08B (no text encoder used)",0,7.92,https://huggingface.co/black-forest-labs/FLUX.2-klein-4B,counted,,2026-12-22
+amd/Nitro-E,1860000000,"denoiser 0.3B, Llama-3.2-1B text encoder 1.24B, DC-AE image decoder about 0.3B",2.5,0.65,https://arxiv.org/pdf/2510.27135,counted,Size of the image decoder approximate,2026-12-22
+ampixa/talkinghead,,,,,https://huggingface.co/ampixa/talkinghead,complete,the files hold every part,2026-12-22
+apple/FastFrames-S,7580000000,"refiner and decoder 0.35B, Wan2.1 denoiser 1.4B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,6.19,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+avaturn-live/avtr-1,,,,,https://huggingface.co/avaturn-live/avtr-1,complete,the files hold every part,2026-12-22
+benjamin-paine/sd-xl-alternative-bases,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",,,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+black-forest-labs/flux-3-image-klein,10070000000,"denoiser 5.5B, text encoder 4.4B, VAE 0.08B",,,https://huggingface.co/black-forest-labs/flux-3-image-klein,counted,,2026-12-22
+black-forest-labs/flux-3-image-klein-base,10070000000,"denoiser 5.5B, text encoder 4.4B, VAE 0.08B",,,https://huggingface.co/black-forest-labs/flux-3-image-klein-base,counted,,2026-12-22
+black-forest-labs/FLUX.2-klein-4b-fp8,7980000000,"denoiser 3.9B, text encoder 4.0B, VAE 0.08B",8.05,0.17,https://huggingface.co/black-forest-labs/FLUX.2-klein-4B,counted,,2026-12-22
+black-forest-labs/FLUX.2-klein-4b-nvfp4,7980000000,"denoiser 3.9B, text encoder 4.0B, VAE 0.08B",8.05,0.17,https://huggingface.co/black-forest-labs/FLUX.2-klein-4B,counted,,2026-12-22
+black-forest-labs/FLUX.2-klein-9b-fp8,17350000000,"denoiser 9.1B, text encoder 8.2B, VAE 0.08B",16.4,0.17,https://huggingface.co/black-forest-labs/FLUX.2-klein-9B,counted,,2026-12-22
+black-forest-labs/FLUX.2-klein-9b-kv-fp8,17350000000,"denoiser 9.1B, text encoder 8.2B, VAE 0.08B",16.4,0.17,https://huggingface.co/black-forest-labs/FLUX.2-klein-9B,counted,,2026-12-22
+black-forest-labs/FLUX.2-klein-base-4b-fp8,7980000000,"denoiser 3.9B, text encoder 4.0B, VAE 0.08B",8.05,0.17,https://huggingface.co/black-forest-labs/FLUX.2-klein-4B,counted,,2026-12-22
+black-forest-labs/FLUX.2-klein-base-9b-fp8,17350000000,"denoiser 9.1B, text encoder 8.2B, VAE 0.08B",16.4,0.17,https://huggingface.co/black-forest-labs/FLUX.2-klein-9B,counted,,2026-12-22
+Brian9999/game-editing,7230000000,"denoiser 1.4B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+ByteDance/AnimateDiff-Lightning,1520000000,"motion module 0.45B, Stable Diffusion 1.5 1.07B",0.25,1.89,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+caidas/swin2SR-classical-sr-x2-64,,,,,https://huggingface.co/caidas/swin2SR-classical-sr-x2-64,complete,the files hold every part,2026-12-22
+caidas/swin2SR-lightweight-x2-64,,,,,https://huggingface.co/caidas/swin2SR-lightweight-x2-64,complete,the files hold every part,2026-12-22
+caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr,,,,,https://huggingface.co/caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr,complete,the files hold every part,2026-12-22
+chatrlabs/ChatrXL-Uncensored,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",,,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+circlestone-labs/Anima,2820000000,"denoiser 2.1B, text encoder 0.6B, VAE 0.13B",,,https://huggingface.co/circlestone-labs/Anima,counted,,2026-12-22
+Comfy-Org/ACE-Step,,,,,https://huggingface.co/Comfy-Org/ACE-Step,complete,the files hold every part,2026-12-22
+Comfy-Org/Causal-Forcing-Framewise,7230000000,"denoiser 1.4B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+Comfy-Org/Flux-1-Redux-Dev,17400000000,"image adapter 0.06B, image encoder 0.4B, FLUX.1-dev denoiser 11.9B, T5-XXL 4.8B, CLIP-L 0.12B, VAE 0.08B",10.2,23.8,https://huggingface.co/black-forest-labs/FLUX.1-dev,counted,,2026-12-22
+Comfy-Org/Flux-2-Klein-4B,7980000000,"denoiser 3.9B, text encoder 4.0B, VAE 0.08B",,,https://huggingface.co/black-forest-labs/FLUX.2-klein-4B,counted,,2026-12-22
+ControlLight/ControlLight,17520000000,"adapter 0.17B, FLUX.2-klein-9B denoiser 9.1B, text encoder 8.2B, VAE 0.08B",16.4,18.4,https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B,counted,,2026-12-22
+cyberdelia/CyberIllustrious,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",,,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+data-archetype/dflow_2b,,,,,https://huggingface.co/data-archetype/dflow_2b,unconfirmed,VAE not confirmed,2026-12-22
+declare-lab/JAM-0.5,,,,,https://huggingface.co/declare-lab/JAM-0.5,unconfirmed,text encoder and VAE not confirmed,2026-12-22
+declare-lab/TangoFlux,1010000000,"denoiser and text encoder 0.86B, VAE 0.16B (FP32 files)",,,https://huggingface.co/declare-lab/TangoFlux,counted,,2026-12-22
+DFloat11/Wan2.2-I2V-A14B-2-DF11,34400000000,"two Wan2.2 denoisers 14.3B each, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,57.7,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers,counted,,2026-12-22
+DFloat11/Wan2.2-I2V-A14B-DF11,34400000000,"two Wan2.2 denoisers 14.3B each, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,57.7,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers,counted,,2026-12-22
+DFloat11/Wan2.2-T2V-A14B-DF11,34400000000,"two Wan2.2 denoisers 14.3B each, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,57.7,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers,counted,,2026-12-22
+drbaph/Z-Image-Turbo-FP8,10260000000,"denoiser 6.2B, text encoder 4.0B, VAE 0.08B",8.05,0.17,https://huggingface.co/Tongyi-MAI/Z-Image-Turbo,counted,,2026-12-22
+Efficient-Large-Model/SANA-Video_2B_480p,4800000000,"denoiser 2.1B, Gemma-2-2B text encoder 2.6B, VAE 0.13B",5.2,0,https://huggingface.co/Efficient-Large-Model/SANA-Video_2B_480p,counted,,2026-12-22
+espnet/fastspeech2_conformer,,,,,https://huggingface.co/espnet/fastspeech2_conformer,complete,the files hold every part,2026-12-22
+facebook/audio-magnet-medium,,,,,https://huggingface.co/facebook/audio-magnet-medium,complete,the files hold every part,2026-12-22
+facebook/audio-magnet-small,,,,,https://huggingface.co/facebook/audio-magnet-small,complete,the files hold every part,2026-12-22
+facebook/magnet-medium-10secs,,,,,https://huggingface.co/facebook/magnet-medium-10secs,complete,the files hold every part,2026-12-22
+facebook/magnet-medium-30secs,,,,,https://huggingface.co/facebook/magnet-medium-30secs,complete,the files hold every part,2026-12-22
+facebook/magnet-small-10secs,,,,,https://huggingface.co/facebook/magnet-small-10secs,complete,the files hold every part,2026-12-22
+facebook/magnet-small-30secs,,,,,https://huggingface.co/facebook/magnet-small-30secs,complete,the files hold every part,2026-12-22
+facebook/musicgen-large,,,,,https://huggingface.co/facebook/musicgen-large,complete,the files hold every part,2026-12-22
+facebook/musicgen-medium,,,,,https://huggingface.co/facebook/musicgen-medium,complete,the files hold every part,2026-12-22
+facebook/musicgen-melody,,,,,https://huggingface.co/facebook/musicgen-melody,complete,the files hold every part,2026-12-22
+facebook/musicgen-melody-large,,,,,https://huggingface.co/facebook/musicgen-melody-large,complete,the files hold every part,2026-12-22
+facebook/musicgen-small,,,,,https://huggingface.co/facebook/musicgen-small,complete,the files hold every part,2026-12-22
+facebook/musicgen-stereo-large,,,,,https://huggingface.co/facebook/musicgen-stereo-large,complete,the files hold every part,2026-12-22
+facebook/musicgen-stereo-medium,,,,,https://huggingface.co/facebook/musicgen-stereo-medium,complete,the files hold every part,2026-12-22
+facebook/musicgen-stereo-melody,,,,,https://huggingface.co/facebook/musicgen-stereo-melody,complete,the files hold every part,2026-12-22
+facebook/musicgen-stereo-melody-large,,,,,https://huggingface.co/facebook/musicgen-stereo-melody-large,complete,the files hold every part,2026-12-22
+facebook/musicgen-stereo-small,,,,,https://huggingface.co/facebook/musicgen-stereo-small,complete,the files hold every part,2026-12-22
+FastVideo/FastVideo-FastH3-Trim-8-Step-NVFP4,30400000000,"denoiser 18.7B (packed 4-bit file), text encoder 8.2B, VAE 3.2B, audio VAE 0.3B",,,https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step,counted,,2026-12-22
+finetrainers/cakeify-v0,10760000000,"denoiser 5.6B, T5-XXL text encoder 4.8B, VAE 0.43B",9.52,0.43,https://huggingface.co/zai-org/CogVideoX-5b,counted,,2026-12-22
+finetrainers/crush-smol-v0,10760000000,"denoiser 5.6B, T5-XXL text encoder 4.8B, VAE 0.43B",9.52,0.43,https://huggingface.co/zai-org/CogVideoX-5b,counted,,2026-12-22
+finetrainers/pika-dissolve-v0,10760000000,"denoiser 5.6B, T5-XXL text encoder 4.8B, VAE 0.43B",9.52,0.43,https://huggingface.co/zai-org/CogVideoX-5b,counted,,2026-12-22
+fotographerai/zenctrl_tools,16900000000,"FLUX.1-dev denoiser 11.9B, T5-XXL 4.8B, CLIP-L 0.12B, VAE 0.08B, plus one of several small adapters",9.77,23.9,https://huggingface.co/black-forest-labs/FLUX.1-dev,counted,,2026-12-22
+FrancisRing/StableAvatar,8900000000,"denoiser 1.75B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B, speech encoder 0.09B",11.36,2.9,https://huggingface.co/FrancisRing/StableAvatar,counted,Built on Wan2.1-Fun-1.3B-InP; encoder sizes from the Wan2.1 repositories,2026-12-22
+FunAudioLLM/Fun-Audio-Chat-8B,9900000000,"model 9.45B, CosyVoice3 speech decoder about 0.45B",,,https://huggingface.co/FunAudioLLM/Fun-Audio-Chat-8B,counted,Speech decoder size approximate,2026-12-22
+GD-ML/DreamX-World-5B,11400000000,"denoiser 5.0B, UMT5-XXL text encoder 5.7B, VAE 0.7B",11.36,2.8,https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers,counted,,2026-12-22
+georgexin/cointeract,,,,,https://huggingface.co/georgexin/cointeract,unconfirmed,the card names no base model or text encoder; the 2.8 GB files look like a part of a larger video model,2026-12-22
+google/magenta-realtime-3,2450000000,"music model 2.3B, SpectroStream audio codec about 0.08B",,,https://huggingface.co/google/magenta-realtime-3,counted,The MusicCoCa style encoder is not counted; the card gives no size for it,2026-12-22
+guoyww/animatediff-motion-adapter-v1-5,1490000000,"motion module 0.42B, Stable Diffusion 1.5 1.07B",0.25,1.89,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+guoyww/animatediff-motion-adapter-v1-5-2,1520000000,"motion module 0.45B, Stable Diffusion 1.5 1.07B",0.25,1.89,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+guoyww/animatediff-sparsectrl-rgb,2020000000,"control network 0.5B, motion module 0.45B, Stable Diffusion 1.5 1.07B",0.25,2.8,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+guoyww/animatediff-sparsectrl-scribble,2020000000,"control network 0.5B, motion module 0.45B, Stable Diffusion 1.5 1.07B",0.25,2.8,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+HeartMuLa/HeartMuLa-oss-3B,,,,,https://huggingface.co/HeartMuLa/HeartMuLa-oss-3B,unconfirmed,"needs HeartCodec, whose size the card does not give",2026-12-22
+HeartMuLa/HeartMuLa-oss-3B-happy-new-year,,,,,https://huggingface.co/HeartMuLa/HeartMuLa-oss-3B-happy-new-year,unconfirmed,"needs HeartCodec, whose size the card does not give",2026-12-22
+HeartMuLa/HeartMuLa-RL-oss-3B-20260123,,,,,https://huggingface.co/HeartMuLa/HeartMuLa-RL-oss-3B-20260123,unconfirmed,"needs HeartCodec, whose size the card does not give",2026-12-22
+HiDream-ai/HiDream-O1-Image,,,,,https://huggingface.co/HiDream-ai/HiDream-O1-Image,complete,the card says it uses no separate text encoder or VAE,2026-12-22
+HKUSTAudio/AudioX-MAF,,,,,https://huggingface.co/HKUSTAudio/AudioX-MAF,unconfirmed,text and video encoders not confirmed,2026-12-22
+hpcai-tech/Open-Sora-v2,17000000000,"denoiser 11.9B, T5-XXL 4.8B, CLIP-L 0.12B, VAE about 0.2B",,,https://huggingface.co/hpcai-tech/Open-Sora-v2,counted,VAE size approximate,2026-12-22
+htdong/Loopy,34400000000,"two Wan2.2 denoisers 14.3B each, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,57.7,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers,counted,,2026-12-22
+htdong/Wan-Alpha,20260000000,"adapter 0.16B, Wan2.1 denoiser 14.3B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,29.1,https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers,counted,,2026-12-22
+htdong/Wan-Alpha-v2.0,20260000000,"adapter 0.16B, Wan2.1 denoiser 14.3B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,29.1,https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers,counted,,2026-12-22
+htdong/Wan-Alpha_ComfyUI,20260000000,"adapter 0.16B, Wan2.1 denoiser 14.3B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,29.1,https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers,counted,,2026-12-22
+huggingworld/onnx-image-models,,,,,https://huggingface.co/huggingworld/onnx-image-models,complete,the files hold every part,2026-12-22
+InstantX/InstantID,5600000000,"ControlNet 1.25B, image adapter 0.85B, SDXL 3.5B",1.64,5.3,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+JayLL13/VoxCPM-1.5-VN,,,,,https://huggingface.co/JayLL13/VoxCPM-1.5-VN,complete,the files hold every part,2026-12-22
+JCTN/AnimateDiff-Lightning,1520000000,"motion module 0.45B, Stable Diffusion 1.5 1.07B",0.25,1.89,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+jdh-algo/JoyHallo-v1,,,,,https://huggingface.co/jdh-algo/JoyHallo-v1,unconfirmed,Stable Diffusion parts not confirmed,2026-12-22
+jdh-algo/JoyVASA,,,,,https://huggingface.co/jdh-algo/JoyVASA,unconfirmed,renderer not counted,2026-12-22
+Johnny-Z/Anima-Light-Lavender,2820000000,"denoiser 2.1B, text encoder 0.6B, VAE 0.13B",1.2,0.25,https://huggingface.co/circlestone-labs/Anima,counted,Two precisions of one file; encoder from the base model card,2026-12-22
+KandirResearch/CiSiMi-v0.1,,,,,https://huggingface.co/KandirResearch/CiSiMi-v0.1,complete,the files hold every part,2026-12-22
+KBlueLeaf/MOSS-Image-heal,13600000000,"denoiser 5.1B, text encoder 8.4B, VAE 0.12B",16.8,0.25,https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base,counted,,2026-12-22
+KlingTeam/LivePortrait,,,,,https://huggingface.co/KlingTeam/LivePortrait,complete,the files hold every part,2026-12-22
+Kotajiro/yayoi_mix,1070000000,"Stable Diffusion 1.5: denoiser 0.86B, text encoder 0.12B, VAE 0.08B",,,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+Lakonik/AsymFLUX.2-klein-9B,17650000000,"adapter 0.35B, FLUX.2-klein-9B denoiser 9.1B, text encoder 8.2B",16.4,18.2,https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B,counted,,2026-12-22
+Lasorco/lametta,1070000000,"Stable Diffusion 1.5: denoiser 0.86B, text encoder 0.12B, VAE 0.08B",,,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+latent-consistency/lcm-sdxl,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",1.64,0.17,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+Lightricks/LTX-2,33800000000,"denoiser 18.9B, Gemma-3-12B text encoder 12.2B, connectors 1.4B, VAE 1.2B, audio VAE and vocoder 0.1B",,,https://huggingface.co/Lightricks/LTX-2,counted,The text encoder folder holds the encoder twice,2026-12-22
+Lightricks/LTX-Video-0.9.8-13B-distilled,19100000000,"denoiser 13.0B, T5-XXL 4.8B, VAE 1.2B",,,https://huggingface.co/Lightricks/LTX-Video-0.9.7-distilled,counted,The VAE folder holds a second copy of the whole model,2026-12-22
+lightx2v/Qwen-Image-2.1-Lightning-v2-RL,16560000000,"denoiser 7.1B, text encoder 8.8B, VAE 0.68B",17.5,1.35,https://huggingface.co/Qwen/Qwen-Image-2.1,counted,,2026-12-22
+lucidml/gta,,,,,https://huggingface.co/lucidml/gta,unconfirmed,not confirmed,2026-12-22
+lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B,,,,,https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B,unconfirmed,two precisions of one file; VAE 0.08B not counted,2026-12-22
+m-a-p/YuE2-3B,,,,,https://huggingface.co/m-a-p/YuE2-3B,unconfirmed,audio codec not confirmed,2026-12-22
+magenta-community/magenta-realtime-2-small,,,,,https://huggingface.co/magenta-community/magenta-realtime-2-small,unconfirmed,audio codec not confirmed,2026-12-22
+Manjushri/pornworks-real-porn-photo-realistic-nsfw-sdxl-and-pony-chekpoint,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",,,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+marcorez8/acestep-v15-xl-turbo-bf16,5760000000,"denoiser 5.0B, text encoder 0.6B, VAE 0.17B",1.2,0.33,https://huggingface.co/ACE-Music/Ace-Step1.5,counted,,2026-12-22
+MATLOWAI/MOSS-Image-SFT-DeBand-int8,13600000000,"denoiser 5.1B, text encoder 8.4B, VAE 0.12B",16.8,0.25,https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base,counted,,2026-12-22
+Matthijs/mms-tts-eng,,,,,https://huggingface.co/Matthijs/mms-tts-eng,complete,the files hold every part,2026-12-22
+McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised,7280000000,"adapter 0.04B, Mistral-7B 7.24B",0,14.5,https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2,counted,Adapter that needs the base model,2026-12-22
+McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse,7280000000,"adapter 0.04B, Mistral-7B 7.24B",0,14.5,https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2,counted,Adapter that needs the base model,2026-12-22
+Meina/MeinaHentai,1070000000,"Stable Diffusion 1.5: denoiser 0.86B, text encoder 0.12B, VAE 0.08B",,,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+MiniMaxAI/MiniMax-Music3,11100000000,"language models 8B and 0.6B, denoiser 2.4B, VAE decoder 0.12B",,,https://huggingface.co/MiniMaxAI/MiniMax-Music3,counted,,2026-12-22
+Minthy/RouWei-0.8,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",,,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+mispeech/Dasheng-AudioGen,,,,,https://huggingface.co/mispeech/Dasheng-AudioGen,complete,the files hold every part,2026-12-22
+mispeech/Dasheng-AudioGen-Multilingual,,,,,https://huggingface.co/mispeech/Dasheng-AudioGen-Multilingual,complete,the files hold every part,2026-12-22
+mispeech/midashenglm-gen,,,,,https://huggingface.co/mispeech/midashenglm-gen,complete,the files hold every part,2026-12-22
+MochunniaN1/One-to-All-1.3b_1,8020000000,"denoiser 2.2B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+MochunniaN1/One-to-All-1.3b_2,8020000000,"denoiser 2.2B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+moonshotai/Kimi-Audio-7B-Instruct,15500000000,"language model with speech encoder 9.8B, audio detokenizer 4.7B, speech tokenizer 0.8B, vocoder 0.24B",,,https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct,counted,,2026-12-22
+MUG-V/MUG-V-inference,15600000000,"denoiser about 10.9B, T5-XXL text encoder 4.8B",9.5,0,https://huggingface.co/MUG-V/MUG-V-inference,counted,Denoiser from file bytes; text encoder not confirmed on the card,2026-12-22
+Muinez/ltxvideo-2b-nsfw,7930000000,"denoiser 1.9B, T5-XXL 4.8B, VAE 1.2B",9.52,2.49,https://huggingface.co/Lightricks/LTX-Video-0.9.5,counted,,2026-12-22
+naver-ai/seoul-world-model,10500000000,"denoiser 2.1B, Cosmos-Reason1-7B text encoder 8.3B, VAE 0.13B",16.6,0.51,https://huggingface.co/naver-ai/seoul-world-model,counted,,2026-12-22
+Nekochu/stable-audio-open-1.0-Music,1320000000,"model with VAE 1.21B, T5-base text encoder 0.11B",0.44,0,https://huggingface.co/google-t5/t5-base,counted,,2026-12-22
+nihui-szyl/h3-ncnn,67700000000,"MiniMax-H3 denoiser 33B, text encoder 33B, VAE 1.2B",66.7,68.6,https://huggingface.co/MiniMaxAI/MiniMax-H3-Image,counted,,2026-12-22
+nikolab/speecht5_tts_hr,,,,,https://huggingface.co/nikolab/speecht5_tts_hr,complete,the files hold every part,2026-12-22
+Noctaluna/Noct-Q-Anime-Uncensored-Qwen-Image-2.1,16560000000,"denoiser 7.1B (8-bit file), text encoder 8.8B, VAE 0.68B",17.5,1.35,https://huggingface.co/Qwen/Qwen-Image-2.1,counted,,2026-12-22
+Noctaluna/Noct-Q-Uncensored-Qwen-Image-2.1,16560000000,"denoiser 7.1B (8-bit file), text encoder 8.8B, VAE 0.68B",17.5,1.35,https://huggingface.co/Qwen/Qwen-Image-2.1,counted,,2026-12-22
+nvidia/Cosmos-H-Dreams,,,,,https://huggingface.co/nvidia/Cosmos-H-Dreams,complete,the files hold every part,2026-12-22
+nvidia/Cosmos-H-Surgical-Simulator,,,,,https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator,unconfirmed,"driven by robot motion, not text; the card does not say whether the 8.3B text encoder is loaded",2026-12-22
+nvidia/Cosmos-Predict2-0.6B-Text2Image,5600000000,"denoiser 0.6B, T5-11B text encoder 4.9B, VAE 0.13B",9.73,0,https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World,counted,Text encoder as in Cosmos-Predict2-2B,2026-12-22
+nvidia/Fixer,,,,,https://huggingface.co/nvidia/Fixer,complete,the files hold every part,2026-12-22
+nvidia/parakeet-ctc-0.6b-Vietnamese,600000000,the whole model; count from the card,,,https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese,counted,The Hub listing covers only part of the files,2026-12-22
+openbmb/MiniCPM-o-4_5,9670000000,"model 9.4B, speech output network 0.3B",,,https://huggingface.co/openbmb/MiniCPM-o-4_5,counted,,2026-12-22
+ostris/Z-Image-De-Turbo,10260000000,"denoiser 6.2B, text encoder 4.0B, VAE 0.08B",8.05,0.17,https://huggingface.co/Tongyi-MAI/Z-Image-Turbo,counted,,2026-12-22
+Pinkstack/LiliPixel-V1-190M,,,,,https://huggingface.co/Pinkstack/LiliPixel-V1-190M,unconfirmed,text encoder and VAE not confirmed,2026-12-22
+pixelparty/pixel-party-xl,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",1.64,0.17,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+ProGamerGov/qwen-360-diffusion,28900000000,"adapter on Qwen-Image: denoiser 20.4B, text encoder 8.3B, VAE 0.13B",16.6,41,https://huggingface.co/Qwen/Qwen-Image,counted,,2026-12-22
+Retro-Diffusion/rd-flow-64,,,,,https://huggingface.co/Retro-Diffusion/rd-flow-64,complete,the files hold every part,2026-12-22
+Searchium-ai/clip4clip-webvid150k,,,,,https://huggingface.co/Searchium-ai/clip4clip-webvid150k,complete,the files hold every part,2026-12-22
+SeeSee21/AniSee,2820000000,"denoiser 2.1B, text encoder 0.6B, VAE 0.13B",,,https://huggingface.co/circlestone-labs/Anima,counted,,2026-12-22
+Shitao/OmniGen-v1,,,,,https://huggingface.co/Shitao/OmniGen-v1,complete,the files hold every part,2026-12-22
+Skywork/SkyReels-V2-DF-1.3B-540P,7250000000,"denoiser 1.4B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+slseanwu/MIDI-LLM_Llama-3.2-1B,,,,,https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B,complete,the files hold every part,2026-12-22
+stabilityai/stable-audio-3-medium,2600000000,"model with VAE 2.3B, T5Gemma text encoder 0.3B",,,https://huggingface.co/stabilityai/stable-audio-3-medium-base,counted,,2026-12-22
+stabilityai/stable-audio-3-medium-base,2600000000,"model with VAE 2.3B, T5Gemma text encoder 0.3B",,,https://huggingface.co/stabilityai/stable-audio-3-medium-base,counted,,2026-12-22
+stabilityai/stable-audio-3-optimized,2600000000,"model with VAE 2.3B, T5Gemma text encoder 0.3B",,,https://huggingface.co/stabilityai/stable-audio-3-medium-base,counted,"The medium model; the repository also holds the two small ones, each in several formats",2026-12-22
+stabilityai/stable-audio-3-small-music,870000000,"model with VAE 0.57B, T5Gemma text encoder 0.3B",,,https://huggingface.co/stabilityai/stable-audio-3-small-music-base,counted,,2026-12-22
+stabilityai/stable-audio-3-small-music-base,870000000,"model with VAE 0.57B, T5Gemma text encoder 0.3B",,,https://huggingface.co/stabilityai/stable-audio-3-small-music-base,counted,,2026-12-22
+stabilityai/stable-audio-3-small-sfx,870000000,"model with VAE 0.57B, T5Gemma text encoder 0.3B",,,https://huggingface.co/stabilityai/stable-audio-3-small-sfx-base,counted,,2026-12-22
+stabilityai/stable-audio-3-small-sfx-base,870000000,"model with VAE 0.57B, T5Gemma text encoder 0.3B",,,https://huggingface.co/stabilityai/stable-audio-3-small-sfx-base,counted,,2026-12-22
+stabilityai/stable-audio-open-small,610000000,"model with VAE 0.5B, T5-base text encoder 0.11B",0.44,0,https://huggingface.co/google-t5/t5-base,counted,,2026-12-22
+stabilityai/stable-virtual-camera,1980000000,"denoiser 1.26B, CLIP image encoder 0.63B, VAE 0.08B",1.26,0.17,https://huggingface.co/stabilityai/stable-virtual-camera,counted,,2026-12-22
+tencent/HunyuanVideo,21500000000,"denoiser 13B, LLaVA-Llama-3-8B text encoder about 8.1B, CLIP-L 0.12B, VAE 0.25B",,,https://huggingface.co/tencent/HunyuanVideo,counted,Text encoder size from the name of the encoder,2026-12-22
+tencent/HunyuanVideo-1.5,17900000000,"denoiser 8.3B, Qwen2.5-VL-7B text encoder 8.3B, VAE 1.3B",,,https://huggingface.co/tencent/HunyuanVideo-1.5,counted,Repository holds ten versions of the denoiser; text encoder size from the name of the encoder,2026-12-22
+tencent/HunyuanVideo-I2V,21500000000,"denoiser 13B, LLaVA-Llama-3-8B text encoder about 8.1B, CLIP-L 0.12B, VAE 0.25B",,,https://huggingface.co/tencent/HunyuanVideo,counted,Text encoder size from the name of the encoder,2026-12-22
+TencentARC/PhotoMaker,3940000000,"adapter 0.47B, SDXL 3.5B",1.64,5.3,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+TencentARC/PhotoMaker-V2,4370000000,"adapter 0.9B, SDXL 3.5B",1.64,5.3,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+tianweiy/DMD2,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B (several checkpoints of the same model)",,,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+tiiuae/Falcon-E-1B-Base,1800000000,the whole model; count from the card,,,https://huggingface.co/tiiuae/Falcon-E-1B-Base,counted,"The Hub counts packed ternary weights, four to a byte",2026-12-22
+tiiuae/Falcon-E-1B-Instruct,1800000000,the whole model; count from the card,,,https://huggingface.co/tiiuae/Falcon-E-1B-Instruct,counted,"The Hub counts packed ternary weights, four to a byte",2026-12-22
+tiiuae/Falcon-E-3B-Base,3000000000,the whole model; count from the card,,,https://huggingface.co/tiiuae/Falcon-E-3B-Base,counted,"The Hub counts packed ternary weights, four to a byte",2026-12-22
+tiiuae/Falcon-E-3B-Instruct,3000000000,the whole model; count from the card,,,https://huggingface.co/tiiuae/Falcon-E-3B-Instruct,counted,"The Hub counts packed ternary weights, four to a byte",2026-12-22
+toxicdog/MOSS-Image-SFT-Turbo-INT8-ConvRot,13600000000,"denoiser 5.1B (8-bit file), text encoder 8.4B, VAE 0.12B",16.8,0.25,https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT,counted,,2026-12-22
+udgamlabs/Drishya-Tiny,,,,,https://huggingface.co/udgamlabs/Drishya-Tiny,unconfirmed,small text encoder (about 0.1B) not counted,2026-12-22
+Veda-Sparse/Minimax-H3-R2VA-Veda-Preview,67700000000,"MiniMax-H3 denoiser 33B, text encoder 33B, VAE 1.2B",66.7,68.6,https://huggingface.co/MiniMaxAI/MiniMax-H3-Image,counted,,2026-12-22
+Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview,67700000000,"MiniMax-H3 denoiser 33B, text encoder 33B, VAE 1.2B",66.7,68.6,https://huggingface.co/MiniMaxAI/MiniMax-H3-Image,counted,,2026-12-22
+Video-Reason/VBVR-LTX2.3-diffsynth,34800000000,"adapter 0.2B on LTX-2.3: denoiser 19B, text encoder 12B, connectors and VAEs 3.7B",24,46,https://huggingface.co/Lightricks/LTX-2.5-Diffusers,counted,"Parts taken from LTX-2.5, whose layout is the same family",2026-12-22
+Video-Reason/VBVR-Wan2.2-diffsynth,34400000000,"two Wan2.2 denoisers 14.3B each, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,57.7,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.1-I2V-14B-480P,23400000000,"denoiser 16.4B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B",11.36,5.28,https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.1-I2V-14B-720P,23400000000,"denoiser 16.4B, UMT5-XXL text encoder 5.7B, CLIP image encoder 1.2B, VAE 0.13B",11.36,5.28,https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.1-T2V-1.3B,7230000000,"denoiser 1.4B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.1-T2V-14B,20100000000,"denoiser 14.3B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.1-VACE-1.3B,7960000000,"denoiser 2.2B, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.1-VACE-1.3B-diffusers,7960000000,"denoiser 2.2B, UMT5-XXL text encoder 5.7B, VAE 0.13B",,,https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers,counted,The denoiser folder holds a second precision of some tensors,2026-12-22
+Wan-AI/Wan2.2-I2V-A14B,34400000000,"two denoisers 14.3B each, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.2-T2V-A14B,34400000000,"two denoisers 14.3B each, UMT5-XXL text encoder 5.7B, VAE 0.13B",11.36,0.51,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers,counted,,2026-12-22
+Wan-AI/Wan2.2-TI2V-5B,11400000000,"denoiser 5.0B, UMT5-XXL text encoder 5.7B, VAE 0.7B",11.36,0.51,https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers,counted,,2026-12-22
+wangfuyun/AnimateLCM,1520000000,"motion module 0.45B, Stable Diffusion 1.5 1.07B",0.25,1.89,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+WAS/Pika-H3-Flex-PTD,70100000000,"patch 2.4B on MiniMax-H3: denoiser 33B, text encoder 33B, VAE 1.2B",66.7,68.6,https://huggingface.co/MiniMaxAI/MiniMax-H3,counted,,2026-12-22
+wileewang/TransPixar,10500000000,"adapter 0.13B, CogVideoX-5B denoiser 5.6B, T5-XXL 4.8B",9.52,11.4,https://huggingface.co/zai-org/CogVideoX-5b,counted,,2026-12-22
+wraps/FLUX.2-klein-9B-Blitz-ComfyUI,17350000000,"denoiser 9.1B, text encoder 8.2B, VAE 0.08B",16.4,0.17,https://huggingface.co/black-forest-labs/FLUX.2-klein-9B,counted,,2026-12-22
+xiaolxl/GuoFeng4_XL,3470000000,"SDXL denoiser 2.6B, text encoders 0.8B, VAE 0.08B",,,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,counted,,2026-12-22
+XiaomiMiMo/MiMo-Audio-7B-Base,9200000000,"model 8.0B, separate audio tokenizer about 1.2B",,,https://huggingface.co/XiaomiMiMo/MiMo-Audio-Tokenizer,counted,Tokenizer size approximate,2026-12-22
+XiaomiMiMo/MiMo-Audio-7B-Instruct,9200000000,"model 8.0B, separate audio tokenizer about 1.2B",,,https://huggingface.co/XiaomiMiMo/MiMo-Audio-Tokenizer,counted,Tokenizer size approximate,2026-12-22
+yehiaserag/anime-pencil-diffusion,1070000000,"Stable Diffusion 1.5: denoiser 0.86B, text encoder 0.12B, VAE 0.08B",,,https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5,counted,,2026-12-22
+yeliudev/VideoMind-7B,8300000000,Qwen2-VL-7B 8.3B with task adapters,0,12,https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct,counted,Adapters that need the base model,2026-12-22
+YeyingLab/StatePlay,11400000000,"denoiser 5.0B, UMT5-XXL text encoder 5.7B, VAE 0.7B",11.36,2.8,https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers,counted,,2026-12-22
+yisol/IDM-VTON,7300000000,"two SDXL-sized denoisers 2.6B each, image encoder 1.3B, text encoders 0.8B, VAE 0.08B",,,https://huggingface.co/yisol/IDM-VTON,counted,,2026-12-22
+zheyangqin/VADER_VideoCrafter_PickScore,,,,,https://huggingface.co/zheyangqin/VADER_VideoCrafter_PickScore,unconfirmed,adapter; its VideoCrafter base is not in the atlas,2026-12-22

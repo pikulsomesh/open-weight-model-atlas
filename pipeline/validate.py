@@ -194,7 +194,7 @@ def check_coverage(r: Report, path: Path, strict: bool) -> None:
     total = 0
     for rec in data["records"]:
         if rec["variant_repo_id"] == rec["model_id"] and rec.get("role") == "edge" \
-                and rec["quant_method"] != "torch_dynamic":
+                and rec["quant_method"] != "torch_dynamic" and not rec.get("variant_file"):
             counts[rec["area"]] = counts.get(rec["area"], 0) + 1
             total += 1
     checks = [("edge models", total, tgt.get("edge_models", 0))]
@@ -208,15 +208,20 @@ def check_coverage(r: Report, path: Path, strict: bool) -> None:
 def check_plausibility(r: Report, path: Path) -> None:
     """Report-only snapshot rules R9 (bits per weight at most 33, at least 1 for original weights) and R10 (an
     8/4-bit precision copy of a cataloged model links to it), from tools/check_snapshot_rules.py. Warnings only:
-    they list records for the next snapshot's fixes (snapshots/NEXT_FIXES.md) and never fail the build."""
+    they list records for the next snapshot's fixes (snapshots/NEXT_FIXES.md) and never fail the build.
+    R11 (a file of another model), R12 (a helper file as the model) and R14 (the Hub's placeholder date) are
+    guaranteed by classify.py, so a violation means the pipeline regressed: those fail."""
     sys.path.insert(0, str(ROOT / "tools"))
     try:
-        from check_snapshot_rules import REPORT_ONLY, check
+        from check_snapshot_rules import BUILD_ERRORS, REPORT_ONLY, check
     except ImportError as e:  # the checker is optional for validation
         r.warn(f"plausibility checks skipped: {e}")
         return
     res = check(json.loads(path.read_text()))
-    for k in sorted(REPORT_ONLY):
+    for k in BUILD_ERRORS:
+        for x in (res.get(k) or [])[:5]:
+            r.err(f"{path.relative_to(ROOT)}: {k}: {x}")
+    for k in sorted(REPORT_ONLY) + ["R15_score_out_of_scale"]:
         v = res.get(k) or []
         if v:
             r.warn(f"{path.relative_to(ROOT)}: {k}: {len(v)} (e.g. {v[0]})")
