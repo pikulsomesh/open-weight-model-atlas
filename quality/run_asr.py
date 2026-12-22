@@ -35,7 +35,7 @@ def transcriber(handler: str, model_id: str, int8: bool, english_only: bool, opt
 
         return audio_transcriber(opts or {})
     torch = torch_setup()
-    if handler in ("hf_whisper", "hf_ctc"):
+    if handler in ("hf_whisper", "hf_ctc", "hf_asr"):
         from transformers import pipeline
 
         pipe = pipeline("automatic-speech-recognition", model=model_id, device="cpu", torch_dtype=torch.float32)
@@ -49,7 +49,8 @@ def transcriber(handler: str, model_id: str, int8: bool, english_only: bool, opt
 
         def run(a):
             with torch.inference_mode():
-                kw = {"chunk_length_s": 30} if len(a) > 30 * 16000 else {}  # only the few >30 s utterances
+                # only the few >30 s utterances; hf_asr models (e.g. transducers) take long audio whole
+                kw = {"chunk_length_s": 30} if len(a) > 30 * 16000 and handler != "hf_asr" else {}
                 out = pipe({"raw": a, "sampling_rate": 16000}, **kw, **({"generate_kwargs": gk} if gk else {}))
             return out["text"]
         return run
@@ -105,6 +106,23 @@ def transcriber(handler: str, model_id: str, int8: bool, english_only: bool, opt
             with torch.inference_mode():
                 out = m.generate(**inp, max_new_tokens=400, do_sample=False)
             return proc.batch_decode(out[:, inp.input_ids.shape[1]:], skip_special_tokens=True)[0]
+        return run
+    if handler == "hf_transcribe":
+        # transformers' common transcription interface: processor.apply_transcription_request
+        import transformers
+
+        cls = getattr(transformers, (opts or {}).get("auto_class", "AutoModelForMultimodalLM"))
+        proc = transformers.AutoProcessor.from_pretrained(model_id)
+        m = cls.from_pretrained(model_id, dtype=torch.float32).eval()
+
+        def run(a):
+            inp = proc.apply_transcription_request(audio=a, language="en").to("cpu", dtype=torch.float32)
+            with torch.inference_mode():
+                out = m.generate(**inp, max_new_tokens=400, do_sample=False, num_beams=1)
+            if m.config.is_encoder_decoder:
+                kw = {"audio_chunk_index": inp["audio_chunk_index"]} if "audio_chunk_index" in inp else {}
+                return proc.decode(out, skip_special_tokens=True, **kw)[0]
+            return proc.decode(out[:, inp["input_ids"].shape[1]:], return_format="transcription_only")[0]
         return run
     if handler == "granite_speech":
         from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor

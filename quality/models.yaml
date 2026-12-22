@@ -22,6 +22,8 @@ defaults:
 handlers:
   hf_whisper: {pip: [transformers, accelerate]}
   hf_ctc: {pip: [transformers, accelerate]}
+  hf_asr: {pip: ["transformers>=5.27.0", accelerate]}
+  hf_transcribe: {pip: ["transformers>=5.27.0", accelerate, librosa]}
   nemo: {pip: ["nemo_toolkit[asr]"], stay_online: true}
   voxtral: {pip: [transformers, accelerate, "mistral-common[audio]"]}
   granite_speech: {pip: [transformers, accelerate, peft]}
@@ -128,6 +130,15 @@ asr:
   - {id: canary-1b-flash, model_id: nvidia/canary-1b-flash, handler: nemo, record_id: ''}
   - {id: canary-180m-flash, model_id: nvidia/canary-180m-flash, handler: nemo, record_id: ''}
   - {id: parakeet-ctc-1-1b, model_id: nvidia/parakeet-ctc-1.1b, handler: nemo, record_id: ''}
+  # small models that have only an Open ASR Leaderboard score (2026-12-22)
+  - {id: cohere-transcribe-2-0, model_id: CohereLabs/cohere-transcribe-2.0, handler: hf_transcribe, record_id: '', opts: {"auto_class": "AutoModelForSpeechSeq2Seq"}}
+  - {id: cohere-transcribe-2-0-nano, model_id: CohereLabs/cohere-transcribe-2.0-nano, handler: hf_transcribe, record_id: '', opts: {"auto_class": "AutoModelForSpeechSeq2Seq"}}
+  - {id: qwen3-asr-1-7b-hf, model_id: Qwen/Qwen3-ASR-1.7B-hf, handler: hf_transcribe, record_id: ''}
+  - {id: musci-asr-qwen-1019-hf, model_id: Musci-research/Musci-ASR-qwen-1019-hf, handler: hf_transcribe, record_id: ''}
+  - {id: oruk-fourier-2b, model_id: oruk/oruk-fourier-2b, handler: hf_transcribe, record_id: ''}
+  - {id: fluid-speech-pro, model_id: FluidVoice-Labs/fluid-speech-pro, handler: hf_asr, record_id: ''}
+  - {id: ribbon-1, model_id: OpenWhispr/ribbon-1, handler: nemo, record_id: ''}
+  - {id: thewhisper-large-v3-turbo, model_id: TheStageAI/thewhisper-large-v3-turbo, handler: hf_whisper, record_id: ''}
   - {id: whisper-medium, model_id: openai/whisper-medium, handler: hf_whisper, record_id: ''}
   - {id: whisper-tiny-en, model_id: openai/whisper-tiny.en, handler: hf_whisper, record_id: ''}
   - {id: whisper-base-en, model_id: openai/whisper-base.en, handler: hf_whisper, record_id: ''}
