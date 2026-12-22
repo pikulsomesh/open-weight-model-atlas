@@ -18,7 +18,7 @@ const site = path.join(tmp, "site");
 cpSync(path.join(root, "site"), site, { recursive: true, filter: (p) => !p.startsWith(path.join(root, "site/data/atlas")) && !p.startsWith(path.join(root, "site/data/models")) });
 execFileSync("python3", [path.join(root, "tools/split_atlas.py"), path.join(site, "data/sample_atlas.json"), path.join(site, "data/atlas")]);
 execFileSync("python3", [path.join(root, "tools/build_lite.py"), path.join(site, "data/atlas")]);
-execFileSync("python3", [path.join(root, "tools/build_downloads.py"), path.join(site, "data/sample_atlas.json"), path.join(site, "data/v1")]);
+execFileSync("python3", [path.join(root, "tools/build_downloads.py"), path.join(root, "site/data/atlas.json"), path.join(site, "data/v1")]);
 const port = 9065 + Math.floor(Math.random() * 100);
 const srv = spawn("python3", ["-m", "http.server", String(port), "-d", site], { stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 700));
