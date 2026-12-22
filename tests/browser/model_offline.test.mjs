@@ -34,8 +34,10 @@ const records = [
 ];
 const cell = (task, tier, best, alt = []) => ({ sub_area: task, model_id: "acme/Tiny-1B", compute_tier: tier, feasibility: best ? "fits" : "no",
   best_variant_id: best && `acme/Tiny-1B::${best}`, alternatives: alt.map((a) => `acme/Tiny-1B::${a}`), run: best ? { backend: "llama.cpp (CPU)", command: "llama-cli -m <file.gguf> -t <cores> -c 4096" } : null });
-const allq = ["gguf-q4_k_m", "gguf-q8_0"];
-const cells = ["text.chat", "text.reasoning"].flatMap((t) => [cell(t, "sbc_4g", "gguf-q3_k_m"), cell(t, "phone_8g", null), cell(t, "cpu_4c_16g", "gguf-q3_k_m", allq), cell(t, "gpu_16g", "gguf-q3_k_m", allq)]);
+// The data names the file per device and task (pick_file in pipeline/build.py); the page shows that one.
+const allq = ["gguf-q3_k_m", "gguf-q4_k_m", "gguf-q8_0"], named = { "text.chat": "gguf-q4_k_m", "text.reasoning": "gguf-q8_0" };
+const others = (t) => allq.filter((f) => f !== named[t]);
+const cells = ["text.chat", "text.reasoning"].flatMap((t) => [cell(t, "sbc_4g", "gguf-q3_k_m"), cell(t, "phone_8g", null), cell(t, "cpu_4c_16g", named[t], others(t)), cell(t, "gpu_16g", named[t], others(t))]);
 const tiny = { records, cells };
 const unscored = { records: [rec({ id: "acme/Big-90B::bf16", model_id: "acme/Big-90B", variant_repo_id: "acme/Big-90B", role: "reference", quant_method: "none", quant_type: "bf16", params_total: 9e10,
   disk_gb: 180, min_mem_gb: 181, license_tier: "E", compute_fit: { gpu_16g: "no" }, secondary_sub_areas: [] })], cells: [] };
@@ -61,9 +63,10 @@ try {
   await page.waitForSelector("#family");
   if (!/Tiny-1B/.test(await page.title())) fail("page title should name the model");
   if (!/chat and writing, published by acme in May 2026/.test(await text(".m-sum"))) fail("summary sentence: " + await text(".m-sum"));
-  // Suggested file: Q4_K_M, not the smaller Q3_K_M the speed-sorted cell names; the larger file is offered too.
+  // Suggested file: the one the data names, as on the home page; the larger file is offered too.
   const box = await text("#device");
   if (!/Yes, it fits/.test(box) || !/File to getQ4_K_M/.test(box.replace(/\s+/g, " ").replace("get ", "get"))) fail("device box should suggest Q4_K_M: " + box);
+  if (!/Score of the original model/.test(await text("#tasks"))) fail("the task card should say that the score is the original model's");
   if (!/Q8_0/.test(box)) fail("device box should offer the larger file that fits");
   if (!/41\.2 ± 0\.5\d* tokens per second MEASURED/.test(box.replace(/\s+/g, " "))) fail("measured speed with its spread should show: " + box);
   if (!/llama-cli -m Tiny-1B-Q4_K_M\.gguf -t 4/.test(box)) fail("command should name the real file");
