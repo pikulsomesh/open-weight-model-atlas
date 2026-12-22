@@ -1,0 +1,23 @@
+/* What's new page (whats-new.js). Colours via tokens only. */
+.follow { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 12px 0 18px; }
+a.btn-follow { display: inline-block; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); text-decoration: none; font-weight: 600; }
+a.btn-follow:hover { border-color: var(--fg); }
+.week h3 { font-size: 1em; margin: 18px 0 4px; }
+.week h3 + p { margin-top: 0; }
+.week table { margin: 6px 0; }
+.week td { overflow-wrap: anywhere; }
+.week td.nowrap { white-space: nowrap; }
+.week .pick-now { font-weight: 650; }
+.week details.more { margin: 8px 0; }
+.week details.more > summary { cursor: pointer; color: var(--link); }
+.week details.devs > summary { cursor: pointer; white-space: nowrap; }
+.week details.devs ul { margin: 4px 0 0; padding-left: 16px; }
+.week .tag { font-size: 0.8em; font-weight: 600; border: 1px solid var(--accent); color: var(--accent-text); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+/* Phones: each row becomes a small card, with the column name in front of the value. */
+@media (max-width: 640px) {
+  .week table, .week tbody { display: block; }
+  .week thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .week tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .week td { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; border: 0; padding: 2px 0; }
+  .week td::before { content: attr(data-label); color: var(--muted); font-size: 0.9em; }
+}

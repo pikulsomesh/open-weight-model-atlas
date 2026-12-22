@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="findings.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="about.html">Research</a></nav>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="whats-new.html">What's new</a> <a href="about.html">Research</a></nav>
   </header>
   <main class="prose wide">
     <!-- AUTHOR-REWRITE: headline, questions and intros are a draft; rework in your own words. -->
@@ -34,7 +35,7 @@
         Both take text and images and have a 1M-token context. The short answer: <strong>no edge device in the atlas can hold either one</strong>,
         so both are listed as larger reference models.
       </p>
-      <section class="tiles" aria-label="Headline numbers">
+      <section class="tiles" aria-label="Release check: headline numbers">
         <div class="tile"><div class="n">23.9 GB</div><div class="l">smallest Nano file (1-bit, experimental); the 4-bit file is 59.1 GB <span class="ev published">PUBLISHED</span></div></div>
         <div class="tile"><div class="n">15.25 GB</div><div class="l">most usable memory on any atlas edge device (16 GB GPU)</div></div>
         <div class="tile"><div class="n">78% vs 69%</div><div class="l">MMMU-Pro: Nano vs Qwen3.5 9B, which fits 16 GB at 4-bit (7.5 GB) <span class="ev published">PUBLISHED</span></div></div>
@@ -81,7 +82,7 @@
         <span class="edge-def">4-core CPU with 16 GB of RAM</span> scores at least as high?
       </p>
       <p id="cu-status" class="muted small">Loading…</p>
-      <section class="tiles" id="cu-tiles" aria-label="Headline numbers"></section>
+      <div role="group" class="tiles" id="cu-tiles" aria-label="Headline numbers"></div>
       <p class="small">
         <span class="key key-all" aria-hidden="true"></span> best open model of any size ·
         <span class="key key-edge" aria-hidden="true"></span> best edge model ·
@@ -107,7 +108,7 @@
         quality is the model's published or measured score.
       </p>
       <p id="par-status" class="muted small"></p>
-      <section class="tiles" id="par-tiles" aria-label="Headline numbers"></section>
+      <div role="group" class="tiles" id="par-tiles" aria-label="Headline numbers"></div>
       <form class="qf-controls" onsubmit="return false"><label>Benchmark <select id="par-metric"></select></label></form>
       <p class="small"><span class="dot dot-front" aria-hidden="true"></span> worth running ·
         <span class="dot dot-dom" aria-hidden="true"></span> beaten by another model · <span class="key key-front" aria-hidden="true"></span> best score at each speed.
@@ -129,7 +130,7 @@
         Everything here was MEASURED by the atlas.
       </p>
       <p id="fam-status" class="muted small"></p>
-      <section class="tiles" id="fam-tiles" aria-label="Headline numbers"></section>
+      <div role="group" class="tiles" id="fam-tiles" aria-label="Headline numbers"></div>
       <figure class="cu-chart"><figcaption><strong>Text models</strong> <span class="small muted">loss at Q4_K_M against size; hollow = Q8_0 reference</span></figcaption>
         <div id="fam-text-chart"></div></figure>
       <details class="deep"><summary>Show embeddings, speech, tables and method</summary>
@@ -153,7 +154,7 @@
         fits 16 GB, compared with the best open model of any size released by then?
       </p>
       <p id="retro-status" class="muted small"></p>
-      <section class="tiles" id="retro-tiles" aria-label="Headline numbers"></section>
+      <div role="group" class="tiles" id="retro-tiles" aria-label="Headline numbers"></div>
       <h3>Best model that fits, as % of the best open model</h3>
       <p class="small">Darker = closer to the best open model. Hover a cell for both models.</p>
       <div class="table-wrap"><table class="heat" id="retro-heat"></table></div>
@@ -181,7 +182,7 @@
         each swap and how often models had to be loaded.
       </p>
       <p id="rt-status" class="muted small"></p>
-      <section class="tiles" id="rt-tiles" aria-label="Headline numbers"></section>
+      <div role="group" class="tiles" id="rt-tiles" aria-label="Headline numbers"></div>
       <h3>What the next model remembers</h3>
       <p class="small">Share of questions about earlier turns (“which style did we pick?”) answered correctly after the models changed, by what each newly loaded model is handed. Whiskers: 95% confidence interval.</p>
       <div id="rt-mem-chart" class="fchart-wrap"></div>
@@ -205,7 +206,7 @@
   </main>
   <footer id="footer">
     <span id="snapshot"></span>
-    Scores are PUBLISHED or MEASURED, never PREDICTED. Data: CC BY 4.0. Code: MIT.
+    Scores are PUBLISHED or MEASURED, never PREDICTED. <a href="downloads.html">Get the data</a>: CC BY 4.0, except benchmark scores from others. Code: MIT.
     <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
   </footer>
   <script src="config.js"></script>

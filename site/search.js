@@ -144,7 +144,7 @@
   }
 
   // Where a model name leads. The one place to change when models get their own page.
-  const modelHref = (id) => "https://huggingface.co/" + id;
+  const modelHref = (id) => "model.html?id=" + encodeURIComponent(id).replace(/%2F/g, "/");
 
   const PAGE = window.matchMedia?.("(max-width: 640px)").matches ? 4 : 8;
   let shown = PAGE, lastQ = "", seq = 0;
@@ -179,7 +179,7 @@
     const row = ({ r }) => {
       const go = r.tasks.includes(ctx.sub) ? ctx.sub : r.tasks[0];
       const names = r.tasks.map((t) => taskName[t] || t);
-      return `<li><div class="sr-main"><a href="${esc(modelHref(r.id))}" target="_blank" rel="noopener">${esc(r.id.split("/").pop())}</a> <span class="small muted">by ${esc(r.id.split("/")[0])}</span></div>
+      return `<li><div class="sr-main"><a href="${esc(modelHref(r.id))}">${esc(r.id.split("/").pop())}</a> <span class="small muted">by ${esc(r.id.split("/")[0])}</span></div>
         <div class="small muted">${esc(names.slice(0, 2).join(", "))}${names.length > 2 ? ` and ${names.length - 2} more` : ""} · ${ctx.fmtParams(r.params)} · ${ctx.badge(r.lic)}${r.released ? ` · ${esc(ctx.fmtDate(r.released))}` : ""}</div>
         <div class="small sr-fit${!r.large && fitsHere(r) && r.fits.length ? " ok" : ""}">${esc(status(r))}</div>
         <button type="button" class="link small" data-show="${esc(r.id)}" data-task="${esc(go)}" aria-label="See scores for ${esc(r.id)}">See scores</button></li>`;

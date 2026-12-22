@@ -54,6 +54,8 @@ links and focus rings light blue, score scale stepped dark-to-red.
 
 ## Plain names and top picks
 
+- Badge "small, close to the best" and its note: `tools/close_calls.py` (at build time) and `site/closecalls.js`. A model qualifies when the
+  atlas's own test cannot separate it from the best one; always state the difference and that this does not prove they are equal.
 - Task, area and device names shown to visitors come from `site/labels.js`; add a plain name there when
   the taxonomy or the compute tiers gain an entry (the browser test fails otherwise).
 - Top picks rank only models with a quality score. If none has one, cards are shown without a rank.
@@ -125,6 +127,17 @@ advice" wherever license tiers appear.
   `router/hotswap/measured_profile.json`; nothing recomputed. Caveats (XSB = rule planner's dev set,
   m&m's = held-out, short author-written sessions, mixed runner CPUs, small n) stay on the page.
 
+## Model pages (`site/model.html`)
+
+- One page per model, `model.html?id=<owner>/<name>`, with optional `&hw=<tier id>` and `&task=<task id>`.
+  Keep this address stable: the finder, search and comparison pages link to it, and people share it.
+- Reads one shard of `data/models/` (`tools/split_atlas.py`, through `site/modeldata.js`) and one of
+  `data/links/` (`tools/build_model_links.py`: base, derived and sibling models). Neither is committed.
+- The suggested file follows the rule in `guide.html#quant`: `Q4_K_M`, else the smallest file named 4-bit or
+  higher; `Q8_0` for reasoning when it fits; under 4 bits only when nothing else fits. Change both together.
+- Everything on the page comes from the snapshot. Missing values say so ("No score yet", "not measured yet");
+  they are never filled in on the page.
+
 ## Finding a model (`site/search.js`, filters in `site/app.js`)
 
 - Name search covers every task, from `data/atlas/search.json` (one row per model, written by
@@ -137,3 +150,7 @@ advice" wherever license tiers appear.
   in March 2022.
 - Fastest and Smallest list models with a quality score first, because the extremes are mostly toy models.
 - An empty result names each single change that brings models back, with how many.
+- Language (`lang=<code>`, `site/languages.js`): keeps models whose publisher lists the language or states it in
+  the model card's text (`data/languages.json`, `tools/language_claims.py`, loaded when the options open or a
+  link asks for it). It is a claim, so the page says so, says how many models state nothing, and says that
+  quality scores come mostly from English tests. Hidden for tasks where language does not matter.

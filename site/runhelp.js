@@ -11,12 +11,12 @@
 
   // smaller = r is a compressed version of the file on the card.
   // r = the file's record, tier = device id, sub = task id, demo = true if the model runs on Try it live.
-  function html(r, tier, sub, demo, smaller) {
+  function html(r, tier, sub, demo, smaller, level = 3) { // level = heading level that fits the page
     const repo = r.variant_repo_id || r.model_id, name = r.model_id.split("/").pop();
     const url = `https://huggingface.co/${repo}`, file = r.variant_file || "";
     const live = demo ? `<p>Want a quick look first? <a href="demo/#model=${encodeURIComponent(r.model_id)}">Try this model in your browser</a>.</p>` : "";
     const gated = r.gated_access ? `<p class="small">The publisher asks you to accept its terms on ${a(`https://huggingface.co/${r.model_id}`, "the model's page")} before you download it.</p>` : "";
-    const head = `<h3 id="run-h" tabindex="-1">How to run ${esc(name)}</h3>`;
+    const head = `<h${level} id="run-h" tabindex="-1">How to run ${esc(name)}</h${level}>`;
     if (r.format !== "gguf" || !/^text\./.test(sub)) {
       return `${head}${live}<p>This one needs some programming. The atlas has no ready-to-open app file for it, so you run it with a few lines of Python.</p>
         <ol><li>Open ${a(url, "the model's page on Hugging Face")}. It is where the files are, and most pages include example code to copy.</li>

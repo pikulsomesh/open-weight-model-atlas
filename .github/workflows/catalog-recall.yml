@@ -17,7 +17,7 @@ on:
       raw_artifact: {description: 'Artifact id of a raw ingest (default: newest refresh-raw / raw-*)', default: ''}
   push:
     branches: ["claude/**"]
-    paths: ["tools/recall_sweep.py", ".github/workflows/catalog-recall.yml", "pipeline/match_models.py"]
+    paths: ["tools/recall_sweep.py", "tools/catalog_gaps.py", "tools/catalog_gap_candidates.txt", ".github/workflows/catalog-recall.yml", "pipeline/match_models.py"]
 
 permissions:
   contents: write
@@ -51,6 +51,29 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/reports/hub_probe.md && git commit -qm "hub probe (run ${GITHUB_RUN_ID})" || exit 0
           for i in 1 2 3; do git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done
+
+  gaps:
+    # "[gaps]" in the head commit message: popular Hub models the atlas does not list
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[gaps]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: python tools/catalog_gaps.py
+      - name: Commit the report
+        run: |
+          cat docs/reports/catalog_gaps.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/catalog_gaps.* && git commit -qm "catalog gaps (run ${GITHUB_RUN_ID})" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done
+          exit 1
 
   sweep:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[recall')
