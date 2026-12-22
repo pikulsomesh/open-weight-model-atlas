@@ -313,7 +313,7 @@
      "name": "Image classification and object detection",
      "scope": "v1",
      "definition": "Assigning labels to images or localizing objects with boxes.",
-     "notes": "Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP from the Roboflow leaderboard's single harness (v0.5.1); self-reported COCO values stay raw. Classification and detection may need to be split.",
+     "notes": "Moved to v1 (owner decision 2026-11-30, every modality is covered). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP from the Roboflow leaderboard's single harness (v0.5.1); self-reported COCO values stay raw. Classification and detection may need to be split.",
      "benchmark_gap": false,
      "proxy_of": null,
      "mixed_tests": true,

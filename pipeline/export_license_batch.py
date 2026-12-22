@@ -1,6 +1,6 @@
 """Export license texts for the Phase 4 audit, in batches of ~10 families per Markdown file.
 
-Scope (00_plan.md Phase 4): the top families by downloads (default 150) plus every family
+Scope: the top families by downloads (default 150) plus every family
 whose license tag is custom ("other", missing, or a bespoke family license that the rules
 hold at tier E). For each family the batch file has:
   * the representative repo (most downloaded) and other member repos,
