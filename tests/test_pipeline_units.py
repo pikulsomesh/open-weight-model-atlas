@@ -207,3 +207,19 @@ def test_pinned_variant_keeps_its_license_tag():
 
     k = ih.pinned_info(H(), "someone/tuned-gguf")
     assert ih.lic_tag(k) == "cc-by-nc-4.0" and k["id"] == "someone/tuned-gguf"
+
+
+def test_estimate_speed_parses_config_once(tmp_path, monkeypatch):
+    """estimate() runs per record and tier, so it must not parse the config on every call,
+    and must still see a file that changed."""
+    import os
+
+    from pipeline import estimate_speed as es
+
+    p = tmp_path / "x.json"
+    p.write_text('{"a": 1}')
+    first = es.load_cached(p)
+    assert first == {"a": 1} and es.load_cached(p) is first
+    p.write_text('{"a": 2}')
+    os.utime(p, ns=(1, 1))
+    assert es.load_cached(p) == {"a": 2}
