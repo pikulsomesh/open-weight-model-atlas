@@ -22,7 +22,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
-from pipeline.common import RAW, Http, load_config, log, today
+from pipeline.common import RAW, Http, load_config, log, raw_ingest_date, today
 
 HF = "https://huggingface.co"
 COLS = ["source", "source_model", "match_hint", "metric", "value", "unit", "higher_is_better",
@@ -886,6 +886,10 @@ def main() -> int:
     if args.append and p.exists():
         old = pd.read_parquet(p)
         ran = set(status)
+        # adapters without real dates stamp the day they run; on a partial re-read that day is not the
+        # snapshot's ingest date, so a later build would take it for an evaluation date
+        stamp = (df["as_of"].astype(str).str[:10] == today()[:10]) & (df["source"] != "atlas_measured")
+        df.loc[stamp, "as_of"] = raw_ingest_date()
         df = pd.concat([old[~old["source"].isin(ran)], df], ignore_index=True)
     df.to_parquet(p, index=False)
     if not args.append:

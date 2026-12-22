@@ -100,3 +100,18 @@ def test_paper_table_rows_are_canonical_and_dated():
     rows = ib.adapter_paper_table(None, s)
     assert len(rows) == len({r["match_hint"] for r in rows}) == 6
     assert all(r["settings"] == s["canonical_settings"]["beir8_ndcg10"] and r["as_of"] == "2026-11-25" for r in rows)
+
+
+def test_partial_reread_keeps_the_snapshot_ingest_date(tmp_path, monkeypatch):
+    import pandas as pd
+    monkeypatch.setattr(ib, "RAW", tmp_path)
+    monkeypatch.setattr(ib, "raw_ingest_date", lambda: "2026-01-02")
+    monkeypatch.setattr(ib, "load_config", lambda _: {"sources": [{"id": "s", "adapter": "x"}]})
+    made = [ib.row(source="s", source_model="a", metric="m", value=1.0, as_of=ib.today()),
+            ib.row(source="s", source_model="b", metric="m", value=1.0, as_of="2025-05-05")]
+    monkeypatch.setitem(ib.ADAPTERS, "x", lambda http, src: made)
+    pd.DataFrame([ib.row(source="old", source_model="c", metric="m", value=1.0, as_of="2025-01-01")]).to_parquet(tmp_path / "benchmarks.parquet")
+    monkeypatch.setattr("sys.argv", ["x", "--only", "s", "--append"])
+    assert ib.main() == 0
+    df = pd.read_parquet(tmp_path / "benchmarks.parquet").set_index("source_model")["as_of"]
+    assert df.to_dict() == {"c": "2025-01-01", "a": "2026-01-02", "b": "2025-05-05"}

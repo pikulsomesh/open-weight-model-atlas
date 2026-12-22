@@ -113,7 +113,7 @@ areas:
         sources: []
         benchmark_gap: true
         proxy_of: text.chat
-        notes: No maintained, contamination-limited open leaderboard for modern LLM summarization was identified (UNVERIFIED). Decision 2026-11-30 - in v1 as a filter that inherits text.chat scores with a visible "proxy" badge; the paper says so.
+        notes: Scores are borrowed from the chat task, not from a summarization test. Vectara's hallucination leaderboard (Apache-2.0, checked 2026-12-22) tests faithful summaries but covers about 8 small open models; the owner kept the chat-based ranking with a plain label (2026-12-22).
 
       - id: text.long_context
         name: Long context
