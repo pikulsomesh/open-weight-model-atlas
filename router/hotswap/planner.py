@@ -304,7 +304,7 @@ class LLMPlanner:
         msgs.append({"role": "user", "content": msg})
         raw = None
         try:
-            out = self.server.chat(msgs, max_tokens=256, stream=False,
+            out = self.server.chat(msgs, max_tokens=256, stream=False, cache_prompt=True,      # the rules and examples stay the same
                                    response_format={"type": "json_object", "schema": self.schema},
                                    chat_template_kwargs={"enable_thinking": False})
             raw = out["text"]

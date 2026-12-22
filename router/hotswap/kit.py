@@ -6,7 +6,7 @@ measured_profile.json = {model_key: {mem_gb, load_cold_s, load_warm_s, run_s}}.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import yaml
@@ -116,6 +116,9 @@ def llama_mem_gb(disk_gb: float, ctx: int) -> float:
     return round(1.3 * disk_gb + (2.2 if ctx > 4096 else 0.8), 2)
 
 
+PLANNER_MIN_GB = 11.0
+
+
 def _plain_entry(c: dict) -> dict:
     """Accepts the short entries of a kit downloaded from the site (My device page)."""
     if "atlas_model_id" in c:
@@ -139,10 +142,14 @@ def load_profile(path: str | Path, budget_gb: float | None = None, base: str | P
     if not isinstance(prof, dict) or prof.get("schema") != "atlas-kit-profile/0.1":
         raise ValueError(f"{path} is not a kit profile. Make one with: ./kit/atlas-local profile")
     basekit = load_kit(base, budget_gb=budget_gb)
-    planner_key = basekit.planner_key if planner == "llm" else None
+    planner_key = "planner_qwen3_4b" if planner == "llm" else None
     models: dict[str, ModelSpec] = {}
-    if planner_key:
-        models[planner_key] = basekit.models[planner_key]
+    if planner_key:         # 4B, because a 1.5B planner is worse than the rules (docs/hotswap_design.md §8)
+        if basekit.budget_gb < PLANNER_MIN_GB:
+            raise ValueError(f"The planner model needs a computer with 16 GB of memory: it leaves too little of the "
+                             f"{basekit.budget_gb:.1f} GB here for the other models. Start without ATLAS_LOCAL_PLANNER.")
+        models[planner_key] = replace(basekit.models["qwen3_4b"], key=planner_key, routes=[], group="planner", ctx=4096,
+                                      mem_gb=llama_mem_gb(2.5, 4096))
     small = str(prof.get("compute_tier", "")).endswith(("_8g", "_4g"))
     routes: dict[str, list[str]] = {}
     staged: dict[str, list[str]] = {}

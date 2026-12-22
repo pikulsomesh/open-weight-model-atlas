@@ -143,6 +143,11 @@ run_server() {
   local args=(--host "$HOST" --port "$PORT" --budget-gb "$budget" --profile "$profile" --sessions "$HOME_DIR/sessions"
               --models-dir "$HOME_DIR/models" --static "$ROOT/site")
   local ls; if ls=$(llama_server); then args+=(--llama-server "$ls"); fi
+  case "${ATLAS_LOCAL_PLANNER:-rules}" in
+    rules) ;;
+    model) args+=(--planner llm) ;;
+    *) die "ATLAS_LOCAL_PLANNER must be rules or model" ;;
+  esac
   if [[ -n "$mock" ]]; then args+=(--mock); fi
   exec "$VENV/bin/python" -m router.hotswap.server "${args[@]}"
 }
