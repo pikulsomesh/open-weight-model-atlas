@@ -17,10 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - run: pip install -e . lxml html5lib
-      - run: python tools/extra_probe.py
-        continue-on-error: true
+      - run: python tools/extra_tasks.py --fetch
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/larger data/extra_probe site/data/larger.json
+          git add data/extra site/data/extra_tasks.json
           git commit -qm "data: extras probe" && git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
