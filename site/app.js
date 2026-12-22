@@ -384,7 +384,7 @@
     const hwTier = st.meta.tiers.find((t) => t.id === st.hw);
     const use = LIC.USE_PRESETS.find((u) => u.tiers === [...st.lic].sort().join(""));
     $("sub-info").innerHTML = `<h2>${esc(sm.name)}</h2>
-      <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong>` : ""}</p>
+      <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `<span class="lic-part">, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong></span>` : ""}</p>
       <p class="task-def"><span class="def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}</span>
         ${sm.proxy_of ? `Scores here are borrowed from a related task, ${esc(subMeta(sm.proxy_of).name.toLowerCase())}.` : ""}
         ${sm.benchmark_gap ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;

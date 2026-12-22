@@ -33,7 +33,7 @@
   .device-check p { margin: 4px 0; }
   .dc-actions { gap: 4px 10px; }
   .dc-actions button { font-size: 0.93em; }
-  .info .def { display: none; }
+  .info .def, .info .lic-part { display: none; } /* the license choice still shows as a chip */
   .info .task-def { margin: 0; }
   .result-bar { gap: 0 12px; }
   .result-bar .copy { display: none; }
