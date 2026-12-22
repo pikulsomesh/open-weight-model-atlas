@@ -41,6 +41,14 @@ def test_strictest_of_several_parents():
     assert x.resolve("me/merge")["license_from"] == "b/b"
 
 
+def test_parent_in_the_same_tier_adds_its_conditions():
+    x = lineage({"me/a": {"tag": "gemma", "bases": ["meta-llama/Llama-3.2-1B"]}, "meta-llama/Llama-3.2-1B": {"tag": "llama3.2"}})
+    got, own, up = x.resolve("me/a"), x.own("me/a"), x.resolve("meta-llama/Llama-3.2-1B")
+    assert (got["license_tier"], got["license_id"]) == ("B", own["license_id"]) and "license_from" not in got
+    assert set(got["license_conditions"]) == set(own["license_conditions"]) | set(up["license_conditions"])
+    assert "follow both" in got["license_treatment_note"]
+
+
 def test_unknown_licenses_change_nothing():
     x = lineage({"me/a": {"tag": "mit", "bases": ["no/license"]}, "no/license": {},
                  "me/none": {"bases": ["b/b"]}, "b/b": {"tag": "cc-by-nc-4.0"}})
