@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T03:33:26Z",
+ "generated_at": "2026-12-22T04:06:58Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -1765,36 +1765,36 @@
   {
    "model_id": "Qwen/Qwen4-35B-A3B",
    "status": "ok",
-   "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-   "revision": "e2b8f44da7572a0aab765d53989773b6e73eac43",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
    "files": [
-    "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf",
-    "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf"
+    "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
    ],
    "quant": "Q4_K_M",
    "arch": "qwen4exp",
-   "file_bytes": 38576714208,
-   "expert_bytes": 21344813056,
-   "other_bytes": 17231901152,
+   "file_bytes": 35184587040,
+   "expert_bytes": 20703084544,
+   "other_bytes": 14481502496,
    "expert_count": 256,
    "expert_used": 8,
    "layers": 41,
    "largest_other": [
     [
      "per_layer_token_embd.weight",
-     14080315392
-    ],
-    [
-     "token_embd.weight",
-     540344320
+     11520258048
     ],
     [
      "output.weight",
      540344320
     ],
     [
-     "blk.9.attn_qkv_gate.weight",
-     26738688
+     "token_embd.weight",
+     349634560
+    ],
+    [
+     "blk.1.ple_key.weight",
+     33554432
     ]
    ]
   },
@@ -3335,7 +3335,7 @@
   },
   {
    "model_id": "localhost-pl/Bocian-35B-A3B",
-   "status": "no expert tensors in the GGUF"
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "master-is-six/Qwen4-35B-A3B-RP-Uncensored",
@@ -5014,11 +5014,11 @@
   {
    "model_id": "unsloth/Qwen4-35B-A3B-GGUF",
    "status": "ok",
-   "repo": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-   "revision": "f0341d188c5a9b7b1189705216afc071a94646c7",
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
    "files": [
-    "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
-    "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf"
+    "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
    ],
    "quant": "Q4_K_M",
    "arch": "qwen4exp",

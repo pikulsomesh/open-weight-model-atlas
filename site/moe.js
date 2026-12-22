@@ -63,7 +63,7 @@
       ${scored.length > SHOW || (scored.length && rest) ? `<p class="muted">Not shown: ${[scored.length > SHOW ? `${scored.length - SHOW} with a lower score` : "", rest ? `${rest} without a score` : ""].filter(Boolean).join(" and ")}.</p>` : ""}
       <p><strong>Before you try:</strong> ${mode === "gpu"
         ? "long prompts take noticeably longer to read than on the card alone, and other programs must leave the main memory free."
-        : "expect slow replies, a long wait before the first word, and a busy disk. It needs a built-in SSD; a hard disk, USB stick or memory card is far too slow. A smaller model that fits is the better choice for everyday use."}
+        : "expect slow replies and a long wait before the first word. In the atlas's test, Qwen3 30B with 12 GB of memory and a slow cloud disk wrote about 4 tokens a second but read the prompt at only about 2, so a one-page prompt would take minutes ${o.ev("MEASURED")}. It needs a built-in SSD; a hard disk, USB stick or memory card is far too slow. A smaller model that fits is the better choice for everyday use."}
       Scores are for the full-size model, so the 4-bit file can score lower. <a href="guide.html#moe">How this is worked out and how to start it</a>.</p>`;
     el.addEventListener("toggle", () => (draw.open = el.open));
     el.querySelector("select")?.addEventListener("change", (e) => { draw.focus = true; o.onRam(+e.target.value); });
