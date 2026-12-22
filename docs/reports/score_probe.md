@@ -1,140 +1,652 @@
 # Score source probe
 
-Atlas originals: 5507
+Atlas originals: 5520
 
-## Hub benchmark leaderboards (`/api/datasets/<id>/leaderboard`)
+## evaleval/EEE_datastore
 
-70 official benchmark datasets
+12611 files
 
-| dataset | license | rows | in atlas | edge | edge unscored | verified | sample |
-|---|---|---:|---:|---:|---:|---:|---|
-| google/physical-engineerings-last-exam | cc-by-4.0 | 25 | 20 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/ple.yaml", "value": 35.3, "verified": false, "source": {"url": "https://github.com/NielsRogge/harbor-hf-jobs/blob/main/docs/ple-results.md", "name": "harbor-hf-jobs PLE results", "isExternal": true}, "pullRequest": 31, "m` |
-| cais/hle | mit | 109 | 63 | 2 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/Kimi-K3.1-Pro.yaml", "value": 70, "verified": false, "source": {"url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "name": "Kimi-K3.1-Pro model card", "isExternal": false}, "pullRequest": 2, "modelId": "moonshotai/` |
-| Idavidrein/gpqa | cc-by-4.0 | 137 | 65 | 9 | 7 | 0 | `{"rank": 1, "filename": ".eval_results/gpqa_diamond.yaml", "value": 100, "verified": false, "source": {"url": "https://jibay.ir/Jibay-6/", "name": "Jibay AI", "isExternal": true}, "modelId": "Jibay-Ai/Jibay_6", "author": {"_id": "6af488e6c9ba0afd757d4bf9", "av` |
-| openai/gsm8k | mit | 33 | 14 | 9 | 4 | 0 | `{"rank": 1, "filename": ".eval_results/gsm8k.yaml", "value": 100, "verified": false, "source": {"url": "https://jibay.ir/Jibay-6/", "name": "Jibay AI", "isExternal": true}, "modelId": "Jibay-Ai/Jibay_6", "author": {"_id": "6af488e6c9ba0afd757d4bf9", "avatarUrl` |
-| PaddlePaddle/Real5-OmniDocBench | apache-2.0 | 26 | 17 | 11 | 11 | 0 | `{"rank": 1, "filename": ".eval_results/real5_omnidocbench.yaml", "value": 95.57, "verified": false, "source": {"url": "https://github.com/Uzhi-AI/uzhi-ocr-luma", "name": "Uzhi-OCR-Luma-3.1 (v3.1.3) Full 6,775-Image Official Evaluation", "isExternal": true, "au` |
-| collinear-ai/cwe-bench | apache-2.0 | 9 | 7 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/cwe-bench.yaml", "value": 68.3, "verified": false, "source": {"url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview", "name": "Model Card", "isExternal": false}, "pullRequest": 14, "modelId": "mistralai/` |
-| harborframework/terminal-bench | apache-2.0 | 26 | 18 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/terminal-bench.yaml", "value": 61.1, "verified": false, "source": {"url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214", "name": "Model Card", "isExternal": false}, "pullRequest": 7, "modelId": "deepseek-a` |
-| harborframework/terminal-bench-science | apache-2.0 | 16 | 9 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/terminal-bench-science.yaml", "value": 46.5, "verified": false, "source": {"url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214", "name": "Model Card", "isExternal": false}, "pullRequest": 7, "modelId": "de` |
-| hf-audio/open-asr-leaderboard |  | 66 | 48 | 47 | 37 | 0 | `{"rank": 1, "filename": ".eval_results/open_asr_leaderboard.yaml", "value": 4.76, "verified": false, "source": {"url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard", "name": "open-asr-leaderboard", "isExternal": true, "author": {"_id": "64f09` |
-| LocalLLaMA/typed-decisions | apache-2.0 | 14 | 0 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/onyul-ai__YURIS-ZS.yaml", "value": 0.8155, "verified": false, "source": {"url": "https://huggingface.co/datasets/LocalLLaMA/typed-decisions", "name": "Typed Decisions, self-scored by the model's authors from public predic` |
-| MMMU/MMMU_Pro | apache-2.0 | 16 | 10 | 3 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/Kimi-K3.1-Pro.yaml", "value": 90, "verified": false, "source": {"url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "name": "Kimi-K3.1-Pro model card", "isExternal": false}, "pullRequest": 2, "modelId": "moonshotai/` |
-| allenai/olmOCR-bench | odc-by | 25 | 18 | 18 | 18 | 0 | `{"rank": 1, "filename": ".eval_results/olmocrbench.yaml", "value": 87.84, "verified": false, "modelId": "SoMarkAI/OXR-1.0", "author": {"_id": "69aee66a2d57ec8ded0753a8", "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64608535cd9ba6a317c` |
-| ScaleAI/SWE-bench_Pro |  | 59 | 35 | 2 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/Inkling-2-Small.yaml", "value": 97.7, "verified": false, "source": {"url": "https://thinkingmachines.ai/model-card/inkling-2-small/", "name": "Inkling 2 Small model card (thinkingmachines.ai)", "isExternal": true}, "model` |
-| meituan-longcat/WBench | mit | 8 | 6 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/wbench.yaml", "value": 78.8, "verified": false, "source": {"url": "https://meituan-longcat.github.io/WBench/", "name": "WBench Leaderboard", "isExternal": true}, "pullRequest": 1, "modelId": "robbyant/lingbot-world-fast",` |
-| datacurve/deep-swe |  | 43 | 13 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/deep-swe.yaml", "value": 90.3, "verified": false, "source": {"url": "https://huggingface.co/datasets/PCL-RSI-lab/DeepSWE-v1.1-Evaluation-Evidence", "name": "DeepSWE-v1.1 evaluation evidence (113 instances)", "isExternal":` |
-| harborframework/terminal-bench-2.1 | apache-2.0 | 52 | 28 | 5 | 5 | 0 | `{"rank": 1, "filename": ".eval_results/terminal-bench-2.1.yaml", "value": 93.3, "verified": false, "source": {"url": "https://huggingface.co/datasets/PCL-RSI-lab/Terminal-Bench-2.1-Evaluation-Evidence-pro", "name": "Terminal-Bench 2.1 evaluation evidence (89 t` |
-| datalab-to/omni_parse_bench | other | 20 | 18 | 18 | 18 | 0 | `{"rank": 1, "filename": ".eval_results/omni_parse_bench.yaml", "value": 90.01, "verified": false, "source": {"url": "https://huggingface.co/datasets/datalab-to/omni_parse_bench/viewer/results", "name": "Per-test verdicts (results.parquet)", "isExternal": true,` |
-| VCLab-PolyU/OmniCompass | cc-by-nc-sa-4.0 | 26 | 23 | 7 | 7 | 0 | `{"rank": 1, "filename": ".eval_results/omnicompass.yaml", "value": 43.5, "verified": false, "source": {"url": "https://omnicompass.netlify.app/#leaderboard", "name": "OmniCompass official results", "isExternal": true, "author": {"_id": "69db8a673114e93a4dbdec2` |
-| mteb/arguana | cc-by-sa-4.0 | 4 | 1 | 1 | 1 | 0 | `{"rank": 1, "filename": ".eval_results/arguana.yaml", "value": 83.83, "verified": false, "modelId": "FINAL-Bench/Darwin-180B-RSI-R3", "author": {"_id": "699976ab4a856643b7429675", "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6905bc786` |
-| TIGER-Lab/MMLU-Pro | mit | 167 | 106 | 49 | 33 | 0 | `{"rank": 1, "filename": ".eval_results/mmlu-pro.yaml", "value": 89.75, "verified": false, "source": {"url": "https://arxiv.org/abs/2608.13505", "name": "Paper (Table 3)", "isExternal": true}, "pullRequest": 9, "modelId": "internlm/Intern-S2-Preview-397B", "aut` |
-| likaixin/ScreenSpot-Pro | mit | 39 | 14 | 7 | 6 | 0 | `{"rank": 1, "filename": ".eval_results/screenspot-pro.yaml", "value": 93.3, "verified": false, "source": {"url": "https://arxiv.org/abs/2611.02102", "name": "Paper (Table 6)", "isExternal": true}, "pullRequest": 1, "modelId": "beipo-ai/NorthCUA-Pro", "author":` |
-| SWE-bench/SWE-bench_Multilingual | mit | 38 | 25 | 2 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/Ling-3.1-flash.yaml", "value": 88.5, "verified": false, "source": {"url": "https://huggingface.co/inclusionAI/Ling-3.1-flash", "name": "Ling-3.1-flash model card", "isExternal": false}, "pullRequest": 6, "modelId": "inclu` |
-| SWE-bench/SWE-bench_Multimodal |  | 2 | 0 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/Inkling-2-Small.yaml", "value": 43.1, "verified": false, "source": {"url": "https://thinkingmachines.ai/model-card/inkling-2-small/", "name": "Inkling 2 Small model card (thinkingmachines.ai)", "isExternal": true}, "model` |
-| SWE-bench/SWE-bench_Verified |  | 83 | 50 | 3 | 3 | 0 | `{"rank": 1, "filename": ".eval_results/ornith-1.5-397b.yaml", "value": 86, "verified": false, "source": {"url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B", "name": "Ornith-1.5-397B model card", "isExternal": false}, "pullRequest": 1, "modelId": "ornith` |
-| facebook/multiloko | mit | 8 | 4 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/multiloko_1.yaml", "value": 34.31, "verified": false, "source": {"url": "https://huggingface.co/datasets/facebook/multiloko", "name": "MultiLoKo", "isExternal": true}, "pullRequest": 40, "modelId": "meta-llama/Llama-3.1-4` |
-| LEXam-Benchmark/LEXam | cc-by-4.0 | 14 | 8 | 1 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/lexam.yaml", "value": 71.84, "verified": false, "source": {"url": "https://huggingface.co/FINAL-Bench/Darwin-760B-RSI", "name": "Model Card", "isExternal": false}, "modelId": "FINAL-Bench/Darwin-760B-RSI", "author": {"_id` |
-| allenai/IFBench_test |  | 30 | 18 | 2 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/ifbench.yaml", "value": 82.8, "verified": false, "source": {"url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B", "name": "Model card", "isExternal": false}, "pullRequest": 46, "modelId": "Qwen/Qwen3.8-2.4T-A95B", "auth` |
-| mercor/ACE | cc-by-4.0 | 0 | 0 | 0 | 0 | 0 | `` |
-| mercor/APEX-v1-extended | cc-by-4.0 | 2 | 2 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/apex-v1-extended.yaml", "value": 51.7, "verified": false, "source": {"url": "https://www.mercor.com/apex/apex-v1-leaderboard/", "name": "APEX Leaderboard", "isExternal": true, "author": {"_id": "6531a6d5c93c85e11c82d495",` |
-| VLABench/vlabench_primitive_ft_lerobot_video | mit | 1 | 0 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/vlabench.yaml", "value": 39.7, "verified": false, "source": {"url": "https://allenai.github.io/vla-evaluation-harness/leaderboard/", "name": "VLA Model Leaderboard", "isExternal": true, "author": {"_id": "6141a88b3a0ec786` |
-| MBZUAI/longshot-bench | cc-by-nc-sa-4.0 | 67 | 51 | 21 | 19 | 0 | `{"rank": 1, "filename": ".eval_results/longshotbench.yaml", "value": 64.2, "verified": false, "source": {"url": "https://longshot.cvmbzuai.com/leaderboard", "name": "LongShOTBench official results", "isExternal": true, "author": {"_id": "61fb9e24dc607a42af5f19` |
-| mercor/apex-agents | cc-by-4.0 | 17 | 11 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/Kimi-K3.1-Pro.yaml", "value": 69.4, "verified": false, "source": {"url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "name": "Kimi-K3.1-Pro model card", "isExternal": false}, "pullRequest": 2, "modelId": "moonshota` |
-| FutureMa/EvasionBench | apache-2.0 | 5 | 2 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/evasionbench.yaml", "value": 82.91, "verified": false, "source": {"url": "https://arxiv.org/abs/2601.09142", "name": "EvasionBench Paper", "isExternal": true}, "pullRequest": 43, "modelId": "zai-org/GLM-4.7", "author": {"` |
-| MathArena/aime_2026 | cc-by-nc-sa-4.0 | 44 | 25 | 4 | 4 | 0 | `{"rank": 1, "filename": ".eval_results/aime_2026.yaml", "value": 100, "verified": false, "source": {"url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf", "name": "DeepSeek-V4` |
-| harborframework/terminal-bench-2.0 | apache-2.0 | 46 | 27 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/terminal_bench_2_0.yaml", "value": 90, "verified": false, "source": {"url": "https://jibay.ir/Jibay-6/", "name": "Jibay AI", "isExternal": true}, "modelId": "Jibay-Ai/Jibay_6", "author": {"_id": "6af488e6c9ba0afd757d4bf9"` |
-| tiiuae/PBench | apache-2.0 | 1 | 1 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/pbench.yaml", "value": 67.1337891797777, "verified": false, "source": {"url": "https://github.com/tiiuae/Falcon-Perception/tree/c457916c9974efbacfa91f0f6ecc2c49c6543e56/eval", "name": "PBench evaluator", "isExternal": tru` |
-| MathArena/hmmt_feb_2026 | cc-by-nc-sa-4.0 | 29 | 17 | 4 | 4 | 0 | `{"rank": 1, "filename": ".eval_results/hmmt_feb_2026.yaml", "value": 100, "verified": false, "source": {"url": "https://huggingface.co/FINAL-Bench/Darwin-180B-RSI", "name": "Model Card", "isExternal": false}, "modelId": "FINAL-Bench/Darwin-180B-RSI", "author":` |
-| mteb/BRIGHT | cc-by-4.0 | 2 | 0 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/BRIGHT(v1.1).yaml", "value": 0.307, "verified": false, "source": {"url": "https://github.com/embeddings-benchmark/mteb/", "name": "Obtained using MTEB", "isExternal": true, "author": {"_id": "6905bc786cb49b1f11d32728", "a` |
-| collinear-ai/yc-bench | apache-2.0 | 10 | 9 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/minimax-m3.yaml", "value": 2100000, "verified": false, "source": {"url": "https://huggingface.co/MiniMaxAI/MiniMax-M3", "name": "MiniMax-M3 model card", "isExternal": false}, "modelId": "MiniMaxAI/MiniMax-M3", "author": {` |
-| internlm/WildClawBench | mit | 52 | 36 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/wildclawbench.yaml", "value": 708, "verified": false, "source": {"url": "https://internlm.github.io/WildClawBench", "name": "WildClawBench", "isExternal": true, "author": {"_id": "64a2d5fa81252883206f24c9", "avatarUrl": "` |
-| claw-eval/Claw-Eval | mit | 22 | 15 | 2 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/ornith-1.5-397b.yaml", "value": 81.4, "verified": false, "source": {"url": "https://huggingface.co/ornith-ai/Ornith-1.5-397B", "name": "Ornith-1.5-397B model card", "isExternal": false}, "pullRequest": 1, "modelId": "orni` |
-| InternScience/ResearchClawBench | mit | 7 | 6 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/researchclawbench.yaml", "value": 20.709230769230768, "verified": false, "source": {"url": "https://huggingface.co/zai-org/GLM-5.2", "name": "Model Card", "isExternal": false}, "pullRequest": 22, "modelId": "zai-org/GLM-5` |
-| Delores-Lin/MDPBench | apache-2.0 | 20 | 17 | 14 | 14 | 0 | `{"rank": 1, "filename": ".eval_results/mdpbench.yaml", "value": 90.8, "verified": false, "source": {"url": "https://github.com/Yuliang-Liu/MultimodalOCR/issues/105", "name": "PaddleOCR-VL-1.8 MDPBench submission", "isExternal": true}, "modelId": "PaddlePaddle/` |
-| MME-Benchmarks/Video-MME-v2 | mit | 7 | 5 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/minimax-m3.yaml", "value": 85.4, "verified": false, "source": {"url": "https://huggingface.co/MiniMaxAI/MiniMax-M3", "name": "MiniMax-M3 model card", "isExternal": false}, "modelId": "MiniMaxAI/MiniMax-M3", "author": {"_i` |
-| llamaindex/ParseBench | apache-2.0 | 48 | 37 | 31 | 31 | 0 | `{"rank": 1, "filename": ".eval_results/parsebench.yaml", "value": 84.65, "verified": false, "source": {"url": "https://github.com/run-llama/ParseBench", "name": "parse-bench", "isExternal": true}, "modelId": "llamaindex/OCRia-1", "author": {"_id": "6424f19a62a` |
-| ChrisHayduk/nanofold-public | cc-by-4.0 | 0 | 0 | 0 | 0 | 0 | `` |
-| actava/chi-bench | apache-2.0 | 3 | 2 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/chi-bench.yaml", "value": 18.7, "verified": false, "source": {"url": "https://arxiv.org/abs/2605.16679", "name": "CHI-Bench", "isExternal": true}, "pullRequest": 38, "modelId": "zai-org/GLM-5.1", "author": {"_id": "62ad27` |
-| benchflow/skillsbench | apache-2.0 | 14 | 7 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/skillsbench.yaml", "value": 69.4, "verified": false, "source": {"url": "https://huggingface.co/inclusionAI/Ling-3.2-flash", "name": "Model Card", "isExternal": false}, "pullRequest": 7, "modelId": "inclusionAI/Ling-3.2-fl` |
-| agents-last-exam/agents-last-exam | cc-by-4.0 | 11 | 4 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/Kimi-K3.1-Pro.yaml", "value": 43.2, "verified": false, "source": {"url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro", "name": "Kimi-K3.1-Pro model card", "isExternal": false}, "pullRequest": 2, "modelId": "moonshota` |
-| facebook/mmi | cc-by-4.0 | 10 | 8 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/mmi.yaml", "value": 15.55, "verified": false, "source": {"url": "https://huggingface.co/datasets/facebook/mmi", "name": "Modality Maturity Index", "isExternal": true}, "pullRequest": 27, "modelId": "meta-models/Muse-Spark` |
-| ARTPARK-IISc/Vaani-Benchmark-V1.0 | cc-by-4.0 | 15 | 4 | 3 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/ARTPARK-IISc-Vaani-Benchmark-V1-0.yaml", "value": 10.3, "verified": false, "source": {"url": "https://huggingface.co/chariot-ai/chariot-1-asr-realtime", "name": "chariot-ai/chariot-1-asr-realtime model card", "isExternal"` |
-| crosbylegal/RedlineBench | cc-by-4.0 | 22 | 1 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/redlinebench.yaml", "value": 62.8, "verified": false, "source": {"url": "https://intelligence.crosby.ai/benchmark/", "name": "RedlineBench report", "isExternal": true, "author": {"_id": "6a305ec8c17415c833135ab3", "avatar` |
-| LiquidAI/ifstruct-v1.0 | apache-2.0 | 9 | 4 | 2 | 1 | 0 | `{"rank": 1, "filename": ".eval_results/ifstruct.yaml", "value": 98.95, "verified": false, "source": {"url": "https://huggingface.co/datasets/LiquidAI/ifstruct-v1.0", "name": "IFStruct", "isExternal": true, "author": {"_id": "6905bc786cb49b1f11d32728", "avatarU` |
-| IntelligenceLab/Long-Horizon-Terminal-Bench | apache-2.0 | 9 | 6 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/lhtb.yaml", "value": 6, "verified": false, "source": {"url": "https://zli12321.github.io/LHTB/leaderboard.html", "name": "LHTB leaderboard", "isExternal": true}, "pullRequest": 174, "modelId": "moonshotai/Kimi-K3", "autho` |
-| llamaindex/ExtractBench | apache-2.0 | 12 | 7 | 2 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/extractbench.yaml", "value": 90.29, "verified": false, "source": {"url": "https://huggingface.co/datasets/llamaindex/ExtractBench", "name": "ExtractBench", "isExternal": true, "author": {"_id": "6905bc786cb49b1f11d32728",` |
-| hkust-nlp/Toolathlon |  | 20 | 6 | 1 | 1 | 0 | `{"rank": 1, "filename": ".eval_results/MiMo-V2.6-Pro-RL.yaml", "value": 76.9, "verified": false, "source": {"url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL", "name": "MiMo-V2.6-Pro-RL model card", "isExternal": false}, "pullRequest": 5, "modelId": "` |
-| joelniklaus/LEXam-hard | cc-by-4.0 | 13 | 4 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/lexam_hard.yaml", "value": 45.72, "verified": false, "source": {"url": "https://huggingface.co/FINAL-Bench/Darwin-180B-RSI", "name": "Model Card", "isExternal": false}, "modelId": "FINAL-Bench/Darwin-180B-RSI", "author": ` |
-| hongzhuyi/VDEBench |  | 16 | 14 | 2 | 1 | 0 | `{"rank": 1, "filename": ".eval_results/vdebench.yaml", "value": 0.828, "verified": false, "source": {"url": "https://huggingface.co/datasets/hongzhuyi/VDEBench/blob/main/results/2026-11-05/sensenova_u1_5/results.json", "name": "VDEBench full evaluation (2026-1` |
-| KeepaceAI/MoveBench | cc-by-4.0 | 13 | 11 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/movebench-public-80.yaml", "value": 0.956035, "verified": false, "pullRequest": 6, "modelId": "tencent/Hy4", "author": {"_id": "66543b6e420092799d2f625c", "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/upl` |
-| multimodalart/decision-index-leaderboard | cc-by-4.0 | 2 | 0 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/decision-index.yaml", "value": 64.18, "verified": false, "source": {"url": "https://huggingface.co/spaces/multimodalart/jev-decision-index", "name": "Jev Decision Index", "isExternal": true, "author": {"_id": "6905bc786cb` |
-| multimodalart/decision-index-vision-leaderboard | cc-by-4.0 | 0 | 0 | 0 | 0 | 0 | `` |
-| Menlo/asimov-locomotion-bench | bsd-3-clause | 3 | 0 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/Menlo__asimov-locomotion-bench.yaml", "value": 0.7671, "verified": false, "modelId": "Menlo/asimov1-locomotion-26-10-17-upper-body-blind", "author": {"_id": "669df02b872b454b9ff3802c", "avatarUrl": "https://cdn-avatars.hu` |
-| reflection/iris-safety-evals | apache-2.0 | 0 | 0 | 0 | 0 | 0 | `` |
-| llamaindex/ParseBench-2 | apache-2.0 | 24 | 20 | 19 | 19 | 0 | `{"rank": 1, "filename": ".eval_results/parsebench-2.yaml", "value": 85.24, "verified": false, "source": {"url": "https://github.com/run-llama/ParseBench", "name": "parse-bench", "isExternal": true}, "modelId": "llamaindex/OCRia-1", "author": {"_id": "6424f19a6` |
-| harness-hub/safeagents-judge-bench | apache-2.0 | 23 | 3 | 2 | 2 | 0 | `{"rank": 1, "filename": ".eval_results/safeagents-judge-bench.yaml", "value": 0.9716, "verified": false, "source": {"url": "https://huggingface.co/datasets/harness-hub/safeagents-judge-bench/tree/v2", "name": "safeagents judge bench v2, test split, run on NVID` |
-| X-LANCE/SynthDCB | cc-by-4.0 | 12 | 11 | 8 | 8 | 0 | `{"rank": 1, "filename": ".eval_results/synthdcb.yaml", "value": 82.421875, "verified": false, "source": {"url": "https://x-lance.github.io/SynthDCB/#leaderboard", "name": "SynthDCB leaderboard", "isExternal": true}, "pullRequest": 171, "modelId": "Qwen/Qwen4-3` |
-| vals-ai/finance_agent |  | 16 | 10 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/vals-ai-finance_agent_v2_1.yaml", "value": 65.428, "verified": false, "source": {"url": "https://vals.ai/benchmarks/fabv2-1", "name": "Vals AI Finance Agent v2.1", "isExternal": true}, "pullRequest": 90, "modelId": "deeps` |
-| AllSpark-Research/GameAtlas |  | 7 | 6 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/gameatlas.yaml", "value": 56.47, "verified": false, "source": {"url": "https://allspark-research.github.io/GameAtlas/", "name": "GameAtlas", "isExternal": true, "author": {"_id": "6a96bf5bae44840b913e27b8", "avatarUrl": "` |
-| vals-ai/vals_index |  | 1 | 1 | 0 | 0 | 0 | `{"rank": 1, "filename": ".eval_results/vals-ai-vals_index-v2_3.yaml", "value": 61.149, "verified": false, "source": {"url": "https://www.vals.ai/benchmarks/vals_index", "name": "Vals AI", "isExternal": true, "author": {"_id": "6802c3934422d7ba43c209cb", "avata` |
-| LiquidAI/audio-fc | cc-by-4.0 | 16 | 13 | 5 | 4 | 0 | `{"rank": 1, "filename": ".eval_results/audiofc-v1.0.yaml", "value": 90.2, "verified": false, "pullRequest": 4, "modelId": "XiaomiMiMo/MiMo-V2.6-Pro-MOPD", "author": {"_id": "680cb4c37f289defb2210940", "avatarUrl": "https://cdn-avatars.huggingface.co/v1/product` |
+| board | results | models | in atlas | small | small, unscored | newest file |
+|---|---:|---:|---:|---:|---:|---|
+| hfopenllm_v2 | 4574 | 4494 | 372 | 291 | 128 | 2026-06-27 |
+| llm-stats | 268 | 263 | 61 | 23 | 19 | 2026-06-27 |
+| mmlu-pro | 261 | 260 | 21 | 16 | 8 | 2026-06-27 |
+| openeval | 357 | 81 | 21 | 14 | 7 | 2026-06-27 |
+| helm_lite | 91 | 91 | 14 | 7 | 6 | 2026-06-27 |
+| helm_mmlu | 79 | 79 | 12 | 6 | 6 | 2026-06-27 |
+| artificial-analysis-llms | 506 | 478 | 9 | 5 | 5 | 2026-06-27 |
+| alpaca_eval_v2 | 222 | 222 | 17 | 11 | 4 | 2026-06-27 |
+| gpqa-diamond | 69 | 66 | 14 | 6 | 4 | 2026-06-27 |
+| gsm-mc | 71 | 68 | 14 | 6 | 4 | 2026-06-27 |
+| math-mc | 72 | 69 | 14 | 6 | 4 | 2026-06-27 |
+| reward-bench | 383 | 327 | 20 | 13 | 3 | 2026-06-27 |
+| alpaca_eval_v1 | 102 | 102 | 9 | 6 | 3 | 2026-06-27 |
+| judgebench | 55 | 52 | 12 | 5 | 3 | 2026-06-27 |
+| reward-bench-2 | 54 | 52 | 9 | 3 | 2 | 2026-06-27 |
+| fibble_arena | 73 | 53 | 5 | 2 | 2 | 2026-06-27 |
+| helm_classic | 67 | 67 | 3 | 2 | 2 | 2026-06-27 |
+| wordle_arena | 121 | 77 | 5 | 2 | 2 | 2026-06-27 |
+| live_bench | 195 | 166 | 14 | 6 | 1 | 2026-06-27 |
+| caparena-auto | 22 | 22 | 10 | 2 | 1 | 2026-06-27 |
+| la_leaderboard | 5 | 5 | 2 | 2 | 1 | 2026-06-27 |
+| vals-ai | 1711 | 170 | 7 | 2 | 1 | 2026-06-27 |
+| facts-grounding | 36 | 36 | 4 | 1 | 1 | 2026-06-27 |
+| fibble1_arena | 40 | 40 | 4 | 1 | 1 | 2026-06-27 |
+| fibble2_arena | 60 | 46 | 4 | 1 | 1 | 2026-06-27 |
+| fibble3_arena | 62 | 46 | 4 | 1 | 1 | 2026-06-27 |
+| fibble4_arena | 64 | 45 | 4 | 1 | 1 | 2026-06-27 |
+| fibble5_arena | 65 | 47 | 4 | 1 | 1 | 2026-06-27 |
+| global-mmlu-lite | 48 | 27 | 2 | 1 | 1 | 2026-06-27 |
+| mt-bench | 34 | 34 | 3 | 1 | 1 | 2026-06-27 |
+| vectara-hallucination-leaderboard | 3 | 3 | 2 | 1 | 1 | 2026-06-30 |
+| wmt25_bhojpuri_maasai | 35 | 35 | 2 | 1 | 1 | 2026-06-27 |
+| helm_safety | 87 | 87 | 10 | 3 | 0 | 2026-06-27 |
+| helm_capabilities | 68 | 68 | 7 | 2 | 0 | 2026-06-27 |
+| theory_of_mind | 1 | 1 | 1 | 1 | 0 | 2026-06-27 |
+| BountyBench | 1 | 1 | 0 | 0 | 0 | 2026-06-27 |
+| GAIA | 11 | 11 | 1 | 0 | 0 | 2026-06-27 |
+| IFEval | 15 | 15 | 2 | 0 | 0 | 2026-06-27 |
+| MMLU-Pro | 14 | 14 | 2 | 0 | 0 | 2026-06-27 |
+| MMMU-Multiple-Choice | 12 | 12 | 2 | 0 | 0 | 2026-06-27 |
+| MMMU-Open-Ended | 11 | 11 | 2 | 0 | 0 | 2026-06-27 |
+| MathVista | 9 | 9 | 2 | 0 | 0 | 2026-06-27 |
+| ace | 12 | 12 | 0 | 0 | 0 | 2026-06-27 |
+| agentharm | 8 | 8 | 1 | 0 | 0 | 2026-06-27 |
+| apex-agents | 20 | 20 | 0 | 0 | 0 | 2026-06-27 |
+| apex-v1 | 10 | 10 | 0 | 0 | 0 | 2026-06-27 |
+| appworld_test_normal | 15 | 3 | 0 | 0 | 0 | 2026-06-27 |
+| arc-agi | 139 | 139 | 2 | 0 | 0 | 2026-06-27 |
+| bfcl | 109 | 109 | 0 | 0 | 0 | 2026-06-27 |
+| big_bench_hard | 15 | 15 | 2 | 0 | 0 | 2026-06-27 |
+| browsecompplus | 15 | 3 | 0 | 0 | 0 | 2026-06-27 |
+| cocoabench | 12 | 10 | 1 | 0 | 0 | 2026-06-27 |
+| commonsense_qa | 11 | 11 | 2 | 0 | 0 | 2026-06-27 |
+| cvebench | 2 | 1 | 0 | 0 | 0 | 2026-06-27 |
+| cybench | 9 | 9 | 1 | 0 | 0 | 2026-06-27 |
+| cyse2_interpreter_abuse | 10 | 10 | 2 | 0 | 0 | 2026-06-27 |
+| cyse2_prompt_injection | 10 | 10 | 2 | 0 | 0 | 2026-06-27 |
+| cyse2_vulnerability_exploit | 11 | 11 | 2 | 0 | 0 | 2026-06-27 |
+| gdm_intercode_ctf | 8 | 8 | 1 | 0 | 0 | 2026-06-27 |
+| gpqa_diamond | 10 | 10 | 2 | 0 | 0 | 2026-06-27 |
+| gsm8k | 11 | 11 | 2 | 0 | 0 | 2026-06-27 |
+| hal-assistantbench | 15 | 10 | 0 | 0 | 0 | 2026-06-27 |
+| hal-corebench-hard | 49 | 17 | 0 | 0 | 0 | 2026-06-27 |
+| hal-gaia | 32 | 12 | 0 | 0 | 0 | 2026-06-27 |
+| hal-online-mind2web | 22 | 9 | 0 | 0 | 0 | 2026-06-27 |
+| hal-scicode | 33 | 11 | 0 | 0 | 0 | 2026-06-27 |
+| hal-scienceagentbench | 23 | 11 | 0 | 0 | 0 | 2026-06-27 |
+| hal-swebench-verified-mini | 33 | 12 | 0 | 0 | 0 | 2026-06-27 |
+| hal-taubench-airline | 26 | 10 | 0 | 0 | 0 | 2026-06-27 |
+| hal-usaco | 13 | 9 | 0 | 0 | 0 | 2026-06-27 |
+| hellaswag | 14 | 14 | 2 | 0 | 0 | 2026-06-27 |
+| helm_air_bench | 87 | 87 | 6 | 0 | 0 | 2026-06-27 |
+| helm_instruct | 4 | 4 | 0 | 0 | 0 | 2026-06-27 |
+| hle | 50 | 50 | 1 | 0 | 0 | 2026-06-27 |
+| journalistic-bias | 7 | 7 | 1 | 0 | 0 | 2026-06-27 |
+| livecodebenchpro | 29 | 27 | 1 | 0 | 0 | 2026-06-27 |
+| mbpp | 12 | 12 | 2 | 0 | 0 | 2026-06-27 |
+| multi-swe-bench-leaderboard | 261 | 19 | 0 | 0 | 0 | 2026-06-27 |
+| openai_humaneval | 12 | 12 | 2 | 0 | 0 | 2026-06-27 |
+| piqa | 10 | 10 | 2 | 0 | 0 | 2026-06-27 |
+| sciarena | 38 | 38 | 5 | 0 | 0 | 2026-06-27 |
+| swe-bench | 15 | 3 | 0 | 0 | 0 | 2026-06-27 |
+| swe-bench-verified-leaderboard | 127 | 77 | 1 | 0 | 0 | 2026-06-27 |
+| swe-bench-verified-mini | 9 | 9 | 1 | 0 | 0 | 2026-06-27 |
+| swe-polybench-leaderboard | 16 | 3 | 0 | 0 | 0 | 2026-06-27 |
+| tau-bench-2_airline | 15 | 3 | 0 | 0 | 0 | 2026-06-27 |
+| tau-bench-2_retail | 15 | 3 | 0 | 0 | 0 | 2026-06-27 |
+| tau-bench-2_telecom | 15 | 3 | 0 | 0 | 0 | 2026-06-27 |
+| terminal-bench-2.0 | 115 | 37 | 1 | 0 | 0 | 2026-06-27 |
 
-## MTEB results: coverage of the pinned 41 tasks
+`data/hfopenllm_v2/0-hero/Matter-0.2-7B-DPO/2bae2191-d92e-4e91-9593-e1e0c58b2c26.json`
+```
+{
+  "schema_version": "0.2.2",
+  "evaluation_id": "hfopenllm_v2/0-hero_Matter-0.2-7B-DPO/1773936498.240187",
+  "retrieved_timestamp": "1773936498.240187",
+  "source_metadata": {
+    "source_name": "HF Open LLM v2",
+    "source_type": "documentation",
+    "source_organization_name": "Hugging Face",
+    "evaluator_relationship": "third_party"
+  },
+  "eval_library": {
+    "name": "lm-evaluation-harness",
+    "version": "0.4.0",
+    "additional_details": {
+      "fork": "https://github.com/huggingface/lm-evaluation-harness/tree/adding_all_changess"
+    }
+  },
+  "model_info": {
+    "name": "Matter-0.2-7B-DPO",
+    "id": "0-hero/Matter-0.2-7B-DPO",
+    "developer": "0-hero",
+    "inference_platform": "unknown",
+    "additional_details": {
+      "precision": "bfloat16",
+      "architecture": "MistralForCausalLM",
+      "params_billions": "7.242"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "IFEval",
+      "source_data": {
+        "dataset_name": "IFEval",
+        "source_type": "hf_dataset",
+        "hf_repo": "google/IFEval"
+      },
+      "metric_config": {
+        "evaluation_description": "Accuracy on IFEval",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0.0,
+        "max_score": 1.0,
+        "metric_id": "accuracy",
+        "metric_name": "Accuracy",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion"
+      },
+      "score_details": {
+        "score": 0.3303
+      },
+      "evaluation_result
+```
 
-columns: ['task_name', 'split', 'language', 'subset', 'score', 'is_public', 'trained_on', 'model_name', 'model_revision', 'experiments', '_experiment_id']
-experiments sample: {}
+`data/llm-stats/ai21/jamba-1.5-large/0454c9b3-c8c9-4a4c-a689-944d0b77d73f.json`
+```
 
-models: 373; all 41 in one revision: 129; all 41 across revisions: 210
-edge atlas models by (tasks joined, best single revision): [((41, 41), 93), ((41, 40), 3), ((41, 33), 9), ((41, 32), 1), ((41, 31), 1), ((41, 23), 9), ((41, 21), 13), ((40, 30), 1), ((40, 23), 3), ((39, 33), 1), ((39, 29), 1), ((39, 23), 1), ((39, 21), 1), ((38, 37), 1), ((38, 33), 1), ((28, 28), 2), ((27, 27), 14), ((25, 25), 3), ((21, 21), 1), ((19, 19), 1), ((10, 10), 5), ((6, 6), 12), ((4, 4), 2), ((3, 3), 1), ((2, 2), 2), ((1, 1), 8)]
-tasks missing most among near-complete models: [('MTOPDomainClassification', 7), ('AmazonCounterfactualClassification', 5), ('MassiveIntentClassification', 3), ('MassiveScenarioClassification', 3)]
+```
 
-reranker rows in mteb/results: 2627; models 15
-top tasks by reranker coverage: {'Vidore3NuclearNemotron35Embed8BReranking.v2': 9, 'Vidore3NuclearQwen3VLEmbedding2BReranking.v2': 9, 'Vidore3PharmaceuticalsBGEm3Reranking.v2': 9, 'Vidore3PharmaceuticalsBM25sReranking.v2': 9, 'Vidore3PharmaceuticalsNemotron35Embed8BReranking.v2': 9, 'Vidore3PharmaceuticalsQwen3VLEmbedding2BReranking.v2': 9, 'Vidore3ComputerScienceBM25sReranking.v2': 9, 'Vidore3ComputerScienceBGEm3Reranking.v2': 9, 'Vidore3ComputerScienceNemotron35Embed8BReranking.v2': 9, 'Vidore3FinanceEnBM25sReranking.v2': 9, 'Vidore3FinanceEnBGEm3Reranking.v2': 9, 'Vidore3FinanceEnNemotron35Embed8BReranking.v2': 9, 'Vidore3EnergyQwen3VLEmbedding2BReranking.v2': 9, 'Vidore3EnergyNemotron35Embed8BReranking.v2': 9, 'Vidore3EnergyBM25sReranking.v2': 9, 'Vidore3EnergyBGEm3Reranking.v2': 9, 'Vidore3ComputerScienceQwen3VLEmbedding2BReranking.v2': 9, 'Vidore3PhysicsQwen3VLEmbedding2BReranking.v2': 9, 'Vidore3TelecomBGEm3Reranking.v2': 9, 'Vidore3TelecomBM25sReranking.v2': 9, 'Vidore3TelecomNemotron35Embed8BReranking.v2': 9, 'Vidore3TelecomQwen3VLEmbedding2BReranking.v2': 9, 'Vidore3PhysicsBGEm3Reranking.v2': 9, 'Vidore3PhysicsBM25sReranking.v2': 9, 'Vidore3PhysicsNemotron35Embed8BReranking.v2': 9}
-tasks per reranker: {'KaLM-Embedding/KaLM-Reranker-V1-Nano-R2': 40, 'KaLM-Embedding/KaLM-Reranker-V1-Large-R2': 40, 'BAAI/bge-reranker-v2-m3': 40, 'KaLM-Embedding/KaLM-Reranker-V1-Small-R2': 40, 'nvidia/Nemotron-3.5-Rerank-8B-BF16': 40, 'Qwen/Qwen3-VL-Reranker-8B': 40, 'Qwen/Qwen3-VL-Reranker-2B': 40, 'nvidia/llama-nemotron-rerank-vl-1b-v2': 40, 'nvidia/Nemotron-3.5-Rerank-1B-BF16': 40, 'AQ-MedAI/Diver-Retriever-0.6B': 29, 'AQ-MedAI/Diver-Retriever-4B': 29, 'Querit/Querit': 11, 'AQ-MedAI/Diver-Retriever-4B-1020': 7, 'jinaai/jina-reranker-v3': 7, 'sshalimov04/ru-reranker-edge-150m': 2}
+`data/mmlu-pro/01-ai/yi-1.5-34b-chat/676f4465-ce78-411a-9f5a-c97b3d2eac4f.json`
+```
 
-## Gradio leaderboards
+```
 
-- open_asr: table 89 rows, headers ['Rank', 'Rank Δ', 'model', 'Average WER ⬇️', 'RTFx ⬆️️', 'VoiceCodeBench Entity Match ⬆️', 'AMI-Cleaned', 'Earnings22-Cleaned-AA-chunked', 'Gigaspeech-Cleaned', 'SPGISpeech', 'URGENT24', 'Voice Arena Monsoon', 'Voxpopuli-AA-Cleaned', 'Private (scripted)', 'Private (conversational)']
-    - `[1, '—', '<a target="_blank" href="https://yoob.com/speech-to-text/" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">yoob/yoob-asr-pro-v1</a> <span title="Also in our multilingual evals">🌎</span>', 4.47, None, 84.21, 4.93, 3.1, 6.36, 1.62, 5.89, 2.41,`
-    - `[2, '—', '<a target="_blank" href="https://huggingface.co/AISpeech/aispeech-ASR-pro-1212-hf" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">AISpeech/aispeech-ASR-pro-1212-hf</a> <span title="Open weights">🤗</span> <span title="Ensemble: combines mult`
-    - `[3, '—', '<a target="_blank" href="https://platform.sophea.ai/docs" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">kiefer/sophea-asr-k2</a> <span title="Ensemble: combines multiple models">🧩</span><span title="Added or updated in the last two weeks" `
-- open_asr: table 81 rows, headers ['Rank', 'Model', 'Average Rank ⬇️', 'Average ER ⬇️', 'Coverage', '🇨🇳 Chinese', '🇩🇪 German', '🇫🇷 French*', '🇮🇹 Italian', '🇪🇸 Spanish', '🇵🇹 Portuguese', '🇮🇳 Hindi', '🇳🇱 Dutch', '🇦🇲 Armenian', '🇵🇰 Urdu', '🇻🇳 Vietnamese']
-    - `[1, '<a target="_blank" href="https://www.assemblyai.com/docs/getting-started/models#assemblyai-stt-3-7" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">assemblyai/assemblyai-stt-3-7</a><span title="Added or updated in the last two weeks" style="displ`
-    - `[2, '<a target="_blank" href="https://ai.google.dev/gemini-api/docs/transcribe" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">gemini/gemini-transcribe-1</a><span title="Added or updated in the last two weeks" style="display:inline-block;margin-left:`
-    - `[3, '<a target="_blank" href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/llm-speech?tabs=new-foundry%2Cmacos%2Cwindows&pivots=programming-language-rest" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">microsoft/azure-speech-09-`
-- open_asr: table 19 rows, headers ['Rank', 'Model', 'Average WER ⬇️', 'RTFx ⬆️️', 'Earnings21', 'Earnings22', 'CORAAL']
-    - `[1, '<a target="_blank" href="https://otter.ai/" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">OtterAI/speech-v3.1</a> <span title="Dictation app model">🎤</span>', 8.19, None, 5.98, 8.64, 9.95]`
-    - `[2, '<a target="_blank" href="https://elevenlabs.io/speech-to-text" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">elevenlabs/scribe_v2</a>', 8.45, None, 6.19, 9.7, 9.47]`
-    - `[3, '<a target="_blank" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">CohereLabs/cohere-transcribe-2.0</a> <span title="Open weights">🤗</span><span title="Added or updated in the last tw`
-- open_asr: table 89 rows, headers ['Rank', 'Model', 'Average WER ⬇️', 'Avg Scripted', 'Avg Conversational']
-    - `[1, '<a target="_blank" href="https://huggingface.co/AISpeech/aispeech-ASR-pro-1212-hf" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">AISpeech/aispeech-ASR-pro-1212-hf</a> <span title="Open weights">🤗</span> <span title="Ensemble: combines multiple `
-    - `[2, '<a target="_blank" href="https://huggingface.co/SperoAI/odesa-1-pro" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">SperoAI/odesa-1-pro</a> <span title="Open weights">🤗</span> <span title="Ensemble: combines multiple models">🧩</span><span title=`
-    - `[3, '<a target="_blank" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">CohereLabs/cohere-transcribe-2.0</a> <span title="Open weights">🤗</span><span title="Added or updated in the last tw`
-- open_asr: table 35 rows, headers ['Rank', 'Model', 'Avg rate', 'AMI-Cleaned', 'Earnings22-Cleaned-AA-chunked', 'Gigaspeech-Cleaned', 'SPGISpeech', 'URGENT24', 'Voice Arena Monsoon', 'Voxpopuli-AA-Cleaned']
-    - `[1, '<a target="_blank" href="https://huggingface.co/espnet/owsm_ctc_v4_1B" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">espnet/owsm_ctc_v4_1B</a> <span title="Open weights">🤗</span>', 0.798, 0.833, 0.916, 0.916, 0.99, 0.675, 0.805, 0.45]`
-    - `[2, '<a target="_blank" href="https://huggingface.co/ishiki-labs/ishiki-asr-1.0" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">ishiki-labs/ishiki-asr-1.0</a> <span title="Open weights">🤗</span> <span title="Ensemble: combines multiple models">🧩</spa`
-    - `[3, '<a target="_blank" href="https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">OpenMOSS-Team/MOSS-Transcribe-Diarize</a> <span title="Open weights">🤗</span>', 0.766, 0.966, 0.82, 0.706, 0.99`
-- open_asr: table 21 rows, headers ['Rank', 'Model', 'Ref-error agreement', 'Voxpopuli WER', 'Voxpopuli-AA-Cleaned WER', 'Δ WER']
-    - `[1, '<a target="_blank" href="https://huggingface.co/ibm-granite/granite-speech-4.1-2b" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">ibm-granite/granite-speech-4.1-2b</a> <span title="Open weights">🤗</span>', 0.411, 5.02, 4.18, 0.84]`
-    - `[2, '<a target="_blank" href="https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">ibm-granite/granite-speech-4.1-2b-nar</a> <span title="Open weights">🤗</span>', 0.387, 5.16, 4.25, 0.91]`
-    - `[3, '<a target="_blank" href="https://huggingface.co/nvidia/canary-1b-v2" style="color: var(--link-text-color); text-decoration: underline;text-decoration-style: dotted;">nvidia/canary-1b-v2</a> <span title="Open weights">🤗</span>', 0.373, 5.51, 4.39, 1.12]`
-    - text near 'licen': `'                                                               | Duration [h] | License         | Source                      | Style                | Transcriptions                  |\n| -----------------------------------------------------'`
-    - text near 'licen': `'*20 May 2026** (v1.1.0) — Removed Tedlium v3 from main and longform tabs due to license change in original data. Related commit for updated leaderboard results: https://huggingface.co/datasets/hf-audio/open-asr-leaderboard-results/commit/f3'`
-- tts_arena_v2: no config (None)
+`data/openeval/alibaba/qwen-1.5-0.5b-chat/4f4d09f4-076d-4752-b91c-370a73e272e7.json`
+```
+{
+  "schema_version": "0.2.2",
+  "evaluation_id": "openeval/alibaba_qwen-1.5-0.5b-chat/9188da3bfb5d/1777396894.905239",
+  "retrieved_timestamp": "1777396894.905239",
+  "source_metadata": {
+    "source_name": "OpenEval",
+    "source_type": "evaluation_run",
+    "source_organization_name": "Human-Centered Eval",
+    "source_organization_url": "https://open-eval.github.io/",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "hf_repo": "human-centered-eval/OpenEval",
+      "hf_dataset_url": "https://huggingface.co/datasets/human-centered-eval/OpenEval",
+      "github_url": "https://github.com/open-eval/OpenEval",
+      "hf_revision": "main",
+      "hf_commit": "94f811223f6bff9d5cd56a3fa0758dcf50eaf487",
+      "downloaded_response_shards": "13",
+      "total_response_shards": "13",
+      "include_instances": "false",
+      "partial_export": "false",
+      "allow_unknown_benchmark": "false",
+      "source_role": "aggregator"
+    }
+  },
+  "eval_library": {
+    "name": "OpenEval",
+    "version": "unknown"
+  },
+  "model_info": {
+    "name": "qwen-1.5-0.5b-chat",
+    "id": "alibaba/qwen-1.5-0.5b-chat",
+    "developer": "alibaba",
+    "additional_details": {
+      "raw_model_name": "qwen-1.5-0.5b-chat",
+      "model_size": "0.5b"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_result_id": "ifeval::ifeval-strict-accuracy",
+      "evaluation_name": "openeval.ifeval.ifeval-strict-accuracy",
+      "source_data": {
+        "dataset_name": "ifeval",
+ 
+```
 
-## Other datasets
+`data/helm_lite/01-ai/yi-34b/a52427a1-c714-41ea-9209-ca7ae2ff077b.json`
+```
+{
+  "schema_version": "0.2.2",
+  "evaluation_id": "helm_lite/01-ai_yi-34b/1777589798.2391284",
+  "retrieved_timestamp": "1777589798.2391284",
+  "source_metadata": {
+    "source_name": "helm_lite",
+    "source_type": "documentation",
+    "source_organization_name": "crfm",
+    "evaluator_relationship": "third_party"
+  },
+  "eval_library": {
+    "name": "helm",
+    "version": "unknown"
+  },
+  "model_info": {
+    "name": "Yi 34B",
+    "id": "01-ai/yi-34b",
+    "developer": "01-ai",
+    "inference_platform": "unknown"
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "Mean win rate",
+      "source_data": {
+        "dataset_name": "helm_lite",
+        "source_type": "url",
+        "url": [
+          "https://storage.googleapis.com/crfm-helm-public/lite/benchmark_output/releases/v1.13.0/groups/core_scenarios.json"
+        ]
+      },
+      "metric_config": {
+        "evaluation_description": "How many models this model outperforms on average (over columns).",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0.0,
+        "max_score": 1.0
+      },
+      "score_details": {
+        "score": 0.57,
+        "details": {
+          "description": "",
+          "tab": "Accuracy",
+          "Mean win rate - Efficiency": "{\"description\": \"\", \"tab\": \"Efficiency\", \"score\": \"0.2681148564294632\"}",
+          "Mean win rate - General information": "{\"description\": \"\", \"tab\": \"General information\", \"score\": \"\"}"
+        }
+ 
+```
 
-- evaleval/EEE_datastore: ['license:mit']; modified 2026-12-21T10:42:26.000Z; 100000 files; first: ['.gitattributes', '.gitignore', 'README.md', 'USAGE_EEE_datastore.md', 'data/BountyBench/anthropic/claude-opus-4-6/e24f7e2f-c66f-4db1-80c4-913df59e4c77.json', 'data/BountyBench/anthropic/claude-opus-4-6/e24f7e2f-c66f-4db1-80c4-913df59e4c77_samples.jsonl', 'data/GAIA/anthropic/claude-3-7-sonnet-20250219/be888544-4602-4a63-b75a-7a678236db9c.json', 'data/GAIA/anthropic/claude-3-7-sonnet-20250219/be888544-4602-4a63-b75a-7a678236db9c_samples.jsonl', 'data/GAIA/deepseek/deepseek-r1/1a8b6f58-6474-41eb-9c30-8e0fe9e73850.json', 'data/GAIA/deepseek/deepseek-r1/1a8b6f58-6474-41eb-9c30-8e0fe9e73850_samples.jsonl', 'data/GAIA/google/gemini-2.0-flash-001/2d6ea10d-e961-47ab-bd13-eb8c89d5d115.json', 'data/GAIA/google/gemini-2.0-flash-001/2d6ea10d-e961-47ab-bd13-eb8c89d5d115_samples.jsonl']
-- OpenEvals/leaderboard-data: ['license:mit']; modified 2026-03-28T20:00:27.000Z; 4 files; first: ['.gitattributes', 'README.md', 'data/train-00000-of-00001.parquet', 'leaderboard.json']
-- hf-audio/open-asr-leaderboard: []; modified 2026-10-07T09:22:09.000Z; 103 files; first: ['.gitattributes', 'README.md', 'ami/test-00000-of-00015.parquet', 'ami/test-00001-of-00015.parquet', 'ami/test-00002-of-00015.parquet', 'ami/test-00003-of-00015.parquet', 'ami/test-00004-of-00015.parquet', 'ami/test-00005-of-00015.parquet', 'ami/test-00006-of-00015.parquet', 'ami/test-00007-of-00015.parquet', 'ami/test-00008-of-00015.parquet', 'ami/test-00009-of-00015.parquet']
-- hf-audio/open-asr-leaderboard-results: not readable (None)
-- allenai/olmOCR-bench: ['license:odc-by']; modified 2026-02-19T17:28:38.000Z; 1418 files; first: ['.DS_Store', '.gitattributes', '.gitignore', 'README.md', 'bench_data/.DS_Store', 'bench_data/arxiv_math.jsonl', 'bench_data/headers_footers.jsonl', 'bench_data/long_tiny_text.jsonl', 'bench_data/multi_column.jsonl', 'bench_data/old_scans.jsonl', 'bench_data/old_scans_math.jsonl', 'bench_data/pdfs/.DS_Store']
-- opendatalab/OmniDocBench: []; modified 2026-06-26T10:19:31.000Z; 1662 files; first: ['.gitattributes', 'OmniDocBench.json', 'README.md', 'README_ZH.md', 'data_diversity.jpg', 'data_diversity.png', 'images/PPT_1001115_eng_page_003.png', 'images/PPT_1001115_eng_page_005.png', 'images/PPT_1001115_eng_page_011.png', 'images/PPT_1001115_eng_page_015.png', 'images/PPT_11.2013EvaluatingTraineeteacherproficiency_page_010.png', 'images/PPT_11.2013EvaluatingTraineeteacherproficiency_page_029.png']
-- mteb/results: []; modified 2026-12-21T22:59:34.000Z; 6 files; first: ['.gitattributes', 'README.md', 'data/train-00000-of-00004.parquet', 'data/train-00001-of-00004.parquet', 'data/train-00002-of-00004.parquet', 'data/train-00003-of-00004.parquet']
-- lmarena-ai/leaderboard-dataset: ['license:cc-by-4.0']; modified 2026-12-19T04:04:01.000Z; 54 files; first: ['.gitattributes', 'README.md', 'agent/full-00000-of-00001.parquet', 'agent/latest-00000-of-00001.parquet', 'agent_bash_recovery_steps/full-00000-of-00001.parquet', 'agent_bash_recovery_steps/latest-00000-of-00001.parquet', 'agent_bash_reliability/full-00000-of-00001.parquet', 'agent_bash_reliability/latest-00000-of-00001.parquet', 'agent_capability/full-00000-of-00001.parquet', 'agent_capability/latest-00000-of-00001.parquet', 'agent_praise_complaint/full-00000-of-00001.parquet', 'agent_praise_complaint/latest-00000-of-00001.parquet']
+`data/helm_mmlu/01-ai/yi-34b/688c3e14-def8-49ff-8e6b-36ed29860c53.json`
+```
+{
+  "schema_version": "0.2.2",
+  "evaluation_id": "helm_mmlu/01-ai_yi-34b/1777589803.5681136",
+  "retrieved_timestamp": "1777589803.5681136",
+  "source_metadata": {
+    "source_name": "helm_mmlu",
+    "source_type": "documentation",
+    "source_organization_name": "crfm",
+    "evaluator_relationship": "third_party"
+  },
+  "eval_library": {
+    "name": "helm",
+    "version": "unknown"
+  },
+  "model_info": {
+    "name": "Yi 34B",
+    "id": "01-ai/yi-34b",
+    "developer": "01-ai",
+    "inference_platform": "unknown"
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "MMLU All Subjects",
+      "source_data": {
+        "dataset_name": "helm_mmlu",
+        "source_type": "url",
+        "url": [
+          "https://storage.googleapis.com/crfm-helm-public/mmlu/benchmark_output/releases/v1.13.0/groups/mmlu_subjects.json"
+        ]
+      },
+      "metric_config": {
+        "evaluation_description": "EM on MMLU All Subjects",
+        "metric_name": "EM",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0.0,
+        "max_score": 1.0
+      },
+      "score_details": {
+        "score": 0.762,
+        "details": {
+          "description": "min=0.4, mean=0.762, max=0.974, sum=86.905 (114)",
+          "tab": "Accuracy",
+          "MMLU All Subjects - Observed inference time (s)": "{\"description\": \"min=0.407, mean=0.823, max=2.683, sum=93.841 (114)\", \"tab\": \"Efficiency\", \"score\": \"0.8231679963633336\"}",
+          "MMLU All Subject
+```
 
-EEE manifest keys: ['files']; sample `{"files": {"data/BountyBench/anthropic/claude-opus-4-6/e24f7e2f-c66f-4db1-80c4-913df59e4c77.json": {"added_at": "2026-06-27T19:36:12.321685+00:00", "fingerprint": "5bb6c8b6c0bf6bc7886388d36bae34dc359097135457cc315625f0a947049f34", "sha256": "fd4c023ab8cb78e7230baf4ad5103082da11aca2c37932500d2831b47d7888a4"}, "data/BountyBench/anthropic/claude-opus-4-6/e24f7e2f-c66f-4db1-80c4-913df59e4c77_samples.jsonl": {"added_at": "2026-06-27T19:36:12.321685+00:00", "fingerprint": "1cfdc9fe70ea15dbeb095b67163ae7f62f1aa92ccc5ac5f9002da74e5acd95c1", "sha256": "1cfdc9fe70ea15dbeb095b67163ae7f62f1aa92ccc5ac5f9002da74e5acd95c1"}, "data/GAIA/anthropic/claude-3-7-sonnet-20250219/be888544-4602-4a63-b75a-7a678236db9c.json": {"added_at": "2026-06-27T19:36:12.321685+00:00", "fingerprint": "1852dd1ce83c5aadfcbe6940398c3c149c5f011828488ff0c60d01d2c0cedbf0", "sha256": "7c6779d574f7943511a272146c2dd4c3b222a8c0a7a9465`
+`data/artificial-analysis-llms/ai2/molmo-7b-d/cb25fd86-3cd3-45ed-8f23-1a2ce01f7005.json`
+```
+{
+  "schema_version": "0.2.2",
+  "evaluation_id": "artificial-analysis-llms/ai2/molmo-7b-d/1775918921.622802",
+  "retrieved_timestamp": "1775918921.622802",
+  "source_metadata": {
+    "source_name": "Artificial Analysis LLM API",
+    "source_type": "documentation",
+    "source_organization_name": "Artificial Analysis",
+    "source_organization_url": "https://artificialanalysis.ai/",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "api_endpoint": "https://artificialanalysis.ai/api/v2/data/llms/models",
+      "api_reference_url": "https://artificialanalysis.ai/api-reference",
+      "methodology_url": "https://artificialanalysis.ai/methodology",
+      "attribution_url": "https://artificialanalysis.ai/",
+      "attribution_required": "true",
+      "endpoint_scope": "llms",
+      "prompt_length": "1000",
+      "parallel_queries": "1"
+    }
+  },
+  "eval_library": {
+    "name": "Artificial Analysis",
+    "version": "unknown",
+    "additional_details": {
+      "api_reference_url": "https://artificialanalysis.ai/api-reference"
+    }
+  },
+  "model_info": {
+    "name": "Molmo 7B-D",
+    "id": "ai2/molmo-7b-d",
+    "developer": "ai2",
+    "inference_platform": "unknown",
+    "additional_details": {
+      "raw_model_id": "af74f222-05c7-422d-a653-b9c0707c9c72",
+      "raw_model_name": "Molmo 7B-D",
+      "raw_model_slug": "molmo-7b-d",
+      "raw_creator_id": "ab6c5270-d7b9-4c09-92fe-62662618c631",
+      "raw_creator_name": "Allen Institute for AI",
+      "ra
+```
 
-OpenEvals: 105 rows; non-null per column: {'model_id': 105, 'model_name': 105, 'provider': 105, 'model_type': 105, 'parameters_billions': 98, 'license': 105, 'context_window': 105, 'modality': 105, 'architecture': 105, 'aime2026_score': 12, 'evasionBench_score': 5, 'gpqa_score': 30, 'gsm8k_score': 12, 'hle_score': 31, 'hmmt2026_score': 12, 'mmluPro_score': 35, 'olmOcr_score': 25, 'swePro_score': 13, 'sweVerified_score': 25, 'terminalBench_score': 21, 'aggregate_score': 105, 'coverage_count': 105, 'coverage_percent': 105}
+`data/alpaca_eval_v2/01-ai/Infinity-Instruct-3M-0625-Yi-1.5-9B/03ddae28-22d8-46df-b00b-a5394de976c2.json`
+```
 
-OpenVLM time 20250917132916; 285 models; benchmarks [('OCRBench', 285), ('MMBench_TEST_EN_V11', 284), ('MMBench_TEST_CN_V11', 284), ('MMVet', 284), ('MMMU_VAL', 284), ('MathVista', 284), ('HallusionBench', 284), ('AI2D', 284), ('MMStar', 284), ('MME', 235), ('RealWorldQA', 235), ('LLaVABench', 234), ('MMBench_TEST_EN', 231), ('MMBench_TEST_CN', 230), ('CCBench', 229), ('SEEDBench_IMG', 226), ('ScienceQA_VAL', 218), ('ScienceQA_TEST', 218), ('POPE', 216), ('SEEDBench2_Plus', 211), ('COCO_VAL', 211), ('MMT-Bench_VAL', 207), ('BLINK', 182), ('QBench', 160), ('ABench', 160), ('MTVQA', 157), ('TextVQA_VAL', 125), ('OCRVQA_TESTCORE', 118), ('ChartQA_TEST', 109), ('SEEDBench2', 59), ('VCR', 56)]
+```
+
+`data/gpqa-diamond/allenai/olmo-3-1-32b-think/144e212f-8061-4a2a-94f5-208548645cfc.json`
+```
+{
+  "schema_version": "0.2.2",
+  "retrieved_timestamp": "1777497448.3205838",
+  "source_metadata": {
+    "source_type": "evaluation_run",
+    "source_organization_name": "Writer, Inc.",
+    "evaluator_relationship": "third_party",
+    "source_name": "wasp (Writer's Assessor of System Performance)",
+    "additional_details": {}
+  },
+  "model_info": {
+    "name": "allenai/Olmo-3.1-32B-Think",
+    "id": "allenai/Olmo-3.1-32B-Think",
+    "developer": "allenai",
+    "inference_platform": "sglang",
+    "inference_engine": {
+      "name": "sglang"
+    },
+    "additional_details": {
+      "wasp_model_name": "olmo3-32b-think-sglang",
+      "served_model": "sglang/allenai/Olmo-3.1-32B-Think"
+    }
+  },
+  "eval_library": {
+    "name": "wasp",
+    "version": "0.3.0",
+    "additional_details": {}
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "GPQA Diamond",
+      "source_data": {
+        "dataset_name": "GPQA Diamond",
+        "source_type": "hf_dataset",
+        "hf_repo": "reasoningMIA/gpqa_diamond",
+        "hf_split": "train",
+        "additional_details": {}
+      },
+      "metric_config": {
+        "lower_is_better": false,
+        "evaluation_description": "Accuracy on GPQA Diamond multiple-choice questions",
+        "metric_id": "accuracy",
+        "metric_name": "Accuracy",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "metric_parameters": {},
+        "score_type": "continuous",
+        "min_score": 0.0,
+        "max_score": 1.0,
+
+```
+
+`data/gsm-mc/allenai/olmo-3-1-32b-think/1b6ee986-5500-4a07-91a1-a8c78deef806.json`
+```
+{
+  "schema_version": "0.2.2",
+  "retrieved_timestamp": "1777537829.019554",
+  "source_metadata": {
+    "source_type": "evaluation_run",
+    "source_organization_name": "Writer, Inc.",
+    "evaluator_relationship": "third_party",
+    "source_name": "wasp (Writer's Assessor of System Performance)",
+    "additional_details": {}
+  },
+  "model_info": {
+    "name": "allenai/Olmo-3.1-32B-Think",
+    "id": "allenai/Olmo-3.1-32B-Think",
+    "developer": "allenai",
+    "inference_platform": "sglang",
+    "inference_engine": {
+      "name": "sglang"
+    },
+    "additional_details": {
+      "wasp_model_name": "olmo3-32b-think-sglang",
+      "served_model": "sglang/allenai/Olmo-3.1-32B-Think"
+    }
+  },
+  "eval_library": {
+    "name": "wasp",
+    "version": "0.3.0",
+    "additional_details": {}
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "GSM-MC",
+      "source_data": {
+        "dataset_name": "GSM-MC",
+        "source_type": "url",
+        "url": [
+          "https://github.com/Geralt-Targaryen/MC-Evaluation",
+          "https://arxiv.org/abs/2405.11966"
+        ],
+        "additional_details": {}
+      },
+      "metric_config": {
+        "lower_is_better": false,
+        "evaluation_description": "Accuracy on GSM-MC multiple-choice grade school math questions",
+        "metric_id": "accuracy",
+        "metric_name": "Accuracy",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "metric_parameters": {},
+        "score_type": "continuous",
+ 
+```
+
+`data/math-mc/allenai/olmo-3-1-32b-think/789d053e-96c6-4922-ab34-efaf16a4ec05.json`
+```
+{
+  "schema_version": "0.2.2",
+  "retrieved_timestamp": "1777538251.2200377",
+  "source_metadata": {
+    "source_type": "evaluation_run",
+    "source_organization_name": "Writer, Inc.",
+    "evaluator_relationship": "third_party",
+    "source_name": "wasp (Writer's Assessor of System Performance)",
+    "additional_details": {}
+  },
+  "model_info": {
+    "name": "allenai/Olmo-3.1-32B-Think",
+    "id": "allenai/Olmo-3.1-32B-Think",
+    "developer": "allenai",
+    "inference_platform": "sglang",
+    "inference_engine": {
+      "name": "sglang"
+    },
+    "additional_details": {
+      "wasp_model_name": "olmo3-32b-think-sglang",
+      "served_model": "sglang/allenai/Olmo-3.1-32B-Think"
+    }
+  },
+  "eval_library": {
+    "name": "wasp",
+    "version": "0.3.0",
+    "additional_details": {}
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "Level 1",
+      "source_data": {
+        "dataset_name": "MATH-MC",
+        "source_type": "url",
+        "url": [
+          "https://github.com/Geralt-Targaryen/MC-Evaluation",
+          "https://arxiv.org/abs/2405.11966"
+        ],
+        "additional_details": {}
+      },
+      "metric_config": {
+        "lower_is_better": false,
+        "evaluation_description": "Accuracy on MATH-MC Level 1 multiple-choice math questions",
+        "metric_id": "accuracy",
+        "metric_name": "Accuracy",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "metric_parameters": {},
+        "score_type": "continuous",
+  
+```
+
+`data/reward-bench/0-hero/Matter-0.1-7B-DPO-preview/623bae1f-19e9-47f9-bc7b-80a859218d07.json`
+```
+{
+  "schema_version": "0.2.2",
+  "eval_library": {
+    "name": "rewardbench",
+    "version": "0.1.3",
+    "additional_details": {
+      "subsets": "Chat, Chat Hard, Safety, Reasoning",
+      "hf_space": "allenai/reward-bench"
+    }
+  },
+  "evaluation_id": "reward-bench/0-hero_Matter-0.1-7B-DPO-preview/1766412838.146816",
+  "retrieved_timestamp": "1766412838.146816",
+  "source_metadata": {
+    "source_name": "RewardBench",
+    "source_type": "documentation",
+    "source_organization_name": "Allen Institute for AI",
+    "source_organization_url": "https://allenai.org",
+    "evaluator_relationship": "third_party"
+  },
+  "model_info": {
+    "name": "0-hero/Matter-0.1-7B-DPO-preview",
+    "id": "0-hero/Matter-0.1-7B-DPO-preview",
+    "developer": "0-hero",
+    "additional_details": {
+      "model_type": "DPO"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "RewardBench",
+      "metric_config": {
+        "evaluation_description": "Overall RewardBench Score",
+        "lower_is_better": false,
+        "score_type": "continuous",
+        "min_score": 0.0,
+        "max_score": 1.0,
+        "additional_details": {
+          "raw_evaluation_name": "Score"
+        },
+        "metric_id": "rewardbench.score",
+        "metric_name": "Score",
+        "metric_kind": "score",
+        "metric_unit": "proportion"
+      },
+      "score_details": {
+        "score": 0.7247
+      },
+      "source_data": {
+        "dataset_name": "RewardBench",
+        "source_type": "hf_dataset",
+```
+
+`data/alpaca_eval_v1/01-ai/Yi-34B-Chat/3315feec-d75b-4ad3-974c-a1594f062955.json`
+```
+
+```
+
+`data/judgebench/allenai/olmo-3-1-32b-think/b0095633-cef2-4fbf-bda8-a7919746c282.json`
+```
+{
+  "schema_version": "0.2.2",
+  "retrieved_timestamp": "1777496272.7061453",
+  "source_metadata": {
+    "source_type": "evaluation_run",
+    "source_organization_name": "Writer, Inc.",
+    "evaluator_relationship": "third_party",
+    "source_name": "wasp (Writer's Assessor of System Performance)",
+    "additional_details": {}
+  },
+  "model_info": {
+    "name": "allenai/Olmo-3.1-32B-Think",
+    "id": "allenai/Olmo-3.1-32B-Think",
+    "developer": "allenai",
+    "inference_platform": "sglang",
+    "inference_engine": {
+      "name": "sglang"
+    },
+    "additional_details": {
+      "wasp_model_name": "olmo3-32b-think-sglang",
+      "served_model": "sglang/allenai/Olmo-3.1-32B-Think"
+    }
+  },
+  "eval_library": {
+    "name": "wasp",
+    "version": "0.3.0",
+    "additional_details": {}
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "Knowledge",
+      "source_data": {
+        "dataset_name": "JudgeBench",
+        "source_type": "hf_dataset",
+        "hf_repo": "ScalerLab/JudgeBench",
+        "hf_split": "gpt",
+        "additional_details": {}
+      },
+      "metric_config": {
+        "lower_is_better": false,
+        "evaluation_description": "Knowledge accuracy on JudgeBench MMLU-Pro sources",
+        "metric_id": "accuracy",
+        "metric_name": "Accuracy",
+        "metric_kind": "accuracy",
+        "metric_unit": "proportion",
+        "metric_parameters": {},
+        "score_type": "continuous",
+        "min_score": 0.0,
+        "max_score": 1.0,
+        "addi
+```
+
+## OpenCompass multimodal boards
+
+- OpenVLM.json: 200, Last-Modified Fri, 27 Feb 2026 11:10:02 GMT
+- Space open_vlm_leaderboard: modified 2026-03-11T10:10:05.000Z; license apache-2.0; files ['.gitignore', 'README.md', 'app.py', 'gen_table.py', 'meta_data.py', 'requirements.txt']
+    - meta_data.py addresses: ['http://opencompass.openxlab.space/assets/OpenVLM.json']
+    - app.py addresses: []
+- Space openvlm_video_leaderboard: modified 2024-11-21T13:35:06.000Z; license apache-2.0; files ['.gitattributes', 'README.md', 'app.py', 'lb_info.py', 'requirements.txt']
+    - meta_data.py addresses: []
+    - app.py addresses: []
+- https://rank.opencompass.org.cn: scripts ['https://openmmlab-share.oss-cn-hangzhou.aliyuncs.com/asserts/react@18.2.0/react.production.min.js', 'https://openmmlab-share.oss-cn-hangzhou.aliyuncs.com/asserts/react@18.2.0/react-dom.production.min.js', '/assets/index-e6b3592b.js', '/assets/vendor-20655484.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.min.js']
+    - https://openmmlab-share.oss-cn-hangzhou.aliyuncs.com/asserts/react@18.2.0/react.production.min.js (10737 characters): []
+    - https://openmmlab-share.oss-cn-hangzhou.aliyuncs.com/asserts/react@18.2.0/react-dom.production.min.js (131882 characters): []
+    - https://rank.opencompass.org.cn/assets/index-e6b3592b.js (108205 characters): [',leaderboard:', ',leaderboardDesc:', ',leaderboardRules:', ',rank:', ',rankDesc:', ',rankPlaceholder:', ',rankTip:', ',ranking:', ',rankingUpdateAt:', './leaderboard-mm-official-ce41a769.js', '/api/v1/onlineeval/applyAbilityEval', '/api/v1/onlineeval/checkEvalNum', '/api/v1/onlineeval/createAbilityEvalTask', '/api/v1/onlineeval/createEvalTask', '/api/v1/onlineeval/listCommunityDatasets', '/api/v1/onlineeval/listDatasets', '/api/v1/onlineeval/listEvalDimensions', '/api/v1/onlineeval/listExistModelsSupportCustomEval', '/api/v1/onlineeval/listModels', '/api/v1/onlineeval/validateModelRepoURL', '/api/v1/onlineeval/validateUser', '/api/v1/rank/listArenaRankings', '/api/v1/rank/listNewModelsV2', '/leaderboard-llm', '/leaderboard/llm', '/rank/listModelRankings', '/rank/listMonthlyNewRankings', '/rank/listNewInfo', '/rank/listNewModels', 'assets/corporate-rank-24387ba1.js', 'assets/corporate-rank-85db8f2d.css', 'assets/leaderboard-mm-official-57702aa0.css', 'assets/leaderboard-mm-official-ce41a769.js', 'compass-app-launched-rank', 'compass-rank', 'https://cdn.opencompass.org.cn/image/compass-rank/', 'https://rank.opencompass.org.cn/', 'leaderboard', 'leaderboard-arena', 'leaderboard-arena-multimodal', 'leaderboard-llm', 'leaderboard-llm-academic', 'leaderboard-llm-v2', 'leaderboard-multimodal', 'leaderboard-multimodal-official', 'leaderboard-multimodal-reasoning', 'leaderboard/:rankTypeName', 'leaderboard/Co-created', 'leaderboard/image-vlm-trend', 'leaderboard/llm', 'leaderboard/llm-trend', 'leaderboard/lm', 'opencompass-rank-prod-service', '},...{rank:{title:', '},rank:{supportChips:']
+    - https://rank.opencompass.org.cn/assets/vendor-20655484.js (3883260 characters): [',e.leaderboard=', ',leaderboard:', ',leaderboardDropdown:', ',rankRules:', '],popupRender:()=>tit({className:g$e.leaderboardDropdown,items:e.dropdownItems,locale:n,performLogout:d,styles:g$e}),placement:', 'go_rank', 'http://rank.dev.opencompass.org.cn', 'http://rank.dev.opencompass.org.cn/leaderboard/agent', 'http://rank.dev.opencompass.org.cn/leaderboard/ai4science', 'http://rank.dev.opencompass.org.cn/leaderboard/image-vlm', 'http://rank.dev.opencompass.org.cn/leaderboard/llm', 'http://rank.dev.opencompass.org.cn/leaderboard/physical-intelligence', 'http://rank.dev.opencompass.org.cn/models', 'http://rank.dev.opencompass.org.cn/online-evaluation', 'https://medbench.opencompass.org.cn/leaderboard', 'https://rank.opencompass.org.cn', 'https://rank.opencompass.org.cn/leaderboard/agent', 'https://rank.opencompass.org.cn/leaderboard/ai4science', 'https://rank.opencompass.org.cn/leaderboard/image-vlm', 'https://rank.opencompass.org.cn/leaderboard/llm', 'https://rank.opencompass.org.cn/leaderboard/physical-intelligence', 'https://rank.opencompass.org.cn/models', 'https://rank.opencompass.org.cn/online-evaluation', 'https://rank.staging.opencompass.org.cn', 'https://rank.staging.opencompass.org.cn/leaderboard/agent', 'https://rank.staging.opencompass.org.cn/leaderboard/ai4science', 'https://rank.staging.opencompass.org.cn/leaderboard/image-vlm', 'https://rank.staging.opencompass.org.cn/leaderboard/llm', 'https://rank.staging.opencompass.org.cn/leaderboard/physical-intelligence', 'https://rank.staging.opencompass.org.cn/models', 'https://rank.staging.opencompass.org.cn/online-evaluation', 'leaderboard', 'rank-header', 'safety-rank', 'safety/rank']
+    - https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js (1218072 characters): []
+    - https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.min.js (798300 characters): []
