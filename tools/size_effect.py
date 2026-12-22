@@ -10,9 +10,10 @@ not differences between model sets:
 
 For each benchmark: standardized slope (SD of score per tenfold parameters, date held fixed) and the best score at or
 below 10B parameters as a percentage of the best above it. Benchmark groups are fixed in GROUPS, written before the
-per-benchmark results were seen. Only derived statistics are printed; source tables are not stored.
+per-benchmark results were seen. Only derived statistics are printed; --save also writes the per-model scores of
+each panel, before the coverage filter, as CSV.
 
-Usage: size_effect.py --atlas snapshots/2026-12.2/atlas-2026-12.2.json
+Usage: size_effect.py --atlas snapshots/2026-12.2/atlas-2026-12.2.json [--save DIR]
 """
 import argparse
 import io
@@ -161,13 +162,18 @@ def report(name, df):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--atlas", required=True)
+    ap.add_argument("--save", type=Path, help="folder for the per-model score tables, before any filtering")
     args = ap.parse_args()
     atlas = json.loads(Path(args.atlas).read_text())
     openvlm = next(s for s in yaml.safe_load(Path("config/sources.yaml").read_text())["sources"]
                    if s.get("id") == "openvlm")
-    report("vlm", vlm_panel(openvlm["data_url"]))
-    report("text", text_panel())
-    report("embeddings", embedding_panel(atlas))
+    for name, load in [("vlm", lambda: vlm_panel(openvlm["data_url"])), ("text", text_panel),
+                       ("embeddings", lambda: embedding_panel(atlas))]:
+        df = load()
+        if args.save:
+            args.save.mkdir(parents=True, exist_ok=True)
+            df.to_csv(args.save / f"{name}.csv", index_label="model", float_format="%.6g")
+        report(name, df)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
-# How strongly each public benchmark rewards model size (tools/size_effect.py). Prints derived statistics to the job
-# log only; stores no source table. Manual, or a push to claude/** that changes the script.
+# How strongly each public benchmark rewards model size (tools/size_effect.py). Prints derived statistics, then the
+# per-model scores as compressed text, to the job log. Manual, or a push to claude/** that changes the script.
 name: size-effect
 on:
   workflow_dispatch:
@@ -15,4 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy pandas pyarrow requests pyyaml
-      - run: python tools/size_effect.py --atlas snapshots/2026-12.2/atlas-2026-12.2.json
+      - run: python tools/size_effect.py --atlas snapshots/2026-12.2/atlas-2026-12.2.json --save panels
+      - name: Print the per-model scores (tar.gz, base64)
+        run: |
+          tar czf panels.tgz panels
+          sha256sum panels.tgz
+          wc -c panels.tgz
+          echo PANELS-BEGIN
+          base64 -w 4000 panels.tgz
+          echo PANELS-END
