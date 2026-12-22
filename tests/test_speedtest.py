@@ -228,6 +228,18 @@ def test_whole_run_with_a_stand_in_for_llama_bench(tmp_path, monkeypatch, capsys
     assert not list((tmp_path / "cache").glob("*.gguf"))  # models are deleted afterwards
 
 
+def test_windows_never_uses_the_amx_library_that_crashes(tmp_path, monkeypatch):
+    monkeypatch.setattr(st.platform, "system", lambda: "Windows")
+    monkeypatch.setattr(st.platform, "machine", lambda: "AMD64")
+    home = tmp_path / f"llama-{st.LLAMA_BUILD}-win-cpu-x64"
+    home.mkdir()
+    for name in ("llama-bench.exe", "ggml-cpu-icelake.dll", "ggml-cpu-sapphirerapids.dll"):
+        (home / name).touch()
+    for _ in range(2):  # an unpacked copy from an earlier run is cleaned too
+        assert st.get_llama_bench(tmp_path, False) == home / "llama-bench.exe"
+        assert sorted(p.name for p in home.iterdir()) == ["ggml-cpu-icelake.dll", "llama-bench.exe"]
+
+
 def test_the_longest_report_still_fits_or_is_pasted():
     r = report()
     r["results"] = [dict(r["results"][0], model=k.split(":")[0], quant=k.split(":")[1], context_before=d)
