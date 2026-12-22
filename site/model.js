@@ -101,7 +101,7 @@
       <p class="m-sum">A ${r.params_total ? `${size(r.params_total)}-parameter ` : ""}model for ${esc(taskMeta(tasks[0]).name.replace(/^([A-Z])(?=[a-z])/, (c) => c.toLowerCase()))}, published by ${esc(org)}${when ? ` in ${when}` : ""}. ${fitLine} ${lic}</p>
       <div class="m-actions"><a class="btn-primary" href="${esc(hf(st.id))}" target="_blank" rel="noopener">Open on Hugging Face</a>
         ${st.hasDemo ? `<a href="demo/#model=${encodeURIComponent(st.id)}">Try it live in your browser</a>` : ""}
-        ${st.hasCompare ? `<a href="compare.html#m=${encodeURIComponent(st.id)}">Compare with another model</a>` : ""}
+        ${window.ATLAS_TRAY?.button(st.id) || ""}
         <button type="button" id="copy">Copy link to this page</button></div>`;
   }
 
@@ -308,10 +308,9 @@
     document.querySelector('meta[name="description"]').content = `${id}: which devices it fits, its scores with sources, speed, license, files and family.`;
     $("snapshot").textContent = `Snapshot ${index.atlas_version}, built ${String(index.generated_at).slice(0, 10)}.`;
     render();
-    // Family, license clauses, demo list and the comparison page are extras: the page is complete without them.
-    const [links, licenses, demo, cmp] = await Promise.all([optional(`data/links/${DATA.shardOf(id)}.json`), LIC.load(), optional("data/demo_models.json"),
-      fetch("compare.html", { method: "HEAD" }).then((r) => r.ok).catch(() => false)]);
-    Object.assign(st, { links: links?.[id], licenses, hasDemo: !!demo?.models?.some((x) => x.atlas_model_id === id), hasCompare: cmp });
+    // Family, license clauses, and the demo list are extras: the page is complete without them.
+    const [links, licenses, demo] = await Promise.all([optional(`data/links/${DATA.shardOf(id)}.json`), LIC.load(), optional("data/demo_models.json")]);
+    Object.assign(st, { links: links?.[id], licenses, hasDemo: !!demo?.models?.some((x) => x.atlas_model_id === id) });
     render();
     if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }

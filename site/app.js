@@ -121,6 +121,7 @@
   const fmtParams = (n) => (!n ? "?" : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B" : Math.round(n / 1e6) + "M");
   // The model's own page (model.html), opened on the chosen task and device.
   const modelPage = (mid) => `model.html?id=${encodeURIComponent(mid).replace(/%2F/g, "/")}${st.hw !== "all" ? "&hw=" + st.hw : ""}&task=${st.sub}`;
+  const cmpBtn = (mid) => window.ATLAS_TRAY?.button(mid) || ""; // "+ Compare" (compare_tray.js)
   const shortName = (mid) => mid.split("/").pop();
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
 
@@ -381,7 +382,7 @@
         <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
         · ${LIC.badge(m.lic, m.rec.license_treatment_note)}${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
         ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
-        ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a>` : ""}</th>${tiers.map((t) => {
+        ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a> ` : ""}<span class="small">${cmpBtn(m.id)}</span></th>${tiers.map((t) => {
       const i = cellAt.get(m.id + "|" + t.id);
       if (i === undefined && m.large) return '<td class="na" title="Reference model: kept as a score ceiling, not benchmarked on edge hardware">·</td>';
       return cellHtml(cells[i], i);
@@ -422,7 +423,7 @@
           <dt>Speed</dt><dd>${sp}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
-        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<a href="${esc(modelPage(m.id))}">More details</a></div></li>`;
+        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<a href="${esc(modelPage(m.id))}">More details</a>${cmpBtn(m.id)}</div></li>`;
     };
     const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
     box.innerHTML = `<h2>Top 3 for ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
