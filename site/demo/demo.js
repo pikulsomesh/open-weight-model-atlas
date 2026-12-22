@@ -140,7 +140,7 @@ function renderChoices() {
   // Composer: force one model for this message.
   const sel = $("route-mode");
   const keep = sel.value;
-  sel.innerHTML = '<option value="auto">Auto (router decides)</option>' + state.catalog.filter((m) => !m.hidden).map((m) => `<option value="${esc(m.id)}" ${m.requires_webgpu && !state.hasWebGPU ? "disabled" : ""}>${esc(label(m))}</option>`).join("");
+  sel.innerHTML = '<option value="auto">Picked for you</option>' + state.catalog.filter((m) => !m.hidden).map((m) => `<option value="${esc(m.id)}" ${m.requires_webgpu && !state.hasWebGPU ? "disabled" : ""}>${esc(label(m))}</option>`).join("");
   if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
 }
 
@@ -491,6 +491,7 @@ async function sendKit(text, attach) {
     card.q(".swap").innerHTML = s.model ? `${ev("measured")} on your machine: ${s.hits?.[0] ? "already in memory" : `loaded in ${fmtMs(1000 * (s.load_s || 0))}`}${s.evicted?.length ? `; unloaded ${esc(s.evicted.join(", "))}` : ""}${s.prefetched?.length ? `; prefetched ${esc(s.prefetched.join(", "))}` : ""}` : "";
     if (s.error) card.q(".out").innerHTML = `<p class="error">${esc(s.error)}</p>`;
     else showText(card, s.text || "", true);
+    if (s.note) card.q(".out").insertAdjacentHTML("beforeend", `<p class="small muted">${esc(s.note)}</p>`);
     const art = s.artifact;
     if (art) {
       const url = kit.artifactUrl(a.session_id || session.id, art.id);
@@ -571,7 +572,9 @@ async function init() {
   await Promise.all(state.catalog.filter((m) => m !== state.routerModel).map((m) => engine.fetchSize(m, estimateMb)));
   renderChoices(); renderEngine();
 
-  $("examples").innerHTML = "Try: " + SCENARIOS.map((s, i) => `<button type="button" class="chip${s.chain ? " chain" : ""}" data-scn="${i}">${esc(s.label)}</button>`).join("");
+  const chip = (s, i) => `<button type="button" class="chip" data-scn="${i}">${esc(s.label)}</button>`;
+  const chips = (chain) => SCENARIOS.map((s, i) => (!!s.chain === chain ? chip(s, i) : "")).join("");
+  $("examples").innerHTML = `<div>Try: ${chips(false)}</div><div>Several steps: ${chips(true)}</div>`;
   document.addEventListener("click", async (e) => {
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.scn) { const s = SCENARIOS[+t.dataset.scn]; $("prompt").value = s.prompt; if (s.needs === "image" && state.attach?.kind !== "image") $("attach").textContent = "Attach a photo for this one."; $("prompt").focus(); }

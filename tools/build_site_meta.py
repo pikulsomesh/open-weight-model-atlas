@@ -6,6 +6,7 @@ here. Run after editing config/taxonomy.yaml or config/compute_tiers.yaml:
 """
 import json
 import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
@@ -13,9 +14,29 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def mixed_tests(records: list[dict]) -> list[str]:
+    """Tasks whose models were mostly scored on different tests, so close scores may reflect the test.
+
+    A task counts when at least two combinations of tests each cover two or more original models, and
+    fewer than half of the scored models took every test in use.
+    """
+    sets = defaultdict(Counter)
+    for r in records:
+        if r.get("variant_repo_id") != r["model_id"]:
+            continue
+        for sub, ns in (r.get("norm_score") or {}).items():
+            if ns and ns.get("value") is not None and ns.get("components"):
+                sets[sub][frozenset(ns["components"])] += 1
+    return sorted(sub for sub, c in sets.items()
+                  if sum(n >= 2 for n in c.values()) >= 2
+                  and c[frozenset().union(*c)] < sum(c.values()) / 2)
+
+
 def main() -> None:
     tax = yaml.safe_load((ROOT / "config/taxonomy.yaml").read_text())
     ct = yaml.safe_load((ROOT / "config/compute_tiers.yaml").read_text())
+    atlas = ROOT / "site/data/atlas.json"
+    mixed = mixed_tests(json.loads(atlas.read_text())["records"]) if atlas.exists() else []
     areas = []
     for a in tax["areas"]:
         subs = []
@@ -23,7 +44,7 @@ def main() -> None:
             subs.append({
                 "id": s["id"], "name": s["name"], "scope": s.get("scope"),
                 "definition": s.get("definition"), "notes": s.get("notes"),
-                "benchmark_gap": bool(s.get("benchmark_gap")), "proxy_of": s.get("proxy_of"),
+                "benchmark_gap": bool(s.get("benchmark_gap")), "proxy_of": s.get("proxy_of"), "mixed_tests": s["id"] in mixed,
                 "metrics": [{"id": m["id"], "name": m["name"], "higher_is_better": m.get("higher_is_better", True),
                              "weight": m.get("weight")} for m in s.get("primary_metrics") or []],
             })
@@ -61,38 +82,33 @@ def main() -> None:
     write_licenses()
 
 
-# License ids that name no actual license text: never reuse a clause across families for these.
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-NO_SHARED_TEXT = {"other", "unknown", "licenseref-unknown", "", None}
 
 
 def write_licenses() -> None:
-    """Write site/data/licenses.json: the quoted clauses and per-use verdicts from the license audit.
+    """Write site/data/licenses.json: what the license card needs, loaded on first use.
 
-    The site loads it lazily for the detail panel. Per audited family: license name and URL, tier,
-    quoted clauses, use-case verdicts and notes, strict-policy note. Per license id: the clauses of a
-    standard license text (MIT, Apache-2.0, CC-*), so an unaudited family under the same license
-    can still show the clause that sets its tier.
+    licenses: per license id (lower case), its name and link, the quoted clauses that set the tier, a plain
+              note per use where the audit has one.
+    families: model family -> the license the audit found, and where and when it was read.
     """
     audit = yaml.safe_load((ROOT / "curated/license_audit.yaml").read_text())
-    keep = ["license_id", "license_name", "license_url", "tier", "use_cases", "use_case_notes",
-            "treatment_note", "gated_access", "source_url", "confidence", "reviewed_by", "last_checked"]
-    families, by_license = {}, {}
-    for f in audit["families"]:
+    licenses = {}
+    for lic in audit["licenses"].values():
         # Email addresses inside a quoted clause are replaced: the site holds no contact details
         # (tools/check_anonymity.py), and the license link carries the full text.
-        clauses = [{"type": c["type"], "clause": EMAIL.sub("[email address]", " ".join(str(c["clause"]).split()))}
-                   for c in f.get("conditions") or [] if c.get("clause")]
-        families[f["family"]] = {**{k: f[k] for k in keep if f.get(k) is not None}, "clauses": clauses}
-        lid = str(f.get("license_id") or "").lower()
-        if lid not in NO_SHARED_TEXT and not lid.startswith("licenseref-") and lid not in by_license:
-            by_license[lid] = {"license_name": f.get("license_name"), "license_url": f.get("license_url"),
-                               "clauses": clauses, "from_family": f["family"]}
+        clauses = [{"type": c["type"], "clause": EMAIL.sub("[email address]", c["clause"])}
+                   for c in lic.get("conditions") or [] if c.get("clause")]
+        licenses[lic["license_id"].lower()] = {
+            "name": lic["license_name"], "url": lic["license_url"], "clauses": clauses,
+            **({"notes": lic["use_case_notes"]} if lic.get("use_case_notes") else {})}
+    families = {f["family"]: {"license_id": f["license_id"], "source_url": f["source_url"], "checked": f["last_checked"]}
+                for f in audit["families"]}
     out = {"version": audit.get("version"), "not_legal_advice": audit.get("not_legal_advice"),
-           "families": families, "by_license": by_license}
+           "licenses": licenses, "families": families}
     path = ROOT / "site/data/licenses.json"
     path.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")
-    print(f"wrote {path.relative_to(ROOT)}: {len(families)} audited families, {len(by_license)} shared license texts, "
+    print(f"wrote {path.relative_to(ROOT)}: {len(licenses)} license texts, {len(families)} audited families, "
           f"{path.stat().st_size / 1e3:.0f} kB")
 
 

@@ -20,7 +20,7 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.5.0
+version: 0.5.2
 status: signed_off
 
 # Edge scope (owner decision 2026-11-30, taxonomy v0.3.0). The atlas is an atlas of
@@ -113,7 +113,7 @@ areas:
         sources: []
         benchmark_gap: true
         proxy_of: text.chat
-        notes: No maintained, contamination-limited open leaderboard for modern LLM summarization was identified (UNVERIFIED). Decision 2026-11-30 - in v1 as a filter that inherits text.chat scores with a visible "proxy" badge; the paper says so.
+        notes: Scores are borrowed from the chat task, not from a summarization test. Vectara's hallucination leaderboard (Apache-2.0, checked 2026-12-22) tests faithful summaries but covers about 8 small open models; the owner kept the chat-based ranking with a plain label (2026-12-22).
 
       - id: text.long_context
         name: Long context
@@ -251,12 +251,15 @@ areas:
         hf_pipeline_tags: [image-text-to-text, image-to-text, document-question-answering]
         primary_metrics:
           - {id: ocrbench, name: OCRBench score, kind: composite, higher_is_better: true, weight: 0.5}
-          - {id: docvqa_anls, name: DocVQA (test) ANLS, kind: similarity, higher_is_better: true, weight: 0.5}
+          - {id: omnidocbench, name: "OmniDocBench overall (text, tables, formulas)", kind: composite, higher_is_better: true, weight: 0.5}
         sources:
           - {name: OCRBench, url: "https://github.com/Yuliang-Liu/MultimodalOCR", status: UNVERIFIED}
-          - {name: DocVQA, url: "https://www.docvqa.org/", status: UNVERIFIED}
+          - {name: OmniDocBench, url: "https://github.com/opendatalab/OmniDocBench", status: VERIFIED}
         benchmark_gap: false
-        notes: Pure OCR engines (no QA) are not covered by DocVQA; decide whether they need a separate metric.
+        notes: >
+          v0.5.1 (2026-12-21) - OmniDocBench replaces DocVQA ANLS as the second metric: DocVQA had only
+          self-reported card values, so it never scored a model, and OCRBench does not cover dedicated OCR
+          models. DocVQA card values stay as PUBLISHED context (not normalized).
 
       - id: vision.classification_detection
         name: Image classification and object detection
@@ -269,9 +272,10 @@ areas:
           - {id: coco_box_map, name: COCO box mAP, kind: map, higher_is_better: true, weight: 0.5}
         sources:
           - {name: timm ImageNet results (results-imagenet.csv), url: "https://github.com/huggingface/pytorch-image-models/tree/main/results", status: VERIFIED}
+          - {name: Roboflow model leaderboard (COCO val2017), url: "https://leaderboard.roboflow.com/", status: VERIFIED}
           - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
         benchmark_gap: false
-        notes: Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP stays raw (self-reported). Classification and detection may need to be split.
+        notes: Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP from the Roboflow leaderboard's single harness (v0.5.1); self-reported COCO values stay raw. Classification and detection may need to be split.
 
       - id: vision.segmentation
         name: Segmentation
@@ -415,9 +419,10 @@ areas:
         primary_metrics:
           - {id: rerank_ndcg10, name: nDCG@10 on a fixed reranking suite, kind: ranking, higher_is_better: true, weight: 1.0}
         sources:
+          - {name: "Decision Models as Rerankers (Gruber 2026)", url: "https://arxiv.org/abs/2611.35121", status: VERIFIED}
           - {name: MTEB reranking tasks, url: "https://github.com/embeddings-benchmark/results", status: UNVERIFIED}
         benchmark_gap: false
-        notes: In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers.
+        notes: In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers. Published BEIR means (Gruber 2026) are shown as context, not scored - only two models have both tests, so ranking on either one would compare different tests.
 
   - id: audio
     name: Audio (non-speech)

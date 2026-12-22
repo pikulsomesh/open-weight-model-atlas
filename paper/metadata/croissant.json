@@ -115,7 +115,7 @@
    "description": "License audit: per license, the tier, conditions, per-use-case verdicts and the quoted governing clause with its source link.",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/licenses.json",
    "encodingFormat": "application/json",
-   "sha256": "4daff613223743d4bd595206d7925b5eda45fadea2f380c81a092806c44b5be8"
+   "sha256": "2a61381ca2387732ad8cb3c45685fb2b64539b7dc48a33e466eb0b8990a43cff"
   },
   {
    "@type": "cr:FileObject",
@@ -124,7 +124,7 @@
    "description": "JSON Schema for atlas.json; every field's meaning and allowed values.",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/atlas.schema.json",
    "encodingFormat": "application/schema+json",
-   "sha256": "2d9884ce11dcc8fe911754cc6f66ae729742e9ee4496601c3a52c09b219320e3"
+   "sha256": "44e6105fe6516061a2ec5557d63e841b781f6a5385e03738db830be93847dd43"
   },
   {
    "@type": "cr:FileObject",
@@ -133,7 +133,7 @@
    "description": "Areas, sub-areas, metrics, benchmark sources and inclusion rules.",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/taxonomy.yaml",
    "encodingFormat": "application/x-yaml",
-   "sha256": "eb00a2b01d088bdb3a1e542613c72713ffb9469d33dc0b0141a931a71f99f607"
+   "sha256": "edf5a18b8774e80304f26ccafb1b61f1a491924304bde15b7aad911e0c0faa40"
   },
   {
    "@type": "cr:FileObject",

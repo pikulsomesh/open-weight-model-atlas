@@ -1,0 +1,10 @@
+Statements on model cards that limit a model to non-commercial use (read 2026-12-22).
+
+Source: https://huggingface.co/ali-vilab/i2vgen-xl/blob/main/README.md
+This open-source model is trained with using [WebVid-10M](https://m-bain.github.io/webvid-dataset/) and [LAION-400M](https://laion.ai/blog/laion-400-open-dataset/) datasets and is intended for <strong>RESEARCH/NON-COMMERCIAL USE ONLY</strong>.
+
+Source: https://huggingface.co/berkeley-nest/Starling-LM-7B-alpha/blob/main/README.md
+The dataset, model and online demo is a research preview intended for non-commercial use only, subject to the data distillation [License](https://github.
+
+Source: https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/blob/main/README.md
+All merged models are provided for research and non-commercial use only.

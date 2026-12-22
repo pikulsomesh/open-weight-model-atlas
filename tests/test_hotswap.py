@@ -124,7 +124,7 @@ def test_memory_none_breaks_cross_turn_reference(tmp_path):
     e = Engine.create(mode="sim", memory="none", sessions_dir=tmp_path, log=lambda m: None)
     e.turn("s", "Make a picture of a red fox.")
     r = e.turn("s", "Now animate it.")
-    assert r.steps[0].error and "needs an image" in r.steps[0].error
+    assert r.steps[0].error and "needs a picture" in r.steps[0].error
 
 
 def test_server_mock_roundtrip(tmp_path):

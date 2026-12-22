@@ -1,0 +1,93 @@
+name: restore-scores
+# Can readers still fetch the scores that the release leaves out (tools/restore_scores.py)?
+# Monthly and on changes: read every source and compare with the recorded checksums.
+# By hand, for a new snapshot: record its addresses and checksums on the branch restore-pins/<snapshot>.
+# The logs of a public repository are public: this prints counts and results, never a score, and keeps no file.
+on:
+  pull_request:
+    paths:
+      - "ci/workflows/restore-scores.yml"
+      - "tools/restore_scores.py"
+      - "release/restore/**"
+  schedule:
+    - cron: "23 9 3 * *"
+  workflow_dispatch:
+    inputs:
+      pin:
+        description: "Record addresses for this snapshot (an entry of release/snapshots.yaml); empty = only check"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: restore-scores-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  GITHUB_TOKEN: ${{ github.token }}
+jobs:
+  check:
+    if: ${{ !inputs.pin }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -e .
+      - name: Fetch, compare and rebuild each snapshot
+        run: |
+          set -uo pipefail
+          bad=0
+          for pins in release/restore/*.json; do
+            snap=$(basename "$pins" .json)
+            python tools/restore_scores.py blank --snapshot "$snap" --out "$RUNNER_TEMP/public.json" || bad=1
+            echo "### $snap" >> "$GITHUB_STEP_SUMMARY"
+            python tools/restore_scores.py restore --public "$RUNNER_TEMP/public.json" --pins "$pins" --check \
+              | tee -a "$GITHUB_STEP_SUMMARY" || bad=1
+          done
+          exit $bad
+  pin:
+    if: ${{ inputs.pin }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      SNAP: ${{ inputs.pin }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -e .
+      - id: spec
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, yaml
+          s = yaml.safe_load(open("release/snapshots.yaml"))[os.environ["SNAP"]]
+          print(f"run={s['build_run']}")
+          print("artifact=" + s.get("raw_artifact", f"raw-{s['build_run']}"))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.spec.outputs.artifact }}
+          path: raw
+          run-id: ${{ steps.spec.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Read every source and record it
+        id: pin
+        continue-on-error: true
+        run: python tools/restore_scores.py pin --snapshot "$SNAP" --raw raw
+      - name: Save the record on its own branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "restore-pins/$SNAP"
+          git add "release/restore/$SNAP.json"
+          git commit -q -m "Addresses and checksums of the scores left out of snapshot $SNAP"
+          git push -f origin "restore-pins/$SNAP"
+      - if: steps.pin.outcome == 'failure'
+        run: echo "::error::Some sources do not give back the snapshot's scores; see the pin step" && exit 1

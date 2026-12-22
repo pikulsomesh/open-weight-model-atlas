@@ -32,6 +32,8 @@ The same information for reference managers is in `CITATION.cff`.
 
 Some leaderboards do not say whether their numbers may be republished. For those, the value is empty, and a `withheld` entry names the source and links to it. This covers {{scores_withheld}} of the benchmark values; {{scores_shared}} are included. Normalized scores compare a model with the best open model, so a withheld value could be worked out from them. They are empty too wherever a withheld source is involved ({{norm_withheld}} empty, {{norm_shared}} included), and so are {{refs_withheld}} of the {{references}} reference values.
 
+{{restore_note}}
+
 Everything else is complete: models, files, sizes, memory, licenses, speeds and the project's own measurements.
 
 This package was made from the full snapshot file with SHA-256 `{{full_sha256}}`.

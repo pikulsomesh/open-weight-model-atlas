@@ -1,0 +1,7 @@
+/* Bigger mixture-of-experts models, under the top picks (site/moe.js). */
+.moe-off { margin: 10px 0 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.moe-off > summary { cursor: pointer; }
+.moe-off ul { margin: 6px 0 4px 18px; padding: 0; }
+.moe-off li { margin: 8px 0; overflow-wrap: anywhere; }
+.moe-off .moe-facts { display: block; color: var(--muted); }
+.moe-ram { display: block; margin: 8px 0; }

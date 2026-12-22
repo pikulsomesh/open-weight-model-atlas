@@ -1,5 +1,5 @@
 {
- "taxonomy_version": "0.5.0",
+ "taxonomy_version": "0.5.2",
  "compute_tiers_version": "0.3.1",
  "areas": [
   {
@@ -15,6 +15,7 @@
      "notes": "Arena covers only models that were submitted to it; IFEval fills coverage for smaller models.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": true,
      "metrics": [
       {
        "id": "lmarena_text",
@@ -38,6 +39,7 @@
      "notes": "Self-reported numbers differ in settings (sampling, number of attempts). Prefer third-party runs; record settings in the source entry.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "gpqa_diamond",
@@ -61,6 +63,7 @@
      "notes": "SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like. v0.4.1 (2026-12-06) - BigCodeBench replaces LiveCodeBench as the function-level metric: the public LiveCodeBench file keeps only 28 recent large models and SWE-bench Verified has no edge-sized entries, so no edge model had a coding score; BigCodeBench's results set links ~200 open models (0.5B and up) to their HF repos. LiveCodeBench rows stay as PUBLISHED context (not normalized).\n",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": true,
      "metrics": [
       {
        "id": "swebench_verified",
@@ -81,9 +84,10 @@
      "name": "Summarization",
      "scope": "v1",
      "definition": "Condensing a source document into a faithful, shorter text.",
-     "notes": "No maintained, contamination-limited open leaderboard for modern LLM summarization was identified (UNVERIFIED). Decision 2026-11-30 - in v1 as a filter that inherits text.chat scores with a visible \"proxy\" badge; the paper says so.",
+     "notes": "Scores are borrowed from the chat task, not from a summarization test. Vectara's hallucination leaderboard (Apache-2.0, checked 2026-12-22) tests faithful summaries but covers about 8 small open models; the owner kept the chat-based ranking with a plain label (2026-12-22).",
      "benchmark_gap": true,
      "proxy_of": "text.chat",
+     "mixed_tests": true,
      "metrics": []
     },
     {
@@ -94,6 +98,7 @@
      "notes": "min_mem_gb is defined at 4k context; long-context use needs far more KV-cache memory. The site must show this caveat.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": true,
      "metrics": [
       {
        "id": "ruler_128k",
@@ -117,6 +122,7 @@
      "notes": "Retired in v0.3.0. The whole atlas is now size-bounded (edge.max_params), and every sub-area has an edge reference (best edge model) next to the overall one.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "lmarena_text",
@@ -147,6 +153,7 @@
      "notes": "The same leaderboard reports RTFx; that is a speed figure and goes in speed{}, not in quality.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "open_asr_wer",
@@ -170,6 +177,7 @@
      "notes": "v0.3.0 - primary metrics are our own MEASURED intelligibility WER + UTMOS (the TTS Arena has no export and thin open-model coverage; arena numbers, if any, are shown as PUBLISHED context, not scored).",
      "benchmark_gap": true,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "tts_intel_wer",
@@ -193,6 +201,7 @@
      "notes": "Owner decision 2026-12-06 - scored by the VoiceBench overall score (spoken questions and instructions as input; content of the answer scored, not the speech it is returned in). Audio codecs, vocoders and speech enhancers that the audio-to-audio tag brings in stay listed, unscored.\n",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "voicebench",
@@ -210,6 +219,7 @@
      "notes": "No maintained leaderboard; published numbers are self-reported under differing protocols, so v1 scores are MEASURED (reference = best measured edge model): 40 LibriSpeech test-clean sentences, each cloned from a 3-8 s prompt by the same speaker; clone WER from the TTS judge, speaker similarity from WavLM-base-plus-sv x-vectors. Dual-use - see ethics section of the paper.\n",
      "benchmark_gap": true,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "speaker_sim",
@@ -240,6 +250,7 @@
      "notes": "MMMU mixes multiple-choice and open questions, so no single chance floor applies.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "mmmu_val",
@@ -263,6 +274,7 @@
      "notes": null,
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "mathvista",
@@ -277,9 +289,10 @@
      "name": "OCR and document understanding",
      "scope": "v1",
      "definition": "Reading text in images and answering questions about documents, charts and forms.",
-     "notes": "Pure OCR engines (no QA) are not covered by DocVQA; decide whether they need a separate metric.",
+     "notes": "v0.5.1 (2026-12-21) - OmniDocBench replaces DocVQA ANLS as the second metric: DocVQA had only self-reported card values, so it never scored a model, and OCRBench does not cover dedicated OCR models. DocVQA card values stay as PUBLISHED context (not normalized).\n",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "ocrbench",
@@ -288,8 +301,8 @@
        "weight": 0.5
       },
       {
-       "id": "docvqa_anls",
-       "name": "DocVQA (test) ANLS",
+       "id": "omnidocbench",
+       "name": "OmniDocBench overall (text, tables, formulas)",
        "higher_is_better": true,
        "weight": 0.5
       }
@@ -300,9 +313,10 @@
      "name": "Image classification and object detection",
      "scope": "v1",
      "definition": "Assigning labels to images or localizing objects with boxes.",
-     "notes": "Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP stays raw (self-reported). Classification and detection may need to be split.",
+     "notes": "Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP from the Roboflow leaderboard's single harness (v0.5.1); self-reported COCO values stay raw. Classification and detection may need to be split.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "imagenet_top1",
@@ -326,6 +340,7 @@
      "notes": "Moved to v1 (owner decision 2026-11-30). Promptable segmenters are not comparable on ADE20K; partial gap, so most records are listed with self-reported or no scores.",
      "benchmark_gap": true,
      "proxy_of": null,
+     "mixed_tests": true,
      "metrics": [
       {
        "id": "ade20k_miou",
@@ -356,6 +371,7 @@
      "notes": "Pick one arena as primary in Phase 3 based on open-model coverage and reuse terms.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": true,
      "metrics": [
       {
        "id": "t2i_arena",
@@ -379,6 +395,7 @@
      "notes": "Partial gap - few open editing models are on arenas; objective editing benchmarks are young. Decide in Phase 3.",
      "benchmark_gap": true,
      "proxy_of": null,
+     "mixed_tests": true,
      "metrics": [
       {
        "id": "edit_arena",
@@ -409,6 +426,7 @@
      "notes": "VBench total = the leaderboard's own formula (16 dimensions, min-max normalized, quality:semantic 4:1), recomputed from the published per-dimension results. Speed on the 4-core CPU tier is MEASURED at a reduced protocol (06_speed_protocol.md); full-length clips are not run on CPU.\n",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "vbench_total",
@@ -426,6 +444,7 @@
      "notes": "VBench-I2V total = the leaderboard's formula (I2V and quality dimensions, 1:1), recomputed from the published per-dimension results.\n",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "vbench_i2v",
@@ -443,6 +462,7 @@
      "notes": null,
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "videomme",
@@ -467,6 +487,7 @@
      "notes": "Owner decision 2026-12-06 - scored by OmniBench accuracy with image and audio given together. Unified image understanding + generation models without audio (Janus, Show-o) are listed, unscored here; a generalist also keeps its scores in every other sub-area it is benchmarked in.\n",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "omnibench",
@@ -491,6 +512,7 @@
      "notes": "Pin one MTEB benchmark version (English vs multilingual) in sources.yaml; scores across versions are not comparable.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "mteb_mean",
@@ -505,9 +527,10 @@
      "name": "Rerankers",
      "scope": "v1",
      "definition": "Scoring query-document pairs to reorder retrieval candidates.",
-     "notes": "In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers.",
+     "notes": "In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers. Published BEIR means (Gruber 2026) are shown as context, not scored - only two models have both tests, so ranking on either one would compare different tests.",
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "rerank_ndcg10",
@@ -532,6 +555,7 @@
      "notes": "No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings. The atlas measures clap_musiccaps itself (protocol 3.7); a model's row is withheld when its clips fail the caption-retrieval check (musicgen-melody, 2026-12-07). stable-audio-open-small ships only stable-audio-tools weights (no diffusers format) and is not run.",
      "benchmark_gap": true,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "fad",
@@ -555,6 +579,7 @@
      "notes": null,
      "benchmark_gap": false,
      "proxy_of": null,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "mmau",

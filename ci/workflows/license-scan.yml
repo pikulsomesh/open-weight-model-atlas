@@ -1,0 +1,49 @@
+name: license-scan
+
+# Reads the card, license files and config.json of every cataloged model (tools/license_scan.py), the evidence
+# for the license checks. Hub pages only; no weights are downloaded. New models are read, known ones are kept,
+# unless "full" is set. On a feature branch the result is committed to it; on main it is only uploaded.
+on:
+  workflow_dispatch:
+    inputs:
+      full: {description: 'Read every model again', type: boolean, default: false}
+  push:
+    branches: ["claude/**"]
+    paths: ["ci/workflows/license-scan.yml", "tools/license_scan.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: license-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[license-scan]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install pyyaml requests
+      - name: Read the models
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tools/license_scan.py ${{ inputs.full && '--full' || '' }}
+      - uses: actions/upload-artifact@v4
+        with: {name: license-scan, path: data/license_scan, retention-days: 30}
+      - name: Commit to the feature branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/license_scan
+          git diff --cached --quiet && exit 0
+          git commit -q -m "data: license evidence read from the Hub (run ${{ github.run_id }})"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

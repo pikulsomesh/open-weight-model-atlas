@@ -98,7 +98,7 @@ def load_bench_rows():
     """Per model: set of tasks with an ok speed row, ok quality metrics, and failure notes."""
     speed_ok, qual_ok, fails, tried = defaultdict(set), defaultdict(set), defaultdict(list), set()
     skipped = defaultdict(list)
-    files = sorted(glob.glob(str(ROOT / "bench/results/*.csv")) + glob.glob(str(ROOT / "bench/results/community/*.csv")))
+    files = sorted(glob.glob(str(ROOT / "bench/results/*.csv")))
     for f in files:
         if f.endswith(("calibration.csv", "TEMPLATE.csv")):
             continue

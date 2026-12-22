@@ -146,245 +146,245 @@ epoch_benchmarks	Mistral NeMo	gpqa_diamond	0.2989267676767677	fraction	2025-01-2
 epoch_benchmarks	Llama 3.2 90B	gpqa_diamond	0.41035353535353536	fraction	2025-01-27	Open weights (restricted use)	"{""organization"": ""Meta AI"", ""release"": ""2024-09-24""}"
 epoch_benchmarks	Tulu 3 (Tülu 3) 70B	gpqa_diamond	0.46275252525252525	fraction	2025-01-27	Open weights (restricted use)	"{""organization"": ""Allen Institute for AI,University of Washington"", ""release"": ""2024-11-21""}"
 epoch_benchmarks	DeepSeek-V4-Pro	swebench_verified	0.7763975155279503	fraction	2026-06-18	Open weights (unrestricted)	"{""organization"": ""DeepSeek"", ""release"": ""2026-04-24""}"
-openvlm	InternVL-Chat-V1.5	mmmu_val	46.8	percent	2025-09-17		"{""parameters"": ""26B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	InternVL-Chat-V1.5	mathvista	56.1	percent	2025-09-17		"{""parameters"": ""26B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	InternVL-Chat-V1.5	ocrbench	720.0	points_0_1000	2025-09-17		"{""parameters"": ""26B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	TransCore-M	mmmu_val	41.0	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""PCI Research""}"
-openvlm	TransCore-M	mathvista	32.5	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""PCI Research""}"
-openvlm	TransCore-M	ocrbench	405.0	points_0_1000	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""PCI Research""}"
-openvlm	LLaVA-Next-Yi-34B	mmmu_val	48.8	percent	2025-09-17		"{""parameters"": ""34.8B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Yi-34B	mathvista	40.5	percent	2025-09-17		"{""parameters"": ""34.8B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Yi-34B	ocrbench	574.0	points_0_1000	2025-09-17		"{""parameters"": ""34.8B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	InternLM-XComposer2	mmmu_val	41.4	percent	2025-09-17		"{""parameters"": ""7B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer2	mathvista	59.8	percent	2025-09-17		"{""parameters"": ""7B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer2	ocrbench	532.0	points_0_1000	2025-09-17		"{""parameters"": ""7B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer2-4KHD	mmmu_val	39.7	percent	2025-09-17		"{""parameters"": ""7B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer2-4KHD	mathvista	59.5	percent	2025-09-17		"{""parameters"": ""7B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer2-4KHD	ocrbench	675.0	points_0_1000	2025-09-17		"{""parameters"": ""7B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	WeMM	mmmu_val	45.3	percent	2025-09-17		"{""parameters"": ""7B"", ""org"": ""WechatCV""}"
-openvlm	WeMM	mathvista	54.9	percent	2025-09-17		"{""parameters"": ""7B"", ""org"": ""WechatCV""}"
-openvlm	WeMM	ocrbench	628.0	points_0_1000	2025-09-17		"{""parameters"": ""7B"", ""org"": ""WechatCV""}"
-openvlm	XVERSE-V-13B	mmmu_val	44.1	percent	2025-09-17		"{""parameters"": ""13B"", ""org"": ""XVERSE""}"
-openvlm	XVERSE-V-13B	mathvista	45.1	percent	2025-09-17		"{""parameters"": ""13B"", ""org"": ""XVERSE""}"
-openvlm	XVERSE-V-13B	ocrbench	489.0	points_0_1000	2025-09-17		"{""parameters"": ""13B"", ""org"": ""XVERSE""}"
-openvlm	LLaVA-InternLM2-20B (QLoRA)	mmmu_val	39.4	percent	2025-09-17		"{""parameters"": ""20.2B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-InternLM2-20B (QLoRA)	mathvista	28.5	percent	2025-09-17		"{""parameters"": ""20.2B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-InternLM2-20B (QLoRA)	ocrbench	400.0	points_0_1000	2025-09-17		"{""parameters"": ""20.2B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer	mmmu_val	35.6	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer	mathvista	29.9	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer	ocrbench	290.0	points_0_1000	2025-09-17		"{""parameters"": ""8B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	CogVLM2-19B-Chat	mmmu_val	42.6	percent	2025-09-17		"{""parameters"": ""19B"", ""org"": ""Zhipu AI""}"
-openvlm	CogVLM2-19B-Chat	mathvista	38.7	percent	2025-09-17		"{""parameters"": ""19B"", ""org"": ""Zhipu AI""}"
-openvlm	CogVLM2-19B-Chat	ocrbench	757.0	points_0_1000	2025-09-17		"{""parameters"": ""19B"", ""org"": ""Zhipu AI""}"
-openvlm	InternLM-XComposer2-1.8B	mmmu_val	29.7	percent	2025-09-17		"{""parameters"": ""2B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer2-1.8B	mathvista	50.3	percent	2025-09-17		"{""parameters"": ""2B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	InternLM-XComposer2-1.8B	ocrbench	447.0	points_0_1000	2025-09-17		"{""parameters"": ""2B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	Monkey-Chat	mmmu_val	40.7	percent	2025-09-17		"{""parameters"": ""9.8B"", ""org"": ""Huazhong University of Science and Technology""}"
-openvlm	Monkey-Chat	mathvista	36.0	percent	2025-09-17		"{""parameters"": ""9.8B"", ""org"": ""Huazhong University of Science and Technology""}"
-openvlm	Monkey-Chat	ocrbench	534.0	points_0_1000	2025-09-17		"{""parameters"": ""9.8B"", ""org"": ""Huazhong University of Science and Technology""}"
-openvlm	LLaVA-Next-Vicuna-13B	mmmu_val	37.3	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Vicuna-13B	mathvista	35.1	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Vicuna-13B	ocrbench	537.0	points_0_1000	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	ShareGPT4V-13B	mmmu_val	36.6	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	ShareGPT4V-13B	mathvista	29.4	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	ShareGPT4V-13B	ocrbench	398.0	points_0_1000	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-Next-Mistral-7B	mmmu_val	37.0	percent	2025-09-17		"{""parameters"": ""7.6B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Mistral-7B	mathvista	34.9	percent	2025-09-17		"{""parameters"": ""7.6B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Mistral-7B	ocrbench	531.0	points_0_1000	2025-09-17		"{""parameters"": ""7.6B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Vicuna-7B	mmmu_val	37.6	percent	2025-09-17		"{""parameters"": ""7.1B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Vicuna-7B	mathvista	32.5	percent	2025-09-17		"{""parameters"": ""7.1B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-Next-Vicuna-7B	ocrbench	532.0	points_0_1000	2025-09-17		"{""parameters"": ""7.1B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-v1.5-13B	mmmu_val	37.0	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-v1.5-13B	mathvista	27.7	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-v1.5-13B	ocrbench	337.0	points_0_1000	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""University of Wisconsin\u2013Madison""}"
-openvlm	LLaVA-InternLM-7B (QLoRA)	mmmu_val	36.9	percent	2025-09-17		"{""parameters"": ""7.6B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-InternLM-7B (QLoRA)	mathvista	27.1	percent	2025-09-17		"{""parameters"": ""7.6B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-InternLM-7B (QLoRA)	ocrbench	347.0	points_0_1000	2025-09-17		"{""parameters"": ""7.6B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-v1.5-13B (QLoRA)	mmmu_val	35.2	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-v1.5-13B (QLoRA)	mathvista	28.5	percent	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	LLaVA-v1.5-13B (QLoRA)	ocrbench	407.0	points_0_1000	2025-09-17		"{""parameters"": ""13.4B"", ""org"": ""Shanghai AI Laboratory""}"
-openvlm	mPLUG-Owl2	mmmu_val	34.7	percent	2025-09-17		"{""parameters"": ""8.2B"", ""org"": ""DAMO Academy""}"
-openvlm	mPLUG-Owl2	mathvista	25.5	percent	2025-09-17		"{""parameters"": ""8.2B"", ""org"": ""DAMO Academy""}"
-openvlm	mPLUG-Owl2	ocrbench	255.0	points_0_1000	2025-09-17		"{""parameters"": ""8.2B"", ""org"": ""DAMO Academy""}"
-openvlm	CogVLM-17B-Chat	mmmu_val	37.3	percent	2025-09-17		"{""parameters"": ""17B"", ""org"": ""Zhipu AI""}"
-openvlm	CogVLM-17B-Chat	mathvista	35.3	percent	2025-09-17		"{""parameters"": ""17B"", ""org"": ""Zhipu AI""}"
-openvlm	CogVLM-17B-Chat	ocrbench	590.0	points_0_1000	2025-09-17		"{""parameters"": ""17B"", ""org"": ""Zhipu AI""}"
-openvlm	Emu2_chat	mmmu_val	35.0	percent	2025-09-17		"{""parameters"": ""37B"", ""org"": ""Beijing Academy of Artificial Intelligence""}"
-openvlm	Emu2_chat	mathvista	31.3	percent	2025-09-17		"{""parameters"": ""37B"", ""org"": ""Beijing Academy of Artificial Intelligence""}"
-openvlm	Emu2_chat	ocrbench	436.0	points_0_1000	2025-09-17		"{""parameters"": ""37B"", ""org"": ""Beijing Academy of Artificial Intelligence""}"
-openvlm	Qwen-VL-Chat	mmmu_val	37.0	percent	2025-09-17		"{""parameters"": ""9.6B"", ""org"": ""Alibaba""}"
-openvlm	Qwen-VL-Chat	mathvista	35.3	percent	2025-09-17		"{""parameters"": ""9.6B"", ""org"": ""Alibaba""}"
-openvlm	Qwen-VL-Chat	ocrbench	488.0	points_0_1000	2025-09-17		"{""parameters"": ""9.6B"", ""org"": ""Alibaba""}"
-openvlm	Monkey	mmmu_val	38.9	percent	2025-09-17		"{""parameters"": ""9.8B"", ""org"": ""Huazhong University of Science and Technology""}"
-openvlm	Monkey	mathvista	33.5	percent	2025-09-17		"{""parameters"": ""9.8B"", ""org"": ""Huazhong University of Science and Technology""}"
-openvlm	Monkey	ocrbench	514.0	points_0_1000	2025-09-17		"{""parameters"": ""9.8B"", ""org"": ""Huazhong University of Science and Technology""}"
-openvlm	LLaVA-v1-7B	mmmu_val	34.1	percent	2025-09-17		"{""parameters"": ""7.2B"", ""org"": ""University of Wisconsin-Madison""}"
-openvlm	LLaVA-v1-7B	mathvista	25.4	percent	2025-09-17		"{""parameters"": ""7.2B"", ""org"": ""University of Wisconsin-Madison""}"
-openvlm	LLaVA-v1-7B	ocrbench	269.0	points_0_1000	2025-09-17		"{""parameters"": ""7.2B"", ""org"": ""University of Wisconsin-Madison""}"
-openvlm	PandaGPT-13B	mmmu_val	32.9	percent	2025-09-17		"{""parameters"": ""14B"", ""org"": ""Tencent AI Lab""}"
-openvlm	PandaGPT-13B	mathvista	25.6	percent	2025-09-17		"{""parameters"": ""14B"", ""org"": ""Tencent AI Lab""}"
-openvlm	PandaGPT-13B	ocrbench	36.0	points_0_1000	2025-09-17		"{""parameters"": ""14B"", ""org"": ""Tencent AI Lab""}"
-openvlm	VisualGLM	mmmu_val	29.9	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""Tsinghua University""}"
-openvlm	VisualGLM	mathvista	23.9	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""Tsinghua University""}"
-openvlm	VisualGLM	ocrbench	170.0	points_0_1000	2025-09-17		"{""parameters"": ""8B"", ""org"": ""Tsinghua University""}"
-openvlm	Qwen-VL	mmmu_val	29.6	percent	2025-09-17		"{""parameters"": ""9.6B"", ""org"": ""Alibaba""}"
-openvlm	Qwen-VL	mathvista	18.1	percent	2025-09-17		"{""parameters"": ""9.6B"", ""org"": ""Alibaba""}"
-openvlm	Qwen-VL	ocrbench	127.0	points_0_1000	2025-09-17		"{""parameters"": ""9.6B"", ""org"": ""Alibaba""}"
-openvlm	MiniGPT-4-v1-7B	mmmu_val	23.6	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""King Abdullah University of Science and Technology""}"
-openvlm	MiniGPT-4-v1-7B	mathvista	21.3	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""King Abdullah University of Science and Technology""}"
-openvlm	MiniGPT-4-v1-7B	ocrbench	172.0	points_0_1000	2025-09-17		"{""parameters"": ""8B"", ""org"": ""King Abdullah University of Science and Technology""}"
-openvlm	MiniGPT-4-v2	mmmu_val	25.0	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""King Abdullah University of Science and Technology""}"
-openvlm	MiniGPT-4-v2	mathvista	24.0	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""King Abdullah University of Science and Technology""}"
-openvlm	MiniGPT-4-v2	ocrbench	31.0	points_0_1000	2025-09-17		"{""parameters"": ""8B"", ""org"": ""King Abdullah University of Science and Technology""}"
-openvlm	OpenFlamingo v2	mmmu_val	28.8	percent	2025-09-17		"{""parameters"": ""9B"", ""org"": ""The University of Washington""}"
-openvlm	OpenFlamingo v2	mathvista	19.9	percent	2025-09-17		"{""parameters"": ""9B"", ""org"": ""The University of Washington""}"
-openvlm	OpenFlamingo v2	ocrbench	149.0	points_0_1000	2025-09-17		"{""parameters"": ""9B"", ""org"": ""The University of Washington""}"
-openvlm	Mini-InternVL-Chat-2B-V1.5	mmmu_val	37.4	percent	2025-09-17		"{""parameters"": ""2B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	Mini-InternVL-Chat-2B-V1.5	mathvista	41.3	percent	2025-09-17		"{""parameters"": ""2B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	Mini-InternVL-Chat-2B-V1.5	ocrbench	652.0	points_0_1000	2025-09-17		"{""parameters"": ""2B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	Mini-InternVL-Chat-4B-V1.5	mmmu_val	45.1	percent	2025-09-17		"{""parameters"": ""4B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	Mini-InternVL-Chat-4B-V1.5	mathvista	55.0	percent	2025-09-17		"{""parameters"": ""4B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	Mini-InternVL-Chat-4B-V1.5	ocrbench	639.0	points_0_1000	2025-09-17		"{""parameters"": ""4B"", ""org"": ""Shanghai AI Laboratory & Sensetime & Tsinghua University""}"
-openvlm	GLM-4v-9B	mmmu_val	46.9	percent	2025-09-17		"{""parameters"": ""9B"", ""org"": ""Zhipu AI""}"
-openvlm	GLM-4v-9B	mathvista	52.2	percent	2025-09-17		"{""parameters"": ""9B"", ""org"": ""Zhipu AI""}"
-openvlm	GLM-4v-9B	ocrbench	776.0	points_0_1000	2025-09-17		"{""parameters"": ""9B"", ""org"": ""Zhipu AI""}"
-openvlm	LLaVA-Next-Llama3	mmmu_val	43.1	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Llama3	mathvista	37.7	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Llama3	ocrbench	531.0	points_0_1000	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Interleave-7B-DPO	mmmu_val	40.1	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Interleave-7B-DPO	mathvista	35.3	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Interleave-7B-DPO	ocrbench	460.0	points_0_1000	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Interleave-7B	mmmu_val	41.7	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Interleave-7B	mathvista	34.0	percent	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Interleave-7B	ocrbench	411.0	points_0_1000	2025-09-17		"{""parameters"": ""8B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Qwen-32B	mmmu_val	41.8	percent	2025-09-17		"{""parameters"": ""33B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Qwen-32B	mathvista	39.6	percent	2025-09-17		"{""parameters"": ""33B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-Next-Qwen-32B	ocrbench	384.0	points_0_1000	2025-09-17		"{""parameters"": ""33B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-OneVision-72B	mmmu_val	56.6	percent	2025-09-17		"{""parameters"": ""73B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-OneVision-72B	mathvista	68.4	percent	2025-09-17		"{""parameters"": ""73B"", ""org"": ""ByteDance""}"
-openvlm	LLaVA-OneVision-72B	ocrbench	741.0	points_0_1000	2025-09-17		"{""parameters"": ""73B"", ""org"": ""ByteDance""}"
-openvlm	RBDash-v1.5	mmmu_val	59.9	percent	2025-09-17		"{""parameters"": ""79B"", ""org"": ""DLUT""}"
-openvlm	RBDash-v1.5	mathvista	61.5	percent	2025-09-17		"{""parameters"": ""79B"", ""org"": ""DLUT""}"
-openvlm	RBDash-v1.5	ocrbench	657.0	points_0_1000	2025-09-17		"{""parameters"": ""79B"", ""org"": ""DLUT""}"
-openvlm	Kimi-VL-A3B-Thinking	mmmu_val	50.7	percent	2025-09-17		"{""parameters"": ""16.4B"", ""org"": ""moonshot.ai""}"
-openvlm	Kimi-VL-A3B-Thinking	mathvista	67.6	percent	2025-09-17		"{""parameters"": ""16.4B"", ""org"": ""moonshot.ai""}"
-openvlm	Kimi-VL-A3B-Thinking	ocrbench	825.0	points_0_1000	2025-09-17		"{""parameters"": ""16.4B"", ""org"": ""moonshot.ai""}"
-openvlm	QTuneVL1-2B	mmmu_val	44.7	percent	2025-09-17		"{""parameters"": ""2.21B"", ""org"": ""Reconova AI Lab""}"
-openvlm	QTuneVL1-2B	mathvista	48.8	percent	2025-09-17		"{""parameters"": ""2.21B"", ""org"": ""Reconova AI Lab""}"
-openvlm	QTuneVL1-2B	ocrbench	806.0	points_0_1000	2025-09-17		"{""parameters"": ""2.21B"", ""org"": ""Reconova AI Lab""}"
-openvlm	Long-VITA-16K	mmmu_val	53.9	percent	2025-09-17		"{""parameters"": ""14B"", ""org"": ""Tencent Youtu Lab & Nanjing University""}"
-openvlm	Long-VITA-16K	mathvista	64.8	percent	2025-09-17		"{""parameters"": ""14B"", ""org"": ""Tencent Youtu Lab & Nanjing University""}"
-openvlm	Long-VITA-16K	ocrbench	761.0	points_0_1000	2025-09-17		"{""parameters"": ""14B"", ""org"": ""Tencent Youtu Lab & Nanjing University""}"
-openvlm	HawkVL-2B	mmmu_val	43.6	percent	2025-09-17		"{""parameters"": ""2.44B"", ""org"": "" Reconova AI Lab & USTC""}"
-openvlm	HawkVL-2B	mathvista	43.3	percent	2025-09-17		"{""parameters"": ""2.44B"", ""org"": "" Reconova AI Lab & USTC""}"
-openvlm	HawkVL-2B	ocrbench	763.0	points_0_1000	2025-09-17		"{""parameters"": ""2.44B"", ""org"": "" Reconova AI Lab & USTC""}"
-openvlm	Ovis-U1-3B	mmmu_val	50.6	percent	2025-09-17		"{""parameters"": ""3.64B"", ""org"": ""Ovis Team, Alibaba Group""}"
-openvlm	Ovis-U1-3B	mathvista	68.9	percent	2025-09-17		"{""parameters"": ""3.64B"", ""org"": ""Ovis Team, Alibaba Group""}"
-openvlm	Ovis-U1-3B	ocrbench	881.0	points_0_1000	2025-09-17		"{""parameters"": ""3.64B"", ""org"": ""Ovis Team, Alibaba Group""}"
-livecodebench	Claude-3-Haiku	livecodebench	0.23901098901098902	fraction	2026-12-18		{}
-livecodebench	Claude-3.5-Sonnet-20241022	livecodebench	0.34835164835164834	fraction	2026-12-18		{}
-livecodebench	Claude-Opus-4	livecodebench	0.3846153846153846	fraction	2026-12-18		{}
-livecodebench	Claude-Opus-4 (Thinking)	livecodebench	0.5109890109890111	fraction	2026-12-18		{}
-livecodebench	Claude-Sonnet-4	livecodebench	0.4065934065934066	fraction	2026-12-18		{}
-livecodebench	Claude-Sonnet-4 (Thinking)	livecodebench	0.489010989010989	fraction	2026-12-18		{}
-livecodebench	GPT-4-Turbo-2024-04-09	livecodebench	0.27912087912087913	fraction	2026-12-18		{}
-livecodebench	GPT-4O-2024-08-06	livecodebench	0.2835164835164835	fraction	2026-12-18		{}
-livecodebench	GPT-4O-mini-2024-07-18	livecodebench	0.26703296703296703	fraction	2026-12-18		{}
-livecodebench	Gemini-2.5-Flash-04-17	livecodebench	0.5659340659340659	fraction	2026-12-18		{}
-livecodebench	Gemini-2.5-Flash-05-20	livecodebench	0.5934065934065934	fraction	2026-12-18		{}
-livecodebench	Gemini-2.5-Pro-05-06	livecodebench	0.6813186813186813	fraction	2026-12-18		{}
-livecodebench	Gemini-2.5-Pro-06-05	livecodebench	0.7417582417582418	fraction	2026-12-18		{}
-livecodebench	Grok-3-Mini (High)	livecodebench	0.6263736263736264	fraction	2026-12-18		{}
-livecodebench	O3 (High)	livecodebench	0.7197802197802197	fraction	2026-12-18		{}
-livecodebench	O3-Mini-2025-01-31 (High)	livecodebench	0.6538461538461539	fraction	2026-12-18		{}
-livecodebench	O3-Mini-2025-01-31 (Low)	livecodebench	0.5109890109890111	fraction	2026-12-18		{}
-livecodebench	O3-Mini-2025-01-31 (Med)	livecodebench	0.5659340659340659	fraction	2026-12-18		{}
-livecodebench	O4-Mini (High)	livecodebench	0.7582417582417582	fraction	2026-12-18		{}
-livecodebench	O4-Mini (Low)	livecodebench	0.6373626373626373	fraction	2026-12-18		{}
-livecodebench	O4-Mini (Medium)	livecodebench	0.7197802197802197	fraction	2026-12-18		{}
-livecodebench	XBai-o4-medium	livecodebench	0.6043956043956044	fraction	2026-12-18		{}
-vbench	HiDream-O1-Video	vbench_total	89.74	percent	2026-08-07		"{""sampled_by"": ""HiDream.ai"", ""evaluated_by"": ""VBench Team"", ""accessibility"": null, ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 89.73, ""quality_score"": 89.42, ""semantic_score"": 90.99}"
-vbench	LakeMeow	vbench_total	89.71	percent	2026-12-02		"{""sampled_by"": ""User Upload"", ""evaluated_by"": ""VBench Team"", ""accessibility"": null, ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 89.71, ""quality_score"": 89.42, ""semantic_score"": 90.88}"
-vbench	Vivy-R-Vision-3B	vbench_total	89.69	percent	2026-10-19		"{""sampled_by"": ""User Upload"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 89.69, ""quality_score"": 89.37, ""semantic_score"": 90.98}"
-vbench	IPOW	vbench_total	88.26	percent	2025-08-06		"{""sampled_by"": ""[IPOW](https://drive.google.com/drive/u/0/folders/1A47N1-CahUwy3pu_KwULiNXsEfqIgOQP)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 88.27, ""quality_score"": 87.83, ""semantic_score"": 90.01}"
-vbench	Vidu Q1 (2025-04-17)	vbench_total	87.41	percent	2025-04-21		"{""sampled_by"": ""[ShengShu Team](https://drive.google.com/drive/folders/15MntPOIUZXER4cCTZK8Yq97202PAlz10?usp=sharing)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 87.41, ""quality_score"": 87.28, ""semantic_score"": 87.94}"
-vbench	IPOC (2025-04-14)	vbench_total	86.57	percent	2025-04-14		"{""sampled_by"": ""[IPOC Team](https://drive.google.com/file/d/1YFSVvcEUfejmXZxHRuYh723R2Iv_NCU5/view?usp=sharing)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 86.57, ""quality_score"": 87.0, ""semantic_score"": 84.84}"
-vbench	JT3.5	vbench_total	86.47	percent	2025-07-30		"{""sampled_by"": ""[JiuTianCV](https://drive.google.com/drive/folders/1Qqb0OGgSxIRl1HSIT5i93NRcuhXNxGar)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Close Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 86.47, ""quality_score"": 87.04, ""semantic_score"": 84.19}"
-vbench	Wan2.1 (2025-02-24)	vbench_total	86.22	percent	2025-02-24		"{""sampled_by"": ""[Wan Team](https://drive.google.com/drive/folders/1c3RgpkQ5AMuYTZbCk7gkIVYvusjfrs_a)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 86.22, ""quality_score"": 86.66, ""semantic_score"": 84.44}"
-vbench	IPOC	vbench_total	85.71	percent	2025-02-28		"{""sampled_by"": ""[IPOC Team](https://drive.google.com/file/d/1yG4Rb6x6ij2E_0I-5eoZ0v-KSk0cgriQ/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Close Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 85.71, ""quality_score"": 86.11, ""semantic_score"": 84.09}"
-vbench	MiracleVision V5	vbench_total	85.23	percent	2025-01-21		"{""sampled_by"": ""[MVV Team](https://drive.google.com/file/d/18gen90zZOaRBe7IuukqaJOj60Aedl8Vb/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 85.23, ""quality_score"": 86.68, ""semantic_score"": 79.43}"
-vbench	Veo 3	vbench_total	85.06	percent	2025-08-06		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/16EWQAHzQtozM9tezyBGQrzMsWZCS-LkM)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 85.06, ""quality_score"": 85.7, ""semantic_score"": 82.49}"
-vbench	LanDiff	vbench_total	84.87	percent	2025-08-06		"{""sampled_by"": ""[LanDiff Team](https://drive.google.com/drive/folders/1acFlUVpmk7I_kHyJlUAkFnzhC7Z6sXsL)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 84.87, ""quality_score"": 85.41, ""semantic_score"": 82.73}"
-vbench	Wan2.1	vbench_total	84.7	percent	2025-01-08		"{""sampled_by"": ""[Wan Team](https://drive.google.com/drive/u/1/folders/1GHH7xOQCPb0kRjlyzH9APaddAw_hFRla)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 84.71, ""quality_score"": 85.65, ""semantic_score"": 80.95}"
-vbench	Open-Sora-2.0 (2025-03-18)	vbench_total	84.34	percent	2025-03-31		"{""sampled_by"": ""[Open-Sora Team](https://drive.google.com/file/d/1iNBcAGakVLZge9BtIFgwccR0RD9w52it/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 84.34, ""quality_score"": 85.4, ""semantic_score"": 80.12}"
-vbench	Sora	vbench_total	84.28	percent	2025-01-14		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/u/1/folders/1ZxANm9HssrOY7aPAKRi579eJaQV6fsbk)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 84.28, ""quality_score"": 85.51, ""semantic_score"": 79.35}"
-vbench	CausVid(2025-01-02 5s)	vbench_total	84.27	percent	2025-01-02		"{""sampled_by"": ""[CausVid Team](https://drive.google.com/drive/u/1/folders/1SHD4CFuzBXLrsk1_fmQFBz7wvUvedY2O)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Close Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 84.27, ""quality_score"": 85.65, ""semantic_score"": 78.74}"
-vbench	Wan2.2-T2V-A14B (Qwen prompt-optimized)	vbench_total	84.23	percent	2026-02-18		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1ZOzQDrMWpdMXfG6CLSjJFGqUdkspXBwq)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 84.23, ""quality_score"": 85.42, ""semantic_score"": 79.5}"
-vbench	CausVid	vbench_total	83.88	percent	2024-12-07		"{""sampled_by"": ""[CausVid Team](https://drive.google.com/drive/u/1/folders/1mmitg-4f6OWDZIdmSu2iNXrkcsVCT_5B)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Close Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 83.88, ""quality_score"": 85.21, ""semantic_score"": 78.56}"
-vbench	Luma	vbench_total	83.61	percent	2025-01-14		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1NuL9oRIMPuPk98PfI0lA34LL6XLtjMnr/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 83.61, ""quality_score"": 83.47, ""semantic_score"": 84.17}"
-vbench	Hunyuan Video (2025-05-22)	vbench_total	83.43	percent	2025-05-22		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1TFBwX9BFt75DSpbrYARfo5w92wf1Vy8X)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 83.43, ""quality_score"": 85.07, ""semantic_score"": 76.87}"
-vbench	EasyAnimateV5.1	vbench_total	83.42	percent	2025-01-22		"{""sampled_by"": ""[EasyAnimate Team](https://drive.google.com/file/d/1prDDDov2rRObcTvnq6jNvmSjfNm5jUe7/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 83.43, ""quality_score"": 85.03, ""semantic_score"": 77.01}"
-vbench	MiniMax-Video-01	vbench_total	83.41	percent	2024-10-01		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/16U3ANjXcRhFaC78zqF9pVL1B-H-PIV5c/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 83.41, ""quality_score"": 84.85, ""semantic_score"": 77.64}"
-vbench	Kling 1.6	vbench_total	83.4	percent	2025-05-08		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/u/0/folders/1DGnYY6yu_0DwtLevxYuNDcP69egQSWva)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 83.4, ""quality_score"": 85.0, ""semantic_score"": 76.99}"
-vbench	STIV (Apple)	vbench_total	83.35	percent	2024-12-19		"{""sampled_by"": ""[Apple Team](https://drive.google.com/file/d/19ENw3mbyhz-JjW4ddWypJ8x6xvWOHsyr/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Close Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 83.35, ""quality_score"": 84.8, ""semantic_score"": 77.57}"
-vbench	AccVideo	vbench_total	83.28	percent	2025-03-31		"{""sampled_by"": ""[AccVideo Team](https://drive.google.com/drive/folders/1GN6x-jKvZjW_UK87McJwZw8jexaRH23S?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 83.28, ""quality_score"": 84.58, ""semantic_score"": 78.06}"
-vbench	Gen-3 (2024-07)	vbench_total	82.32	percent	2024-07-25		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/u/0/folders/1AFV48EOAXydz2ZB-q2ml7b0ojYrAsl-K)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 82.32, ""quality_score"": 84.11, ""semantic_score"": 75.17}"
-vbench	Vchitect-2.0 (VEnhancer)	vbench_total	82.24	percent	2024-09-20		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1G7M_cz1VoigVQLCuSL9lPSX_Yv6N8Vb_?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 82.24, ""quality_score"": 83.53, ""semantic_score"": 77.06}"
-vbench	CogVideoX1.5-5B (5s SAT prompt-optimized)	vbench_total	82.17	percent	2024-11-15		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/13beSJsoQiJpjS5LiIqeZP3X7TXs2CJRe/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 82.17, ""quality_score"": 82.78, ""semantic_score"": 79.76}"
-vbench	Jimeng	vbench_total	81.97	percent	2024-11-15		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1lPJp8qspt5h6H6OTX37-BSl73DlLezOL?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 81.97, ""quality_score"": 83.29, ""semantic_score"": 76.69}"
-vbench	RepVideo	vbench_total	81.94	percent	2025-01-16		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1H4eL4SOgidlOZeFPhX_4nzef7OGqpOQM/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 81.95, ""quality_score"": 82.7, ""semantic_score"": 78.91}"
-vbench	Vidu	vbench_total	81.89	percent	2024-11-15		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1s_kH08rHeHxTcNH07cyWCiv48_vhDxFc/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 81.89, ""quality_score"": 83.86, ""semantic_score"": 74.05}"
-vbench	Kling (2024-07 high-performance mode)	vbench_total	81.85	percent	2024-08-01		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/u/1/folders/1g5Y9j2gb9I5FUg4Ql28jSCCPH-Pv-HDg)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 81.84, ""quality_score"": 83.39, ""semantic_score"": 75.68}"
-vbench	MAGI-T2V-24B-distill	vbench_total	81.83	percent	2025-08-06		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1B_mf_2xOozMrEoKjZgQwDFotUqlTuD_Z)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 81.83, ""quality_score"": 84.69, ""semantic_score"": 70.37}"
-vbench	CogVideoX-5B (SAT prompt-optimized)	vbench_total	81.61	percent	2024-09-02		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/11KOdeSHxjRqplpy3sYNsQtJyYm416sTk/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 81.61, ""quality_score"": 82.76, ""semantic_score"": 77.04}"
-vbench	Vchitect-2.0-2B	vbench_total	81.57	percent	2024-09-16		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1wy52woeJ3Tf3G54TyrjHtFP94oRVYFdF/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 81.57, ""quality_score"": 82.51, ""semantic_score"": 77.79}"
-vbench	CogVideoX-2B (SAT prompt-optimized)	vbench_total	80.91	percent	2024-08-19		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1zuQ47Uvze4157o4YMta0Zqz9G8TdHcXZ/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 80.91, ""quality_score"": 82.18, ""semantic_score"": 75.83}"
-vbench	Pika-1.0 (2024-06)	vbench_total	80.69	percent	2024-07-29		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1FH157pt3KSy7O9HqSF6V9_CxMXijbAXK/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 80.68, ""quality_score"": 82.91, ""semantic_score"": 71.77}"
-vbench	Gen-2 (2023-12)	vbench_total	80.58	percent	2024-01-19		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1tPL_PMmnBM4518UNiu52nhQCbUmF0A8q/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 80.58, ""quality_score"": 82.46, ""semantic_score"": 73.03}"
-vbench	VideoCrafter-2.0	vbench_total	80.44	percent	2024-04-19		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/17podJKS0tbfUS8dVAPNyDv4vYo4dIDqL/view?usp=sharing)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 80.44, ""quality_score"": 82.2, ""semantic_score"": 73.42}"
-vbench	Pika Beta (2023-12)	vbench_total	80.4	percent	2024-01-19		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1G2VVD5ArLxYtKeAVdANnxNNAPlP2bbZO/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 80.4, ""quality_score"": 82.68, ""semantic_score"": 71.26}"
-vbench	Mochi-1	vbench_total	80.13	percent	2024-11-07		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1H-iSGNs9l9FGIsc-8iFHqAguNol26-bz/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 80.13, ""quality_score"": 82.64, ""semantic_score"": 70.08}"
-vbench	OpenSora V1.2 (8s)	vbench_total	79.76	percent	2024-09-02		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1NMIKt3v01xsR6C32hTMt9ZRmRtSHo-uz/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 79.76, ""quality_score"": 81.35, ""semantic_score"": 73.39}"
-vbench	VideoCrafter-1.0	vbench_total	79.72	percent	2024-01-19		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1FCRj48-Yv7LM7XGgfDCvIo7Kb9EId5KX/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 79.72, ""quality_score"": 81.59, ""semantic_score"": 72.22}"
-vbench	LTX-2 (Diffusers) (w/o prompt-optimized)	vbench_total	79.35	percent	2026-02-04		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/14UgMZ-e9_PYgEeOmlpGvYHFFnY7bFHi1)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 79.35, ""quality_score"": 84.1, ""semantic_score"": 60.34}"
-vbench	Show-1	vbench_total	78.93	percent	2024-01-19		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1QOInCcCI04LQ38BiY0o4oLehAFQfiVh2/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 78.93, ""quality_score"": 80.42, ""semantic_score"": 72.98}"
-vbench	OpenSoraPlan V1.1	vbench_total	78.0	percent	2024-07-17		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1zsg-HPiqYZJoryTXw6cG_9deBlIbZN87/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 78.0, ""quality_score"": 80.91, ""semantic_score"": 66.38}"
-vbench	MAGI-T2V-4.5B-distill	vbench_total	77.92	percent	2025-06-10		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/u/0/folders/1Bt6pDZ5V8IozbpNxPp3GQqItjZRGC2JC)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 77.92, ""quality_score"": 80.98, ""semantic_score"": 65.68}"
-vbench	HiGen	vbench_total	77.34	percent	2024-06-20		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1Y1rgLfXe5bC8IJwU5RErbOlCO4OyPqFU/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 77.34, ""quality_score"": 80.35, ""semantic_score"": 65.27}"
-vbench	OpenSoraPlan V1.3	vbench_total	77.23	percent	2024-11-07		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1VHqTvac__eWeX4PBCxoYoaWwx5UGHkuy/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 77.23, ""quality_score"": 80.14, ""semantic_score"": 65.62}"
-vbench	LaVie-Interpolation	vbench_total	77.11	percent	2024-02-17		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1Tbw6FBYp_VxeFGoChebFhBr7ewSc9uFv/view?usp=sharing)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 77.11, ""quality_score"": 79.06, ""semantic_score"": 69.28}"
-vbench	LaVie	vbench_total	77.08	percent	2023-11-23		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1hviZzsInIgJA96ppVj4B2DHhTZWeM4nc/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 77.08, ""quality_score"": 78.78, ""semantic_score"": 70.31}"
-vbench	InstructVideo (ModelScope)	vbench_total	76.61	percent	2024-07-09		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1OiDttO6_xEqHweyjPmiq1JiibZfmIKSw/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 76.62, ""quality_score"": 81.57, ""semantic_score"": 56.81}"
-vbench	OpenSoraPlan V1.2	vbench_total	75.98	percent	2024-10-29		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1HLiO-_OhKGElfxgIQwXhzlSa8XqVrGQr/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 75.98, ""quality_score"": 81.51, ""semantic_score"": 53.88}"
-vbench	Open-Sora	vbench_total	75.91	percent	2024-04-20		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1LCyTaVT_N_sM3HkSF1lPIPC0w80fqkEe/view?usp=sharing)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 75.91, ""quality_score"": 78.81, ""semantic_score"": 64.28}"
-vbench	OpenSora V1.1	vbench_total	75.66	percent	2024-07-17		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1mGxjDIf7IT_mNibG8Nmg3E1WcXYRVDoo/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 75.66, ""quality_score"": 77.74, ""semantic_score"": 67.35}"
-vbench	TF-T2V	vbench_total	75.38	percent	2024-06-20		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/125O9CIZrFcgFGwBHzXhEGn5RysSLNbcv/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 75.38, ""quality_score"": 80.05, ""semantic_score"": 56.69}"
-vbench	VideoCrafter-0.9	vbench_total	73.02	percent	2023-11-23		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1VoNPAttMFOV_6FIYCGW4fzFE9m18Ry22/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 73.02, ""quality_score"": 74.92, ""semantic_score"": 65.46}"
-vbench	Mira	vbench_total	71.87	percent	2024-07-17		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1lx0evF0HN0jY3FQ41RhQL9UJbOa-gve6/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 71.86, ""quality_score"": 78.78, ""semantic_score"": 44.21}"
-vbench	CogVideo	vbench_total	67.01	percent	2023-11-23		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1-oAHf6inm4CFeldKktWerXkjwQ_q26Ic/view?usp=drive_link)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 67.02, ""quality_score"": 72.06, ""semantic_score"": 46.83}"
-vbench	DreamX-World-1.0	vbench_i2v	90.49	percent	2026-05-20		"{""sampled_by"": ""DreamX-World"", ""evaluated_by"": ""DreamX-World"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 90.49, ""i2v_score"": 97.74, ""quality_score"": 83.24}"
-vbench	Vivy-R-Vision-3B	vbench_i2v	90.21	percent	2026-10-19		"{""sampled_by"": ""User Upload"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 90.21, ""i2v_score"": 97.84, ""quality_score"": 82.58}"
-vbench	ToMoviee-2.0	vbench_i2v	89.76	percent	 2025-09-0		"{""sampled_by"": ""[Wondershare](https://drive.google.com/drive/folders/1BBlqlfgztFBtwnUZ555HRL2ay6t5T0ds)"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Close Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 89.75, ""i2v_score"": 98.45, ""quality_score"": 81.06}"
-vbench	Steamer-I2V	vbench_i2v	89.38	percent	2025-05-17		"{""sampled_by"": ""Steamer Team"", ""evaluated_by"": ""Steamer Team"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 89.38, ""i2v_score"": 96.52, ""quality_score"": 82.24}"
-vbench	Magi-1	vbench_i2v	89.28	percent	2025-04-21		"{""sampled_by"": ""Sand.ai"", ""evaluated_by"": ""Sand.ai"", ""accessibility"": ""Open Source"", ""certification"": null, ""recomputed_total"": 89.28, ""i2v_score"": 96.12, ""quality_score"": 82.44}"
-vbench	Pi	vbench_i2v	89.08	percent	2025-03-18		"{""sampled_by"": ""Tuling Team"", ""evaluated_by"": ""Tuling Team"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 89.08, ""i2v_score"": 96.21, ""quality_score"": 81.95}"
-vbench	JT-CV	vbench_i2v	88.95	percent	2026-03-24		"{""sampled_by"": ""JiuTianCV"", ""evaluated_by"": ""JiuTianCV"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 88.95, ""i2v_score"": 97.43, ""quality_score"": 80.46}"
-vbench	Wan2.2-TI2V-5B (Qwen prompt-optimized)	vbench_i2v	88.8	percent	2026-02-12		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1iiBmYK58ZUSbSpQ6OL3gMunHUc2TUU53)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 88.8, ""i2v_score"": 96.31, ""quality_score"": 81.3}"
-vbench	MUG-V	vbench_i2v	88.46	percent	2025-04-25		"{""sampled_by"": ""Shopee-MUG"", ""evaluated_by"": ""Shopee-MUG"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 88.46, ""i2v_score"": 95.37, ""quality_score"": 81.55}"
-vbench	Dynamic-I2V-5B	vbench_i2v	88.45	percent	2025-05-28		"{""sampled_by"": ""OPPO AI Center"", ""evaluated_by"": ""OPPO AI Center"", ""accessibility"": ""2025-05-28"", ""certification"": null, ""recomputed_total"": 88.45, ""i2v_score"": 98.12, ""quality_score"": 78.78}"
-vbench	Gen-4-I2V	vbench_i2v	88.27	percent	2025-05-20		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1JpSUBvWhL7sZW96PxH8ayb252ohgJdPL)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""API"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 88.27, ""i2v_score"": 95.65, ""quality_score"": 80.89}"
-vbench	CogVideoSFT	vbench_i2v	87.98	percent	2024-10-23		"{""sampled_by"": ""GaoDeI2V"", ""evaluated_by"": "" GaoDeI2V"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 87.98, ""i2v_score"": 97.18, ""quality_score"": 78.77}"
-vbench	DynamiCrafter-1024	vbench_i2v	87.76	percent	 2024-07-2		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1VPbIoXHNYBxUjq5D53VpulrxA0adNADW)"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 87.76, ""i2v_score"": 95.02, ""quality_score"": 80.5}"
-vbench	LTX-2-I2V (w/o prompt-optimized)	vbench_i2v	87.59	percent	2026-02-06		"{""sampled_by"": ""[VBench Team](https://drive.google.com/drive/folders/1Kd5piR4qf6GTv4cXuQUNIAvYWub7b37x)"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 87.58, ""i2v_score"": 96.53, ""quality_score"": 78.64}"
-vbench	DynamiCrafter-CIL-512	vbench_i2v	87.45	percent	2024-11-19		"{""sampled_by"": ""CIL Team"", ""evaluated_by"": "" CIL Team"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 87.45, ""i2v_score"": 92.75, ""quality_score"": 82.15}"
-vbench	Pusa-V1.0	vbench_i2v	87.32	percent	2025-07-28		"{""sampled_by"": ""Pusa Team"", ""evaluated_by"": ""Pusa Team"", ""accessibility"": ""2025-07-22"", ""certification"": null, ""recomputed_total"": 87.32, ""i2v_score"": 94.83, ""quality_score"": 79.8}"
-vbench	DynamiCrafter-512	vbench_i2v	86.99	percent	2024-07-22		"{""sampled_by"": ""VBench Team"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 86.99, ""i2v_score"": 93.53, ""quality_score"": 80.46}"
-vbench	STIV (Apple)	vbench_i2v	86.73	percent	2024-12-20		"{""sampled_by"": ""Apple"", ""evaluated_by"": "" Apple"", ""accessibility"": ""Close Source"", ""certification"": null, ""recomputed_total"": 86.73, ""i2v_score"": 93.48, ""quality_score"": 79.98}"
-vbench	Animate-Anything	vbench_i2v	86.48	percent	2024-07-22		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1uFteS9Aq4kiNhFYeo7Ox1zEKXy_J4bvF/view?usp=sharing)"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 86.48, ""i2v_score"": 94.25, ""quality_score"": 78.71}"
-vbench	I2VGen-XL(trim-last-two-frames)	vbench_i2v	86.09	percent	2024-07-22		"{""sampled_by"": ""VBench Team"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 86.09, ""i2v_score"": 92.98, ""quality_score"": 79.21}"
-vbench	SEINE-512x512	vbench_i2v	85.52	percent	2024-07-22		"{""sampled_by"": ""VBench Team"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 85.52, ""i2v_score"": 92.67, ""quality_score"": 78.37}"
-vbench	DynamiCrafter-256	vbench_i2v	85.25	percent	 2024-07-2		"{""sampled_by"": ""VBench Team"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 85.25, ""i2v_score"": 93.02, ""quality_score"": 77.49}"
-vbench	SEINE-512x320	vbench_i2v	84.88	percent	 2024-07-2		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1W-WTnYZXlwHWdYx_4m3qxmU20uHDQExG/view?usp=sharing)"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 84.88, ""i2v_score"": 92.39, ""quality_score"": 77.37}"
-vbench	VISTA	vbench_i2v	84.29	percent	2025-06-18		"{""sampled_by"": ""BDWK"", ""evaluated_by"": ""BDWK"", ""accessibility"": null, ""certification"": null, ""recomputed_total"": 84.29, ""i2v_score"": 88.42, ""quality_score"": 80.16}"
-vbench	ConsistI2V	vbench_i2v	84.07	percent	2024-07-22		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/1xAZLefw42_cZPu5lOTt-VkV5B93szmDs/view?usp=sharing)"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 84.07, ""i2v_score"": 91.91, ""quality_score"": 76.22}"
-vbench	VideoCrafter-I2V	vbench_i2v	82.57	percent	2024-07-22		"{""sampled_by"": ""[VBench Team](https://drive.google.com/file/d/11cgACr--DfOvEo-tFmOLWzLAnf3TC3bz/view?usp=sharing)"", ""evaluated_by"": "" VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd47 Gold"", ""recomputed_total"": 82.57, ""i2v_score"": 86.31, ""quality_score"": 78.84}"
+openvlm	InternVL-Chat-V1.5	mmmu_val		percent	2025-09-17		
+openvlm	InternVL-Chat-V1.5	mathvista		percent	2025-09-17		
+openvlm	InternVL-Chat-V1.5	ocrbench		points_0_1000	2025-09-17		
+openvlm	TransCore-M	mmmu_val		percent	2025-09-17		
+openvlm	TransCore-M	mathvista		percent	2025-09-17		
+openvlm	TransCore-M	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Yi-34B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Yi-34B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Yi-34B	ocrbench		points_0_1000	2025-09-17		
+openvlm	InternLM-XComposer2	mmmu_val		percent	2025-09-17		
+openvlm	InternLM-XComposer2	mathvista		percent	2025-09-17		
+openvlm	InternLM-XComposer2	ocrbench		points_0_1000	2025-09-17		
+openvlm	InternLM-XComposer2-4KHD	mmmu_val		percent	2025-09-17		
+openvlm	InternLM-XComposer2-4KHD	mathvista		percent	2025-09-17		
+openvlm	InternLM-XComposer2-4KHD	ocrbench		points_0_1000	2025-09-17		
+openvlm	WeMM	mmmu_val		percent	2025-09-17		
+openvlm	WeMM	mathvista		percent	2025-09-17		
+openvlm	WeMM	ocrbench		points_0_1000	2025-09-17		
+openvlm	XVERSE-V-13B	mmmu_val		percent	2025-09-17		
+openvlm	XVERSE-V-13B	mathvista		percent	2025-09-17		
+openvlm	XVERSE-V-13B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-InternLM2-20B (QLoRA)	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-InternLM2-20B (QLoRA)	mathvista		percent	2025-09-17		
+openvlm	LLaVA-InternLM2-20B (QLoRA)	ocrbench		points_0_1000	2025-09-17		
+openvlm	InternLM-XComposer	mmmu_val		percent	2025-09-17		
+openvlm	InternLM-XComposer	mathvista		percent	2025-09-17		
+openvlm	InternLM-XComposer	ocrbench		points_0_1000	2025-09-17		
+openvlm	CogVLM2-19B-Chat	mmmu_val		percent	2025-09-17		
+openvlm	CogVLM2-19B-Chat	mathvista		percent	2025-09-17		
+openvlm	CogVLM2-19B-Chat	ocrbench		points_0_1000	2025-09-17		
+openvlm	InternLM-XComposer2-1.8B	mmmu_val		percent	2025-09-17		
+openvlm	InternLM-XComposer2-1.8B	mathvista		percent	2025-09-17		
+openvlm	InternLM-XComposer2-1.8B	ocrbench		points_0_1000	2025-09-17		
+openvlm	Monkey-Chat	mmmu_val		percent	2025-09-17		
+openvlm	Monkey-Chat	mathvista		percent	2025-09-17		
+openvlm	Monkey-Chat	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Vicuna-13B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Vicuna-13B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Vicuna-13B	ocrbench		points_0_1000	2025-09-17		
+openvlm	ShareGPT4V-13B	mmmu_val		percent	2025-09-17		
+openvlm	ShareGPT4V-13B	mathvista		percent	2025-09-17		
+openvlm	ShareGPT4V-13B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Mistral-7B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Mistral-7B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Mistral-7B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Vicuna-7B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Vicuna-7B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Vicuna-7B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-v1.5-13B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-v1.5-13B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-v1.5-13B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-InternLM-7B (QLoRA)	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-InternLM-7B (QLoRA)	mathvista		percent	2025-09-17		
+openvlm	LLaVA-InternLM-7B (QLoRA)	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-v1.5-13B (QLoRA)	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-v1.5-13B (QLoRA)	mathvista		percent	2025-09-17		
+openvlm	LLaVA-v1.5-13B (QLoRA)	ocrbench		points_0_1000	2025-09-17		
+openvlm	mPLUG-Owl2	mmmu_val		percent	2025-09-17		
+openvlm	mPLUG-Owl2	mathvista		percent	2025-09-17		
+openvlm	mPLUG-Owl2	ocrbench		points_0_1000	2025-09-17		
+openvlm	CogVLM-17B-Chat	mmmu_val		percent	2025-09-17		
+openvlm	CogVLM-17B-Chat	mathvista		percent	2025-09-17		
+openvlm	CogVLM-17B-Chat	ocrbench		points_0_1000	2025-09-17		
+openvlm	Emu2_chat	mmmu_val		percent	2025-09-17		
+openvlm	Emu2_chat	mathvista		percent	2025-09-17		
+openvlm	Emu2_chat	ocrbench		points_0_1000	2025-09-17		
+openvlm	Qwen-VL-Chat	mmmu_val		percent	2025-09-17		
+openvlm	Qwen-VL-Chat	mathvista		percent	2025-09-17		
+openvlm	Qwen-VL-Chat	ocrbench		points_0_1000	2025-09-17		
+openvlm	Monkey	mmmu_val		percent	2025-09-17		
+openvlm	Monkey	mathvista		percent	2025-09-17		
+openvlm	Monkey	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-v1-7B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-v1-7B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-v1-7B	ocrbench		points_0_1000	2025-09-17		
+openvlm	PandaGPT-13B	mmmu_val		percent	2025-09-17		
+openvlm	PandaGPT-13B	mathvista		percent	2025-09-17		
+openvlm	PandaGPT-13B	ocrbench		points_0_1000	2025-09-17		
+openvlm	VisualGLM	mmmu_val		percent	2025-09-17		
+openvlm	VisualGLM	mathvista		percent	2025-09-17		
+openvlm	VisualGLM	ocrbench		points_0_1000	2025-09-17		
+openvlm	Qwen-VL	mmmu_val		percent	2025-09-17		
+openvlm	Qwen-VL	mathvista		percent	2025-09-17		
+openvlm	Qwen-VL	ocrbench		points_0_1000	2025-09-17		
+openvlm	MiniGPT-4-v1-7B	mmmu_val		percent	2025-09-17		
+openvlm	MiniGPT-4-v1-7B	mathvista		percent	2025-09-17		
+openvlm	MiniGPT-4-v1-7B	ocrbench		points_0_1000	2025-09-17		
+openvlm	MiniGPT-4-v2	mmmu_val		percent	2025-09-17		
+openvlm	MiniGPT-4-v2	mathvista		percent	2025-09-17		
+openvlm	MiniGPT-4-v2	ocrbench		points_0_1000	2025-09-17		
+openvlm	OpenFlamingo v2	mmmu_val		percent	2025-09-17		
+openvlm	OpenFlamingo v2	mathvista		percent	2025-09-17		
+openvlm	OpenFlamingo v2	ocrbench		points_0_1000	2025-09-17		
+openvlm	Mini-InternVL-Chat-2B-V1.5	mmmu_val		percent	2025-09-17		
+openvlm	Mini-InternVL-Chat-2B-V1.5	mathvista		percent	2025-09-17		
+openvlm	Mini-InternVL-Chat-2B-V1.5	ocrbench		points_0_1000	2025-09-17		
+openvlm	Mini-InternVL-Chat-4B-V1.5	mmmu_val		percent	2025-09-17		
+openvlm	Mini-InternVL-Chat-4B-V1.5	mathvista		percent	2025-09-17		
+openvlm	Mini-InternVL-Chat-4B-V1.5	ocrbench		points_0_1000	2025-09-17		
+openvlm	GLM-4v-9B	mmmu_val		percent	2025-09-17		
+openvlm	GLM-4v-9B	mathvista		percent	2025-09-17		
+openvlm	GLM-4v-9B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Llama3	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Llama3	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Llama3	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Interleave-7B-DPO	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Interleave-7B-DPO	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Interleave-7B-DPO	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Interleave-7B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Interleave-7B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Interleave-7B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-Next-Qwen-32B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-Next-Qwen-32B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-Next-Qwen-32B	ocrbench		points_0_1000	2025-09-17		
+openvlm	LLaVA-OneVision-72B	mmmu_val		percent	2025-09-17		
+openvlm	LLaVA-OneVision-72B	mathvista		percent	2025-09-17		
+openvlm	LLaVA-OneVision-72B	ocrbench		points_0_1000	2025-09-17		
+openvlm	RBDash-v1.5	mmmu_val		percent	2025-09-17		
+openvlm	RBDash-v1.5	mathvista		percent	2025-09-17		
+openvlm	RBDash-v1.5	ocrbench		points_0_1000	2025-09-17		
+openvlm	Kimi-VL-A3B-Thinking	mmmu_val		percent	2025-09-17		
+openvlm	Kimi-VL-A3B-Thinking	mathvista		percent	2025-09-17		
+openvlm	Kimi-VL-A3B-Thinking	ocrbench		points_0_1000	2025-09-17		
+openvlm	QTuneVL1-2B	mmmu_val		percent	2025-09-17		
+openvlm	QTuneVL1-2B	mathvista		percent	2025-09-17		
+openvlm	QTuneVL1-2B	ocrbench		points_0_1000	2025-09-17		
+openvlm	Long-VITA-16K	mmmu_val		percent	2025-09-17		
+openvlm	Long-VITA-16K	mathvista		percent	2025-09-17		
+openvlm	Long-VITA-16K	ocrbench		points_0_1000	2025-09-17		
+openvlm	HawkVL-2B	mmmu_val		percent	2025-09-17		
+openvlm	HawkVL-2B	mathvista		percent	2025-09-17		
+openvlm	HawkVL-2B	ocrbench		points_0_1000	2025-09-17		
+openvlm	Ovis-U1-3B	mmmu_val		percent	2025-09-17		
+openvlm	Ovis-U1-3B	mathvista		percent	2025-09-17		
+openvlm	Ovis-U1-3B	ocrbench		points_0_1000	2025-09-17		
+livecodebench	Claude-3-Haiku	livecodebench		fraction	2026-12-18		
+livecodebench	Claude-3.5-Sonnet-20241022	livecodebench		fraction	2026-12-18		
+livecodebench	Claude-Opus-4	livecodebench		fraction	2026-12-18		
+livecodebench	Claude-Opus-4 (Thinking)	livecodebench		fraction	2026-12-18		
+livecodebench	Claude-Sonnet-4	livecodebench		fraction	2026-12-18		
+livecodebench	Claude-Sonnet-4 (Thinking)	livecodebench		fraction	2026-12-18		
+livecodebench	GPT-4-Turbo-2024-04-09	livecodebench		fraction	2026-12-18		
+livecodebench	GPT-4O-2024-08-06	livecodebench		fraction	2026-12-18		
+livecodebench	GPT-4O-mini-2024-07-18	livecodebench		fraction	2026-12-18		
+livecodebench	Gemini-2.5-Flash-04-17	livecodebench		fraction	2026-12-18		
+livecodebench	Gemini-2.5-Flash-05-20	livecodebench		fraction	2026-12-18		
+livecodebench	Gemini-2.5-Pro-05-06	livecodebench		fraction	2026-12-18		
+livecodebench	Gemini-2.5-Pro-06-05	livecodebench		fraction	2026-12-18		
+livecodebench	Grok-3-Mini (High)	livecodebench		fraction	2026-12-18		
+livecodebench	O3 (High)	livecodebench		fraction	2026-12-18		
+livecodebench	O3-Mini-2025-01-31 (High)	livecodebench		fraction	2026-12-18		
+livecodebench	O3-Mini-2025-01-31 (Low)	livecodebench		fraction	2026-12-18		
+livecodebench	O3-Mini-2025-01-31 (Med)	livecodebench		fraction	2026-12-18		
+livecodebench	O4-Mini (High)	livecodebench		fraction	2026-12-18		
+livecodebench	O4-Mini (Low)	livecodebench		fraction	2026-12-18		
+livecodebench	O4-Mini (Medium)	livecodebench		fraction	2026-12-18		
+livecodebench	XBai-o4-medium	livecodebench		fraction	2026-12-18		
+vbench	HiDream-O1-Video	vbench_total		percent	2026-08-07		
+vbench	LakeMeow	vbench_total		percent	2026-12-02		
+vbench	Vivy-R-Vision-3B	vbench_total		percent	2026-10-19		
+vbench	IPOW	vbench_total		percent	2025-08-06		
+vbench	Vidu Q1 (2025-04-17)	vbench_total		percent	2025-04-21		
+vbench	IPOC (2025-04-14)	vbench_total		percent	2025-04-14		
+vbench	JT3.5	vbench_total		percent	2025-07-30		
+vbench	Wan2.1 (2025-02-24)	vbench_total		percent	2025-02-24		
+vbench	IPOC	vbench_total		percent	2025-02-28		
+vbench	MiracleVision V5	vbench_total		percent	2025-01-21		
+vbench	Veo 3	vbench_total		percent	2025-08-06		
+vbench	LanDiff	vbench_total		percent	2025-08-06		
+vbench	Wan2.1	vbench_total		percent	2025-01-08		
+vbench	Open-Sora-2.0 (2025-03-18)	vbench_total		percent	2025-03-31		
+vbench	Sora	vbench_total		percent	2025-01-14		
+vbench	CausVid(2025-01-02 5s)	vbench_total		percent	2025-01-02		
+vbench	Wan2.2-T2V-A14B (Qwen prompt-optimized)	vbench_total		percent	2026-02-18		
+vbench	CausVid	vbench_total		percent	2024-12-07		
+vbench	Luma	vbench_total		percent	2025-01-14		
+vbench	Hunyuan Video (2025-05-22)	vbench_total		percent	2025-05-22		
+vbench	EasyAnimateV5.1	vbench_total		percent	2025-01-22		
+vbench	MiniMax-Video-01	vbench_total		percent	2024-10-01		
+vbench	Kling 1.6	vbench_total		percent	2025-05-08		
+vbench	STIV (Apple)	vbench_total		percent	2024-12-19		
+vbench	AccVideo	vbench_total		percent	2025-03-31		
+vbench	Gen-3 (2024-07)	vbench_total		percent	2024-07-25		
+vbench	Vchitect-2.0 (VEnhancer)	vbench_total		percent	2024-09-20		
+vbench	CogVideoX1.5-5B (5s SAT prompt-optimized)	vbench_total		percent	2024-11-15		
+vbench	Jimeng	vbench_total		percent	2024-11-15		
+vbench	RepVideo	vbench_total		percent	2025-01-16		
+vbench	Vidu	vbench_total		percent	2024-11-15		
+vbench	Kling (2024-07 high-performance mode)	vbench_total		percent	2024-08-01		
+vbench	MAGI-T2V-24B-distill	vbench_total		percent	2025-08-06		
+vbench	CogVideoX-5B (SAT prompt-optimized)	vbench_total		percent	2024-09-02		
+vbench	Vchitect-2.0-2B	vbench_total		percent	2024-09-16		
+vbench	CogVideoX-2B (SAT prompt-optimized)	vbench_total		percent	2024-08-19		
+vbench	Pika-1.0 (2024-06)	vbench_total		percent	2024-07-29		
+vbench	Gen-2 (2023-12)	vbench_total		percent	2024-01-19		
+vbench	VideoCrafter-2.0	vbench_total		percent	2024-04-19		
+vbench	Pika Beta (2023-12)	vbench_total		percent	2024-01-19		
+vbench	Mochi-1	vbench_total		percent	2024-11-07		
+vbench	OpenSora V1.2 (8s)	vbench_total		percent	2024-09-02		
+vbench	VideoCrafter-1.0	vbench_total		percent	2024-01-19		
+vbench	LTX-2 (Diffusers) (w/o prompt-optimized)	vbench_total		percent	2026-02-04		
+vbench	Show-1	vbench_total		percent	2024-01-19		
+vbench	OpenSoraPlan V1.1	vbench_total		percent	2024-07-17		
+vbench	MAGI-T2V-4.5B-distill	vbench_total		percent	2025-06-10		
+vbench	HiGen	vbench_total		percent	2024-06-20		
+vbench	OpenSoraPlan V1.3	vbench_total		percent	2024-11-07		
+vbench	LaVie-Interpolation	vbench_total		percent	2024-02-17		
+vbench	LaVie	vbench_total		percent	2023-11-23		
+vbench	InstructVideo (ModelScope)	vbench_total		percent	2024-07-09		
+vbench	OpenSoraPlan V1.2	vbench_total		percent	2024-10-29		
+vbench	Open-Sora	vbench_total		percent	2024-04-20		
+vbench	OpenSora V1.1	vbench_total		percent	2024-07-17		
+vbench	TF-T2V	vbench_total		percent	2024-06-20		
+vbench	VideoCrafter-0.9	vbench_total		percent	2023-11-23		
+vbench	Mira	vbench_total		percent	2024-07-17		
+vbench	CogVideo	vbench_total		percent	2023-11-23		
+vbench	DreamX-World-1.0	vbench_i2v		percent	2026-05-20		
+vbench	Vivy-R-Vision-3B	vbench_i2v		percent	2026-10-19		
+vbench	ToMoviee-2.0	vbench_i2v		percent	 2025-09-0		
+vbench	Steamer-I2V	vbench_i2v		percent	2025-05-17		
+vbench	Magi-1	vbench_i2v		percent	2025-04-21		
+vbench	Pi	vbench_i2v		percent	2025-03-18		
+vbench	JT-CV	vbench_i2v		percent	2026-03-24		
+vbench	Wan2.2-TI2V-5B (Qwen prompt-optimized)	vbench_i2v		percent	2026-02-12		
+vbench	MUG-V	vbench_i2v		percent	2025-04-25		
+vbench	Dynamic-I2V-5B	vbench_i2v		percent	2025-05-28		
+vbench	Gen-4-I2V	vbench_i2v		percent	2025-05-20		
+vbench	CogVideoSFT	vbench_i2v		percent	2024-10-23		
+vbench	DynamiCrafter-1024	vbench_i2v		percent	 2024-07-2		
+vbench	LTX-2-I2V (w/o prompt-optimized)	vbench_i2v		percent	2026-02-06		
+vbench	DynamiCrafter-CIL-512	vbench_i2v		percent	2024-11-19		
+vbench	Pusa-V1.0	vbench_i2v		percent	2025-07-28		
+vbench	DynamiCrafter-512	vbench_i2v		percent	2024-07-22		
+vbench	STIV (Apple)	vbench_i2v		percent	2024-12-20		
+vbench	Animate-Anything	vbench_i2v		percent	2024-07-22		
+vbench	I2VGen-XL(trim-last-two-frames)	vbench_i2v		percent	2024-07-22		
+vbench	SEINE-512x512	vbench_i2v		percent	2024-07-22		
+vbench	DynamiCrafter-256	vbench_i2v		percent	 2024-07-2		
+vbench	SEINE-512x320	vbench_i2v		percent	 2024-07-2		
+vbench	VISTA	vbench_i2v		percent	2025-06-18		
+vbench	ConsistI2V	vbench_i2v		percent	2024-07-22		
+vbench	VideoCrafter-I2V	vbench_i2v		percent	2024-07-22		
