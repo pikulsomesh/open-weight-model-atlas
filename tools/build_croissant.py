@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))   # also when imported as tools.build_croissant
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atlas_counts import is_original  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent

@@ -16,8 +16,6 @@ on:
       pin:
         description: "Record addresses for this snapshot (an entry of release/snapshots.yaml); empty = only check"
         default: ""
-  push:
-    branches: [claude/project-thread-1dognb]   # TEMPORARY: first pinning run
 permissions:
   contents: read
 concurrency:
@@ -28,7 +26,7 @@ env:
   GITHUB_TOKEN: ${{ github.token }}
 jobs:
   check:
-    if: github.event_name != 'push' && !inputs.pin
+    if: ${{ !inputs.pin }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -50,14 +48,14 @@ jobs:
           done
           exit $bad
   pin:
-    if: github.event_name == 'push' || inputs.pin
+    if: ${{ inputs.pin }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write
       actions: read
     env:
-      SNAP: ${{ inputs.pin || '2026-12.2' }}
+      SNAP: ${{ inputs.pin }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

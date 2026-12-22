@@ -47,7 +47,7 @@ def test_the_record_gives_no_score_away(snapshot):
     pins = snapshot[2]
     assert pins["complete"] is True
     for sid, s in pins["sources"].items():
-        assert set(s) <= {"name", "scores", "rows", "digest", "url", "save_as", "sha256", "revisions"}, sid
+        assert set(s) <= {"name", "scores", "rows", "digest", "url", "save_as", "also", "sha256", "revisions"}, sid
         assert all(len(row) == 3 and all(isinstance(x, str) for x in row) for row in s["rows"])
         assert s["scores"] == len(s["rows"])
         assert ("digest" in s) == (len(s["rows"]) >= rs.MIN_DIGEST), sid

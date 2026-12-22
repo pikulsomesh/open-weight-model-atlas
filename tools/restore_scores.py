@@ -25,6 +25,7 @@ import argparse
 import csv
 import datetime as dt
 import fnmatch
+import gzip
 import hashlib
 import json
 import os
@@ -144,7 +145,8 @@ class Web:
             time.sleep(wait)
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=head), timeout=90) as r:
-                    return r.read()
+                    body = r.read()
+                return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body    # archived copies come as stored
             except urllib.error.HTTPError as e:
                 self.note = f"HTTP {e.code} from {url}"
                 if e.code not in (429, 500, 502, 503, 504):
@@ -166,6 +168,11 @@ class Web:
 
     def get(self, *_, **__) -> bytes | None:
         body = self.file(self.pin["save_as"], self.pin["url"])
+        for url in self.pin.get("also", []) if body is None else []:
+            body = self.file(self.pin["save_as"], url)
+            if body is not None:
+                self.note = f"read from {url}"
+                break
         self.seen = sha(body) if body is not None else None
         return body
 
@@ -250,7 +257,8 @@ def collect(public: dict, pins: dict, sources: dict, from_dir: Path | None, save
         except Exception as e:  # noqa: BLE001 - a page that changed shape must not hide the other sources
             got, web.note = {}, f"the file could not be read ({type(e).__name__})"
         why = check(pin, web, got, need)
-        print(f"{'FAIL' if why else 'OK  '} {pin['name']}: {len(got)} of {len(need)} scores{'; ' + why if why else ''}", flush=True)
+        note = why or (web.note if web.note.startswith("read from") else "")
+        print(f"{'FAIL' if why else 'OK  '} {pin['name']}: {len(got)} of {len(need)} scores{'; ' + note if note else ''}", flush=True)
         if why:
             failed.append(pin["name"])
         values.update(got)
@@ -340,6 +348,8 @@ def pin(snap: str, raw: Path, sources: dict) -> dict:
                     print(f"       {'missing' if k not in got else 'differs'}: {k[0]} {k[1]}")
             if good or t is tries[-1]:
                 entry.update(t, **({"sha256": web.seen} if web.seen else {}))
+                if at.get("url") and t["url"] != at["url"]:      # an archived copy: its owner's own address is the second choice
+                    entry["also"] = [at["url"]]
             if good:
                 break
         ok &= good
