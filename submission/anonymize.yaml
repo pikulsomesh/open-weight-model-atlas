@@ -20,6 +20,10 @@ exclude:
   - CITATION.cff
   - .zenodo.json
   - docs/changelog/*
+  # Traffic of the named repository and site.
+  - tools/growth_stats.py
+  - tests/test_growth_stats.py
+  - .github/workflows/growth-stats.yml
 
 # Moved paths (prefix -> prefix). The sync workflow pushes with the Actions token,
 # which may not write .github/workflows, so the CI definitions ship under ci/.
@@ -38,6 +42,8 @@ readme_note: >-
 # anonymous mirror and site URLs (env ANON_REPO_URL / ANON_SITE_URL, or the
 # placeholders below until the mirror exists).
 replace:
+  # The visit counter names a public dashboard of the named site.
+  - ['(?s)// Visit counter \(GoatCounter.*?\n\}\)\(\);\n?', "// No visit counter in this copy.\n"]
   # Notes to the author on drafted copy.
   - ['(?s)[ \t]*<!--\s*AUTHOR-[A-Z]+:.*?-->\n?', '']
   # Index rows for folders that are not in the copy.
@@ -49,6 +55,7 @@ replace:
   - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/actions/runs/(\d+)', '{repo}#ci-run-\1']
   - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/(?:tree|blob|raw)/[^/\s"'')]+/', '{repo}/']
   - ['https?://github\.com/pikulsomesh/open-weight-model-atlas(?:\.git)?', '{repo}']
+  - ['\bclaude/project-thread-\w+', 'a working branch']
   - ['\.github/workflows/', 'ci/workflows/']
   - ['pikulsomesh/open-weight-model-atlas', 'anonymous/edge-atlas']
   - ['open-weight-model-atlas', 'edge-atlas']
@@ -72,4 +79,6 @@ forbid:
   - '(?i)open-weight-model-atlas'
   - '(?i)somesh'
   - '(?i)mohapatra'
+  - 'ownatlas'
+  - 'claude/project-thread'
   - '(?i)claude\.ai/code/(?:session|project)'
