@@ -1,8 +1,7 @@
 # Submission package (double-blind review)
 
 Everything a reviewer can open is generated from `main`, so the anonymous copies
-never drift from the named repository and site. Rules and venue background:
-[`docs/anonymity.md`](../docs/anonymity.md), [`docs/venue_plan.md`](../docs/venue_plan.md).
+never drift from the named repository and site.
 
 | Piece | Where it comes from | Status |
 |---|---|---|

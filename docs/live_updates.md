@@ -79,6 +79,23 @@ results are MEASURED, speed estimates are PREDICTED. Leaderboard scores (LMArena
 Open LLM Leaderboard and the others) are re-pulled only by the weekly full refresh, so a model
 released mid-week carries its model-card scores and its own measurements until then.
 
+## The What's new page
+
+`site/whats-new.html` and its RSS feed (`feed.xml`) need no manual work.
+
+- **Ledger.** Every refresh ends with `tools/atlas_changes.py record`, which compares the new
+  `atlas.json` with `data/changes/state.json` (a compact copy of the last recorded build) and adds
+  one file to `data/changes/builds/`: models added and removed, license changes, top 3 per task and
+  device, best open model per task. Because the comparison is with the last *recorded* build, a data
+  fix merged by hand is not lost: the next refresh records it first, as a correction (`fix`).
+- **Page.** `tools/build_site.sh` runs `atlas_changes.py render`, which sums the entries into weeks
+  (Monday to Sunday, UTC). A pick that moved and moved back within a week is not listed.
+- **Feed.** One item per week, written 24 hours after the week ends and not changed afterwards. The
+  pages workflow also runs every Tuesday so that the item appears in a week without data changes.
+- **Top picks** repeat the site's default order (`drawShortlist` in `site/app.js`): models that fit the
+  device, best score, then speed. Unscored models are left out. Change both together;
+  `tests/browser/whats_new_offline.test.mjs` compares them.
+
 ## Weekly full refresh
 
 Re-pull everything, measure every new unmeasured model (caps 400 speed, 60 quality per run),

@@ -19,7 +19,8 @@
   const fitToc = () => { if (toc) toc.open = wide.matches; };
   fitToc(); wide.addEventListener?.("change", fitToc);
   const show = (scroll) => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* malformed link: show the first step */ }
     const target = id && document.getElementById(id);
     const sec = (target && secs.find((s) => s.contains(target))) || secs[0];
     secs.forEach((s) => s.classList.toggle("on", s === sec));
@@ -102,7 +103,7 @@
       of the best commercially usable model's score (% of the best open model of any size). A model fits when a file of 4 bits or more fits the device.${skipped()}</p>`);
     const e = META.edge || {};
     const et = tierById[(e.fit_tiers || [])[0]];
-    if (et) $("g-edge-tier").textContent = et.name.charAt(0).toLowerCase() + et.name.slice(1);
+    if (et) $("g-edge-tier").textContent = (et.on || et.name).replace(/^an? /, "");
     // A fit-tier edge set: max_params is only a hard ceiling; the practical size at 4-bit is about 9B.
     if (e.max_params && !e.fit_tiers?.length) $("g-edge-size").textContent = `about ${fmtB(e.max_params)} parameters`;
   }
@@ -177,6 +178,7 @@
   async function init() {
     const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u} ${r.status}`); return r.json(); });
     [META, K, F, P] = await Promise.all(["data/meta.json", "data/kits.json", "data/family.json", "data/pareto.json"].map(get));
+    window.ATLAS_LABELS.apply(META);
     for (const t of META.tiers) tierById[t.id] = t;
     devices(); tasks(); licenses(); quant(); pareto(); examples();
     $("g-status").textContent = `Numbers on this page are read from the atlas snapshot of ${K.atlas_snapshot} and update with it.`;
