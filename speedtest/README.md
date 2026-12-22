@@ -23,7 +23,8 @@ py atlas_speedtest.py
 Models that need more memory than you have are left out. Each file is deleted after it is timed;
 `--keep` keeps them. Other options: `--what` (show what is recorded, then stop), `--cpu-only`,
 `--no-share`, `--llama-bench PATH` (your own build, for example with CUDA; the ready-made build uses
-Vulkan on NVIDIA and AMD cards, which can be slower).
+Vulkan on NVIDIA and AMD cards, which can be slower). Macs with an Intel processor need this option,
+because llama.cpp offers no ready-made build for them.
 
 ## What it records
 

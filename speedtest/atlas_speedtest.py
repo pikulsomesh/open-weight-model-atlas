@@ -46,15 +46,69 @@ REPEATS = 3
 
 # One fixed llama.cpp build for everyone, so that speeds differ by computer and not by version.
 # SHA-256 values are the digests GitHub publishes for the release files.
-LLAMA_BUILD = "@@BUILD@@"
+LLAMA_BUILD = "b13588"
 LLAMA_URL = "https://github.com/ggml-org/llama.cpp/releases/download/{b}/llama-{b}-bin-{k}"
 LLAMA_FILES = {  # (system, arch, wants graphics chip) -> (file suffix, sha256)
-@@LLAMA@@
+    ("Darwin", "arm64", True): ("macos-arm64.tar.gz",
+        "9859dc6d63643cc77e4b0388290df715e792dd7cdf9773013f4318c158ddb695"),
+    ("Darwin", "arm64", False): ("macos-arm64.tar.gz",
+        "9859dc6d63643cc77e4b0388290df715e792dd7cdf9773013f4318c158ddb695"),
+    ("Linux", "x64", False): ("ubuntu-x64.tar.gz",
+        "9e7aa331e8e1e0469a90d60c7edec0ea3f10e8792da900eab0b1b22b49234887"),
+    ("Linux", "x64", True): ("ubuntu-vulkan-x64.tar.gz",
+        "823eb3a3f38f0c92d9bd6a649573b81e2d2a639ca9e8e4987367a5ffe9d9aa98"),
+    ("Linux", "arm64", False): ("ubuntu-arm64.tar.gz",
+        "6cf8fc1303a2bfd280db21e71e1de9c6c81365018b2b77611f38abd2e22b97c2"),
+    ("Linux", "arm64", True): ("ubuntu-vulkan-arm64.tar.gz",
+        "5b11d5b9bce4c135f91341cc5ac2bfd8b9bdbbe06c6451a61ca63e5ae8690ce8"),
+    ("Windows", "x64", False): ("win-cpu-x64.zip",
+        "086f0bda4243a48d017b2dca8dc11afb40620739853b2077f2704e67d558a9ad"),
+    ("Windows", "x64", True): ("win-vulkan-x64.zip",
+        "2de2b90df2467e5b2172f8bfb9a125e036e518a6a8dba7521e86e67a15312e6e"),
+    ("Windows", "arm64", False): ("win-cpu-arm64.zip",
+        "d267109601096db576efc10659f5fb6e34bf944685a05188bb45be97128724e5"),
+    ("Windows", "arm64", True): ("win-vulkan-arm64.zip",
+        "a7579371ebbc3960ce68f19d0d200120355a6d7da7bb748ee8662c08c375687c"),
 }
 
 # The same files the atlas has measured on its own machines. key -> facts used by the report checker too.
 MODELS = {
-@@MODELS@@
+    "qwen3-0.6b:Q4_K_M": {"model_id": "Qwen/Qwen3-0.6B", "params_b": 0.6, "bytes": 396705472,
+        "repo": "unsloth/Qwen3-0.6B-GGUF", "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+        "file": "Qwen3-0.6B-Q4_K_M.gguf",
+        "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"},
+    "qwen3-0.6b:Q8_0": {"model_id": "Qwen/Qwen3-0.6B", "params_b": 0.6, "bytes": 639447744,
+        "repo": "unsloth/Qwen3-0.6B-GGUF", "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+        "file": "Qwen3-0.6B-Q8_0.gguf",
+        "sha256": "e150ed544dfe6016930c026a93913a5e3184181ebfe6ab2223ae01dd0491784c"},
+    "qwen3-1.7b:Q4_K_M": {"model_id": "Qwen/Qwen3-1.7B", "params_b": 1.7, "bytes": 1107409472,
+        "repo": "unsloth/Qwen3-1.7B-GGUF", "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+        "file": "Qwen3-1.7B-Q4_K_M.gguf",
+        "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"},
+    "qwen3-1.7b:Q8_0": {"model_id": "Qwen/Qwen3-1.7B", "params_b": 1.7, "bytes": 1834426944,
+        "repo": "unsloth/Qwen3-1.7B-GGUF", "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+        "file": "Qwen3-1.7B-Q8_0.gguf",
+        "sha256": "0becaa825564295d82e9af4d008bca5f8b7f5f73bf1c6a0b58f7c53ef26b47fd"},
+    "llama-3.2-3b:Q4_K_M": {"model_id": "meta-llama/Llama-3.2-3B-Instruct", "params_b": 3.2, "bytes": 2019377696,
+        "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF", "revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8",
+        "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+        "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff"},
+    "gemma-3-4b:Q4_K_M": {"model_id": "google/gemma-3-4b-it", "params_b": 3.9, "bytes": 2489758112,
+        "repo": "bartowski/google_gemma-3-4b-it-GGUF", "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+        "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+        "sha256": "4996030242583a40aa151ff93f49ed787ac8c25e4120c3ae4588b2e2a7d1ae94"},
+    "qwen3-4b:Q4_K_M": {"model_id": "Qwen/Qwen3-4B", "params_b": 4.0, "bytes": 2497281312,
+        "repo": "unsloth/Qwen3-4B-GGUF", "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+        "file": "Qwen3-4B-Q4_K_M.gguf",
+        "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a"},
+    "qwen3-4b:Q8_0": {"model_id": "Qwen/Qwen3-4B", "params_b": 4.0, "bytes": 4280405792,
+        "repo": "unsloth/Qwen3-4B-GGUF", "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+        "file": "Qwen3-4B-Q8_0.gguf",
+        "sha256": "eed555233267a33c7e8ee31682762cc7751b3f6d224039086e0e846f05fffa5d"},
+    "qwen3-8b:Q4_K_M": {"model_id": "Qwen/Qwen3-8B", "params_b": 8.2, "bytes": 5027784512,
+        "repo": "unsloth/Qwen3-8B-GGUF", "revision": "a6adef130ffb23ddaf1a62fec9dced968c9bc482",
+        "file": "Qwen3-8B-Q4_K_M.gguf",
+        "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4"},
 }
 MODES = {
     "quick": ["qwen3-0.6b:Q4_K_M"],
