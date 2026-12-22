@@ -159,6 +159,8 @@ def main() -> int:
                 h = fn(audio[it["id"]])
                 hyps.append(h)
                 pairs.append(word_errors(it["text"], h))
+                if a.limit:
+                    print(f"[{v}] {time.time() - t1:.0f}s REF {it['text']!r}\n    HYP {h!r}", flush=True)
                 if k % 50 == 0:
                     print(f"[{v}] {k}/{len(items)} running WER={corpus_wer(pairs):.4f}", flush=True)
             wall = time.time() - t1
