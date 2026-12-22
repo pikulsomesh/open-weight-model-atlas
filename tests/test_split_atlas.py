@@ -1,33 +1,26 @@
-"""Per-model shards written by tools/split_atlas.py and read by site/modeldata.js."""
-import json
-import re
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import split_atlas  # noqa: E402
+"""Search rows written by tools/split_atlas.py."""
+from tools.split_atlas import search_extract
 
 
-def test_shard_of_is_fnv1a():
-    # Published FNV-1a 32-bit vectors: "" -> 811c9dc5, "a" -> e40c292c, "foobar" -> bf9cf968.
-    assert [split_atlas.shard_of(s) for s in ("", "a", "foobar")] == ["c5", "2c", "68"]
+def rec(mid, sub, role="edge", value=None, base=None):
+    return {"model_id": mid, "sub_area": sub, "role": role, "params_total": 1e9, "license_tier": "A", "release_date": "2026-01-01",
+            "family": "f", "base_model": base, "norm_score": {sub: {"value": value}}}
 
 
-def test_shard_count_matches_the_site():
-    js = (ROOT / "site/modeldata.js").read_text()
-    assert int(re.search(r"N_SHARDS = (\d+)", js).group(1)) == split_atlas.N_MODEL_SHARDS
+def cell(mid, sub, tier, feas):
+    return {"model_id": mid, "sub_area": sub, "compute_tier": tier, "feasibility": feas, "best_variant_id": None if feas == "no" else mid + "::x"}
 
 
-def test_every_model_lands_whole_in_its_shard(tmp_path):
-    src = ROOT / "site/data/sample_atlas.json"
-    split_atlas.main(str(src), str(tmp_path / "atlas"))
-    atlas = json.loads(split_atlas.REPO_URL.sub("repo:", src.read_text()))
-    assert len(list((tmp_path / "models").glob("*.json"))) == split_atlas.N_MODEL_SHARDS
-    index = json.loads((tmp_path / "atlas/index.json").read_text())
-    ids = {r["model_id"] for r in atlas["records"]}
-    assert {m[0] for m in index["models"]} == ids and len(index["models"]) == len(ids)
-    for mid in ids:
-        got = json.loads((tmp_path / f"models/{split_atlas.shard_of(mid)}.json").read_text())[mid]
-        assert got["records"] == [r for r in atlas["records"] if r["model_id"] == mid]
-        assert got["cells"] == [c for c in atlas["cells"] if c["model_id"] == mid]
+def test_search_extract():
+    atlas = {
+        "records": [rec("a/one", "text.chat"), rec("a/one", "text.chat", value=50.0), rec("b/big", "speech.asr", role="reference")],
+        "cells": [cell("a/one", "retrieval.embeddings", "t4", "no"), cell("a/one", "text.chat", "t4", "no"), cell("a/one", "text.chat", "t8", "fits")],
+    }
+    out = search_extract(atlas)
+    rows = {r[0]: dict(zip(out["columns"], r)) for r in out["rows"]}
+    assert len(rows) == len(out["rows"]) == 2
+    one, big = rows["a/one"], rows["b/big"]
+    assert [out["tasks"][i] for i in one["tasks"]] == ["text.chat", "retrieval.embeddings"]  # own task first
+    assert [out["tiers"][i] for i in one["fits"]] == ["t8"]
+    assert one["scored"] == 1 and big["scored"] == 0
+    assert [out["tasks"][i] for i in big["tasks"]] == ["speech.asr"] and big["fits"] == []

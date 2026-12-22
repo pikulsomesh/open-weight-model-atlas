@@ -35,7 +35,9 @@ async function audit(page, name) {
 }
 
 try {
-  const pages = ["index.html", "index.html#hw=all", "about.html", "measured.html", "findings.html", "guide.html", "kit.html", "demo/index.html"];
+  const ids = [...new Set(JSON.parse(readFileSync(path.join(site, "data/sample_atlas.json"), "utf8")).records.map((r) => r.model_id))];
+  const pages = ["index.html", "index.html#hw=all", "about.html", "measured.html", "findings.html", "guide.html", "kit.html", "demo/index.html",
+    "whats-new.html", `model.html?id=${ids[0]}`, `compare.html#m=${ids[0]},${ids[1]}`];
   await Promise.all(["light", "dark"].map(async (theme) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await ctx.addInitScript((t) => localStorage.setItem("atlas-theme", t), theme);
@@ -93,7 +95,7 @@ try {
   await page.waitForSelector("[data-retry]");
   await page.unroute(/\/lite\/text__chat\.json$/);
   await page.click("[data-retry]");
-  await page.waitForSelector("#shortlist h2");
+  await page.waitForSelector("#shortlist .pick, #shortlist .empty");
   if (errors.length) fail("page errors: " + errors.join(" | "));
 } finally {
   await browser.close();

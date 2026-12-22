@@ -8,6 +8,9 @@ window.ATLAS_CONFIG = {
   // Opt-in sharing of browser speed measurements as a prefilled GitHub issue.
   // Empty string hides the button (copy-to-clipboard stays available).
   issueUrl: "https://github.com/pikulsomesh/open-weight-model-atlas/issues/new",
+  // Public address of the site, with a trailing slash. The RSS feed needs absolute links;
+  // empty string = no feed.
+  siteUrl: "https://pikulsomesh.github.io/open-weight-model-atlas/",
   // The paper (arXiv page) behind the atlas. Empty string = "coming soon" on the About page.
   paperUrl: "",
 };

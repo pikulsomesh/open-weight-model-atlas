@@ -73,9 +73,7 @@ table.compare tr.ours { background: var(--score-2); }
 .evidence li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 0.9em; }
 .evidence li strong { font-size: 1.15em; margin-right: 2px; }
 .evidence p { margin: 2px 0 8px; }
-/* Quantization ladder and measured-results charts */
-.ladder { grid-column: 1 / -1; margin-top: 8px; }
-.ladder-chart { overflow-x: auto; }
+/* Measured-results charts */
 .viz-root .panel { font-weight: 700; font-size: 13px; fill: var(--fg); }
 .viz-root .stem { stroke: var(--line); stroke-width: 2; }
 .viz-root .dot { stroke: var(--accent); stroke-width: 1.5; }
@@ -239,5 +237,15 @@ a.btn-primary { display: inline-block; padding: 6px 14px; border-radius: 6px; te
 .shortlist .moe-off { margin: 10px 0 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
 .shortlist .moe-off > summary { cursor: pointer; }
 .shortlist .moe-off ul { margin: 6px 0 4px 18px; }
+/* Counts (Research page) */
+.count-steps { list-style: none; padding: 0; margin: 8px 0; max-width: 720px; }
+.count-steps li { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; align-items: start; padding: 5px 0; }
+.count-steps .step-n { font-weight: 700; text-align: right; }
+.count-steps .step-bar { display: block; height: 8px; margin-top: 4px; background: var(--panel); border-radius: 4px; overflow: hidden; }
+.count-steps .step-bar > span { display: block; height: 100%; background: var(--accent); }
+.count-table { width: auto; min-width: min(100%, 480px); }
+.count-table tbody th { font-weight: 500; color: var(--fg); }
+.count-table .num { text-align: right; }
+.count-table .def { display: block; text-align: left; max-width: 60ch; min-width: 220px; }
 /* Folded sections: a comfortable click target (WCAG 2.2 asks for at least 24 px). */
 main summary { min-height: 24px; }
