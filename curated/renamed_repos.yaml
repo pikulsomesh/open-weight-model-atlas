@@ -8,6 +8,7 @@ AIDC-AI/Ovis-U1-3B: ATH-MaaS/Ovis-U1-3B
 AIDC-AI/Ovis2-16B: ATH-MaaS/Ovis2-16B
 AIDC-AI/Ovis2-2B: ATH-MaaS/Ovis2-2B
 AIDC-AI/Ovis2-34B: ATH-MaaS/Ovis2-34B
+AIDC-AI/Ovis2.6-30B-A3B: ATH-MaaS/Ovis2.6-30B-A3B
 allenai/OLMo-1.7-7B-hf: allenai/OLMo-7B-0424-hf
 amazon/MegaBeam-Mistral-7B-300k: asp-prototyping/MegaBeam-Mistral-7B-300k
 aws-prototyping/MegaBeam-Mistral-7B-512k: asp-prototyping/MegaBeam-Mistral-7B-512k
