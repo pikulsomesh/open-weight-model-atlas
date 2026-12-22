@@ -98,6 +98,8 @@ The atlas's main view, per sub-area, is a matrix: **rows = compute tiers** (with
 | `alternatives` | string[] | other feasible variants, best first |
 | `evidence_level` | level\|null | weakest of the cell's score and speed |
 
+Since 2026-12-22 the build leaves out an empty optional field, which saves about 4 MB: **a missing cell field means null** (for `alternatives`, an empty list). The three key fields, `feasibility`, `best_variant_id` and `evidence_level` are always present. Read the others with a default (`cell.get("speed")` in Python, `cell.speed ?? null` in JavaScript). Snapshots frozen before that date write the nulls out.
+
 ## Validation rules beyond JSON Schema (in `pipeline/validate.py`)
 
 Build fails on: missing license tier; any norm score > 100; any speed entry without evidence level (schema-enforced); duplicate `id`; a `source` reference that does not resolve to `sources[]`; a `speed` entry for a tier whose `compute_fit` is `no`; `norm_score` missing the record's own `sub_area`; `sub_area` not in `taxonomy.yaml`; a `machine_id` not in `compute_tiers.yaml`; a cell whose chosen variant belongs to another model or does not fit the tier; a cell marked `no`/`unknown` that still names a variant; duplicate cells.
