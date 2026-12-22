@@ -785,6 +785,51 @@ def adapter_roboflow_coco(http: Http, src: dict) -> list[dict]:
     return out
 
 
+def adapter_open_asr(http: Http, src: dict) -> list[dict]:
+    """Open ASR Leaderboard, English short-form table, from the Space's public Gradio config (what any
+    visitor's browser loads). Every row links its repo. The settings string carries the test sets named
+    in the table header, so if the maintainers change the sets, scores stop counting until reviewed.
+    The page shows no evaluation date per row, so as_of stays empty."""
+    cfg = http.get_json(src["data_url"])
+    if not isinstance(cfg, dict):
+        return []
+    out = []
+    for c in cfg.get("components") or []:
+        v = (c.get("props") or {}).get("value") if c.get("type") == "dataframe" else None
+        heads = [re.sub(r"[^\w\s()\-]", "", str(h)).strip() for h in (v or {}).get("headers") or []]
+        if "Average WER" not in heads or "SPGISpeech" not in heads:
+            continue
+        model, avg = next(i for i, h in enumerate(heads) if h.lower() == "model"), heads.index("Average WER")
+        first = next(i for i, h in enumerate(heads) if i > avg and not re.match(r"RTFx|VoiceCodeBench", h))
+        settings = "Open ASR Leaderboard, English short-form, average WER; " + ", ".join(heads[first:])
+        for r in v.get("data") or []:
+            cell, wer = str(r[model]), _num(str(r[avg]))
+            if wer is None:
+                continue
+            hf = HF_LINK_RX.search(cell)
+            name = _cell(re.sub(r"<span.*", "", cell, flags=re.S))
+            out.append(row(
+                source=src["id"], source_model=name, match_hint=_hint(src, name, hf.group(1) if hf else None),
+                metric="open_asr_wer", value=wer / 100.0, unit="fraction", higher_is_better=False,
+                settings=settings, as_of=None, url=src["url"],
+                extra={"weights": "Open" if "Open weights" in cell else "Closed", "ensemble": "Ensemble" in cell}))
+        break
+    if out and out[0]["settings"] != src["canonical_settings"]["open_asr_wer"]:
+        log(f"benchmarks: open_asr: test sets changed, scores will not count: {out[0]['settings']}")
+    log(f"benchmarks: open_asr: {len(out)} rows")
+    return out
+
+
+def adapter_paper_table(http: Http, src: dict) -> list[dict]:
+    """Rows of one published table, typed into sources.yaml (`rows`) because the paper has no data file."""
+    m = src["feeds"][0]["metric"]
+    return [row(source=src["id"], source_model=r["name"], match_hint=r["hf_id"], metric=m, value=r["value"],
+                unit="fraction", higher_is_better=True, settings=src["canonical_settings"][m],
+                as_of=str(src["published_on"]), url=src["url"],
+                extra={k: v for k, v in r.items() if k not in ("name", "hf_id", "value")})
+            for r in src["rows"]]
+
+
 ADAPTERS = {
     "atlas_measured": adapter_atlas_measured,
     "timm_imagenet": adapter_timm_imagenet,
@@ -805,6 +850,8 @@ ADAPTERS = {
     "bigcodebench": adapter_bigcodebench,
     "omnidocbench": adapter_omnidocbench,
     "roboflow_coco": adapter_roboflow_coco,
+    "open_asr": adapter_open_asr,
+    "paper_table": adapter_paper_table,
 }
 
 

@@ -77,3 +77,26 @@ def test_roboflow_coco_alias_and_changed_checkpoint():
         "roboflow_coco", "coco_box_map", aliases={"D-FINE-S": "a/s", "RF-DETR-B": "a/b"}, alias_params={"RF-DETR-B": 32}))
     assert [r["match_hint"] for r in rows] == ["a/s", None, None]
     assert rows[0]["settings"] == "CANON; imgsz 640; conf 0.001" and rows[0]["as_of"] == "2025-07-01"
+
+
+def test_open_asr_reads_public_table_and_flags_changed_sets():
+    def cell(repo, tag=""):
+        return f'<a target="_blank" href="https://huggingface.co/{repo}" style="x">{repo}</a> <span title="Open weights">o</span>{tag}'
+    heads = ["Rank", "Rank Δ", "model", "Average WER ⬇️", "RTFx ⬆️️", "VoiceCodeBench Entity Match ⬆️", "AMI-Cleaned", "SPGISpeech", "Private (scripted)"]
+    data = [[1, "—", '<a href="https://x.com/">x/api</a>', 4.4, None, 84, 1, 1, 1],
+            [2, "—", cell("a/big", '<span title="Ensemble: combines multiple models">e</span>'), 4.71, 9, 80, 1, 1, 1],
+            [3, "—", cell("b/none"), None, 9, 80, 1, 1, 1]]
+    cfg = {"components": [{"type": "markdown", "props": {"value": "t"}},
+                          {"type": "dataframe", "props": {"value": {"headers": ["Rank", "Model", "Average WER ⬇️"], "data": []}}},
+                          {"type": "dataframe", "props": {"value": {"headers": heads, "data": data}}}]}
+    rows = ib.adapter_open_asr(Stub(json.dumps(cfg)), src("open_asr", "open_asr_wer"))
+    assert [(r["source_model"], r["match_hint"], round(r["value"], 4)) for r in rows] == [("x/api", None, 0.044), ("a/big", "a/big", 0.0471)]
+    assert rows[1]["settings"].endswith("average WER; AMI-Cleaned, SPGISpeech, Private (scripted)")
+    assert json.loads(rows[1]["extra"]) == {"weights": "Open", "ensemble": True}
+
+
+def test_paper_table_rows_are_canonical_and_dated():
+    s = next(x for x in ib.load_config("sources.yaml")["sources"] if x["id"] == "gruber_rerank_2026")
+    rows = ib.adapter_paper_table(None, s)
+    assert len(rows) == len({r["match_hint"] for r in rows}) == 6
+    assert all(r["settings"] == s["canonical_settings"]["beir8_ndcg10"] and r["as_of"] == "2026-11-25" for r in rows)

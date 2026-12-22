@@ -1,6 +1,6 @@
 # 01 · Taxonomy of task areas
 
-**Status:** v0.5.1 (two published score sources added 2026-12-21; v0.5.0 text-to-video and image-to-video in v1, owner decision 2026-12-06; v0.4.0 edge by hardware, owner decision 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
+**Status:** v0.5.2 (published score sources added 2026-12-21 and 12-22; v0.5.0 text-to-video and image-to-video in v1, owner decision 2026-12-06; v0.4.0 edge by hardware, owner decision 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
 
 ## Purpose
 
@@ -81,7 +81,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | Sub-area | Scope | Definition / inclusion | HF pipeline_tag(s) | Primary metric(s) | Benchmark source(s) | Gap |
 |---|---|---|---|---|---|---|
 | **Text embeddings**<br>`retrieval.embeddings` | v1 | Encoding text into vectors for search, clustering and similarity. *Include:* Models tagged feature-extraction or sentence-similarity that produce sentence-level embeddings. | `feature-extraction`, `sentence-similarity` | MTEB mean task score (fixed benchmark version) (↑) | [MTEB results repository](https://github.com/embeddings-benchmark/results) | no |
-| **Rerankers**<br>`retrieval.reranking` | v1 | Scoring query-document pairs to reorder retrieval candidates. *Include:* Cross-encoder or LLM-based rerankers with a published reranking result. | `text-ranking`, `text-classification` | nDCG@10 on a fixed reranking suite (↑) | [MTEB reranking tasks](https://github.com/embeddings-benchmark/results) | no |
+| **Rerankers**<br>`retrieval.reranking` | v1 | Scoring query-document pairs to reorder retrieval candidates. *Include:* Cross-encoder or LLM-based rerankers with a published reranking result. | `text-ranking`, `text-classification` | nDCG@10 on a fixed reranking suite, measured (↑)<br>mean nDCG@10 over 8 BEIR sets, published (↑) | [MTEB reranking tasks](https://github.com/embeddings-benchmark/results) | no |
 
 ### Audio (non-speech) (`audio`, scope v1)
 
@@ -127,3 +127,4 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 - 2026-12-06 · v0.4.1 (cont.) · Owner decision: `multimodal.generalist` is scored by OmniBench accuracy with image + audio input (`omnibench`, PUBLISHED leaderboard).
 - 2026-12-06 · v0.5.0 · Owner decision: the first public release is complete, with no v1.1 items. Promoted to v1: `video.t2v`, `video.i2v` (VBench and VBench-I2V totals from the VBench leaderboard). `text.small_edge` stays retired. Counts: 24 v1, 0 v1.1, 1 retired.
 - 2026-12-21 · v0.5.1 · Published sources for two thin tasks. `vision.ocr_document`: `omnidocbench` (OmniDocBench overall, PUBLISHED, Apache-2.0 repository) replaces `docvqa_anls` as the second metric; DocVQA had only self-reported card values and never scored a model, so no existing score changes through it. `vision.classification_detection`: `coco_box_map` gets its first comparable source, the Roboflow leaderboard (COCO val2017, one harness, MIT); self-reported COCO values stay raw.
+- 2026-12-22 · v0.5.2 · `beir8_ndcg10` joins `rerank_ndcg10` for rerankers (one published comparison that includes models above the 16 GB limit). `open_asr_wer` now has a source: the public table of the Open ASR Leaderboard.

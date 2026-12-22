@@ -909,6 +909,62 @@ sources:
     matching: hf_id
     verified_on: 2026-12-21
 
+  - id: open_asr
+    name: Open ASR Leaderboard
+    url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
+    data_url: https://hf-audio-open-asr-leaderboard.hf.space/config
+    access: api
+    adapter: open_asr
+    refresh: several times a month
+    feeds:
+      - {metric: open_asr_wer, sub_areas: [speech.asr]}
+    canonical_settings:
+      open_asr_wer: "Open ASR Leaderboard, English short-form, average WER; AMI-Cleaned, Earnings22-Cleaned-AA-chunked, Gigaspeech-Cleaned, SPGISpeech, URGENT24, Voice Arena Monsoon, Voxpopuli-AA-Cleaned, Private (scripted), Private (conversational)"
+    notes: >
+      Read from the table the public page shows. The separate results dataset
+      (hf-audio/open-asr-leaderboard-results) is private and is not used. The scores that model pages
+      carry for the same leaderboard are not used either: they come from different dates and test sets.
+      The page tags models that combine several networks ("Ensemble"); the tag is kept in `extra`.
+    terms: "Evaluation code: Apache-2.0 (github.com/huggingface/open_asr_leaderboard). No license stated for the results table."
+    terms_status: UNVERIFIED
+    redistributable: null
+    attribution: "Hugging Face Audio, Open ASR Leaderboard; arXiv:2510.06961."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-22
+
+  - id: gruber_rerank_2026
+    name: "Decision Models as Rerankers (Gruber 2026), Table 3"
+    url: https://arxiv.org/abs/2611.35121
+    access: manual
+    adapter: paper_table
+    refresh: never (one preprint)
+    published_on: 2026-11-25
+    feeds:
+      - {metric: beir8_ndcg10, sub_areas: [retrieval.reranking]}
+    canonical_settings:
+      beir8_ndcg10: "Gruber 2026 (arXiv:2611.35121v1) Table 3, mean nDCG@10 over 8 BEIR sets, BM25 top 100, passages cut to 512 tokens"
+    # value = BEIR mean; trec_dl and bright are the other two family means of the same table, kept for display.
+    # config: C = one multiple-choice question per query (decision models only).
+    rows:
+      - {name: "Perplexity Decider v1.3 (C)", hf_id: perplexity-ai/pplx-decider-v1.3, value: 0.529, trec_dl: 0.712, bright: 0.263, config: C, served: hosted API}
+      - {name: "Perplexity Decider Flash v1.3 (C)", hf_id: perplexity-ai/pplx-decider-flash-v1.3, value: 0.519, trec_dl: 0.704, bright: 0.230, config: C, served: hosted API}
+      - {name: "Nemotron 3.5 Rerank 8B", hf_id: nvidia/Nemotron-3.5-Rerank-8B-BF16, value: 0.552, trec_dl: 0.718, bright: 0.205, served: hosted API}
+      - {name: "Qwen3 Reranker 8B", hf_id: Qwen/Qwen3-Reranker-8B, value: 0.542, trec_dl: 0.702, bright: 0.204, served: hosted API}
+      - {name: "bge-reranker-v2-m3", hf_id: BAAI/bge-reranker-v2-m3, value: 0.493, trec_dl: 0.702, bright: 0.127, served: self-hosted}
+      - {name: "MiniLM-L6 cross-encoder", hf_id: cross-encoder/ms-marco-MiniLM-L6-v2, value: 0.471, trec_dl: 0.701, bright: 0.121, served: self-hosted}
+    notes: >
+      Single-author preprint, not peer reviewed; the paper names systems, not repositories, so hf_id is our
+      match by name and size. Decider v1.3 was run with two prompts and only the better one is listed. Models
+      reached through a hosted API may have run at a precision the paper does not state.
+    terms: "arXiv license: CC BY 4.0."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "J. Gruber, Decision Models as Rerankers, arXiv:2611.35121, CC BY 4.0."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-22
+
   - id: hf_model_index
     name: Model-card evaluation results (model-index)
     url: https://huggingface.co/docs/hub/model-cards#evaluation-results
@@ -936,11 +992,6 @@ linked_only:
     url: https://cocodataset.org/
     sub_areas: [vision.classification_detection, vision.segmentation]
     reason: "Self-reported COCO and ADE20K numbers on model cards stay raw. COCO detection is scored from roboflow_coco (one harness) since 2026-12-21; ADE20K is measured by the atlas."
-  - id: open_asr_leaderboard
-    name: Open ASR Leaderboard
-    url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
-    sub_areas: [speech.asr]
-    reason: "The Space reads its results from hf-audio/open-asr-leaderboard-results, which returned 401 (private) to anonymous and token requests on 2026-11-30. Link out; ask the maintainers about a public export."
   - id: tts_arena
     name: TTS Arena V2
     url: https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2
