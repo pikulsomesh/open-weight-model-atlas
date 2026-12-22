@@ -8,6 +8,7 @@ import os
 import time
 from pathlib import Path
 
+from ..errors import check_disk
 from ..kit import ModelSpec
 
 
@@ -51,10 +52,15 @@ class LlamaWorker:
             path = Path(hit["model"])
             extra = ["--mmproj", hit["mmproj"]] if hit.get("mmproj") else []
         else:
+            if not (MODELS_DIR / self.spec.gguf["repos"][0]).exists():
+                check_disk(MODELS_DIR, float(self.spec.opts.get("disk_gb") or 0), self.spec.name)
             path = resolve_gguf(self.spec.gguf, self.token)
             extra = server_args(self.spec.gguf, self.token)
         self._paths = [str(path)] + [extra[1]] if extra else [str(path)]
         return path, extra
+
+    def download(self) -> None:
+        self.resolve()
 
     def files(self) -> list[str]:
         if not self._paths:
@@ -83,8 +89,13 @@ class LlamaWorker:
         if parts:
             msgs[-1] = {"role": "user", "content": parts + [{"type": "text", "text": msgs[-1]["content"]}]}
         t0 = time.perf_counter()
-        out = self.srv.chat(msgs, max_tokens=req.get("max_tokens", 384), stream=req.get("stream", True),
-                            timeout=float(os.environ.get("HOTSWAP_STEP_TIMEOUT", 1800)))
+        kw = dict(max_tokens=req.get("max_tokens", 384), stream=req.get("stream", True),
+                  timeout=float(os.environ.get("HOTSWAP_STEP_TIMEOUT", 1800)))
+        if "think" in req:
+            kw["chat_template_kwargs"] = {"enable_thinking": bool(req["think"])}
+        out = self.srv.chat(msgs, **kw)
+        if not (out["text"] or "").strip() and req.get("think"):     # spent every token thinking: ask for the answer directly
+            out = self.srv.chat(msgs, **{**kw, "chat_template_kwargs": {"enable_thinking": False}, "max_tokens": 1024})
         return {"text": out["text"], "ttft_s": out.get("ttft_s"), "run_s": time.perf_counter() - t0,
                 "n_tokens": out.get("n_tokens")}
 

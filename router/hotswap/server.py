@@ -23,6 +23,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .engine import Engine
+from .errors import task_name
 from .planner import INPUT_KIND
 from .session import STRATEGIES
 from .slots import POLICIES, PREFETCH
@@ -58,7 +59,7 @@ def _answer_text(res, sid: str) -> str:
     out = []
     for st in res.steps:
         if st.error:
-            out.append(f"({st.route} failed: {st.error})")
+            out.append(f"{task_name(st.route).capitalize()}: {st.error}")
         elif st.artifact:
             out.append(f"[{st.artifact['kind']} {st.artifact['id']}](/atlas/artifact/{sid}/{st.artifact['id']})")
         if st.text:
@@ -294,15 +295,21 @@ def main(argv=None):
     kit = None
     if a.profile:
         from .kit import load_profile
-        kit = load_profile(a.profile, budget_gb=a.budget_gb)
-        print(f"profile {a.profile}: {len(kit.routes)} routes, {len(kit.models)} models "
-              f"({len(getattr(kit, 'skipped', []))} entries skipped: runner not supported yet)", flush=True)
+        kit = load_profile(a.profile, budget_gb=a.budget_gb, planner=a.planner)
+        skipped = getattr(kit, "skipped", [])
+        print(f"profile {Path(a.profile).name}: {len(kit.routes)} tasks, {len(kit.models)} models"
+              + (f" ({len(skipped)} left out: the kit cannot run them yet)" if skipped else ""), flush=True)
     eng = Engine.create(kit=kit, mode="mock" if a.mock else "real", policy=a.policy, prefetch=a.prefetch, memory=a.memory,
                         planner=a.planner, sessions_dir=a.sessions, budget_gb=a.budget_gb,
                         **({"speed": a.mock_speed} if a.mock else {}))
     tmp = Path(tempfile.mkdtemp(prefix="atlas-hotswap-"))
     static = Path(a.static).resolve() if a.static else None
-    srv = ThreadingHTTPServer((a.host, a.port), make_handler(eng, set(a.allow_origin), tmp, static))
+    try:
+        srv = ThreadingHTTPServer((a.host, a.port), make_handler(eng, set(a.allow_origin), tmp, static))
+    except OSError as e:
+        eng.close()
+        raise SystemExit(f"Port {a.port} is already in use ({e.strerror}). Is the kit running in another window? "
+                         "Stop it there, or choose another port: ATLAS_LOCAL_PORT=8766 ./kit/atlas-local up") from None
     print(f"atlas hot-swap engine on http://{a.host}:{a.port} ({'mock' if a.mock else 'real'} workers, "
           f"policy={a.policy}, prefetch={a.prefetch}, memory={a.memory}, planner={a.planner})", flush=True)
     try:
