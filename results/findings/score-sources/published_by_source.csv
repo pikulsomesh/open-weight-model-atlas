@@ -1,0 +1,17 @@
+source,type,fitting_models
+Open LLM Leaderboard v2 (archived),evaluator,161
+timm ImageNet-1k validation results,evaluator,102
+MTEB results,submitted,85
+OpenCompass OpenVLM Leaderboard,evaluator,63
+BigCodeBench leaderboard results,mixed,34
+LMArena leaderboard dataset,evaluator,29
+VBench leaderboard (text-to-video and image-to-video tabs),mixed,9
+Epoch AI Benchmarking Hub,evaluator,7
+RULER (NVIDIA) results table,evaluator,7
+MMAU leaderboard (v1.5),mixed,4
+LongBench v2 leaderboard,mixed,3
+RULER (NVIDIA) results table,developer,3
+VoiceBench leaderboard,mixed,2
+OmniBench leaderboard,developer,1
+OmniBench leaderboard,evaluator,1
+Video-MME leaderboard,submitted,1

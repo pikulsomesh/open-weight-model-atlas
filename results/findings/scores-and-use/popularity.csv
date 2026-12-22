@@ -1,0 +1,13 @@
+metric,models,rho,rho_date_fixed,most_downloaded,its_rank
+rerank_ndcg10,25,0.33,0.55,cross-encoder/ms-marco-MiniLM-L6-v2,16
+mmmu_val,46,0.12,0.11,Qwen/Qwen2.5-VL-7B-Instruct,3
+mathvista,46,-0.0,-0.04,Qwen/Qwen2.5-VL-7B-Instruct,6
+ocrbench,46,0.04,0.01,Qwen/Qwen2.5-VL-7B-Instruct,4
+mteb_mean,53,-0.17,0.13,sentence-transformers/all-MiniLM-L6-v2,39
+clipscore_parti,12,0.03,0.11,stabilityai/stable-diffusion-xl-base-1.0,4
+ade20k_miou,22,-0.04,-0.03,nvidia/segformer-b2-finetuned-ade-512-512,14
+tts_intel_wer,24,0.23,0.2,hexgrad/Kokoro-82M,10
+tts_utmos,24,0.32,0.32,hexgrad/Kokoro-82M,1
+librispeech_clean_wer,55,-0.22,-0.16,Systran/faster-whisper-small,43
+coco_box_miou,15,0.41,0.42,facebook/sam-vit-base,10
+imagenet_top1,102,-0.57,-0.58,timm/tf_efficientnetv2_s.in21k_ft_in1k,63

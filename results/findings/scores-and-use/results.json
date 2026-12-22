@@ -1,0 +1,277 @@
+{
+ "edge": 3981,
+ "any": 617,
+ "outside": 455,
+ "version": {
+  "quantized_files": 9980,
+  "with_own_benchmark_score": 0,
+  "with_measured_retention": 75,
+  "all": {
+   "n": 141,
+   "of": 455,
+   "pct": 31.0,
+   "ci": [
+    19.2,
+    46.0
+   ]
+  },
+  "text": {
+   "n": 125,
+   "of": 194,
+   "pct": 64.4,
+   "ci": [
+    55.0,
+    75.7
+   ]
+  },
+  "outside_text": {
+   "n": 16,
+   "of": 261,
+   "pct": 6.1,
+   "ci": [
+    2.3,
+    14.5
+   ]
+  },
+  "band_4_10b": {
+   "n": 139,
+   "of": 155,
+   "pct": 89.7,
+   "ci": [
+    83.7,
+    94.9
+   ]
+  },
+  "unknown": 12,
+  "of_those_a_quantized_file_fits": 140
+ },
+ "language": {
+  "English and others": {
+   "any": {
+    "n": 117,
+    "of": 758,
+    "pct": 15.4,
+    "ci": [
+     11.4,
+     19.7
+    ]
+   },
+   "asr": {
+    "n": 84,
+    "scored": 28,
+    "downloads_m": 47.5,
+    "own_card_test": 14
+   },
+   "scored_by_task": {
+    "retrieval.embeddings": 32,
+    "text.chat": 28,
+    "speech.asr": 28,
+    "vision.vqa": 11,
+    "speech.tts": 10,
+    "retrieval.reranking": 6,
+    "video.t2v": 1,
+    "audio.understanding": 1
+   }
+  },
+  "English only": {
+   "any": {
+    "n": 180,
+    "of": 1020,
+    "pct": 17.6,
+    "ci": [
+     13.1,
+     22.6
+    ]
+   },
+   "asr": {
+    "n": 54,
+    "scored": 28,
+    "downloads_m": 10.0,
+    "own_card_test": 23
+   },
+   "scored_by_task": {
+    "text.chat": 87,
+    "speech.asr": 28,
+    "retrieval.embeddings": 20,
+    "vision.vqa": 18,
+    "retrieval.reranking": 16,
+    "speech.tts": 4,
+    "imagegen.t2i": 2,
+    "video.t2v": 2,
+    "multimodal.generalist": 1,
+    "imagegen.editing": 1,
+    "vision.ocr_document": 1
+   }
+  },
+  "none listed": {
+   "any": {
+    "n": 167,
+    "of": 1285,
+    "pct": 13.0,
+    "ci": [
+     9.9,
+     15.9
+    ]
+   },
+   "asr": {
+    "n": 46,
+    "scored": 2,
+    "downloads_m": 10.2,
+    "own_card_test": 4
+   },
+   "scored_by_task": {
+    "text.chat": 79,
+    "vision.vqa": 30,
+    "retrieval.embeddings": 19,
+    "imagegen.t2i": 10,
+    "speech.tts": 10,
+    "video.t2v": 5,
+    "retrieval.reranking": 3,
+    "audio.music_gen": 3,
+    "speech.asr": 2,
+    "multimodal.generalist": 2,
+    "audio.understanding": 1,
+    "video.i2v": 1,
+    "vision.ocr_document": 1,
+    "imagegen.editing": 1
+   }
+  },
+  "other languages only": {
+   "any": {
+    "n": 13,
+    "of": 351,
+    "pct": 3.7,
+    "ci": [
+     0.9,
+     7.2
+    ]
+   },
+   "asr": {
+    "n": 117,
+    "scored": 0,
+    "downloads_m": 33.2,
+    "own_card_test": 60
+   },
+   "scored_by_task": {
+    "retrieval.embeddings": 13
+   }
+  },
+  "unclear": {
+   "any": {
+    "n": 1,
+    "of": 44,
+    "pct": 2.3,
+    "ci": [
+     0.0,
+     8.3
+    ]
+   },
+   "asr": {
+    "n": 8,
+    "scored": 0,
+    "downloads_m": 0.1,
+    "own_card_test": 2
+   },
+   "scored_by_task": {
+    "retrieval.embeddings": 1
+   }
+  }
+ },
+ "language_hand_audit": {
+  "other languages only": {
+   "n": 19,
+   "found": 12,
+   "outside": 1,
+   "atlas_metric": 0
+  },
+  "rest of the 200": {
+   "n": 181,
+   "found": 123,
+   "outside": 17,
+   "atlas_metric": 27
+  }
+ },
+ "complete_any": {
+  "all_three": {
+   "n": 93,
+   "of": 3981,
+   "pct": 2.3,
+   "ci": [
+    1.4,
+    3.5
+   ]
+  },
+  "none": {
+   "n": 1971,
+   "of": 3981,
+   "pct": 49.5,
+   "ci": [
+    45.2,
+    53.9
+   ]
+  }
+ },
+ "complete_outside": {
+  "all_three": {
+   "n": 68,
+   "of": 3981,
+   "pct": 1.7,
+   "ci": [
+    0.8,
+    2.9
+   ]
+  },
+  "none": {
+   "n": 2031,
+   "of": 3981,
+   "pct": 51.0,
+   "ci": [
+    46.6,
+    55.5
+   ]
+  }
+ },
+ "complete_parts": {
+  "license_read": {
+   "n": 449,
+   "of": 3981,
+   "pct": 11.3,
+   "ci": [
+    7.9,
+    15.2
+   ]
+  },
+  "timed": {
+   "n": 1652,
+   "of": 3981,
+   "pct": 41.5,
+   "ci": [
+    36.8,
+    46.4
+   ]
+  }
+ },
+ "popularity": {
+  "metrics": 12,
+  "rho": 0.04,
+  "rho_ci": [
+   -0.11,
+   0.27
+  ],
+  "rho_date_fixed": 0.11,
+  "rho_date_fixed_ci": [
+   -0.04,
+   0.26
+  ],
+  "most_downloaded_is_best": 1,
+  "below_median": 6
+ },
+ "most_used": {
+  "tasks": 18,
+  "top1_outside": 3,
+  "top1_any": 7,
+  "top10_outside": 24,
+  "top10_any": 59,
+  "top10_n": 180
+ }
+}

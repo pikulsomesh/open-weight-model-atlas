@@ -1,0 +1,49 @@
+Every model each benchmark has (follow-up)
+                       n larger   top1   top3        top3_ci equal_numbers_top3          best_small                 best_large
+MMMU_VAL             220     70   89.6   88.7   [84.8, 97.1]               85.5                R-4B              InternVL3-78B
+LLaVABench           186     60   89.0   89.4   [85.6, 96.9]               86.6           Gemma3-4B        InternVL2.5-78B-MPO
+RealWorldQA          188     60   92.5   92.5   [91.8, 96.1]               91.8            Ovis2-8B              InternVL3-78B
+MME                  187     61   95.4   94.4   [93.5, 97.8]               93.1        InternVL3-8B              InternVL3-78B
+MMBench_TEST_CN_V11  220     70   95.2   95.1  [93.6, 100.0]               94.2      SAIL-VL-1.6-8B              InternVL3-78B
+MMBench_TEST_CN      186     59   95.8   95.6   [93.8, 99.7]               94.5              Ola-7b              InternVL3-78B
+MMBench_TEST_EN_V11  220     70   96.8   96.2  [94.6, 100.0]               95.3              Ola-7b             Qwen2.5-VL-72B
+MMBench_TEST_EN      186     59   98.4   96.5   [94.7, 99.5]               95.1              Ola-7b              InternVL3-78B
+SEEDBench2_Plus      178     54   96.9   97.4  [96.1, 100.0]               96.0          MiMo-VL-7B             Qwen2.5-VL-72B
+AI2D                 220     70   97.4   97.6  [96.0, 101.5]               96.9      SAIL-VL-1.5-8B              InternVL3-78B
+MMStar               220     70   98.9   97.7  [92.3, 105.1]               95.4                R-4B              InternVL3-78B
+MathVista            220     70   98.1   97.7  [92.2, 104.4]               94.9                R-4B  Kimi-VL-A3B-Thinking-2506
+SEEDBench_IMG        183     58   97.1   97.8   [97.5, 98.8]               97.5            Ovis2-8B             Qwen2.5-VL-72B
+MMVet                220     70  102.1   99.0  [94.5, 105.9]               94.6        InternVL3-8B              InternVL3-38B
+ScienceQA_TEST       180     56   99.3   99.1  [98.8, 102.6]               98.6       MiniCPM-o-2.6        InternVL2.5-78B-MPO
+ScienceQA_VAL        180     56   99.5   99.3  [98.9, 103.1]               98.9           GLM-4v-9B              InternVL3-38B
+OCRBench             220     70  100.2   99.4  [97.6, 104.7]               98.7            Ovis2-4B        InternVL2.5-78B-MPO
+POPE                 177     53   99.9   99.7  [99.1, 101.0]               99.3        InternVL3-8B        InternVL2.5-26B-MPO
+CCBench              185     58   99.1   99.8   [86.4, 99.8]               96.3  InternVL2.5-2B-MPO        InternVL2.5-78B-MPO
+HallusionBench       220     70  106.7  100.8  [91.9, 107.6]               96.1          MiMo-VL-7B  Kimi-VL-A3B-Thinking-2506
+0 main, resampling models                  n=174/51 POPE 0.24 -> MMMU_VAL 1.34; ratio=5.52 [2.65, 75.92] diff CI [0.833, 1.337]; rank agreement with main 1.00
+5 main, resampling families                n=174/51 POPE 0.24 -> MMMU_VAL 1.34; ratio=5.52 [2.38, None] diff CI [0.79, 1.511]; rank agreement with main 1.00
+1 above chance, share of possible range    n=174/51 POPE 5.54 -> MME 21.26; ratio=3.84 [2.17, None] diff CI [10.608, 20.851]; rank agreement with main 0.74
+1 log-odds above chance                    n=174/51 POPE 0.28 -> RealWorldQA 1.08; ratio=3.89 [2.61, None] diff CI [0.471, 1.117]; rank agreement with main 0.42
+1 log-odds above chance, SD units          n=174/51 POPE 0.28 -> LLaVABench 1.28; ratio=4.63 [2.19, None] diff CI [0.67, 1.341]; rank agreement with main 0.90
+1 without top tenth of any range           n=22/5 OCRBench -0.41 -> AI2D 0.99; ratio=None [1.94, None] diff CI [0.801, 2.8]; rank agreement with main 0.58
+2 rank-based                               n=174/51 OCRBench 0.42 -> MMMU_VAL 1.30; ratio=3.08 [2.07, 179.33] diff CI [0.647, 1.405]; rank agreement with main 0.78
+2 raw points                               n=174/51 POPE 2.77 -> MMBench_TEST_CN_V11 19.32; ratio=6.98 [4.51, None] diff CI [9.608, 22.799]; rank agreement with main 0.67
+2 share of observed range                  n=174/51 POPE 0.03 -> MMMU_VAL 0.25; ratio=7.87 [3.64, None] diff CI [0.156, 0.267]; rank agreement with main 0.86
+5 within family                            n=174/51 POPE 0.22 -> MMMU_VAL 1.27; ratio=5.67 [2.84, 83.54] diff CI [0.757, 1.498]; rank agreement with main 0.93
+5 no family or date term                   n=174/51 OCRBench 0.02 -> MMMU_VAL 1.08; ratio=57.11 [4.53, None] diff CI [0.836, 1.481]; rank agreement with main 0.97
+6 without 5% most influential              n=165/48 POPE 0.21 -> MMMU_VAL 1.45; ratio=7.01 [2.83, None] diff CI [0.958, 1.57]; rank agreement with main 0.95
+7 within quarter                           n=174/51 POPE 0.16 -> MMMU_VAL 1.31; ratio=8.12 [3.25, None] diff CI [0.916, 1.481]; rank agreement with main 1.00
+7 without date                             n=174/51 OCRBench 0.02 -> MMMU_VAL 1.08; ratio=57.11 [4.53, None] diff CI [0.836, 1.481]; rank agreement with main 0.97
+7 since 2025                               n=37/10 POPE 0.81 -> MMMU_VAL 1.47; ratio=1.82 [1.46, None] diff CI [0.43, 2.481]; rank agreement with main 0.80
+7 before 2025                              n=137/41 POPE 0.06 -> MMMU_VAL 1.27; ratio=21.12 [4.51, None] diff CI [0.917, 1.527]; rank agreement with main 0.97
+8 1B and up                                n=168/51 POPE 0.11 -> MMMU_VAL 1.32; ratio=12.48 [4.16, None] diff CI [0.975, 1.528]; rank agreement with main 0.94
+8 up to 10B                                n=123/0 OCRBench 0.11 -> MMMU_VAL 1.59; ratio=14.87 [3.14, None] diff CI [1.133, 2.071]; rank agreement with main 0.91
+8 above 10B                                n=51/51 POPE 0.09 -> MMMU_VAL 1.18; ratio=13.78 [1.61, None] diff CI [0.36, 2.213]; rank agreement with main 0.46
+8 equal weight per size band               n=174/51 OCRBench 0.41 -> MMMU_VAL 1.26; ratio=3.05 [1.94, None] diff CI [0.618, 1.479]; rank agreement with main 0.97
+4 slope divided by general-ability loading n=/ OCRBench 0.36 -> LLaVABench 1.53; ratio=4.28 [2.68, None] diff CI [0.882, 1.711]; rank agreement with main 0.98
+luck {'observed_ratio': 5.52, 'median_ratio_if_equal': 1.42, 'p95_ratio_if_equal': 2.04, 'p': 0.0004997501249375312} slope-gap {'pct': 0.65, 'points': 0.63, 'above_chance': 0.63, 'top3': 0.83, 'pct_ci': [0.382, 0.814]}
+{'5 leave one family out, smallest max/min': 4.48, '3 noise-corrected upper limit of slope': {'SEEDBench_IMG': 0.807, 'CCBench': 0.947, 'MMBench_TEST_EN': 0.939, 'MMBench_TEST_CN': 1.012, 'MMBench_TEST_EN_V11': 0.921, 'MMBench_TEST_CN_V11': 1.071, 'MME': 1.053, 'MMVet': 1.229, 'MMMU_VAL': 1.521, 'MathVista': 0.841, 'HallusionBench': 1.097, 'LLaVABench': 1.423, 'AI2D': 1.068, 'ScienceQA_VAL': 0.609, 'ScienceQA_TEST': 0.565, 'OCRBench': 0.343, 'MMStar': 1.016, 'RealWorldQA': 1.17, 'POPE': 0.418, 'SEEDBench2_Plus': 0.926}, '3 reliability needed for slope to equal the top one': {'SEEDBench_IMG': 0.341, 'CCBench': 0.329, 'MMBench_TEST_EN': 0.462, 'MMBench_TEST_CN': 0.555, 'MMBench_TEST_EN_V11': 0.407, 'MMBench_TEST_CN_V11': 0.621, 'MME': 0.499, 'MMVet': 0.637, 'MMMU_VAL': 1.0, 'MathVista': 0.344, 'HallusionBench': 0.539, 'LLaVABench': 0.854, 'AI2D': 0.54, 'ScienceQA_VAL': 0.204, 'ScienceQA_TEST': 0.176, 'OCRBench': 0.051, 'MMStar': 0.502, 'RealWorldQA': 0.645, 'POPE': 0.033, 'SEEDBench2_Plus': 0.406}, '3 lower bound on reliability': {'SEEDBench_IMG': 0.939, 'CCBench': 0.659, 'MMBench_TEST_EN': 0.939, 'MMBench_TEST_CN': 0.972, 'MMBench_TEST_EN_V11': 0.862, 'MMBench_TEST_CN_V11': 0.972, 'MME': 0.808, 'MMVet': 0.757, 'MMMU_VAL': 0.776, 'MathVista': 0.872, 'HallusionBench': 0.803, 'LLaVABench': 0.756, 'AI2D': 0.85, 'ScienceQA_VAL': 0.99, 'ScienceQA_TEST': 0.99, 'OCRBench': 0.781, 'MMStar': 0.872, 'RealWorldQA': 0.845, 'POPE': 0.337, 'SEEDBench2_Plus': 0.85}}
+
+real	0m18.632s
+user	0m18.558s
+sys	0m0.091s

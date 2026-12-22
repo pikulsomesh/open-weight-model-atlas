@@ -1,0 +1,92 @@
+A. Vision-language: is the slope different for models since 2025? (family bootstrap)
+   OCRBench   before 0.20 [-0.11, 0.41]  since 0.54 [0.15, 0.76]  change 0.35 [-0.08, 0.71]
+   MathVista  before 0.82 [0.58, 1.02]  since 1.13 [0.82, 1.37]  change 0.31 [-0.06, 0.65]
+   MMMU       before 1.02 [0.8, 1.19]  since 1.59 [1.38, 1.82]  change 0.57 [0.29, 0.89]
+   MMMU minus OCRBench: before 0.82 [0.56, 1.1] since 1.05 [0.7, 1.61]
+   sizes since 2025:  {'count': 44.0, 'mean': 11.7, 'std': 16.9, 'min': 0.3, '25%': 2.5, '50%': 5.2, '75%': 12.9, 'max': 78.4}
+B. Families resampled by organization instead (vision-language)
+   ratio MMMU/OCRBench [2.13, 16.62] difference [0.66, 1.23] orgs 45
+C. Text: models still near guessing on MMLU or GSM8K (within 10 points)
+   near guessing: n=64, above 10B=8, families=20, multi-size families=16
+      within family: SD {'MMLU': 0.28, 'ARC-C': 1.1, 'HellaSwag': 1.18, 'Winograd': 1.06, 'XWinograd': 0.95, 'GSM8K': 0.46} ratio 4.18 points {'MMLU': 1.2, 'ARC-C': 9.9, 'HellaSwag': 18.6, 'Winograd': 7.7, 'XWinograd': 7.1, 'GSM8K': 1.2} CI {'MMLU': [0.14, 0.72], 'ARC-C': [0.95, 1.36], 'HellaSwag': [1.06, 1.41], 'Winograd': [0.9, 1.27], 'XWinograd': [0.76, 1.34], 'GSM8K': [0.09, 1.08]}
+      no family term: SD {'MMLU': 0.49, 'ARC-C': 1.12, 'HellaSwag': 1.2, 'Winograd': 1.17, 'XWinograd': 1.15, 'GSM8K': 0.45} ratio 2.65 points {'MMLU': 2.1, 'ARC-C': 10.1, 'HellaSwag': 19.0, 'Winograd': 8.5, 'XWinograd': 8.5, 'GSM8K': 1.2} CI {'MMLU': [0.31, 0.83], 'ARC-C': [0.97, 1.34], 'HellaSwag': [1.1, 1.42], 'Winograd': [1.1, 1.36], 'XWinograd': [1.03, 1.46], 'GSM8K': [0.05, 1.03]}
+   clear of guessing: n=50, above 10B=24, families=22, multi-size families=15
+      within family: SD {'MMLU': 1.52, 'ARC-C': 1.68, 'HellaSwag': 1.65, 'Winograd': 1.65, 'XWinograd': 1.22, 'GSM8K': 1.29} ratio 1.38 points {'MMLU': 18.8, 'ARC-C': 16.0, 'HellaSwag': 14.7, 'Winograd': 12.3, 'XWinograd': 9.4, 'GSM8K': 28.4} CI {'MMLU': [1.37, 1.97], 'ARC-C': [1.48, 2.18], 'HellaSwag': [1.43, 2.07], 'Winograd': [1.43, 2.21], 'XWinograd': [0.79, 1.72], 'GSM8K': [1.12, 2.07]}
+      no family term: SD {'MMLU': 1.26, 'ARC-C': 1.41, 'HellaSwag': 1.46, 'Winograd': 1.45, 'XWinograd': 1.31, 'GSM8K': 0.82} ratio 1.78 points {'MMLU': 15.6, 'ARC-C': 13.4, 'HellaSwag': 13.0, 'Winograd': 10.8, 'XWinograd': 10.1, 'GSM8K': 17.9} CI {'MMLU': [1.03, 1.58], 'ARC-C': [1.25, 1.68], 'HellaSwag': [1.32, 1.88], 'Winograd': [1.31, 1.75], 'XWinograd': [1.18, 1.62], 'GSM8K': [0.48, 1.26]}
+C2. The same, sorting models in ways that do not use MMLU or GSM8K, and with other cutoffs
+   MMLU>=30, GSM8K>=5: n=53/26 SD {'MMLU': 1.44, 'ARC-C': 1.7, 'HellaSwag': 1.66, 'Winograd': 1.68, 'XWinograd': 1.24, 'GSM8K': 1.22} max/min 1.4 [1.05, 1.61] p equal 0.0072; points {'MMLU': 19.2, 'ARC-C': 15.9, 'HellaSwag': 14.4, 'Winograd': 12.2, 'XWinograd': 9.4, 'GSM8K': 28.2}; agreement with gap: SD -0.26, points 0.89
+   MMLU>=35, GSM8K>=10: n=50/24 SD {'MMLU': 1.52, 'ARC-C': 1.68, 'HellaSwag': 1.65, 'Winograd': 1.65, 'XWinograd': 1.22, 'GSM8K': 1.29} max/min 1.38 [1.01, 2.52] p equal 0.035; points {'MMLU': 18.8, 'ARC-C': 16.0, 'HellaSwag': 14.7, 'Winograd': 12.3, 'XWinograd': 9.4, 'GSM8K': 28.4}; agreement with gap: SD -0.03, points 0.89
+   MMLU>=40, GSM8K>=15: n=44/23 SD {'MMLU': 1.64, 'ARC-C': 1.8, 'HellaSwag': 1.77, 'Winograd': 1.79, 'XWinograd': 1.32, 'GSM8K': 1.34} max/min 1.36 [1.03, 2.31] p equal 0.0082; points {'MMLU': 18.4, 'ARC-C': 15.9, 'HellaSwag': 13.7, 'Winograd': 12.6, 'XWinograd': 8.8, 'GSM8K': 26.3}; agreement with gap: SD -0.03, points 0.89
+   ARC-C upper half: n=57/28 SD {'MMLU': 1.22, 'ARC-C': 1.79, 'HellaSwag': 1.72, 'Winograd': 1.83, 'XWinograd': 1.04, 'GSM8K': 1.04} max/min 1.76 [1.24, 2.44] p equal 1.4e-07; points {'MMLU': 20.5, 'ARC-C': 14.0, 'HellaSwag': 10.1, 'Winograd': 11.1, 'XWinograd': 7.6, 'GSM8K': 27.7}; agreement with gap: SD -0.09, points 0.77
+   HellaSwag upper half: n=57/30 SD {'MMLU': 1.2, 'ARC-C': 1.6, 'HellaSwag': 1.75, 'Winograd': 1.82, 'XWinograd': 1.12, 'GSM8K': 1.07} max/min 1.7 [1.25, 2.28] p equal 3.4e-06; points {'MMLU': 21.1, 'ARC-C': 13.4, 'HellaSwag': 8.8, 'Winograd': 10.6, 'XWinograd': 7.4, 'GSM8K': 29.2}; agreement with gap: SD -0.26, points 0.77
+   trained on >=2T tokens: n=37/13 SD {'MMLU': 1.18, 'ARC-C': 1.44, 'HellaSwag': 1.64, 'Winograd': 1.53, 'XWinograd': 1.27, 'GSM8K': 1.22} max/min 1.39 [1.07, 1.66] p equal 0.0019; points {'MMLU': 20.0, 'ARC-C': 15.6, 'HellaSwag': 14.8, 'Winograd': 12.4, 'XWinograd': 10.1, 'GSM8K': 29.1}; agreement with gap: SD -0.49, points 0.89
+D. Share of score variance that size explains, and that family (generation, recipe) explains beyond size
+   V {'OCRBench': (0.02, 0.93), 'MathVista': (0.21, 0.74), 'MMMU': (0.39, 0.57)}
+   R {'MMLU': (0.4, 0.49), 'ARC-C': (0.67, 0.29), 'HellaSwag': (0.76, 0.19), 'Winograd': (0.72, 0.23), 'XWinograd': (0.69, 0.25), 'GSM8K': (0.31, 0.57)}
+E. Best score by size band, and gap differences
+        OCRBench  MathVista  MMMU   n
+size                                 
+<=1B        84.3       47.7  43.2  12
+1-3B        89.0       64.1  48.7  24
+3-10B       91.1       78.0  64.7  62
+10-30B      90.5       79.5  64.8  23
+>30B        90.9       79.0  72.2  20
+   V top-1 small as % of large {'OCRBench': 100.2, 'MathVista': 98.1, 'MMMU': 89.6} OCRBench minus MMMU = 10.6 points [4.9, 16.79]
+      clear: OCRBench vs MMMU 10.6 [4.9, 16.79]
+      clear: MathVista vs MMMU 8.5 [2.92, 13.93]
+   V top-3 small as % of large {'OCRBench': 98.9, 'MathVista': 97.3, 'MMMU': 88.7} OCRBench minus MMMU = 10.2 points [7.35, 15.47]
+      clear: OCRBench vs MMMU 10.2 [7.35, 15.47]
+      clear: MathVista vs MMMU 8.6 [4.44, 13.19]
+        MMLU  ARC-C  HellaSwag  Winograd  XWinograd  GSM8K   n
+size                                                          
+<=1B    45.2   40.6       63.6      62.0       62.7   34.6  22
+1-3B    57.9   61.0       74.9      73.5       75.9   55.6  28
+3-10B   71.9   68.4       83.3      83.8       83.0   74.5  32
+10-30B  78.9   71.4       87.8      87.3       83.2   76.7  15
+>30B    83.9   70.6       88.9      86.9       84.5   85.2  17
+   R top-1 small as % of large {'MMLU': 85.8, 'ARC-C': 95.8, 'HellaSwag': 93.7, 'Winograd': 96.0, 'XWinograd': 98.3, 'GSM8K': 87.4} XWinograd minus MMLU = 12.5 points [4.29, 13.04]
+      clear: MMLU vs HellaSwag -8.0 [-10.61, -2.38]
+      clear: MMLU vs Winograd -10.2 [-13.77, -1.92]
+      clear: MMLU vs XWinograd -12.5 [-13.04, -4.29]
+      clear: ARC-C vs XWinograd -2.5 [-8.18, -2.5]
+      clear: HellaSwag vs GSM8K 6.4 [3.35, 16.43]
+      clear: Winograd vs GSM8K 8.6 [2.91, 20.69]
+      clear: XWinograd vs GSM8K 10.9 [5.45, 17.2]
+   R top-3 small as % of large {'MMLU': 88.2, 'ARC-C': 90.3, 'HellaSwag': 93.2, 'Winograd': 93.7, 'XWinograd': 95.5, 'GSM8K': 84.8} XWinograd minus GSM8K = 10.7 points [7.75, 21.27]
+      clear: MMLU vs ARC-C -2.1 [-4.64, -0.61]
+      clear: MMLU vs HellaSwag -5.1 [-10.16, -3.71]
+      clear: MMLU vs Winograd -5.5 [-11.04, -2.84]
+      clear: MMLU vs XWinograd -7.3 [-10.6, -5.51]
+      clear: MMLU vs GSM8K 3.4 [0.43, 12.18]
+      clear: ARC-C vs HellaSwag -2.9 [-7.65, -1.63]
+      clear: ARC-C vs Winograd -3.4 [-8.41, -0.7]
+      clear: ARC-C vs XWinograd -5.2 [-8.06, -3.19]
+      clear: ARC-C vs GSM8K 5.5 [3.23, 14.64]
+      clear: HellaSwag vs GSM8K 8.4 [6.02, 20.66]
+      clear: Winograd vs GSM8K 8.9 [5.74, 20.75]
+      clear: XWinograd vs GSM8K 10.7 [7.75, 21.27]
+F. Text with training-data amount held fixed as well
+   n 98 {'MMLU': 0.58, 'ARC-C': 0.86, 'HellaSwag': 0.96, 'Winograd': 0.95, 'XWinograd': 0.92, 'GSM8K': 0.45} (no family term)
+W. Printed table (planned checks 9 and 10)
+  vlm: n=20 max/min=5.58 without lowest two=2.39 without lowest two and highest two=1.93 mid-half [0.78 1.02] spread beyond noise SD=0.25 mean=0.87; slope-gap agreement 0.64
+  text: n=6 max/min=1.81 without lowest two=1.39 without lowest two and highest two=1.19 mid-half [0.62 0.98] spread beyond noise SD=0.20 mean=0.80; slope-gap agreement 0.26
+  embeddings: n=27 max/min=-6.27 without lowest two=4.06 without lowest two and highest two=3.59 mid-half [0.29 0.5 ] spread beyond noise SD=0.15 mean=0.38; slope-gap agreement 0.24
+   MMBench (4 versions): {'MMBench_TEST_EN_V11': 0.85, 'MMBench_TEST_EN': 0.91, 'MMBench_TEST_CN': 1.0, 'MMBench_TEST_CN_V11': 1.06} range 0.21
+   ScienceQA (2): {'ScienceQA_TEST': 0.56, 'ScienceQA_VAL': 0.61} range 0.05
+   SEEDBench (2): {'SEEDBench_IMG': 0.78, 'SEEDBench2_Plus': 0.85} range 0.07
+   MMBench EN only: {'MMBench_TEST_EN': 0.91, 'MMBench_TEST_EN_V11': 0.85} range 0.06
+   read text or scene: {'OCRBench': 0.3, 'RealWorldQA': 1.08, 'POPE': 0.24} range 0.84
+   visual mathematics and exam: {'MathVista': 0.79, 'MMMU_VAL': 1.34} range 0.55
+   hallucination: {'POPE': 0.24, 'HallusionBench': 0.98} range 0.74
+   open-ended chat: {'MMVet': 1.07, 'LLaVABench': 1.24} range 0.17
+   exam or science questions: {'ScienceQA_TEST': 0.56, 'AI2D': 0.98, 'MMMU_VAL': 1.34} range 0.78
+   median distance between any two benchmarks 0.24
+   embeddings by MTEB task type {'STS': (np.float64(0.24), [0.0, 0.38]), 'classification': (np.float64(0.52), [0.32, 0.65]), 'retrieval': (np.float64(0.4), [0.28, 0.69]), 'pairs': (np.float64(0.23), [-0.11, 0.5]), 'rerank': (np.float64(0.5), [0.49, 0.5])}
+   type explains 0.45 of variance; Kruskal p 0.0086
+   permutation p 0.011597680463907219
+G. Points per tenfold parameters: largest against smallest, family bootstrap
+   V all: MMMU 13.9 [12.03, 15.39] against OCRBench 6.8 [2.38, 10.3]: ratio 2.03, difference 7.0 [3.85, 11.03], ratio interval [1.39, 5.53]
+   V since 2025: MMMU 17.8 [15.63, 20.28] against OCRBench 10.7 [3.11, 14.95]: ratio 1.66, difference 7.1 [1.58, 16.16], ratio interval [1.11, 6.06]
+   R all: GSM8K 11.2 [5.67, 19.01] against XWinograd 8.0 [6.51, 9.76]: ratio 1.39, difference 3.2 [-1.42, 9.95], ratio interval [0.8, 2.13]
+   R clear of guessing: GSM8K 28.4 [24.71, 43.42] against XWinograd 9.4 [6.95, 10.45]: ratio 3.03, difference 19.0 [14.87, 35.95], ratio interval [2.47, 5.95]
+   R upper half by HellaSwag: GSM8K 29.2 [22.53, 37.06] against XWinograd 7.4 [6.42, 8.38]: ratio 3.96, difference 21.8 [15.46, 29.63], ratio interval [3.13, 5.17]

@@ -1,0 +1,1109 @@
+task,model_id,cpu_model,stored,amx,r,p
+asr,BuzzASR/korean,Intel(R) Xeon(R) 6975P-C,half,True,0.42480684326710816,1.543
+asr,Cnam-LMSSC/wav2vec2-french-phonemizer,AMD EPYC 9V74 80-Core Processor,full,False,1.6121687951444263,0.094
+asr,CoRal-project/roest-v3-wav2vec2-315m,AMD EPYC 9V74 80-Core Processor,half,False,1.0069939597620234,0.315
+asr,CoRal-project/roest-v3-wav2vec2-315m,Intel(R) Xeon(R) 6975P-C,half,True,0.6845741924339265,0.315
+asr,CoRal-project/roest-v3-whisper-1.5b,Intel(R) Xeon(R) 6975P-C,half,True,0.3314072059823249,1.543
+asr,FluidVoice-Labs/fluid-speech-pro,Intel(R) Xeon(R) 6975P-C,full,True,1.5774677488765902,0.627
+asr,Harveenchadha/vakyansh-wav2vec2-hindi-him-4200,Intel(R) Xeon(R) 6975P-C,?,True,1.3204122598473993,0.189
+asr,Harveenchadha/vakyansh-wav2vec2-tamil-tam-250,Intel(R) Xeon(R) 6975P-C,?,True,1.3251064274604856,0.189
+asr,HeartMuLa/HeartTranscriptor-oss,AMD EPYC 7763 64-Core Processor,full,False,1.598186643078284,0.764
+asr,KBLab/wav2vec2-large-voxrex-swedish,INTEL(R) XEON(R) PLATINUM 8573C,full,False,1.5157186475178106,0.315
+asr,KBLab/wav2vec2-large-voxrex-swedish,Intel(R) Xeon(R) 6975P-C,full,True,1.3187458400684604,0.315
+asr,Khalsuu/filipino-wav2vec2-l-xls-r-300m-official,AMD EPYC 9V74 80-Core Processor,?,False,1.8883429714335405,0.631
+asr,Khalsuu/filipino-wav2vec2-l-xls-r-300m-official,Intel(R) Xeon(R) 6975P-C,?,True,1.4707259393736714,0.631
+asr,Kkonjeong/wav2vec2-base-korean,AMD EPYC 9V74 80-Core Processor,full,False,1.6072184072639697,0.094
+asr,Kkonjeong/wav2vec2-base-korean,Intel(R) Xeon(R) 6975P-C,full,True,1.2857876800301407,0.094
+asr,Kotib/uzbek_stt_v1,AMD EPYC 7763 64-Core Processor,full,False,1.4735108427120507,0.764
+asr,MahmoudAshraf/mms-300m-1130-forced-aligner,AMD EPYC 7763 64-Core Processor,full,False,1.3692179944316905,0.315
+asr,MahmoudAshraf/mms-300m-1130-forced-aligner,Intel(R) Xeon(R) 6975P-C,full,True,1.5197421819049892,0.315
+asr,MediaTek-Research/Breeze-ASR-25,Intel(R) Xeon(R) 6975P-C,half,True,1.3117782909930715,1.543
+asr,MostafaMaroof/wav2vec2-arabic-phoneme-asr,Intel(R) Xeon(R) 6975P-C,full,True,1.4653951741077882,0.316
+asr,NbAiLab/nb-wav2vec2-1b-bokmaal,AMD EPYC 9V74 80-Core Processor,full,False,2.325199500815904,0.963
+asr,NbAiLab/nb-wav2vec2-1b-nynorsk,AMD EPYC 9V45 96-Core Processor,?,False,2.9364376130198915,0.963
+asr,NbAiLab/nb-wav2vec2-1b-nynorsk,Intel(R) Xeon(R) 6975P-C,?,True,1.6533435398326863,0.963
+asr,NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn,Intel(R) Xeon(R) 6975P-C,full,True,1.4111578142911732,0.315
+asr,Oriserve/Whisper-Hindi2Hinglish-Apex,Intel(R) Xeon(R) 6975P-C,half,True,0.4616321940423118,0.809
+asr,TBOGamer22/wav2vec2-quran-phonetics,AMD EPYC 7763 64-Core Processor,full,False,1.3316296785728166,0.094
+asr,TBOGamer22/wav2vec2-quran-phonetics,Intel(R) Xeon(R) 6975P-C,full,True,1.3311396201266243,0.094
+asr,TheirStory/whisper-medium-zulu,AMD EPYC 7763 64-Core Processor,full,False,1.5919879374507322,0.764
+asr,Trelis/tara,Intel(R) Xeon(R) 6975P-C,half,True,0.37159763313609473,1.544
+asr,Trelis/tiron,Intel(R) Xeon(R) 6975P-C,half,True,0.3652335951018235,1.544
+asr,Yehor/w2v-xls-r-uk,Intel(R) Xeon(R) 6975P-C,full,True,1.5399505642029425,0.315
+asr,aadel4/omniASR-CTC-1B-v2,AMD EPYC 7763 64-Core Processor,full,False,1.5048701298701301,0.976
+asr,aadel4/omniASR-CTC-1B-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.7688020499679693,0.976
+asr,agkphysics/wav2vec2-large-xlsr-53-amharic,AMD EPYC 9V74 80-Core Processor,full,False,1.8910220935677493,0.316
+asr,agkphysics/wav2vec2-large-xlsr-53-amharic,Intel(R) Xeon(R) 6975P-C,full,True,1.4358051085855743,0.316
+asr,airesearch/wav2vec2-large-xlsr-53-th,Intel(R) Xeon(R) 6975P-C,?,True,1.4230519893716789,0.631
+asr,aismlv/wav2vec2-large-xlsr-kazakh,AMD EPYC 7763 64-Core Processor,full,False,1.410359956127231,0.315
+asr,aismlv/wav2vec2-large-xlsr-kazakh,AMD EPYC 9V45 96-Core Processor,full,False,2.342910135651162,0.315
+asr,alvanlii/whisper-small-cantonese,Intel(R) Xeon(R) 6975P-C,full,True,1.3547710809249858,0.242
+asr,anuragshas/wav2vec2-large-xlsr-53-telugu,AMD EPYC 7763 64-Core Processor,?,False,1.407636327385106,0.631
+asr,anuragshas/wav2vec2-large-xlsr-53-telugu,Intel(R) Xeon(R) 6975P-C,?,True,1.35729882547636,0.631
+asr,arijitx/wav2vec2-xls-r-300m-bengali,Intel(R) Xeon(R) 6975P-C,?,True,1.5210105876742073,2.37
+asr,badrex/Ethio-ASR-multilingual-600M,Intel(R) Xeon(R) 6975P-C,full,True,1.2829723635219465,0.606
+asr,bangla-speech-processing/BanglaASR,AMD EPYC 7763 64-Core Processor,full,False,1.1315417256011318,0.242
+asr,bangla-speech-processing/BanglaASR,Intel(R) Xeon(R) 6975P-C,full,True,1.1036193574623832,0.242
+asr,biodatlab/whisper-th-large-v3-combined,Intel(R) Xeon(R) 6975P-C,half,True,0.40449277435970815,1.61
+asr,bofenghuang/asr-wav2vec2-ctc-french,AMD EPYC 9V74 80-Core Processor,full,False,1.8759900046588456,0.315
+asr,bofenghuang/asr-wav2vec2-ctc-french,Intel(R) Xeon(R) 6975P-C,full,True,1.4992792273316995,0.315
+asr,bofenghuang/whisper-large-v3-french,Intel(R) Xeon(R) 6975P-C,half,True,0.41254222352768394,1.61
+asr,bond005/wav2vec2-large-ru-golos,AMD EPYC 7763 64-Core Processor,?,False,1.4180405439059622,0.631
+asr,bond005/wav2vec2-large-ru-golos,Intel(R) Xeon(R) 6975P-C,?,True,1.4846306811375454,0.631
+asr,bond005/wav2vec2-large-ru-golos-with-lm,AMD EPYC 7763 64-Core Processor,?,False,1.4249564593791622,1.702
+asr,bookbot/wav2vec2-ljspeech-gruut,AMD EPYC 9V45 96-Core Processor,full,False,1.8701916351937335,0.094
+asr,bookbot/wav2vec2-ljspeech-gruut,Intel(R) Xeon(R) 6975P-C,full,True,1.3200327469022626,0.094
+asr,comodoro/wav2vec2-xls-r-300m-cs-250,Intel(R) Xeon(R) 6975P-C,full,True,1.4501711014112142,0.315
+asr,distil-whisper/distil-large-v2,INTEL(R) XEON(R) PLATINUM 8573C,half,True,1.5616763879887663,0.756
+asr,distil-whisper/distil-large-v2,Intel(R) Xeon(R) 6975P-C,half,True,1.5360795045369435,0.756
+asr,distil-whisper/distil-large-v3,AMD EPYC 9V45 96-Core Processor,half,False,4.752193898871709,0.756
+asr,distil-whisper/distil-large-v3,Intel(R) Xeon(R) 6975P-C,half,True,0.5381186230571183,0.756
+asr,distil-whisper/distil-large-v3.5,Intel(R) Xeon(R) 6975P-C,full,True,1.559393549309876,0.756
+asr,eddiegulay/wav2vec2-large-xlsr-mvc-swahili,AMD EPYC 9V45 96-Core Processor,full,False,2.266344327404593,0.315
+asr,eddiegulay/wav2vec2-large-xlsr-mvc-swahili,AMD EPYC 9V74 80-Core Processor,full,False,1.9004488819901832,0.315
+asr,facebook/data2vec-audio-base-960h,Intel(R) Xeon(R) 6975P-C,?,True,1.215880745925003,0.186
+asr,facebook/hubert-large-ls960-ft,Intel(R) Xeon(R) 6975P-C,?,True,1.448433207617451,0.631
+asr,facebook/hubert-xlarge-ls960-ft,AMD EPYC 9V74 80-Core Processor,full,False,2.3231563104708663,0.963
+asr,facebook/mms-1b-all,AMD EPYC 7763 64-Core Processor,?,False,1.5259112323332507,0.965
+asr,facebook/mms-1b-all,Intel(R) Xeon(R) 6975P-C,?,True,1.7756688649402177,0.965
+asr,facebook/mms-1b-fl102,Intel(R) Xeon(R) 6975P-C,?,True,1.6564747183058717,0.965
+asr,facebook/wav2vec2-base-10k-voxpopuli-ft-es,Intel(R) Xeon(R) 6975P-C,?,True,1.3145912936393465,0.189
+asr,facebook/wav2vec2-base-960h,Intel(R) Xeon(R) 6975P-C,full,True,1.3367331201020776,0.094
+asr,facebook/wav2vec2-conformer-rel-pos-large-960h-ft,Intel(R) Xeon(R) 6975P-C,?,True,1.3674830261881668,1.237
+asr,facebook/wav2vec2-conformer-rope-large-960h-ft,AMD EPYC 7763 64-Core Processor,full,False,1.4395706232141479,0.593
+asr,facebook/wav2vec2-conformer-rope-large-960h-ft,Intel(R) Xeon(R) 6975P-C,full,True,1.573575775350099,0.593
+asr,facebook/wav2vec2-large-960h,Intel(R) Xeon(R) 6975P-C,?,True,1.5899993687702705,0.631
+asr,facebook/wav2vec2-large-960h-lv60-self,AMD EPYC 9V45 96-Core Processor,?,False,2.304570150207734,0.631
+asr,facebook/wav2vec2-large-960h-lv60-self,Intel(R) Xeon(R) 6975P-C,?,True,1.4197472540451164,0.631
+asr,facebook/wav2vec2-large-robust-ft-libri-960h,AMD EPYC 7763 64-Core Processor,full,False,1.444455784048579,0.315
+asr,facebook/wav2vec2-large-robust-ft-swbd-300h,AMD EPYC 9V45 96-Core Processor,?,False,2.2918058870326172,0.631
+asr,facebook/wav2vec2-large-xlsr-53-spanish,Intel(R) Xeon(R) 6975P-C,?,True,1.4652115237370698,0.631
+asr,facebook/wav2vec2-lv-60-espeak-cv-ft,AMD EPYC 9V45 96-Core Processor,?,False,2.372415522987064,0.632
+asr,facebook/wav2vec2-lv-60-espeak-cv-ft,Intel(R) Xeon(R) 6975P-C,?,True,1.497324168113598,0.632
+asr,facebook/wav2vec2-xlsr-53-espeak-cv-ft,AMD EPYC 9V74 80-Core Processor,?,False,1.9001134120216743,0.632
+asr,facebook/wav2vec2-xlsr-53-espeak-cv-ft,Intel(R) Xeon(R) 6975P-C,?,True,1.4813881304114447,0.632
+asr,gagan3012/wav2vec2-xlsr-nepali,AMD EPYC 9V45 96-Core Processor,?,False,2.190998448008277,1.876
+asr,gagan3012/wav2vec2-xlsr-nepali,AMD EPYC 9V74 80-Core Processor,?,False,1.9497992834635474,1.876
+asr,gigant/romanian-wav2vec2,Intel(R) Xeon(R) 6975P-C,full,True,1.4077472945432166,0.315
+asr,givia/whisper-large-v3-turbo-persian,Intel(R) Xeon(R) 6975P-C,full,True,1.536883991429446,0.809
+asr,gvs/wav2vec2-large-xlsr-malayalam,Intel(R) Xeon(R) 6975P-C,?,True,1.456983271577396,0.631
+asr,hf-audio/wav2vec2-bert-CV16-en,Intel(R) Xeon(R) 6975P-C,full,True,1.3477673261974268,0.606
+asr,imvladikon/wav2vec2-xls-r-300m-hebrew,Intel(R) Xeon(R) 6975P-C,full,True,1.473812617429137,0.315
+asr,indonesian-nlp/wav2vec2-indonesian-javanese-sundanese,AMD EPYC 7763 64-Core Processor,?,False,1.3762654945923254,1.748
+asr,indonesian-nlp/wav2vec2-indonesian-javanese-sundanese,Intel(R) Xeon(R) 6975P-C,?,True,1.4646079855241543,1.748
+asr,indonesian-nlp/wav2vec2-large-xlsr-indonesian,Intel(R) Xeon(R) 6975P-C,?,True,1.4993489583333333,0.631
+asr,islomov/rubaistt_v2_medium,Intel(R) Xeon(R) 6975P-C,full,True,1.296736351331027,0.764
+asr,jimregan/wav2vec2-large-xlsr-latvian-cv,AMD EPYC 7763 64-Core Processor,full,False,1.3771445329683756,0.315
+asr,jimregan/wav2vec2-large-xlsr-latvian-cv,Intel(R) Xeon(R) 6975P-C,full,True,1.4450694524164847,0.315
+asr,jlvdoorn/whisper-large-v3-atco2-asr,Intel(R) Xeon(R) 6975P-C,half,True,0.4068264342774147,1.61
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-arabic,AMD EPYC 9V45 96-Core Processor,?,False,2.3147947598253276,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-arabic,Intel(R) Xeon(R) 6975P-C,?,True,1.4906976194416206,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn,AMD EPYC 7763 64-Core Processor,?,False,1.4210552890684172,0.638
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn,Intel(R) Xeon(R) 6975P-C,?,True,1.4385433170306077,0.638
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-dutch,AMD EPYC 9V74 80-Core Processor,?,False,1.8994097701871153,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-english,Intel(R) Xeon(R) 6975P-C,full,True,1.466363759637619,0.315
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-finnish,AMD EPYC 7763 64-Core Processor,?,False,1.3817606017121085,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-finnish,Intel(R) Xeon(R) 6975P-C,?,True,1.443110599078341,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-french,Intel(R) Xeon(R) 6975P-C,?,True,1.4353708060349972,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-german,AMD EPYC 9V74 80-Core Processor,?,False,1.9298361231931813,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-german,Intel(R) Xeon(R) 6975P-C,?,True,1.418348580027229,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-greek,AMD EPYC 7763 64-Core Processor,?,False,1.3994214175270585,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-greek,Intel(R) Xeon(R) 6975P-C,?,True,1.474288964732651,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-hungarian,AMD EPYC 9V45 96-Core Processor,?,False,2.3765675881660084,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-italian,AMD EPYC 7763 64-Core Processor,?,False,1.4029663147310207,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-italian,Intel(R) Xeon(R) 6975P-C,?,True,1.5013264451270596,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-japanese,AMD EPYC 9V45 96-Core Processor,?,False,2.2189023757651207,0.636
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-japanese,AMD EPYC 9V74 80-Core Processor,?,False,1.9309155202897923,0.636
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-persian,AMD EPYC 7763 64-Core Processor,?,False,1.4060997596153848,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-persian,AMD EPYC 9V74 80-Core Processor,?,False,1.9452861224136437,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-polish,AMD EPYC 9V74 80-Core Processor,?,False,1.845288096888635,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-polish,Intel(R) Xeon(R) 6975P-C,?,True,1.4807961219353034,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-portuguese,AMD EPYC 7763 64-Core Processor,?,False,1.3625722329233958,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-russian,AMD EPYC 7763 64-Core Processor,?,False,1.3609105784964868,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-russian,AMD EPYC 9V74 80-Core Processor,?,False,1.8798195413342245,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-spanish,AMD EPYC 7763 64-Core Processor,?,False,1.3952646659629013,0.631
+asr,jonatasgrosman/wav2vec2-large-xlsr-53-spanish,Intel(R) Xeon(R) 6975P-C,?,True,1.4617772694381552,0.631
+asr,jonatasgrosman/wav2vec2-xls-r-1b-portuguese,AMD EPYC 7763 64-Core Processor,?,False,1.47708082026538,1.925
+asr,jonatasgrosman/wav2vec2-xls-r-1b-portuguese,Intel(R) Xeon(R) 6975P-C,?,True,1.700022040996253,1.925
+asr,jonatasgrosman/wav2vec2-xls-r-1b-russian,Intel(R) Xeon(R) 6975P-C,?,True,1.6631378361211093,1.925
+asr,kingabzpro/wav2vec2-large-xls-r-300m-Urdu,AMD EPYC 7763 64-Core Processor,full,False,1.3738075436622474,0.315
+asr,kingabzpro/wav2vec2-large-xls-r-300m-Urdu,Intel(R) Xeon(R) 6975P-C,full,True,1.5227008149010477,0.315
+asr,kinit/whisper-large-v3-turbo-sk,AMD EPYC 7763 64-Core Processor,full,False,1.1715645695364238,0.809
+asr,kinit/whisper-large-v3-turbo-sk,AMD EPYC 9V74 80-Core Processor,full,False,1.3297463489623367,0.809
+asr,kotoba-tech/kotoba-whisper-bilingual-v1.0,Intel(R) Xeon(R) 6975P-C,?,True,0.6340256106747014,0.756
+asr,kotoba-tech/kotoba-whisper-v1.1,AMD EPYC 9V74 80-Core Processor,?,False,2.121601941747573,0.756
+asr,kotoba-tech/kotoba-whisper-v1.1,Intel(R) Xeon(R) 6975P-C,?,True,1.5711485407289094,0.756
+asr,kotoba-tech/kotoba-whisper-v2.0,Intel(R) Xeon(R) 6975P-C,half,True,0.2701461880304906,0.756
+asr,kotoba-tech/kotoba-whisper-v2.2,AMD EPYC 7763 64-Core Processor,full,False,0.6563122262046993,0.756
+asr,kotoba-tech/kotoba-whisper-v2.2,AMD EPYC 9V74 80-Core Processor,full,False,0.6968541468064824,0.756
+asr,kresnik/wav2vec2-large-xlsr-korean,AMD EPYC 7763 64-Core Processor,full,False,1.3771051989260434,0.317
+asr,kresnik/wav2vec2-large-xlsr-korean,Intel(R) Xeon(R) 6975P-C,full,True,1.459569638431427,0.317
+asr,litagin/anime-whisper,Intel(R) Xeon(R) 6975P-C,full,True,1.4455216796464028,0.756
+asr,m3hrdadfi/wav2vec2-large-xlsr-persian-v3,Intel(R) Xeon(R) 6975P-C,?,True,1.509505640523277,0.631
+asr,m3hrdadfi/wav2vec2-large-xlsr-turkish,AMD EPYC 9V74 80-Core Processor,?,False,1.950213062005392,0.631
+asr,m3hrdadfi/wav2vec2-large-xlsr-turkish,Intel(R) Xeon(R) 6975P-C,?,True,1.4591113685993136,0.631
+asr,marianbasti/whisper-large-v3-turbo-latam,Intel(R) Xeon(R) 6975P-C,full,True,1.5709011737978038,0.809
+asr,mehdi-hf/nemotron-asr-streaming-farsi,AMD EPYC 7763 64-Core Processor,full,False,1.5412735580967105,0.623
+asr,mehdi-hf/nemotron-asr-streaming-farsi,Intel(R) Xeon(R) 6975P-C,full,True,1.5924946772549773,0.623
+asr,mesolitica/wav2vec2-xls-r-300m-mixed,Intel(R) Xeon(R) 6975P-C,?,True,1.4899693930682951,0.631
+asr,microsoft/unispeech-sat-base-100h-libri-ft,Intel(R) Xeon(R) 6975P-C,?,True,1.3132071850436633,0.189
+asr,moonshine-ai/moonshine-base,AMD EPYC 7763 64-Core Processor,full,False,1.1175199827176496,0.062
+asr,moonshine-ai/moonshine-base,Intel(R) Xeon(R) 6975P-C,full,True,1.2734869718675386,0.062
+asr,moonshine-ai/moonshine-tiny,AMD EPYC 7763 64-Core Processor,full,False,1.1652461016705846,0.027
+asr,moonshine-ai/moonshine-tiny,AMD EPYC 9V45 96-Core Processor,full,False,1.2267461383478846,0.027
+asr,moonshine-ai/moonshine-tiny-ko,AMD EPYC 9V74 80-Core Processor,full,False,1.2333738400353513,0.027
+asr,moonshine-ai/moonshine-tiny-ko,Intel(R) Xeon(R) 6975P-C,full,True,1.2406925927974775,0.027
+asr,mpoyraz/wav2vec2-xls-r-300m-cv7-turkish,AMD EPYC 7763 64-Core Processor,?,False,1.3829326100334007,0.879
+asr,mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme,Intel(R) Xeon(R) 6975P-C,?,True,1.4967221871509737,0.631
+asr,navai-uz/whisper-medium-uzbek,AMD EPYC 9V74 80-Core Processor,full,False,2.2806456135716244,0.764
+asr,nectec/Pathumma-whisper-th-large-v3,Intel(R) Xeon(R) 6975P-C,half,True,0.36530362722456183,1.543
+asr,nguyenvulebinh/wav2vec2-base-vi-vlsp2020,AMD EPYC 7763 64-Core Processor,?,False,1.3198294243070363,1.428
+asr,nguyenvulebinh/wav2vec2-base-vietnamese-250h,AMD EPYC 7763 64-Core Processor,?,False,1.3053605920939393,0.189
+asr,nguyenvulebinh/wav2vec2-base-vietnamese-250h,AMD EPYC 9V74 80-Core Processor,?,False,1.6022235848447686,0.189
+asr,nijatzeynalov/wav2vec2-large-mms-1b-azerbaijani-common_voice15.0,Intel(R) Xeon(R) 6975P-C,full,True,1.7275546095711833,0.965
+asr,nvidia/canary-1b-v2,AMD EPYC 7763 64-Core Processor,full,False,2.447117085249381,0.979
+asr,nvidia/canary-1b-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.8385115771277805,0.979
+asr,nvidia/parakeet-ctc-0.6b,AMD EPYC 9V45 96-Core Processor,full,False,0.9451027148395855,0.609
+asr,nvidia/parakeet-ctc-0.6b,AMD EPYC 9V74 80-Core Processor,full,False,15.88284023668639,0.609
+asr,nvidia/parakeet-rnnt-0.6b,AMD EPYC 9V45 96-Core Processor,full,False,2.5147952285601822,0.617
+asr,nvidia/parakeet-rnnt-0.6b,AMD EPYC 9V74 80-Core Processor,full,False,2.158085598967404,0.617
+asr,nvidia/parakeet-rnnt-1.1b,Intel(R) Xeon(R) 6975P-C,full,True,1.681606429556215,1.071
+asr,nyralabs/CrisperWhisper2.0_large,Intel(R) Xeon(R) 6975P-C,half,True,0.3710743801652892,1.543
+asr,nyralabs/CrisperWhisper2.0_medium,Intel(R) Xeon(R) 6975P-C,half,True,0.7033341647958758,0.764
+asr,nyralabs/CrisperWhisper2.0_small,Intel(R) Xeon(R) 6975P-C,?,True,0.767620355990921,0.242
+asr,nyralabs/CrisperWhisper2.0_turbo,Intel(R) Xeon(R) 6975P-C,half,True,0.47436449806118053,0.809
+asr,openai/whisper-base,AMD EPYC 9V45 96-Core Processor,full,False,1.766352593938018,0.073
+asr,openai/whisper-base,Intel(R) Xeon(R) 6975P-C,full,True,1.3762295748313147,0.073
+asr,openai/whisper-large-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.2161679321125503,1.543
+asr,openai/whisper-large-v3,Intel(R) Xeon(R) 6975P-C,full,True,0.40668886636745327,1.543
+asr,openai/whisper-large-v3-turbo,Intel(R) Xeon(R) 6975P-C,half,True,0.4939434724091521,0.809
+asr,openai/whisper-medium,AMD EPYC 9V74 80-Core Processor,full,False,1.8688492452460304,0.764
+asr,openai/whisper-small,AMD EPYC 9V74 80-Core Processor,full,False,1.7493869543894067,0.242
+asr,openai/whisper-tiny,AMD EPYC 7763 64-Core Processor,full,False,0.9454513279556414,0.038
+asr,openai/whisper-tiny,Intel(R) Xeon(R) 6975P-C,full,True,0.7507420439132743,0.038
+asr,primeline/whisper-large-v3-turbo-german,AMD EPYC 9V45 96-Core Processor,half,False,0.7019783859159839,0.809
+asr,primeline/whisper-large-v3-turbo-german,AMD EPYC 9V74 80-Core Processor,half,False,0.8605720467915341,0.809
+asr,prj-beatrice/japanese-hubert-base-phoneme-ctc,AMD EPYC 7763 64-Core Processor,full,False,1.310229526766774,0.094
+asr,prj-beatrice/japanese-hubert-base-phoneme-ctc-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.286135246177679,0.094
+asr,prj-beatrice/japanese-hubert-base-phoneme-ctc-v4,Intel(R) Xeon(R) 6975P-C,full,True,1.2981707042591026,0.094
+asr,rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final,AMD EPYC 7763 64-Core Processor,full,False,1.4033062849654756,0.315
+asr,rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final,Intel(R) Xeon(R) 6975P-C,full,True,1.4758730819968062,0.315
+asr,reazon-research/japanese-wav2vec2-base-rs35kh,AMD EPYC 9V74 80-Core Processor,full,False,1.6134171771145576,0.097
+asr,reazon-research/japanese-wav2vec2-base-rs35kh,Intel(R) Xeon(R) 6975P-C,full,True,1.3306956863597963,0.097
+asr,reazon-research/japanese-wav2vec2-large-rs35kh,Intel(R) Xeon(R) 6975P-C,full,True,1.5715182805378243,0.319
+asr,robinhad/wav2vec2-xls-r-300m-uk,AMD EPYC 7763 64-Core Processor,?,False,1.4029700983343367,0.631
+asr,robinhad/wav2vec2-xls-r-300m-uk,AMD EPYC 9V74 80-Core Processor,?,False,1.4847182175622544,0.631
+asr,saattrupdan/wav2vec2-xls-r-300m-ftspeech,Intel(R) Xeon(R) 6975P-C,?,True,1.4404844784609296,0.315
+asr,sarahai/uzbek-stt-3,AMD EPYC 9V74 80-Core Processor,full,False,1.9486735621240314,0.315
+asr,shyngys879/kazakh-whisper-large-v3-turbo,AMD EPYC 9V45 96-Core Processor,half,False,5.211203814064363,0.809
+asr,slplab/wav2vec2-xls-r-300m_phone-mfa_korean,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,?,False,1.4044929229970131,0.631
+asr,snapwre/hohe-asr-amharic,AMD EPYC 7763 64-Core Processor,full,False,1.260334849111203,0.606
+asr,snapwre/hohe-asr-amharic,AMD EPYC 9V74 80-Core Processor,full,False,1.6163352536703215,0.606
+asr,theainerd/Wav2Vec2-large-xlsr-hindi,AMD EPYC 7763 64-Core Processor,full,False,1.3875136512559154,0.316
+asr,theainerd/Wav2Vec2-large-xlsr-hindi,Intel(R) Xeon(R) 6975P-C,full,True,1.438159248008802,0.316
+asr,typhoon-ai/typhoon-whisper-turbo,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,half,False,2.5133113311331132,0.809
+asr,unsloth/whisper-large-v3-turbo,Intel(R) Xeon(R) 6975P-C,half,True,0.49437881097560976,0.809
+asr,vinai/PhoWhisper-medium,Intel(R) Xeon(R) 6975P-C,?,True,1.1831175836030203,1.528
+asr,vinai/PhoWhisper-small,Intel(R) Xeon(R) 6975P-C,?,True,1.0709416813935875,0.484
+asr,vitouphy/wav2vec2-xls-r-300m-timit-phoneme,AMD EPYC 7763 64-Core Processor,full,False,1.3858723491445548,0.315
+asr,vitouphy/wav2vec2-xls-r-300m-timit-phoneme,Intel(R) Xeon(R) 6975P-C,full,True,1.4583931296840473,0.315
+asr,vumichien/wav2vec2-large-xlsr-japanese-hiragana,Intel(R) Xeon(R) 6975P-C,full,True,1.417787143964041,0.316
+asr,wannaphong/wav2vec2-large-xlsr-53-th-cv8-newmm,Intel(R) Xeon(R) 6975P-C,full,True,1.4501061081380329,0.316
+asr,wbbbbb/wav2vec2-large-chinese-zh-cn,AMD EPYC 7763 64-Core Processor,full,False,1.4119456063416669,0.321
+embed,AI-Growth-Lab/PatentSBERTa,AMD EPYC 9V74 80-Core Processor,?,False,1.841657458563536,0.219
+embed,AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2,AMD EPYC 9V74 80-Core Processor,?,False,3.132159414864515,0.556
+embed,AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2,Intel(R) Xeon(R) 6975P-C,?,True,2.063082155602221,0.556
+embed,AIDA-UPM/star,AMD EPYC 9V74 80-Core Processor,?,False,3.369626394953906,0.711
+embed,AITeamVN/Vietnamese_Embedding,AMD EPYC 9V45 96-Core Processor,full,False,4.730019801980198,0.568
+embed,AITeamVN/Vietnamese_Embedding_v2,AMD EPYC 9V45 96-Core Processor,full,False,4.7659417761755245,0.568
+embed,Alibaba-NLP/gte-base-en-v1.5,INTEL(R) XEON(R) PLATINUM 8573C,full,False,1.9392502439864516,0.137
+embed,Alibaba-NLP/gte-large-en-v1.5,Intel(R) Xeon(R) 6975P-C,full,True,2.110372297709678,0.434
+embed,Alibaba-NLP/gte-modernbert-base,AMD EPYC 7763 64-Core Processor,half,False,7.770566529194704,0.149
+embed,Alibaba-NLP/gte-multilingual-base,Intel(R) Xeon(R) 6975P-C,half,True,0.6487853616875344,0.305
+embed,AnnaWegmann/Style-Embedding,AMD EPYC 7763 64-Core Processor,?,False,1.7320027834008098,0.249
+embed,AnnaWegmann/Style-Embedding,Intel(R) Xeon(R) 6975P-C,?,True,1.7903405297128867,0.249
+embed,BAAI/bge-base-en,Intel(R) Xeon(R) 6975P-C,full,True,2.2528582461347426,0.109
+embed,BAAI/bge-base-en-v1.5,Intel(R) Xeon(R) 6975P-C,full,True,2.045748462153903,0.109
+embed,BAAI/bge-base-zh,AMD EPYC 7763 64-Core Processor,full,False,1.74384558000746,0.102
+embed,BAAI/bge-base-zh-v1.5,Intel(R) Xeon(R) 6975P-C,?,True,2.2000581353099338,0.205
+embed,BAAI/bge-large-en,AMD EPYC 9V74 80-Core Processor,full,False,1.9074707895668594,0.335
+embed,BAAI/bge-large-en-v1.5,Intel(R) Xeon(R) 6975P-C,full,True,2.376132240290284,0.335
+embed,BAAI/bge-large-zh,AMD EPYC 7763 64-Core Processor,full,False,1.6806142650757128,0.326
+embed,BAAI/bge-large-zh,Intel(R) Xeon(R) 6975P-C,full,True,2.3317476214321484,0.326
+embed,BAAI/bge-large-zh-v1.5,Intel(R) Xeon(R) 6975P-C,?,True,2.249305362600722,0.651
+embed,BAAI/bge-m3,Intel(R) Xeon(R) 6975P-C,?,True,2.29420584498094,1.137
+embed,BAAI/bge-reranker-large,Intel(R) Xeon(R) 6975P-C,full,True,2.305875116750575,0.56
+embed,BAAI/bge-small-en,AMD EPYC 7763 64-Core Processor,full,False,1.6867778889346592,0.033
+embed,BAAI/bge-small-en-v1.5,Intel(R) Xeon(R) 6975P-C,full,True,1.8180228542879955,0.033
+embed,BAAI/bge-small-zh,Intel(R) Xeon(R) 6975P-C,?,True,2.314410581998266,0.048
+embed,BAAI/bge-small-zh-v1.5,Intel(R) Xeon(R) 6975P-C,full,True,2.4738265737467064,0.024
+embed,BAAI/llm-embedder,Intel(R) Xeon(R) 6975P-C,full,True,2.0224816843593265,0.109
+embed,BM-K/KoSimCSE-roberta,Intel(R) Xeon(R) 6975P-C,full,True,2.095270152006786,0.111
+embed,BM-K/KoSimCSE-roberta-multitask,Intel(R) Xeon(R) 6975P-C,full,True,1.972314387463425,0.111
+embed,DataScience-UIBK/uibk-embedding-v1,AMD EPYC 9V45 96-Core Processor,?,False,3.0822216703327894,0.149
+embed,FinLang/finance-embeddings-investopedia,AMD EPYC 9V74 80-Core Processor,full,False,3.2316225261092835,0.109
+embed,FinLang/finance-embeddings-investopedia,Intel(R) Xeon(R) 6975P-C,full,True,2.1824311119796755,0.109
+embed,FremyCompany/BioLORD-2023,AMD EPYC 9V74 80-Core Processor,full,False,1.7956976899963635,0.109
+embed,FremyCompany/BioLORD-2023-C,AMD EPYC 9V45 96-Core Processor,full,False,3.353018913676043,0.109
+embed,FremyCompany/BioLORD-2023-M,Intel(R) Xeon(R) 6975P-C,full,True,2.5214842534004855,0.278
+embed,HIT-TMG/KaLM-embedding-multilingual-mini-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.8977693018955155,0.494
+embed,Hierarchy-Transformers/HiT-MiniLM-L12-WordNetNoun,AMD EPYC 7763 64-Core Processor,?,False,2.0530685206381505,0.033
+embed,IAMJB/RadEvalModernBERT,Intel(R) Xeon(R) 6975P-C,full,True,1.7678118157685676,0.149
+embed,IIC/MEL,AMD EPYC 9V74 80-Core Processor,full,False,3.328202955850513,0.56
+embed,IIC/MEL,Intel(R) Xeon(R) 6975P-C,full,True,2.2771058673167497,0.56
+embed,KBLab/sentence-bert-swedish-cased,Intel(R) Xeon(R) 6975P-C,full,True,2.014007886119094,0.125
+embed,LSX-UniWue/ModernGBERT_134M,AMD EPYC 9V74 80-Core Processor,full,False,2.5402482584413786,0.159
+embed,LSX-UniWue/ModernGBERT_134M,Intel(R) Xeon(R) 6975P-C,full,True,1.6863227100082903,0.159
+embed,Lajavaness/sentence-camembert-large,AMD EPYC 9V45 96-Core Processor,full,False,14.160633220812478,0.337
+embed,LazarusNLP/all-indo-e5-small-v4,AMD EPYC 7763 64-Core Processor,full,False,1.8669611059836577,0.118
+embed,LiquidAI/LFM2.5-ColBERT-350M,Intel(R) Xeon(R) 6975P-C,half,True,0.6742687675057882,0.353
+embed,Metric-AI/armenian-text-embeddings-2-large,Intel(R) Xeon(R) 6975P-C,full,True,2.3488567362886634,0.56
+embed,MongoDB/mdbr-leaf-ir,INTEL(R) XEON(R) PLATINUM 8573C,full,True,2.1014829985416896,0.023
+embed,MongoDB/mdbr-leaf-ir,Intel(R) Xeon(R) 6975P-C,full,True,2.0137401100511183,0.023
+embed,MongoDB/mdbr-leaf-mt,AMD EPYC 7763 64-Core Processor,full,False,1.6965029687028277,0.023
+embed,MongoDB/mdbr-leaf-mt,Intel(R) Xeon(R) 6975P-C,full,True,1.6305737571523706,0.023
+embed,MongoDB/voyage-4-nano,Intel(R) Xeon(R) 6975P-C,half,True,0.6548716915430597,0.346
+embed,Mozilla/smart-tab-embedding,Intel(R) Xeon(R) 6975P-C,full,True,1.5600424713129997,0.023
+embed,NbAiLab/nb-sbert-base,Intel(R) Xeon(R) 6975P-C,full,True,2.0602945676823,0.178
+embed,NetherlandsForensicInstitute/robbert-2022-dutch-sentence-transformers,AMD EPYC 7763 64-Core Processor,full,False,1.713672468627113,0.119
+embed,NetherlandsForensicInstitute/robbert-2022-dutch-sentence-transformers,INTEL(R) XEON(R) PLATINUM 8573C,full,True,2.0680652939057174,0.119
+embed,NeuML/pubmedbert-base-embeddings,AMD EPYC 9V74 80-Core Processor,full,False,3.1163423219012714,0.109
+embed,NeuML/pubmedbert-base-embeddings-matryoshka,AMD EPYC 9V45 96-Core Processor,full,False,4.104969758799096,0.109
+embed,OPI-PIB/PolDense-1B,Intel(R) Xeon(R) 6975P-C,full,True,2.357114147909968,1.028
+embed,Octen/Octen-Embedding-0.6B,AMD EPYC 9V74 80-Core Processor,half,False,1.1194208331986684,0.596
+embed,Octen/Octen-Embedding-0.6B,Intel(R) Xeon(R) 6975P-C,half,True,0.6296950281260248,0.596
+embed,Omartificial-Intelligence-Space/Arabic-Triplet-Matryoshka-V2,Intel(R) Xeon(R) 6975P-C,full,True,1.9201609341357035,0.135
+embed,Omartificial-Intelligence-Space/GATE-AraBert-v1,AMD EPYC 9V74 80-Core Processor,full,False,3.127511591962906,0.135
+embed,OrdalieTech/Solon-embeddings-large-0.1,Intel(R) Xeon(R) 6975P-C,full,True,2.501186957996221,0.56
+embed,PM-AI/bi-encoder_msmarco_bert-base_german,AMD EPYC 9V74 80-Core Processor,full,False,3.1261001456484268,0.11
+embed,Qwen/Qwen3-Embedding-0.6B,Intel(R) Xeon(R) 6975P-C,half,True,0.5235305604374145,0.596
+embed,Qwen/Qwen3-VL-Embedding-2B,Intel(R) Xeon(R) 6975P-C,half,True,0.7789683981111515,2.128
+embed,Seznam/retromae-small-cs,AMD EPYC 7763 64-Core Processor,?,False,1.658217202941759,0.049
+embed,Simonlee711/Clinical_ModernBERT,Intel(R) Xeon(R) 6975P-C,full,True,1.9621082298290586,0.137
+embed,Snowflake/snowflake-arctic-embed-l,Intel(R) Xeon(R) 6975P-C,full,True,2.3332855264730488,0.334
+embed,Snowflake/snowflake-arctic-embed-l-v2.0,Intel(R) Xeon(R) 6975P-C,full,True,2.255786484951732,0.568
+embed,Snowflake/snowflake-arctic-embed-m,AMD EPYC 9V74 80-Core Processor,full,False,1.9055415397999131,0.109
+embed,Snowflake/snowflake-arctic-embed-m-v1.5,Intel(R) Xeon(R) 6975P-C,full,True,1.926092249965072,0.109
+embed,Snowflake/snowflake-arctic-embed-s,Intel(R) Xeon(R) 6975P-C,full,True,1.4378349400562802,0.033
+embed,Snowflake/snowflake-arctic-embed-xs,AMD EPYC 9V74 80-Core Processor,full,False,2.110068106524861,0.023
+embed,Stern5497/sbert-legal-xlm-roberta-base,Intel(R) Xeon(R) 6975P-C,?,True,2.1764507149834382,0.369
+embed,StyleDistance/styledistance,Intel(R) Xeon(R) 6975P-C,half,True,0.7504433318963829,0.125
+embed,Supabase/gte-small,Intel(R) Xeon(R) 6975P-C,?,True,0.6579011821313087,0.033
+embed,T-Systems-onsite/cross-en-de-roberta-sentence-transformer,Intel(R) Xeon(R) 6975P-C,full,True,2.1902754790024406,0.278
+embed,TaylorAI/bge-micro,AMD EPYC 7763 64-Core Processor,half,False,7.593509448669965,0.017
+embed,TaylorAI/bge-micro,Intel(R) Xeon(R) 6975P-C,half,True,0.7594373802167723,0.017
+embed,TaylorAI/bge-micro-v2,Intel(R) Xeon(R) 6975P-C,half,True,1.7363995510855588,0.017
+embed,TaylorAI/gte-tiny,AMD EPYC 9V74 80-Core Processor,half,False,10.406591723588692,0.023
+embed,TaylorAI/gte-tiny,Intel(R) Xeon(R) 6975P-C,half,True,0.7653505661109293,0.023
+embed,TechWolf/JobBERT-v2,AMD EPYC 7763 64-Core Processor,full,False,1.9005405763937253,0.109
+embed,TechWolf/JobBERT-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.9361478312703813,0.109
+embed,TechWolf/JobBERT-v3,Intel(R) Xeon(R) 6975P-C,full,True,2.470832233857006,0.278
+embed,TimKond/S-PubMedBert-MedQuAD,AMD EPYC 9V74 80-Core Processor,full,False,1.896724867910004,0.109
+embed,Vsevolod/company-names-similarity-sentence-transformer,AMD EPYC 9V45 96-Core Processor,?,False,2.853366091892631,0.045
+embed,WhereIsAI/UAE-Large-V1,AMD EPYC 9V74 80-Core Processor,full,False,1.907597289680398,0.335
+embed,aari1995/German_Semantic_STS_V2,Intel(R) Xeon(R) 6975P-C,full,True,2.1634429400386845,0.336
+embed,ai-forever/FRIDA,AMD EPYC 9V74 80-Core Processor,full,False,1.7128205128205127,0.823
+embed,ai-forever/ru-en-RoSBERTa,Intel(R) Xeon(R) 6975P-C,full,True,2.250136758235224,0.404
+embed,ai-forever/sbert_large_mt_nlu_ru,AMD EPYC 7763 64-Core Processor,full,False,1.6902947821974674,0.427
+embed,ai-forever/sbert_large_mt_nlu_ru,Intel(R) Xeon(R) 6975P-C,full,True,2.13148251229242,0.427
+embed,ai-forever/sbert_large_nlu_ru,AMD EPYC 7763 64-Core Processor,full,False,1.718273167100856,0.427
+embed,ai-forever/sbert_large_nlu_ru,Intel(R) Xeon(R) 6975P-C,full,True,2.280305177626606,0.427
+embed,ai-sage/Giga-Embeddings-instruct-480M-0826,Intel(R) Xeon(R) 6975P-C,half,True,0.6405457618932625,0.484
+embed,akhooli/Arabic-SBERT-100K,Intel(R) Xeon(R) 6975P-C,full,True,1.9967714267783303,0.135
+embed,allenai/specter2_base,Intel(R) Xeon(R) 6975P-C,?,True,2.1708378837519717,0.22
+embed,antoinelouis/colbert-xm,AMD EPYC 9V74 80-Core Processor,full,False,2.7922304065090766,0.853
+embed,antoinelouis/colbert-xm,Intel(R) Xeon(R) 6975P-C,full,True,1.8307843963626753,0.853
+embed,avsolatorio/GIST-Embedding-v0,Intel(R) Xeon(R) 6975P-C,full,True,2.0869325432706796,0.109
+embed,avsolatorio/GIST-all-MiniLM-L6-v2,Intel(R) Xeon(R) 6975P-C,full,True,2.049616202255701,0.023
+embed,avsolatorio/GIST-large-Embedding-v0,Intel(R) Xeon(R) 6975P-C,full,True,2.4189685097941975,0.335
+embed,avsolatorio/GIST-small-Embedding-v0,Intel(R) Xeon(R) 6975P-C,full,True,1.5951187823017532,0.033
+embed,bespin-global/klue-sroberta-base-continue-learning-by-mnr,Intel(R) Xeon(R) 6975P-C,full,True,2.0640430575513458,0.111
+embed,bkai-foundation-models/vietnamese-bi-encoder,AMD EPYC 9V74 80-Core Processor,full,False,1.9450243562978426,0.135
+embed,cambridgeltl/SapBERT-from-PubMedBERT-fulltext,Intel(R) Xeon(R) 6975P-C,full,True,1.97699387543323,0.109
+embed,cisco-ai/SecureBERT2.0-biencoder,Intel(R) Xeon(R) 6975P-C,full,True,1.6939811457577953,0.149
+embed,codefuse-ai/F2LLM-v2-0.6B,AMD EPYC 9V74 80-Core Processor,half,False,1.1125275567909518,0.596
+embed,codefuse-ai/F2LLM-v2-1.7B,Intel(R) Xeon(R) 6975P-C,half,True,0.832850276993066,1.721
+embed,codefuse-ai/F2LLM-v2-330M,AMD EPYC 9V45 96-Core Processor,half,False,1.2459114414996768,0.334
+embed,codefuse-ai/F2LLM-v2-80M,Intel(R) Xeon(R) 6975P-C,half,True,0.7039610592427852,0.08
+embed,cointegrated/LaBSE-en-ru,AMD EPYC 9V45 96-Core Processor,full,False,4.186357668816714,0.129
+embed,cointegrated/rubert-tiny2,INTEL(R) XEON(R) PLATINUM 8573C,full,False,1.5766926213572872,0.029
+embed,dangvantuan/sentence-camembert-base,AMD EPYC 9V45 96-Core Processor,full,False,4.19866154839148,0.111
+embed,danielheinz/e5-base-sts-en-de,Intel(R) Xeon(R) 6975P-C,full,True,2.1662617050161868,0.278
+embed,dariolopez/roberta-base-bne-finetuned-msmarco-qa-es-mnrl-mn,AMD EPYC 7763 64-Core Processor,?,False,1.7272165927802408,0.249
+embed,dariolopez/roberta-base-bne-finetuned-msmarco-qa-es-mnrl-mn,Intel(R) Xeon(R) 6975P-C,?,True,2.002889270654381,0.249
+embed,datasocietyco/bge-base-en-v1.5-course-recommender-v5,AMD EPYC 9V45 96-Core Processor,?,False,4.164322130500683,0.109
+embed,deepvk/USER-base,AMD EPYC 9V45 96-Core Processor,full,False,4.837819772741082,0.124
+embed,deepvk/USER-bge-m3,INTEL(R) XEON(R) PLATINUM 8573C,full,False,2.3675046125461257,0.359
+embed,deepvk/USER2-base,Intel(R) Xeon(R) 6975P-C,full,True,1.624940310385993,0.149
+embed,deepvk/USER2-small,INTEL(R) XEON(R) PLATINUM 8573C,full,True,1.7036266148207864,0.034
+embed,deepvk/USER2-small,Intel(R) Xeon(R) 6975P-C,full,True,1.6186811640711822,0.034
+embed,denaya/indoSBERT-large,AMD EPYC 7763 64-Core Processor,?,False,1.8369177991819503,0.671
+embed,deutsche-telekom/gbert-large-paraphrase-cosine,AMD EPYC 7763 64-Core Processor,?,False,1.759288265146294,0.672
+embed,deutsche-telekom/gbert-large-paraphrase-euclidean,AMD EPYC 7763 64-Core Processor,?,False,1.6891453491464128,0.672
+embed,deutsche-telekom/gbert-large-paraphrase-euclidean,Intel(R) Xeon(R) 6975P-C,?,True,2.2883628836288366,0.672
+embed,dragonkue/BGE-m3-ko,Intel(R) Xeon(R) 6975P-C,full,True,2.2643623089208305,0.568
+embed,dragonkue/multilingual-e5-small-ko,AMD EPYC 9V74 80-Core Processor,full,False,3.1604007896915536,0.118
+embed,dragonkue/multilingual-e5-small-ko,Intel(R) Xeon(R) 6975P-C,full,True,2.003778680244903,0.118
+embed,dragonkue/multilingual-e5-small-ko-v2,AMD EPYC 7763 64-Core Processor,full,False,1.9305355800140291,0.118
+embed,dragonkue/multilingual-e5-small-ko-v2,Intel(R) Xeon(R) 6975P-C,full,True,2.191561052338421,0.118
+embed,dragonkue/snowflake-arctic-embed-l-v2.0-ko,Intel(R) Xeon(R) 6975P-C,full,True,2.3596648853002264,0.568
+embed,dwzhu/e5-base-4k,Intel(R) Xeon(R) 6975P-C,?,True,0.7112485704154073,0.112
+embed,embaas/sentence-transformers-e5-large-v2,Intel(R) Xeon(R) 6975P-C,?,True,2.2385749442259484,0.67
+embed,embaas/sentence-transformers-multilingual-e5-base,AMD EPYC 9V74 80-Core Processor,?,False,3.4010561382580993,0.556
+embed,emrecan/bert-base-turkish-cased-mean-nli-stsb-tr,AMD EPYC 9V74 80-Core Processor,full,False,2.092041259500543,0.111
+embed,facebook/contriever-msmarco,Intel(R) Xeon(R) 6975P-C,?,True,2.1992150960382046,0.219
+embed,firqaaa/indo-sentence-bert-base,Intel(R) Xeon(R) 6975P-C,?,True,2.024017532129857,0.249
+embed,flax-sentence-embeddings/all_datasets_v4_MiniLM-L6,AMD EPYC 9V74 80-Core Processor,?,False,2.7084642202971394,0.045
+embed,flax-sentence-embeddings/all_datasets_v4_MiniLM-L6,Intel(R) Xeon(R) 6975P-C,?,True,1.6905694121186543,0.045
+embed,flax-sentence-embeddings/st-codesearch-distilroberta-base,Intel(R) Xeon(R) 6975P-C,?,True,2.0343911835613273,0.164
+embed,freelawproject/modernbert-embed-base_finetune_512,Intel(R) Xeon(R) 6975P-C,full,True,1.5241126987785203,0.149
+embed,google/embeddinggemma-2,INTEL(R) XEON(R) PLATINUM 8573C,half,False,4.871873245586676,0.744
+embed,heydariAI/persian-embeddings,Intel(R) Xeon(R) 6975P-C,full,True,2.2942899312762326,0.56
+embed,hiiamsid/sentence_similarity_spanish_es,Intel(R) Xeon(R) 6975P-C,full,True,1.9977768673306961,0.11
+embed,hindsight-ai/hs-embed-1,Intel(R) Xeon(R) 6975P-C,half,True,1.7369135694627658,0.112
+embed,hkunlp/instructor-base,AMD EPYC 9V74 80-Core Processor,?,False,2.993229114806333,0.22
+embed,hkunlp/instructor-base,INTEL(R) XEON(R) PLATINUM 8573C,?,True,2.073988671111334,0.22
+embed,hkunlp/instructor-large,Intel(R) Xeon(R) 6975P-C,?,True,2.0805558208385064,0.671
+embed,hkunlp/instructor-xl,AMD EPYC 7763 64-Core Processor,?,False,1.6323828920570265,2.483
+embed,hkunlp/instructor-xl,Intel(R) Xeon(R) 6975P-C,?,True,2.1196203721105054,2.483
+embed,hotchpotch/bekko-embedding-v1-a25m,AMD EPYC 9V74 80-Core Processor,full,False,2.9419681840616576,0.123
+embed,hotchpotch/bekko-embedding-v1-a8m,AMD EPYC 7763 64-Core Processor,half,False,10.128191247692055,0.106
+embed,hotchpotch/bekko-embedding-v1-a8m,AMD EPYC 9V74 80-Core Processor,half,False,1.3457692623015662,0.106
+embed,hyp1231/blair-roberta-base,AMD EPYC 9V74 80-Core Processor,full,False,3.206335530378093,0.125
+embed,ibm-granite/granite-embedding-107m-multilingual,AMD EPYC 9V74 80-Core Processor,half,False,6.680229758245992,0.107
+embed,ibm-granite/granite-embedding-125m-english,Intel(R) Xeon(R) 6975P-C,half,True,0.7042791699212565,0.125
+embed,ibm-granite/granite-embedding-278m-multilingual,Intel(R) Xeon(R) 6975P-C,half,True,0.6316066536044422,0.278
+embed,ibm-granite/granite-embedding-30m-english,Intel(R) Xeon(R) 6975P-C,half,True,0.8509773483686922,0.03
+embed,ibm-granite/granite-embedding-311m-multilingual-r2,AMD EPYC 9V74 80-Core Processor,half,False,5.748654379383462,0.312
+embed,ibm-granite/granite-embedding-97m-multilingual-r2,AMD EPYC 7763 64-Core Processor,half,False,8.359564804056195,0.097
+embed,ibm-granite/granite-embedding-97m-multilingual-r2,Intel(R) Xeon(R) 6975P-C,half,True,0.4405033764573554,0.097
+embed,ibm-granite/granite-embedding-english-r2,AMD EPYC 9V74 80-Core Processor,half,False,5.816040100250627,0.149
+embed,ibm-granite/granite-embedding-small-english-r2,Intel(R) Xeon(R) 6975P-C,half,True,0.5626687384471502,0.048
+embed,imvladikon/sentence-transformers-alephbert,Intel(R) Xeon(R) 6975P-C,?,True,2.1365838454606436,0.252
+embed,inclusionAI/Skill-Venus-Embedding-0.6B,Intel(R) Xeon(R) 6975P-C,full,True,1.9436517901305028,0.596
+embed,infgrad/stella-large-zh-v2,Intel(R) Xeon(R) 6975P-C,?,True,0.7091666068480368,0.326
+embed,intfloat/e5-base,AMD EPYC 9V74 80-Core Processor,full,False,1.9330118944214985,0.109
+embed,intfloat/e5-base-v2,Intel(R) Xeon(R) 6975P-C,full,True,2.0940618962563335,0.109
+embed,intfloat/e5-large,Intel(R) Xeon(R) 6975P-C,full,True,2.3398702708159815,0.335
+embed,intfloat/e5-large-v2,AMD EPYC 9V74 80-Core Processor,full,False,1.9516843702579665,0.335
+embed,intfloat/e5-small,Intel(R) Xeon(R) 6975P-C,full,True,1.719903481117409,0.033
+embed,intfloat/e5-small-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.7192887079132326,0.033
+embed,intfloat/multilingual-e5-base,Intel(R) Xeon(R) 6975P-C,full,True,2.130665847682252,0.278
+embed,intfloat/multilingual-e5-large,Intel(R) Xeon(R) 6975P-C,full,True,2.2587423659805475,0.56
+embed,intfloat/multilingual-e5-large-instruct,Intel(R) Xeon(R) 6975P-C,half,True,0.6965332427193462,0.56
+embed,intfloat/multilingual-e5-small,Intel(R) Xeon(R) 6975P-C,full,True,1.6540656554532593,0.118
+embed,ipipan/silver-retriever-base-v1,AMD EPYC 7763 64-Core Processor,full,False,1.692416038060659,0.124
+embed,ipipan/silver-retriever-base-v1,INTEL(R) XEON(R) PLATINUM 8573C,full,True,2.0319996763623123,0.124
+embed,jhgan/ko-sbert-multitask,INTEL(R) XEON(R) PLATINUM 8573C,?,False,2.1746678344791115,0.221
+embed,jhgan/ko-sbert-multitask,Intel(R) Xeon(R) 6975P-C,?,True,2.0531803816317806,0.221
+embed,jhgan/ko-sbert-nli,Intel(R) Xeon(R) 6975P-C,?,True,2.021285235694224,0.221
+embed,jhgan/ko-sbert-sts,Intel(R) Xeon(R) 6975P-C,?,True,2.1201514893839692,0.221
+embed,jhgan/ko-sroberta-multitask,Intel(R) Xeon(R) 6975P-C,full,True,2.0257299474214117,0.111
+embed,jhu-clsp/ettin-encoder-1b,AMD EPYC 9V74 80-Core Processor,?,False,3.1215152727757767,2.063
+embed,jhu-clsp/ettin-encoder-32m,Intel(R) Xeon(R) 6975P-C,?,True,1.9281050004140396,0.064
+embed,jinaai/jina-code-embeddings-0.5b,Intel(R) Xeon(R) 6975P-C,half,True,0.6619904391149122,0.494
+embed,jinaai/jina-embedding-b-en-v1,Intel(R) Xeon(R) 6975P-C,?,True,2.05465738570779,0.219
+embed,jinaai/jina-embeddings-v3-hf,Intel(R) Xeon(R) 6975P-C,half,True,0.6876262588474719,0.559
+embed,jinaai/jina-embeddings-v5-omni-small-retrieval,AMD EPYC 9V74 80-Core Processor,half,False,1.2296997210598026,1.559
+embed,jinaai/jina-embeddings-v5-text-nano-retrieval,AMD EPYC 9V45 96-Core Processor,half,False,0.7657799221839167,0.212
+embed,jinaai/jina-embeddings-v5-text-nano-text-matching,AMD EPYC 9V45 96-Core Processor,half,False,0.7354895139648147,0.212
+embed,jinaai/jina-embeddings-v5-text-small-clustering,AMD EPYC 9V45 96-Core Processor,half,False,0.8929054746770556,0.596
+embed,jinaai/jina-embeddings-v5-text-small-retrieval,Intel(R) Xeon(R) 6975P-C,half,True,0.6139274068892374,0.596
+embed,jinaai/jina-embeddings-v5-text-small-text-matching,AMD EPYC 9V45 96-Core Processor,half,False,0.7877069228315197,0.596
+embed,joe32140/ModernBERT-base-msmarco,Intel(R) Xeon(R) 6975P-C,full,True,1.6557745073584433,0.149
+embed,keepitreal/vietnamese-sbert,Intel(R) Xeon(R) 6975P-C,?,True,2.0527741884443977,0.27
+embed,knowledgator/EdgeCoder-Multilingual-61M,AMD EPYC 9V45 96-Core Processor,half,False,0.6317617807432352,0.142
+embed,l3cube-pune/hindi-sentence-similarity-sbert,Intel(R) Xeon(R) 6975P-C,full,True,2.140888353391907,0.238
+embed,l3cube-pune/indic-sentence-similarity-sbert,Intel(R) Xeon(R) 6975P-C,?,True,2.1356649556028997,0.475
+embed,lang-uk/ukr-paraphrase-multilingual-mpnet-base,Intel(R) Xeon(R) 6975P-C,?,True,2.0061291779889014,0.556
+embed,lightonai/ColBERT-Zero,AMD EPYC 9V74 80-Core Processor,full,False,2.5703829058434935,0.149
+embed,lightonai/ColBERT-Zero,INTEL(R) XEON(R) PLATINUM 8573C,full,True,1.8148589778402182,0.149
+embed,lightonai/DenseOn,Intel(R) Xeon(R) 6975P-C,full,True,1.7539261857376498,0.149
+embed,lightonai/LateOn,INTEL(R) XEON(R) PLATINUM 8573C,full,True,1.7009625733606806,0.149
+embed,lightonai/LateOn,Intel(R) Xeon(R) 6975P-C,full,True,1.6857971615041958,0.149
+embed,lightonai/LateOn-Code-edge,Intel(R) Xeon(R) 6975P-C,full,True,1.380416514299412,0.017
+embed,lightonai/mDenseOn,Intel(R) Xeon(R) 6975P-C,full,True,2.0006159901441576,0.307
+embed,lightonai/mLateOn,AMD EPYC 9V74 80-Core Processor,full,False,3.0721695904326216,0.307
+embed,lightonai/mLateOn,Intel(R) Xeon(R) 6975P-C,full,True,2.088470163766209,0.307
+embed,lightonai/modernbert-embed-large,AMD EPYC 9V45 96-Core Processor,full,False,4.144063797659494,0.395
+embed,llmrails/ember-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.272909154356171,0.335
+embed,maidalun1020/bce-embedding-base_v1,INTEL(R) XEON(R) PLATINUM 8573C,?,True,2.240542555835671,0.556
+embed,maidalun1020/bce-embedding-base_v1,Intel(R) Xeon(R) 6975P-C,?,True,2.139821402351936,0.556
+embed,malteos/most-embed-de,Intel(R) Xeon(R) 6975P-C,half,True,0.7587088732727312,1.141
+embed,malteos/scincl,Intel(R) Xeon(R) 6975P-C,full,True,2.04413477317241,0.11
+embed,michaelfeil/bge-small-en-v1.5,AMD EPYC 9V74 80-Core Processor,full,False,3.158438013630621,0.033
+embed,microsoft/harrier-oss-v1-0.6b,Intel(R) Xeon(R) 6975P-C,half,True,0.6662500986608435,0.596
+embed,microsoft/harrier-oss-v1-270m,Intel(R) Xeon(R) 6975P-C,half,True,0.5467682721701356,0.268
+embed,mixedbread-ai/deepset-mxbai-embed-de-large-v1,AMD EPYC 9V74 80-Core Processor,half,False,13.675797299941303,0.487
+embed,mixedbread-ai/mxbai-colbert-large-v1,AMD EPYC 9V45 96-Core Processor,half,False,13.878422920892497,0.335
+embed,mixedbread-ai/mxbai-edge-colbert-v0-17m,AMD EPYC 9V45 96-Core Processor,full,False,3.145663045874415,0.017
+embed,mixedbread-ai/mxbai-edge-colbert-v0-32m,AMD EPYC 9V74 80-Core Processor,full,False,2.934455976941317,0.032
+embed,mixedbread-ai/mxbai-edge-colbert-v0-32m,INTEL(R) XEON(R) PLATINUM 8573C,full,True,2.0246280335640128,0.032
+embed,mixedbread-ai/mxbai-embed-2d-large-v1,Intel(R) Xeon(R) 6975P-C,half,True,0.7489222386477095,0.335
+embed,mixedbread-ai/mxbai-embed-large-v1,Intel(R) Xeon(R) 6975P-C,half,True,0.7213501756993141,0.335
+embed,mixedbread-ai/mxbai-embed-xsmall-v1,Intel(R) Xeon(R) 6975P-C,half,True,0.7614030916345422,0.024
+embed,mpi-inno-comp/paecter,AMD EPYC 9V45 96-Core Processor,full,False,4.419405710491367,0.345
+embed,mukaj/fin-mpnet-base,Intel(R) Xeon(R) 6975P-C,full,True,2.44689486514479,0.109
+embed,namdp-ptit/ViDense,AMD EPYC 9V74 80-Core Processor,?,False,3.3545985676592536,1.137
+embed,namdp-ptit/ViDense,Intel(R) Xeon(R) 6975P-C,?,True,2.3819662014620717,1.137
+embed,nasa-impact/nasa-smd-ibm-st-v2,Intel(R) Xeon(R) 6975P-C,?,True,0.708633250748212,0.125
+embed,naufalihsan/indonesian-sbert-large,AMD EPYC 9V74 80-Core Processor,?,False,3.2810328185328186,0.67
+embed,naufalihsan/indonesian-sbert-large,Intel(R) Xeon(R) 6975P-C,?,True,2.3396571208733077,0.67
+embed,naver/efficient-splade-VI-BT-large-doc,AMD EPYC 9V74 80-Core Processor,?,False,1.9640430500201906,0.009
+embed,naver/splade-cocondenser-ensembledistil,AMD EPYC 9V74 80-Core Processor,?,False,1.9269082633053223,0.219
+embed,naver/splade-cocondenser-selfdistil,AMD EPYC 7763 64-Core Processor,?,False,1.6819566689234935,0.219
+embed,naver/splade-cocondenser-selfdistil,Intel(R) Xeon(R) 6975P-C,?,True,2.053301276820128,0.219
+embed,naver/splade-v3-distilbert,Intel(R) Xeon(R) 6975P-C,?,True,2.200690033095631,0.134
+embed,naver/splade_v2_distil,Intel(R) Xeon(R) 6975P-C,?,True,1.9934454280135505,0.134
+embed,ncbi/MedCPT-Article-Encoder,Intel(R) Xeon(R) 6975P-C,full,True,2.0015470530526,0.109
+embed,ncbi/MedCPT-Query-Encoder,Intel(R) Xeon(R) 6975P-C,full,True,2.2945987270205883,0.109
+embed,nickprock/sentence-bert-base-italian-xxl-uncased,AMD EPYC 9V74 80-Core Processor,full,False,3.1054285672714577,0.111
+embed,nlpai-lab/KURE-Sparse-nano,Intel(R) Xeon(R) 6975P-C,half,True,0.5643753844751771,0.149
+embed,nlpai-lab/KURE-v1,INTEL(R) XEON(R) PLATINUM 8573C,full,False,2.3331052766612506,0.568
+embed,nlpai-lab/KURE-v2,AMD EPYC 9V45 96-Core Processor,half,False,0.9585523001458305,0.149
+embed,nlpai-lab/KURE-v3,INTEL(R) XEON(R) PLATINUM 8573C,half,False,10.364855072463767,1.141
+embed,nlpai-lab/KURE-v3,Intel(R) Xeon(R) 6975P-C,half,True,0.7915799965331948,1.141
+embed,nlpai-lab/KoE5,Intel(R) Xeon(R) 6975P-C,full,True,2.2626605337462427,0.56
+embed,nomic-ai/modernbert-embed-base,AMD EPYC 7763 64-Core Processor,full,False,1.614396059554461,0.149
+embed,nreimers/MiniLM-L6-H384-uncased,Intel(R) Xeon(R) 6975P-C,?,True,1.6289330247295493,0.045
+embed,nvidia/Nemotron-3-Embed-1B-BF16,Intel(R) Xeon(R) 6975P-C,half,True,0.7272507897507898,1.141
+embed,nvidia/llama-nemotron-embed-1b-v2,Intel(R) Xeon(R) 6975P-C,half,True,0.8381718950651256,1.236
+embed,omarelshehy/Arabic-Retrieval-v1.0,Intel(R) Xeon(R) 6975P-C,full,True,1.9855933223644608,0.135
+embed,opensearch-project/opensearch-neural-sparse-encoding-doc-v2-distill,AMD EPYC 9V74 80-Core Processor,full,False,3.2407263853000288,0.067
+embed,opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini,AMD EPYC 9V74 80-Core Processor,full,False,3.194000460322737,0.023
+embed,opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini,Intel(R) Xeon(R) 6975P-C,full,True,2.012964207470997,0.023
+embed,opensearch-project/opensearch-neural-sparse-encoding-doc-v3-distill,AMD EPYC 9V74 80-Core Processor,full,False,3.3021321159646884,0.067
+embed,opensearch-project/opensearch-neural-sparse-encoding-multilingual-v1,AMD EPYC 7763 64-Core Processor,full,False,1.6892491521663338,0.167
+embed,opensearch-project/opensearch-neural-sparse-encoding-multilingual-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.0147601723698165,0.167
+embed,opensearch-project/opensearch-neural-sparse-encoding-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.8632615666513972,0.133
+embed,opensearch-project/opensearch-neural-sparse-encoding-v2-distill,Intel(R) Xeon(R) 6975P-C,full,True,2.095132594604771,0.067
+embed,perplexity-ai/pplx-embed-context-v1-0.6b,Intel(R) Xeon(R) 6975P-C,full,True,2.0122459062676454,0.596
+embed,perplexity-ai/pplx-embed-v1-0.6b,Intel(R) Xeon(R) 6975P-C,full,True,1.7849105646567938,0.596
+embed,perplexity-ai/pplx-embed-v2-context-0.6b,Intel(R) Xeon(R) 6975P-C,full,True,1.6437987131872156,0.595
+embed,perplexity-ai/pplx-embed-v2-late-0.6b,Intel(R) Xeon(R) 6975P-C,full,True,1.5272900714156805,0.594
+embed,prdev/mini-gte,AMD EPYC 7763 64-Core Processor,full,False,1.767771753454573,0.066
+embed,pritamdeka/BioBERT-mnli-snli-scinli-scitail-mednli-stsb,Intel(R) Xeon(R) 6975P-C,?,True,2.0344411437059042,0.217
+embed,pritamdeka/PubMedBERT-mnli-snli-scinli-scitail-mednli-stsb,Intel(R) Xeon(R) 6975P-C,?,True,1.8521838167130178,0.219
+embed,pritamdeka/S-BioBert-snli-multinli-stsb,Intel(R) Xeon(R) 6975P-C,?,True,2.065940579388012,0.217
+embed,pritamdeka/S-PubMedBert-MS-MARCO,AMD EPYC 9V74 80-Core Processor,?,False,3.2000509035377958,0.219
+embed,prithivida/Splade_PP_en_v1,AMD EPYC 7763 64-Core Processor,?,False,1.6857804263838705,0.219
+embed,prithivida/Splade_PP_en_v1,Intel(R) Xeon(R) 6975P-C,?,True,2.0134772147089604,0.219
+embed,prithivida/Splade_PP_en_v2,INTEL(R) XEON(R) PLATINUM 8573C,?,False,2.0840721541268996,0.219
+embed,prithivida/Splade_PP_en_v2,Intel(R) Xeon(R) 6975P-C,?,True,2.131105245400599,0.219
+embed,rasyosef/splade-tiny,AMD EPYC 9V74 80-Core Processor,full,False,1.5168420268662783,0.004
+embed,redis/langcache-embed-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.5933369701493965,0.149
+embed,redis/langcache-embed-v2,AMD EPYC 9V45 96-Core Processor,full,False,3.0538391679089774,0.149
+embed,rufimelo/Legal-BERTimbau-sts-large-ma-v3,AMD EPYC 9V74 80-Core Processor,full,False,3.2600354899045607,0.334
+embed,rufimelo/Legal-BERTimbau-sts-large-ma-v3,Intel(R) Xeon(R) 6975P-C,full,True,2.2685619652221916,0.334
+embed,sayed0am/arabic-english-bge-m3,AMD EPYC 9V45 96-Core Processor,full,False,4.986494546693933,0.362
+embed,sbintuitions/sarashina-embedding-v2-1b,Intel(R) Xeon(R) 6975P-C,full,True,2.3501469905616585,1.224
+embed,sdadas/mmlw-e5-small,Intel(R) Xeon(R) 6975P-C,full,True,2.1221746027054453,0.118
+embed,sdadas/mmlw-retrieval-roberta-large,AMD EPYC 7763 64-Core Processor,half,False,9.13788221970555,0.435
+embed,sdadas/mmlw-retrieval-roberta-large,Intel(R) Xeon(R) 6975P-C,half,True,0.7541260116481355,0.435
+embed,sdadas/mmlw-roberta-base,AMD EPYC 9V74 80-Core Processor,full,False,2.98755169093072,0.124
+embed,sdadas/mmlw-roberta-base,INTEL(R) XEON(R) PLATINUM 8573C,full,True,2.0826587858958017,0.124
+embed,sdadas/mmlw-roberta-large,AMD EPYC 9V74 80-Core Processor,full,False,3.330977450838983,0.435
+embed,sdadas/mmlw-roberta-large,Intel(R) Xeon(R) 6975P-C,full,True,2.30605273287144,0.435
+embed,sdadas/st-polish-paraphrase-from-mpnet,Intel(R) Xeon(R) 6975P-C,full,True,1.9889616323743384,0.124
+embed,sdadas/stella-pl-retrieval-8k,AMD EPYC 7763 64-Core Processor,full,False,1.5690012432656444,1.543
+embed,sdadas/stella-pl-retrieval-8k,AMD EPYC 9V74 80-Core Processor,full,False,3.018393393393393,1.543
+embed,sentence-transformers-testing/stsb-bert-tiny-safetensors,AMD EPYC 9V74 80-Core Processor,?,False,1.2119879003326537,0.004
+embed,sentence-transformers/LaBSE,Intel(R) Xeon(R) 6975P-C,full,True,2.0832621204352533,0.471
+embed,sentence-transformers/all-MiniLM-L12-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.7822611260685346,0.033
+embed,sentence-transformers/all-MiniLM-L6-v1,AMD EPYC 9V74 80-Core Processor,full,False,2.498392035998684,0.023
+embed,sentence-transformers/all-MiniLM-L6-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.655075835478206,0.023
+embed,sentence-transformers/all-distilroberta-v1,AMD EPYC 9V74 80-Core Processor,full,False,2.7390941024218893,0.082
+embed,sentence-transformers/all-mpnet-base-v1,AMD EPYC 7763 64-Core Processor,full,False,1.6171082601670332,0.109
+embed,sentence-transformers/all-mpnet-base-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.3596731709939256,0.109
+embed,sentence-transformers/all-roberta-large-v1,AMD EPYC 9V74 80-Core Processor,full,False,3.409914249927738,0.355
+embed,sentence-transformers/allenai-specter,Intel(R) Xeon(R) 6975P-C,full,True,2.0149329198408954,0.11
+embed,sentence-transformers/bert-base-nli-mean-tokens,Intel(R) Xeon(R) 6975P-C,full,True,1.998846978544361,0.109
+embed,sentence-transformers/clip-ViT-B-32-multilingual-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.0944564806217545,0.135
+embed,sentence-transformers/distilbert-base-nli-mean-tokens,AMD EPYC 9V74 80-Core Processor,full,False,2.874546778251123,0.066
+embed,sentence-transformers/distilbert-base-nli-stsb-mean-tokens,Intel(R) Xeon(R) 6975P-C,full,True,2.0046059442752533,0.066
+embed,sentence-transformers/distilbert-multilingual-nli-stsb-quora-ranking,Intel(R) Xeon(R) 6975P-C,full,True,2.029908360754343,0.135
+embed,sentence-transformers/distiluse-base-multilingual-cased,Intel(R) Xeon(R) 6975P-C,full,True,1.8990589510081681,0.135
+embed,sentence-transformers/distiluse-base-multilingual-cased-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.145991442800028,0.135
+embed,sentence-transformers/distiluse-base-multilingual-cased-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.9788566413600428,0.135
+embed,sentence-transformers/embeddinggemma-300m-medical,Intel(R) Xeon(R) 6975P-C,full,True,1.5684756744359394,0.303
+embed,sentence-transformers/gtr-t5-base,AMD EPYC 7763 64-Core Processor,half,False,6.518808397039194,0.11
+embed,sentence-transformers/gtr-t5-base,INTEL(R) XEON(R) PLATINUM 8573C,half,True,1.924253500534218,0.11
+embed,sentence-transformers/gtr-t5-large,AMD EPYC 9V45 96-Core Processor,half,False,9.902903718797758,0.335
+embed,sentence-transformers/gtr-t5-xl,Intel(R) Xeon(R) 6975P-C,half,True,1.418159609120521,1.241
+embed,sentence-transformers/msmarco-MiniLM-L12-cos-v5,Intel(R) Xeon(R) 6975P-C,full,True,1.5957839361202442,0.033
+embed,sentence-transformers/msmarco-MiniLM-L12-v3,Intel(R) Xeon(R) 6975P-C,full,True,1.8197663490299276,0.033
+embed,sentence-transformers/msmarco-MiniLM-L6-cos-v5,AMD EPYC 9V74 80-Core Processor,full,False,3.02732101511781,0.023
+embed,sentence-transformers/msmarco-MiniLM-L6-cos-v5,Intel(R) Xeon(R) 6975P-C,full,True,1.5463698960979642,0.023
+embed,sentence-transformers/msmarco-MiniLM-L6-v3,Intel(R) Xeon(R) 6975P-C,full,True,1.75437987204989,0.023
+embed,sentence-transformers/msmarco-bert-base-dot-v5,INTEL(R) XEON(R) PLATINUM 8573C,full,False,2.2213570151223156,0.109
+embed,sentence-transformers/msmarco-distilbert-base-tas-b,AMD EPYC 9V74 80-Core Processor,full,False,1.8987520182692392,0.066
+embed,sentence-transformers/msmarco-distilbert-base-v4,Intel(R) Xeon(R) 6975P-C,full,True,2.1615006210482735,0.066
+embed,sentence-transformers/msmarco-distilbert-cos-v5,Intel(R) Xeon(R) 6975P-C,full,True,2.1245474769247776,0.066
+embed,sentence-transformers/msmarco-distilbert-dot-v5,AMD EPYC 7763 64-Core Processor,full,False,1.7062079523023004,0.066
+embed,sentence-transformers/msmarco-distilbert-dot-v5,Intel(R) Xeon(R) 6975P-C,full,True,2.065728883062754,0.066
+embed,sentence-transformers/msmarco-distilbert-multilingual-en-de-v2-tmp-lng-aligned,AMD EPYC 9V45 96-Core Processor,full,False,4.0641975459076125,0.135
+embed,sentence-transformers/multi-qa-MiniLM-L6-cos-v1,AMD EPYC 9V74 80-Core Processor,full,False,2.1209355992079884,0.023
+embed,sentence-transformers/multi-qa-MiniLM-L6-dot-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.1077302566769904,0.023
+embed,sentence-transformers/multi-qa-distilbert-cos-v1,AMD EPYC 9V74 80-Core Processor,full,False,3.209892121751435,0.066
+embed,sentence-transformers/multi-qa-mpnet-base-cos-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.1385884304904117,0.109
+embed,sentence-transformers/multi-qa-mpnet-base-dot-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.608338602190391,0.109
+embed,sentence-transformers/nli-mpnet-base-v2,AMD EPYC 9V74 80-Core Processor,full,False,3.3841425279789337,0.109
+embed,sentence-transformers/paraphrase-MiniLM-L12-v2,AMD EPYC 7763 64-Core Processor,full,False,1.6567192319220319,0.033
+embed,sentence-transformers/paraphrase-MiniLM-L3-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.626960837848955,0.017
+embed,sentence-transformers/paraphrase-MiniLM-L6-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.5555063381594776,0.023
+embed,sentence-transformers/paraphrase-TinyBERT-L6-v2,AMD EPYC 9V45 96-Core Processor,full,False,4.063645757805855,0.067
+embed,sentence-transformers/paraphrase-albert-small-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.7864571738782333,0.012
+embed,sentence-transformers/paraphrase-distilroberta-base-v1,AMD EPYC 9V45 96-Core Processor,full,False,4.435164374798317,0.082
+embed,sentence-transformers/paraphrase-distilroberta-base-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.988205429418238,0.082
+embed,sentence-transformers/paraphrase-mpnet-base-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.8847333061133589,0.109
+embed,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.4183037753391499,0.118
+embed,sentence-transformers/paraphrase-multilingual-mpnet-base-v2,Intel(R) Xeon(R) 6975P-C,full,True,2.0253180303397342,0.278
+embed,sentence-transformers/paraphrase-xlm-r-multilingual-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.0697923799434115,0.278
+embed,sentence-transformers/quora-distilbert-multilingual,AMD EPYC 9V74 80-Core Processor,full,False,1.970367316207447,0.135
+embed,sentence-transformers/sentence-t5-base,Intel(R) Xeon(R) 6975P-C,half,True,1.2014119902961982,0.11
+embed,sentence-transformers/sentence-t5-large,AMD EPYC 9V74 80-Core Processor,half,False,8.851668506029021,0.335
+embed,sentence-transformers/sentence-t5-xl,Intel(R) Xeon(R) 6975P-C,half,True,1.3812970638024633,1.241
+embed,sentence-transformers/stsb-distilbert-base,Intel(R) Xeon(R) 6975P-C,full,True,1.8650575324636909,0.066
+embed,sentence-transformers/stsb-mpnet-base-v2,Intel(R) Xeon(R) 6975P-C,full,True,2.1810317727842565,0.109
+embed,sentence-transformers/stsb-roberta-base-v2,INTEL(R) XEON(R) PLATINUM 8573C,full,False,2.0973593453367307,0.125
+embed,sentence-transformers/stsb-roberta-base-v2,Intel(R) Xeon(R) 6975P-C,full,True,2.0513818953094893,0.125
+embed,sentence-transformers/stsb-xlm-r-multilingual,Intel(R) Xeon(R) 6975P-C,full,True,2.022690134926934,0.278
+embed,sentence-transformers/use-cmlm-multilingual,AMD EPYC 9V45 96-Core Processor,full,False,4.232505370893379,0.472
+embed,sergeyzh/BERTA,AMD EPYC 9V45 96-Core Processor,full,False,4.1672647633120485,0.128
+embed,sergeyzh/LaBSE-ru-turbo,Intel(R) Xeon(R) 6975P-C,full,True,1.9998618154683765,0.128
+embed,sergeyzh/rubert-mini-frida,AMD EPYC 7763 64-Core Processor,full,False,1.5976252209061277,0.032
+embed,sergeyzh/rubert-mini-frida,Intel(R) Xeon(R) 6975P-C,full,True,1.6363848906095833,0.032
+embed,sergeyzh/rubert-mini-sts,AMD EPYC 9V74 80-Core Processor,full,False,2.3472545171469643,0.032
+embed,sergeyzh/rubert-mini-sts,Intel(R) Xeon(R) 6975P-C,full,True,1.8059369181624019,0.032
+embed,sergeyzh/rubert-tiny-turbo,Intel(R) Xeon(R) 6975P-C,full,True,1.711838300407241,0.029
+embed,setu4993/LEALLA-base,Intel(R) Xeon(R) 6975P-C,full,True,1.4439617422926156,0.107
+embed,setu4993/LaBSE,AMD EPYC 7763 64-Core Processor,full,False,1.702525710107609,0.471
+embed,setu4993/LaBSE,Intel(R) Xeon(R) 6975P-C,full,True,1.9829068875188527,0.471
+embed,shibing624/text2vec-base-chinese,AMD EPYC 9V74 80-Core Processor,full,False,3.130436024099826,0.102
+embed,shibing624/text2vec-base-chinese-paraphrase,Intel(R) Xeon(R) 6975P-C,full,True,2.2371854334360695,0.118
+embed,shibing624/text2vec-base-multilingual,Intel(R) Xeon(R) 6975P-C,full,True,1.9234844016034107,0.118
+embed,snunlp/KR-SBERT-V40K-klueNLI-augSTS,AMD EPYC 9V74 80-Core Processor,?,False,1.9335515837904798,0.234
+embed,somosnlp-hackathon-2022/paraphrase-spanish-distilroberta,Intel(R) Xeon(R) 6975P-C,?,True,2.025482071193187,0.249
+embed,tardellirs/colibri-embed-ptbr,AMD EPYC 9V45 96-Core Processor,full,False,3.3995714504362025,0.151
+embed,telepix/PIXIE-Rune-v1.5,Intel(R) Xeon(R) 6975P-C,full,True,2.116970159919178,0.568
+embed,thenlper/gte-base,AMD EPYC 7763 64-Core Processor,half,False,8.829399755002042,0.109
+embed,thenlper/gte-large,Intel(R) Xeon(R) 6975P-C,half,True,0.7716305062458909,0.335
+embed,thenlper/gte-large-zh,Intel(R) Xeon(R) 6975P-C,half,True,0.7537033504990781,0.326
+embed,thenlper/gte-small,Intel(R) Xeon(R) 6975P-C,half,True,0.7973043968844117,0.033
+embed,trmteb/turkish-embedding-model,Intel(R) Xeon(R) 6975P-C,full,True,1.9751027972817674,0.111
+embed,unsloth/Qwen3-Embedding-0.6B,AMD EPYC 9V74 80-Core Processor,half,False,1.147561096926087,0.596
+embed,unsloth/Qwen3-Embedding-0.6B,INTEL(R) XEON(R) PLATINUM 8573C,half,True,0.6211134271321869,0.596
+embed,unsloth/bge-m3,AMD EPYC 9V74 80-Core Processor,?,False,3.3896253286816185,1.137
+embed,unsloth/embeddinggemma-300m,Intel(R) Xeon(R) 6975P-C,full,True,1.5209844380630966,0.303
+embed,upskyy/bge-m3-korean,Intel(R) Xeon(R) 6975P-C,full,True,2.308762310894507,0.568
+embed,valurank/MiniLM-L6-Keyword-Extraction,Intel(R) Xeon(R) 6975P-C,?,True,1.6444465625877913,0.045
+embed,vllm-sr/Vela-1.0-Encoder-307M-Embedding,AMD EPYC 9V45 96-Core Processor,full,False,3.1650661012721377,0.307
+embed,vllm-sr/mmbert-embed-32k-2d-matryoshka,AMD EPYC 9V45 96-Core Processor,half,False,0.7823115682482417,0.307
+embed,ytu-ce-cosmos/turkish-e5-large,AMD EPYC 7763 64-Core Processor,full,False,1.7176196032672113,0.56
+embed,ytu-ce-cosmos/turkish-e5-large,Intel(R) Xeon(R) 6975P-C,full,True,2.473542861290557,0.56
+rerank,2013khansohail/cartographer-ecommerce-reranker-MiniLM-L6-v2,AMD EPYC 9V74 80-Core Processor,full,False,2.2340855207451313,0.023
+rerank,AQ-MedAI/Diver-Retriever-0.6B,Intel(R) Xeon(R) 6975P-C,half,True,0.5536716638562287,0.596
+rerank,Alibaba-NLP/gte-multilingual-reranker-base,Intel(R) Xeon(R) 6975P-C,half,True,0.7275958989215733,0.306
+rerank,Alibaba-NLP/gte-reranker-modernbert-base,Intel(R) Xeon(R) 6975P-C,full,True,1.599985827664399,0.15
+rerank,BAAI/bge-reranker-base,Intel(R) Xeon(R) 6975P-C,full,True,2.0646378269617705,0.278
+rerank,BAAI/bge-reranker-v2-m3,Intel(R) Xeon(R) 6975P-C,full,True,2.137409570295476,0.568
+rerank,ContextualAI/ctxl-rerank-v2-instruct-multilingual-1b,Intel(R) Xeon(R) 6975P-C,half,True,0.790371747211896,1.327
+rerank,DiTy/cross-encoder-russian-msmarco,AMD EPYC 9V45 96-Core Processor,full,False,2.96595653109533,0.178
+rerank,Horizon-Labs/multilingual-reranker-base,AMD EPYC 9V74 80-Core Processor,full,False,2.2919550889278972,0.308
+rerank,Horizon-Labs/multilingual-reranker-small,Intel(R) Xeon(R) 6975P-C,full,True,1.337704068057934,0.141
+rerank,KaLM-Embedding/KaLM-Reranker-V1-Nano,AMD EPYC 9V45 96-Core Processor,half,False,0.8870145923781958,0.786
+rerank,KaLM-Embedding/KaLM-Reranker-V1-Nano-R2,AMD EPYC 9V45 96-Core Processor,half,False,0.8716945107398568,0.786
+rerank,NAMAA-Space/GATE-Reranker-V1,AMD EPYC 9V45 96-Core Processor,full,False,2.9085866885784712,0.135
+rerank,NeuML/biomedbert-base-reranker,AMD EPYC 9V74 80-Core Processor,full,False,2.886451350802356,0.109
+rerank,Omartificial-Intelligence-Space/ARA-Reranker-V1,Intel(R) Xeon(R) 6975P-C,full,True,2.188024925494446,0.568
+rerank,Qwen/Qwen3-Reranker-0.6B,Intel(R) Xeon(R) 6975P-C,half,True,0.6202200717964725,0.596
+rerank,Qwen/Qwen3-VL-Reranker-2B,Intel(R) Xeon(R) 6975P-C,half,True,0.8581242532855436,2.128
+rerank,Yuanbao-Search/Yuanbao-Reranker-0.6B,Intel(R) Xeon(R) 6975P-C,half,True,0.657985083461584,0.596
+rerank,antoinelouis/crossencoder-camembert-base-mmarcoFR,AMD EPYC 9V74 80-Core Processor,full,False,2.4698670350543948,0.111
+rerank,cl-nagoya/ruri-v3-reranker-310m,Intel(R) Xeon(R) 6975P-C,full,True,1.848668885191348,0.315
+rerank,cross-encoder/ettin-reranker-150m-v1,AMD EPYC 9V74 80-Core Processor,full,False,2.3755078966893968,0.149
+rerank,cross-encoder/ettin-reranker-17m-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.3280840291520901,0.017
+rerank,cross-encoder/ettin-reranker-1b-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.154117186480491,1.028
+rerank,cross-encoder/ettin-reranker-32m-v1,AMD EPYC 9V74 80-Core Processor,full,False,2.167967867591557,0.032
+rerank,cross-encoder/ettin-reranker-400m-v1,AMD EPYC 9V74 80-Core Processor,full,False,2.7874101073785837,0.395
+rerank,cross-encoder/ettin-reranker-68m-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.4455036377211716,0.068
+rerank,cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.8590143631479903,0.118
+rerank,cross-encoder/ms-marco-MiniLM-L2-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.3727383487241385,0.016
+rerank,cross-encoder/ms-marco-MiniLM-L4-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.5057779940174691,0.019
+rerank,cross-encoder/ms-marco-MiniLM-L6-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.5266145374283413,0.023
+rerank,cross-encoder/ms-marco-TinyBERT-L2,Intel(R) Xeon(R) 6975P-C,full,True,1.1210013915726447,0.004
+rerank,cross-encoder/ms-marco-TinyBERT-L2-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.0123517291855737,0.004
+rerank,cross-encoder/ms-marco-TinyBERT-L6,Intel(R) Xeon(R) 6975P-C,full,True,1.9311420191852051,0.067
+rerank,cross-encoder/ms-marco-electra-base,Intel(R) Xeon(R) 6975P-C,full,True,1.990400180702481,0.109
+rerank,cross-encoder/msmarco-MiniLM-L12-en-de-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.866900744367087,0.118
+rerank,cross-encoder/msmarco-MiniLM-L6-en-de-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.8977053968997957,0.107
+rerank,cross-encoder/qnli-electra-base,Intel(R) Xeon(R) 6975P-C,full,True,1.9054692072575925,0.109
+rerank,cross-encoder/quora-roberta-large,AMD EPYC 9V74 80-Core Processor,full,False,3.1947061846839127,0.355
+rerank,cross-encoder/stsb-TinyBERT-L4,AMD EPYC 9V45 96-Core Processor,full,False,2.297099487434649,0.014
+rerank,cross-encoder/stsb-distilroberta-base,Intel(R) Xeon(R) 6975P-C,full,True,1.9886160474562995,0.082
+rerank,cross-encoder/stsb-roberta-base,Intel(R) Xeon(R) 6975P-C,full,True,2.01566559682103,0.125
+rerank,cross-encoder/stsb-roberta-large,Intel(R) Xeon(R) 6975P-C,full,True,2.286335018178594,0.355
+rerank,dragonkue/bge-reranker-v2-m3-ko,Intel(R) Xeon(R) 6975P-C,full,True,2.2847212757257735,0.568
+rerank,hindsight-ai/hs-rerank-1,Intel(R) Xeon(R) 6975P-C,half,True,1.3805509207921818,0.114
+rerank,hotchpotch/japanese-bge-reranker-v2-m3-v1,Intel(R) Xeon(R) 6975P-C,full,True,2.1691281138790033,0.568
+rerank,hotchpotch/japanese-reranker-base-v2,AMD EPYC 9V74 80-Core Processor,full,False,2.354178316247282,0.132
+rerank,hotchpotch/japanese-reranker-cross-encoder-small-v1,AMD EPYC 9V45 96-Core Processor,full,False,3.3082595659623077,0.118
+rerank,hotchpotch/japanese-reranker-cross-encoder-xsmall-v1,Intel(R) Xeon(R) 6975P-C,full,True,1.8610482989913362,0.107
+rerank,hotchpotch/japanese-reranker-small-v2,AMD EPYC 9V45 96-Core Processor,full,False,2.5106490749897485,0.07
+rerank,hotchpotch/japanese-reranker-tiny-v2,AMD EPYC 9V74 80-Core Processor,full,False,1.8006120089995252,0.029
+rerank,hotchpotch/japanese-reranker-xsmall-v2,Intel(R) Xeon(R) 6975P-C,full,True,1.2881118405001957,0.037
+rerank,ibm-granite/granite-embedding-reranker-english-r2,AMD EPYC 9V45 96-Core Processor,full,False,2.9520797632029914,0.15
+rerank,infgrad/Prism-Qwen3.5-Reranker-0.8B,AMD EPYC 9V45 96-Core Processor,half,False,1.0009954493742887,0.752
+rerank,mixedbread-ai/mxbai-rerank-base-v1,Intel(R) Xeon(R) 6975P-C,half,True,0.7698554992222841,0.184
+rerank,mixedbread-ai/mxbai-rerank-base-v2,AMD EPYC 9V45 96-Core Processor,half,False,0.9287662928160048,0.494
+rerank,mixedbread-ai/mxbai-rerank-large-v1,Intel(R) Xeon(R) 6975P-C,half,True,0.8105134045908534,0.435
+rerank,mixedbread-ai/mxbai-rerank-large-v2,Intel(R) Xeon(R) 6975P-C,half,True,0.7267193155643303,1.544
+rerank,mixedbread-ai/mxbai-rerank-xsmall-v1,Intel(R) Xeon(R) 6975P-C,half,True,0.7248902160548042,0.071
+rerank,ml6team/cross-encoder-mmarco-german-distilbert-base,AMD EPYC 7763 64-Core Processor,full,False,1.593896006028636,0.135
+rerank,naver/xprovence-reranker-bgem3-v2,AMD EPYC 9V45 96-Core Processor,full,False,4.2971694680928465,0.568
+rerank,nlpai-lab/KURE-Reranker-base,AMD EPYC 9V74 80-Core Processor,half,False,1.3487940630797772,1.721
+rerank,nlpai-lab/KURE-Reranker-nano,AMD EPYC 9V45 96-Core Processor,full,False,2.3361311401532223,0.149
+rerank,nlpai-lab/LAMAR-600m,AMD EPYC 9V45 96-Core Processor,full,False,4.177688615031884,0.568
+rerank,nvidia/Nemotron-3.5-Rerank-1B-BF16,AMD EPYC 9V74 80-Core Processor,half,False,1.26576431410463,1.555
+rerank,nvidia/llama-nemotron-rerank-1b-v2,AMD EPYC 9V45 96-Core Processor,half,False,1.1181074560112987,1.236
+rerank,qilowoq/bge-reranker-v2-m3-en-ru,Intel(R) Xeon(R) 6975P-C,full,True,2.1963187368034522,0.375
+rerank,radlab/polish-cross-encoder,AMD EPYC 9V45 96-Core Processor,full,False,3.362411347517731,0.435
+rerank,redis/langcache-reranker-v2-mnrl,AMD EPYC 9V45 96-Core Processor,half,False,1.0358023604016207,0.15
+rerank,sdadas/polish-reranker-large-ranknet,Intel(R) Xeon(R) 6975P-C,full,True,2.0265630519251148,0.435
+rerank,sdadas/polish-reranker-roberta-v3,AMD EPYC 9V45 96-Core Processor,full,False,3.3545706371191137,0.443
+rerank,sshalimov04/ru-reranker-edge-150m,AMD EPYC 9V74 80-Core Processor,full,False,2.3578070012965364,0.15
+rerank,tencent/R3-rerank-0.6b,AMD EPYC 7763 64-Core Processor,full,False,1.443615257048093,0.596
+rerank,thebajajra/RexReranker-base,AMD EPYC 9V45 96-Core Processor,half,False,1.1040467221077073,0.15
+rerank,tomaarsen/Qwen3-Reranker-0.6B-seq-cls,Intel(R) Xeon(R) 6975P-C,full,True,1.8362380038387718,0.596
+rerank,tomaarsen/reranker-ModernBERT-large-gooaq-bce,Intel(R) Xeon(R) 6975P-C,full,True,1.9744815758016736,0.396
+rerank,ytu-ce-cosmos/modernbert-tr-reranker,AMD EPYC 9V74 80-Core Processor,full,False,2.012085745181604,0.149
+tts,facebook/mms-tts-amh,AMD EPYC 7763 64-Core Processor,full,False,1.0176097675510682,0.036
+tts,facebook/mms-tts-ayr,AMD EPYC 7763 64-Core Processor,?,False,1.0195891065456282,0.036
+tts,facebook/mms-tts-bam,INTEL(R) XEON(R) PLATINUM 8573C,full,False,1.0045486354093773,0.036
+tts,facebook/mms-tts-deu,AMD EPYC 7763 64-Core Processor,full,False,1.006046511627907,0.036
+tts,facebook/mms-tts-eng,Intel(R) Xeon(R) 6975P-C,full,True,0.9693593314763229,0.036
+tts,facebook/mms-tts-fra,Intel(R) Xeon(R) 6975P-C,full,True,0.9683388157894737,0.036
+tts,facebook/mms-tts-hau,Intel(R) Xeon(R) 6975P-C,?,True,0.9728813559322034,0.036
+tts,facebook/mms-tts-ind,AMD EPYC 7763 64-Core Processor,full,False,1.0223235717714834,0.036
+tts,facebook/mms-tts-kmr-script_arabic,INTEL(R) XEON(R) PLATINUM 8573C,?,False,1.0083410565338276,0.036
+tts,facebook/mms-tts-kor,AMD EPYC 7763 64-Core Processor,full,False,0.9744197063003316,0.036
+tts,facebook/mms-tts-mal,AMD EPYC 7763 64-Core Processor,?,False,1.0238248551191245,0.036
+tts,facebook/mms-tts-mlg,Intel(R) Xeon(R) 6975P-C,full,True,0.936944219886823,0.036
+tts,facebook/mms-tts-mon,AMD EPYC 7763 64-Core Processor,full,False,1.0112566046404776,0.036
+tts,facebook/mms-tts-pan,INTEL(R) XEON(R) PLATINUM 8573C,?,False,0.9533949377259944,0.036
+tts,facebook/mms-tts-rus,Intel(R) Xeon(R) 6975P-C,full,True,0.9517497348886532,0.036
+tts,facebook/mms-tts-spa,AMD EPYC 7763 64-Core Processor,full,False,1.0054334403556435,0.036
+tts,facebook/mms-tts-swh,AMD EPYC 7763 64-Core Processor,full,False,1.0167024576473396,0.036
+tts,facebook/mms-tts-tam,Intel(R) Xeon(R) 6975P-C,full,True,1.0450617283950616,0.036
+tts,facebook/mms-tts-tgl,INTEL(R) XEON(R) PLATINUM 8573C,full,False,0.9855868222374743,0.036
+tts,facebook/mms-tts-tir,AMD EPYC 7763 64-Core Processor,?,False,1.0076779897626802,0.036
+tts,facebook/mms-tts-tuk-script_latin,AMD EPYC 9V74 80-Core Processor,?,False,1.001209921355112,0.036
+tts,facebook/mms-tts-tur,AMD EPYC 7763 64-Core Processor,full,False,1.048367593712213,0.036
+tts,facebook/mms-tts-vie,Intel(R) Xeon(R) 6975P-C,full,True,1.0475572849113703,0.036
+tts,facebook/mms-tts-yor,AMD EPYC 9V45 96-Core Processor,full,False,1.056011588604539,0.036
+tts,nari-labs/Dia-1.6B-0626,AMD EPYC 7763 64-Core Processor,full,False,3.4206166589967784,1.611
+tts,suno/bark-small,Intel(R) Xeon(R) 6975P-C,?,True,1.3604723806452912,0.838
+vision,1aurent/vit_small_patch8_224.lunit_dino,AMD EPYC 7763 64-Core Processor,full,False,1.5669662999340574,0.022
+vision,AdamCodd/vit-base-nsfw-detector,Intel(R) Xeon(R) 6975P-C,full,True,1.712209003325676,0.086
+vision,Anwarkh1/Skin_Cancer-Image_Classification,INTEL(R) XEON(R) PLATINUM 8573C,full,False,2.175853883687195,0.086
+vision,Aryn/deformable-detr-DocLayNet,AMD EPYC 9V45 96-Core Processor,full,False,1.215018094089264,0.041
+vision,Ateeqq/ai-vs-human-image-detector,Intel(R) Xeon(R) 6975P-C,full,True,2.185863111220216,0.093
+vision,Ateeqq/nsfw-image-detection,Intel(R) Xeon(R) 6975P-C,full,True,2.243714269856247,0.093
+vision,CIDAS/clipseg-rd64,AMD EPYC 7763 64-Core Processor,full,False,1.7731606546956937,0.151
+vision,CIDAS/clipseg-rd64-refined,AMD EPYC 7763 64-Core Processor,full,False,1.7273288569885006,0.151
+vision,EdBianchi/vit-fire-detection,AMD EPYC 9V45 96-Core Processor,?,False,5.885241262204613,0.172
+vision,Falconsai/nsfw_image_detection,Intel(R) Xeon(R) 6975P-C,full,True,2.108633068572023,0.086
+vision,Freepik/nsfw_image_detector,AMD EPYC 9V74 80-Core Processor,half,False,1.1625820073900912,0.086
+vision,HuggingPanda/docling-layout,Intel(R) Xeon(R) 6975P-C,?,True,1.0465641669281456,0.043
+vision,IDEA-Research/grounding-dino-base,AMD EPYC 7763 64-Core Processor,full,False,1.391494002181025,0.233
+vision,IDEA-Research/grounding-dino-tiny,AMD EPYC 7763 64-Core Processor,full,False,1.2949921752738656,0.172
+vision,Intel/dpt-large-ade,Intel(R) Xeon(R) 6975P-C,?,True,1.463896848137536,0.686
+vision,Kontawat/vit-diabetic-retinopathy-classification,AMD EPYC 7763 64-Core Processor,?,False,2.0683654828621854,0.172
+vision,LukeJacob2023/nsfw-image-detector,Intel(R) Xeon(R) 6975P-C,full,True,2.1228925564761547,0.086
+vision,MBZUAI/swiftformer-xs,Intel(R) Xeon(R) 6975P-C,full,True,0.957369120613213,0.003
+vision,Marqo/nsfw-image-detection-384,AMD EPYC 9V74 80-Core Processor,full,False,1.7719578182952862,0.006
+vision,NTQAI/pedestrian_age_recognition,Intel(R) Xeon(R) 6975P-C,full,True,2.047711204004748,0.086
+vision,NTQAI/pedestrian_gender_recognition,Intel(R) Xeon(R) 6975P-C,full,True,1.975634300665434,0.086
+vision,Nahrawy/AIorNot,AMD EPYC 9V74 80-Core Processor,?,False,2.385309461365853,0.055
+vision,OpenGVLab/pvt_v2_b0,AMD EPYC 9V45 96-Core Processor,full,False,1.2142477786002637,0.004
+vision,Organika/sdxl-detector,Intel(R) Xeon(R) 6975P-C,?,True,1.8724330166676146,0.087
+vision,OwenElliott/image-safety-classifier-s,Intel(R) Xeon(R) 6975P-C,full,True,0.9779478853454153,0.006
+vision,PaddlePaddle/PP-DocLayoutV2_safetensors,AMD EPYC 9V74 80-Core Processor,full,False,1.1055854973052424,0.054
+vision,PaddlePaddle/PP-DocLayoutV3_safetensors,AMD EPYC 9V45 96-Core Processor,full,False,1.1190180533002196,0.033
+vision,PekingU/rtdetr_r101vd,AMD EPYC 9V74 80-Core Processor,full,False,1.046927914852443,0.077
+vision,PekingU/rtdetr_r101vd_coco_o365,Intel(R) Xeon(R) 6975P-C,full,True,1.0203069657615111,0.077
+vision,PekingU/rtdetr_r18vd,AMD EPYC 9V74 80-Core Processor,full,False,1.1687335588124765,0.02
+vision,PekingU/rtdetr_r18vd_coco_o365,Intel(R) Xeon(R) 6975P-C,full,True,1.0436654706044715,0.02
+vision,PekingU/rtdetr_r34vd,INTEL(R) XEON(R) PLATINUM 8573C,full,False,1.0408342756627715,0.031
+vision,PekingU/rtdetr_r50vd,AMD EPYC 7763 64-Core Processor,full,False,1.0736964078794902,0.043
+vision,PekingU/rtdetr_r50vd_coco_o365,AMD EPYC 7763 64-Core Processor,full,False,1.0763196234450298,0.043
+vision,PekingU/rtdetr_v2_r101vd,AMD EPYC 7763 64-Core Processor,full,False,1.0395773294908743,0.077
+vision,PekingU/rtdetr_v2_r18vd,AMD EPYC 7763 64-Core Processor,full,False,1.0762776872183335,0.02
+vision,PekingU/rtdetr_v2_r34vd,AMD EPYC 9V74 80-Core Processor,full,False,1.1124326883247528,0.031
+vision,PekingU/rtdetr_v2_r50vd,AMD EPYC 7763 64-Core Processor,full,False,1.0524145415084103,0.043
+vision,Roboflow/rf-detr-base,AMD EPYC 9V74 80-Core Processor,full,False,1.8331994645247656,0.032
+vision,Roboflow/rf-detr-large,AMD EPYC 7763 64-Core Processor,full,False,1.3746288522576022,0.034
+vision,Roboflow/rf-detr-medium,Intel(R) Xeon(R) 6975P-C,full,True,1.28889129376116,0.034
+vision,SenseTime/deformable-detr,Intel(R) Xeon(R) 6975P-C,full,True,1.052924791086351,0.04
+vision,Smogy/SMOGY-Ai-images-detector,AMD EPYC 7763 64-Core Processor,full,False,1.787731846284398,0.087
+vision,StephanAkkerman/chart-recognizer,AMD EPYC 7763 64-Core Processor,?,False,0.9065348406433563,0.004
+vision,TahaDouaji/detr-doc-table-detection,Intel(R) Xeon(R) 6975P-C,full,True,0.9922357157077445,0.042
+vision,WinKawaks/vit-small-patch16-224,Intel(R) Xeon(R) 6975P-C,full,True,1.7030676152144322,0.022
+vision,WinKawaks/vit-tiny-patch16-224,AMD EPYC 7763 64-Core Processor,full,False,1.2745188733790371,0.006
+vision,Wvolf/ViT_Deepfake_Detection,AMD EPYC 9V45 96-Core Processor,?,False,5.683016202375171,0.172
+vision,Xpitfire/segformer-finetuned-segments-cmp-facade,AMD EPYC 9V45 96-Core Processor,?,False,0.8368606753063644,0.022
+vision,Yifeng-Liu/rt-detr-finetuned-for-satellite-image-roofs-detection,AMD EPYC 9V45 96-Core Processor,full,False,1.088253684680661,0.077
+vision,Zigeng/SlimSAM-uniform-50,Intel(R) Xeon(R) 6975P-C,full,True,1.104018912529551,0.028
+vision,Zigeng/SlimSAM-uniform-77,AMD EPYC 7763 64-Core Processor,full,False,1.042271700548564,0.01
+vision,aaraki/vit-base-patch16-224-in21k-finetuned-cifar10,AMD EPYC 7763 64-Core Processor,?,False,2.039563891153997,0.172
+vision,aaronkantrowitz/ai-image-detection,AMD EPYC 9V45 96-Core Processor,full,False,5.220753040123123,0.086
+vision,abhilash88/age-gender-prediction,Intel(R) Xeon(R) 6975P-C,?,True,2.517069774637718,0.174
+vision,amrul-hzz/watermark_detector,INTEL(R) XEON(R) PLATINUM 8573C,?,False,2.6468758102151932,0.172
+vision,amunchet/rorshark-vit-base,Intel(R) Xeon(R) 6975P-C,full,True,2.2413487821342803,0.086
+vision,apple/deeplabv3-mobilevit-xx-small,Intel(R) Xeon(R) 6975P-C,?,True,1.000199597733798,0.007
+vision,apple/mobileclip_s0_timm,AMD EPYC 9V74 80-Core Processor,?,False,1.1919846575491524,0.023
+vision,apple/mobilevit-small,Intel(R) Xeon(R) 6975P-C,?,True,1.2599132653061222,0.022
+vision,apple/mobilevit-xx-small,AMD EPYC 7763 64-Core Processor,?,False,0.968543902247983,0.005
+vision,apple/mobilevitv2-1.0-imagenet1k-256,AMD EPYC 9V45 96-Core Processor,?,False,1.0208332383189291,0.01
+vision,bitfount/RETFound_MAE,AMD EPYC 9V45 96-Core Processor,?,False,5.771800235324879,0.609
+vision,buildborderless/CommunityForensics-DeepfakeDet-ViT,Intel(R) Xeon(R) 6975P-C,?,True,1.5822378493669949,0.022
+vision,cafeai/cafe_aesthetic,AMD EPYC 9V45 96-Core Processor,?,False,3.6542155187650973,0.188
+vision,cafeai/cafe_style,Intel(R) Xeon(R) 6975P-C,?,True,1.7059223961878829,0.188
+vision,chendelong/DirectSAM-1800px-0424,AMD EPYC 7763 64-Core Processor,full,False,1.037837837837838,0.085
+vision,chriamue/bird-species-classifier,AMD EPYC 7763 64-Core Processor,full,False,0.9656974920183807,0.009
+vision,dima806/ai_vs_real_image_detection,Intel(R) Xeon(R) 6975P-C,?,True,2.136700688115147,0.086
+vision,dima806/attractive_faces_celebs_detection,AMD EPYC 9V45 96-Core Processor,?,False,5.018836648583484,0.086
+vision,dima806/closed_eyes_image_detection,AMD EPYC 9V45 96-Core Processor,?,False,5.043571114925552,0.086
+vision,dima806/deepfake_vs_real_image_detection,AMD EPYC 9V74 80-Core Processor,?,False,3.5671808847145847,0.086
+vision,dima806/facial_age_image_detection,Intel(R) Xeon(R) 6975P-C,?,True,2.0776094217722454,0.086
+vision,dima806/facial_emotions_image_detection,AMD EPYC 9V45 96-Core Processor,?,False,5.439239823344857,0.086
+vision,dima806/fairface_age_image_detection,Intel(R) Xeon(R) 6975P-C,?,True,2.2006660932089375,0.086
+vision,dima806/fairface_gender_image_detection,AMD EPYC 9V45 96-Core Processor,?,False,5.40569089456869,0.086
+vision,dima806/man_woman_face_image_detection,AMD EPYC 7763 64-Core Processor,?,False,1.9438671234059701,0.086
+vision,docling-project/DocumentFigureClassifier-v2.5,Intel(R) Xeon(R) 6975P-C,full,True,0.9707172823330009,0.004
+vision,facebook/convnext-base-224,AMD EPYC 9V45 96-Core Processor,?,False,5.237682179529646,0.177
+vision,facebook/convnext-base-224-22k,AMD EPYC 9V45 96-Core Processor,?,False,5.345665983818569,0.22
+vision,facebook/convnext-base-224-22k-1k,AMD EPYC 7763 64-Core Processor,full,False,1.8359535942751817,0.089
+vision,facebook/convnext-base-384-22k-1k,Intel(R) Xeon(R) 6975P-C,?,True,2.224022292064932,0.177
+vision,facebook/convnext-small-224,AMD EPYC 9V45 96-Core Processor,full,False,4.480881863355569,0.05
+vision,facebook/convnext-tiny-224,AMD EPYC 7763 64-Core Processor,?,False,1.9629440407052519,0.057
+vision,facebook/convnextv2-atto-1k-224,AMD EPYC 7763 64-Core Processor,full,False,1.180095714513787,0.004
+vision,facebook/convnextv2-base-1k-224,Intel(R) Xeon(R) 6975P-C,full,True,1.594186278420423,0.089
+vision,facebook/convnextv2-base-22k-224,AMD EPYC 9V74 80-Core Processor,full,False,2.6172487909725954,0.089
+vision,facebook/convnextv2-base-22k-384,AMD EPYC 7763 64-Core Processor,full,False,1.7101731812717287,0.089
+vision,facebook/convnextv2-large-22k-384,AMD EPYC 9V45 96-Core Processor,full,False,3.443388429752066,0.198
+vision,facebook/convnextv2-tiny-1k-224,AMD EPYC 7763 64-Core Processor,full,False,1.7576753343743636,0.029
+vision,facebook/convnextv2-tiny-22k-224,AMD EPYC 9V45 96-Core Processor,full,False,2.8621376269935683,0.029
+vision,facebook/convnextv2-tiny-22k-384,AMD EPYC 7763 64-Core Processor,full,False,1.3332624038018228,0.029
+vision,facebook/data2vec-vision-base,INTEL(R) XEON(R) PLATINUM 8573C,?,False,2.388878923766816,0.172
+vision,facebook/deit-base-distilled-patch16-224,AMD EPYC 9V45 96-Core Processor,?,False,5.811550291511729,0.175
+vision,facebook/deit-base-distilled-patch16-384,Intel(R) Xeon(R) 6975P-C,full,True,1.9524508775610097,0.088
+vision,facebook/deit-base-patch16-224,AMD EPYC 7763 64-Core Processor,?,False,2.0184591411704775,0.173
+vision,facebook/deit-small-distilled-patch16-224,AMD EPYC 9V45 96-Core Processor,?,False,3.924177692977726,0.045
+vision,facebook/deit-small-patch16-224,Intel(R) Xeon(R) 6975P-C,?,True,1.9145504985712103,0.044
+vision,facebook/deit-tiny-distilled-patch16-224,INTEL(R) XEON(R) PLATINUM 8573C,?,False,1.26034388413205,0.012
+vision,facebook/deit-tiny-patch16-224,AMD EPYC 9V74 80-Core Processor,?,False,1.7613311489351058,0.011
+vision,facebook/detr-resnet-101,Intel(R) Xeon(R) 6975P-C,full,True,0.9450477438681895,0.061
+vision,facebook/detr-resnet-101-dc5,AMD EPYC 9V74 80-Core Processor,full,False,1.1437513972725242,0.061
+vision,facebook/detr-resnet-50,AMD EPYC 7763 64-Core Processor,full,False,1.0549553781117895,0.042
+vision,facebook/detr-resnet-50-dc5,AMD EPYC 9V45 96-Core Processor,full,False,1.1748991935483872,0.042
+vision,facebook/dinov2-base-imagenet1k-1-layer,AMD EPYC 9V45 96-Core Processor,?,False,2.838392402916737,0.176
+vision,facebook/dinov2-giant-imagenet1k-1-layer,AMD EPYC 7763 64-Core Processor,full,False,1.6292682926829267,1.14
+vision,facebook/dinov2-small-imagenet1k-1-layer,Intel(R) Xeon(R) 6975P-C,full,True,1.4044732511670082,0.023
+vision,facebook/levit-128S,AMD EPYC 9V45 96-Core Processor,full,False,1.6402710533183404,0.008
+vision,facebook/mask2former-swin-base-IN21k-ade-semantic,Intel(R) Xeon(R) 6975P-C,?,True,1.2938079719227875,0.216
+vision,facebook/mask2former-swin-base-ade-semantic,AMD EPYC 9V74 80-Core Processor,full,False,1.660012476606363,0.107
+vision,facebook/mask2former-swin-base-coco-instance,AMD EPYC 9V74 80-Core Processor,full,False,1.6701865057597367,0.107
+vision,facebook/mask2former-swin-base-coco-panoptic,AMD EPYC 7763 64-Core Processor,full,False,1.3522901413247062,0.107
+vision,facebook/mask2former-swin-large-ade-panoptic,AMD EPYC 9V74 80-Core Processor,full,False,2.0305429864253393,0.216
+vision,facebook/mask2former-swin-large-ade-semantic,AMD EPYC 9V74 80-Core Processor,full,False,2.112808204233035,0.216
+vision,facebook/mask2former-swin-large-cityscapes-panoptic,AMD EPYC 9V74 80-Core Processor,full,False,2.0126413838988686,0.216
+vision,facebook/mask2former-swin-large-cityscapes-semantic,Intel(R) Xeon(R) 6975P-C,full,True,1.4709150697357976,0.216
+vision,facebook/mask2former-swin-large-coco-instance,Intel(R) Xeon(R) 6975P-C,full,True,1.4422224883247514,0.216
+vision,facebook/mask2former-swin-large-coco-panoptic,AMD EPYC 7763 64-Core Processor,?,False,1.472259092115742,0.433
+vision,facebook/mask2former-swin-large-mapillary-vistas-panoptic,AMD EPYC 7763 64-Core Processor,full,False,1.4858772406300924,0.216
+vision,facebook/mask2former-swin-large-mapillary-vistas-semantic,AMD EPYC 7763 64-Core Processor,full,False,1.5070281124497995,0.216
+vision,facebook/mask2former-swin-small-ade-semantic,AMD EPYC 7763 64-Core Processor,full,False,1.2818895430333612,0.069
+vision,facebook/mask2former-swin-small-cityscapes-instance,AMD EPYC 7763 64-Core Processor,?,False,1.2903364969801552,0.138
+vision,facebook/mask2former-swin-small-cityscapes-semantic,Intel(R) Xeon(R) 6975P-C,full,True,1.1924735670562048,0.069
+vision,facebook/mask2former-swin-small-coco-instance,AMD EPYC 7763 64-Core Processor,full,False,1.2808413871517907,0.069
+vision,facebook/mask2former-swin-small-coco-panoptic,Intel(R) Xeon(R) 6975P-C,?,True,1.1763867200760403,0.069
+vision,facebook/mask2former-swin-tiny-ade-semantic,AMD EPYC 7763 64-Core Processor,?,False,1.200412774277645,0.095
+vision,facebook/mask2former-swin-tiny-cityscapes-instance,AMD EPYC 9V45 96-Core Processor,?,False,1.4162035225048921,0.047
+vision,facebook/mask2former-swin-tiny-cityscapes-semantic,Intel(R) Xeon(R) 6975P-C,full,True,1.1321898227558604,0.047
+vision,facebook/mask2former-swin-tiny-coco-instance,AMD EPYC 9V74 80-Core Processor,full,False,1.4359520639147803,0.047
+vision,facebook/mask2former-swin-tiny-coco-panoptic,AMD EPYC 7763 64-Core Processor,full,False,1.2047745972882142,0.047
+vision,facebook/maskformer-swin-base-ade,Intel(R) Xeon(R) 6975P-C,?,True,1.2234136052030233,0.206
+vision,facebook/maskformer-swin-base-coco,Intel(R) Xeon(R) 6975P-C,full,True,1.2740610328638498,0.102
+vision,facebook/maskformer-swin-tiny-ade,Intel(R) Xeon(R) 6975P-C,full,True,1.210434437611585,0.042
+vision,facebook/maskformer-swin-tiny-coco,AMD EPYC 7763 64-Core Processor,full,False,1.3429752066115703,0.042
+vision,facebook/regnet-y-040,AMD EPYC 7763 64-Core Processor,?,False,1.2011971149029952,0.042
+vision,facebook/sam-vit-base,AMD EPYC 9V74 80-Core Processor,full,False,1.6260938743038982,0.094
+vision,facebook/sam-vit-huge,Intel(R) Xeon(R) 6975P-C,full,True,1.7139737991266375,0.641
+vision,facebook/sam-vit-large,AMD EPYC 9V45 96-Core Processor,full,False,2.2676864244741872,0.312
+vision,facebook/sam2-hiera-base-plus,Intel(R) Xeon(R) 6975P-C,full,True,1.527567285079697,0.081
+vision,facebook/sam2-hiera-large,Intel(R) Xeon(R) 6975P-C,full,True,1.2937192118226601,0.224
+vision,facebook/sam2-hiera-small,AMD EPYC 7763 64-Core Processor,full,False,1.4690543512409675,0.046
+vision,facebook/sam2-hiera-tiny,AMD EPYC 7763 64-Core Processor,full,False,1.4493438320209975,0.039
+vision,facebook/sam2.1-hiera-base-plus,AMD EPYC 7763 64-Core Processor,full,False,1.5605970149253732,0.081
+vision,facebook/sam2.1-hiera-large,AMD EPYC 7763 64-Core Processor,full,False,1.4696531791907514,0.224
+vision,facebook/sam2.1-hiera-small,AMD EPYC 7763 64-Core Processor,full,False,1.4830237027546447,0.046
+vision,facebook/sam2.1-hiera-tiny,AMD EPYC 7763 64-Core Processor,full,False,1.4022024121657053,0.039
+vision,facebook/sapiens2-matting-1b,Intel(R) Xeon(R) 6975P-C,?,True,1.4785992217898831,1.539
+vision,facebook/sapiens2-seg-0.4b,AMD EPYC 7763 64-Core Processor,?,False,1.3394736842105264,0.407
+vision,facebook/sapiens2-seg-0.8b,Intel(R) Xeon(R) 6975P-C,?,True,1.542792792792793,0.828
+vision,facebook/sapiens2-seg-1b,Intel(R) Xeon(R) 6975P-C,?,True,1.6583629893238434,1.471
+vision,farleyknight-org-username/vit-base-mnist,Intel(R) Xeon(R) 6975P-C,?,True,2.4859074393086176,0.172
+vision,fashn-ai/fashn-human-parser,AMD EPYC 9V45 96-Core Processor,full,False,1.4102180418982473,0.064
+vision,flaviagiammarino/medsam-vit-base,AMD EPYC 9V74 80-Core Processor,?,False,1.6213895394223263,0.188
+vision,giacomoarienti/nsfw-classifier,AMD EPYC 9V45 96-Core Processor,full,False,5.261015738269841,0.086
+vision,google/bit-50,AMD EPYC 9V74 80-Core Processor,?,False,0.9409787762994337,0.051
+vision,google/efficientnet-b0,AMD EPYC 9V45 96-Core Processor,?,False,1.0387937396548272,0.011
+vision,google/efficientnet-b1,AMD EPYC 9V74 80-Core Processor,?,False,1.033056040847455,0.016
+vision,google/efficientnet-b2,Intel(R) Xeon(R) 6975P-C,?,True,1.1544612149225613,0.018
+vision,google/efficientnet-b3,AMD EPYC 9V74 80-Core Processor,?,False,1.0272853489221776,0.025
+vision,google/efficientnet-b4,AMD EPYC 9V45 96-Core Processor,?,False,1.0027411341442523,0.039
+vision,google/efficientnet-b7,AMD EPYC 9V45 96-Core Processor,?,False,0.9599716385200465,0.134
+vision,google/mobilenet_v1_0.75_192,AMD EPYC 7763 64-Core Processor,?,False,0.8447349981859624,0.005
+vision,google/mobilenet_v1_1.0_224,AMD EPYC 7763 64-Core Processor,?,False,1.1667410420698596,0.009
+vision,google/mobilenet_v2_1.0_224,AMD EPYC 9V74 80-Core Processor,full,False,0.9249461490356459,0.004
+vision,google/owlv2-base-patch16,AMD EPYC 7763 64-Core Processor,full,False,1.2520325203252032,0.155
+vision,google/owlv2-base-patch16-ensemble,AMD EPYC 7763 64-Core Processor,full,False,1.3185247275775356,0.155
+vision,google/owlv2-large-patch14,Intel(R) Xeon(R) 6975P-C,full,True,1.3908730158730158,0.438
+vision,google/owlv2-large-patch14-ensemble,AMD EPYC 7763 64-Core Processor,full,False,1.2663934426229508,0.438
+vision,google/vit-base-patch16-224,AMD EPYC 9V74 80-Core Processor,full,False,3.6316299888101455,0.087
+vision,google/vit-base-patch16-384,AMD EPYC 9V74 80-Core Processor,full,False,2.8142664872139975,0.087
+vision,google/vit-base-patch32-384,AMD EPYC 9V74 80-Core Processor,full,False,3.2670260420621062,0.088
+vision,google/vit-large-patch16-224,Intel(R) Xeon(R) 6975P-C,?,True,2.2663686880889102,0.609
+vision,google/vit-large-patch16-384,Intel(R) Xeon(R) 6975P-C,?,True,2.2301771533292607,0.61
+vision,google/vit-large-patch32-384,Intel(R) Xeon(R) 6975P-C,?,True,2.321719427295416,0.613
+vision,haywoodsloan/ai-image-detector-deploy,AMD EPYC 9V45 96-Core Processor,?,False,2.6112521150592216,0.195
+vision,hustvl/yolos-base,AMD EPYC 9V45 96-Core Processor,?,False,1.6733958183129056,0.256
+vision,hustvl/yolos-small,AMD EPYC 9V74 80-Core Processor,full,False,1.66075429424944,0.031
+vision,hustvl/yolos-tiny,AMD EPYC 9V74 80-Core Processor,full,False,1.2073376440820915,0.006
+vision,iSEE-Laboratory/llmdet_base,Intel(R) Xeon(R) 6975P-C,full,True,1.3444268357105125,0.233
+vision,iSEE-Laboratory/llmdet_large,Intel(R) Xeon(R) 6975P-C,full,True,1.2599653379549394,0.344
+vision,iSEE-Laboratory/llmdet_tiny,Intel(R) Xeon(R) 6975P-C,full,True,1.300395256916996,0.173
+vision,imfarzanansari/skintelligent-acne,Intel(R) Xeon(R) 6975P-C,?,True,2.151241281032026,0.086
+vision,is36e/detr-resnet-50-sku110k,Intel(R) Xeon(R) 6975P-C,full,True,1.0705382232149292,0.042
+vision,jadechoghari/RT-DETRv2,Intel(R) Xeon(R) 6975P-C,full,True,1.0685217587627702,0.02
+vision,jonathandinu/face-parsing,AMD EPYC 7763 64-Core Processor,full,False,1.2126150392817059,0.085
+vision,julien-c/hotdog-not-hotdog,AMD EPYC 9V74 80-Core Processor,?,False,3.7461443553362126,0.343
+vision,justjuu/rtdetr-v2-license-plate-detection,AMD EPYC 9V45 96-Core Processor,full,False,1.0593896570628007,0.043
+vision,linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification,AMD EPYC 9V74 80-Core Processor,?,False,0.9570363594584085,0.005
+vision,lysandre/tiny-vit-random,AMD EPYC 7763 64-Core Processor,?,False,0.7581373507297822,0.0
+vision,matei-dorian/segformer-b5-finetuned-human-parsing,AMD EPYC 9V74 80-Core Processor,full,False,1.4079079599403959,0.085
+vision,mattmdjaga/segformer_b0_clothes,AMD EPYC 9V45 96-Core Processor,full,False,1.0749491635796211,0.004
+vision,mattmdjaga/segformer_b2_clothes,Intel(R) Xeon(R) 6975P-C,full,True,1.0852629376482075,0.027
+vision,mfaytin/mask2former-satellite,AMD EPYC 7763 64-Core Processor,full,False,1.355218030377266,0.107
+vision,microsoft/beit-base-finetuned-ade-640-640,Intel(R) Xeon(R) 6975P-C,?,True,1.0650773195876289,0.45
+vision,microsoft/beit-base-patch16-224,AMD EPYC 7763 64-Core Processor,full,False,1.8708854823108714,0.087
+vision,microsoft/beit-base-patch16-224-pt22k,AMD EPYC 7763 64-Core Processor,full,False,1.9371573572256509,0.092
+vision,microsoft/beit-base-patch16-224-pt22k-ft22k,AMD EPYC 9V45 96-Core Processor,?,False,5.094387402734933,0.207
+vision,microsoft/beit-large-finetuned-ade-640-640,AMD EPYC 9V74 80-Core Processor,full,False,1.2367816091954025,0.503
+vision,microsoft/beit-large-patch16-224-pt22k-ft22k,AMD EPYC 9V74 80-Core Processor,?,False,3.5369396666963726,0.655
+vision,microsoft/conditional-detr-resnet-50,Intel(R) Xeon(R) 6975P-C,full,True,0.9259012420478643,0.044
+vision,microsoft/cvt-13,AMD EPYC 9V74 80-Core Processor,full,False,1.7539945078349453,0.02
+vision,microsoft/dit-base-finetuned-rvlcdip,AMD EPYC 7763 64-Core Processor,?,False,1.9016750608341353,0.172
+vision,microsoft/dit-large-finetuned-rvlcdip,INTEL(R) XEON(R) PLATINUM 8573C,?,False,2.2664685947727587,0.607
+vision,microsoft/focalnet-tiny,AMD EPYC 9V74 80-Core Processor,?,False,2.3338675970529894,0.057
+vision,microsoft/resnet-101,AMD EPYC 9V45 96-Core Processor,?,False,1.2694921941886348,0.089
+vision,microsoft/resnet-152,Intel(R) Xeon(R) 6975P-C,full,True,0.9769725200077632,0.06
+vision,microsoft/resnet-18,AMD EPYC 9V45 96-Core Processor,full,False,0.9684896260599378,0.012
+vision,microsoft/resnet-34,Intel(R) Xeon(R) 6975P-C,full,True,0.9985261138322946,0.022
+vision,microsoft/resnet-50,AMD EPYC 7763 64-Core Processor,full,False,0.9852697528715628,0.026
+vision,microsoft/swin-base-patch4-window12-384,AMD EPYC 9V45 96-Core Processor,?,False,3.1389438011861057,0.178
+vision,microsoft/swin-base-patch4-window12-384-in22k,AMD EPYC 7763 64-Core Processor,?,False,1.6481355932203392,0.221
+vision,microsoft/swin-base-patch4-window7-224,AMD EPYC 7763 64-Core Processor,full,False,1.7538176361550006,0.088
+vision,microsoft/swin-base-patch4-window7-224-in22k,AMD EPYC 9V74 80-Core Processor,full,False,2.9529024614979593,0.109
+vision,microsoft/swin-large-patch4-window12-384,AMD EPYC 9V45 96-Core Processor,?,False,3.755523969505104,0.396
+vision,microsoft/swin-large-patch4-window7-224,AMD EPYC 9V74 80-Core Processor,?,False,3.3211628401360547,0.393
+vision,microsoft/swin-small-patch4-window7-224,AMD EPYC 9V74 80-Core Processor,?,False,2.3719642526549642,0.1
+vision,microsoft/swin-tiny-patch4-window7-224,AMD EPYC 9V74 80-Core Processor,full,False,1.9572741980033934,0.028
+vision,microsoft/swinv2-base-patch4-window12-192-22k,Intel(R) Xeon(R) 6975P-C,?,True,1.946568650850478,0.219
+vision,microsoft/swinv2-base-patch4-window12to16-192to256-22kto1k-ft,Intel(R) Xeon(R) 6975P-C,?,True,1.4925319763443818,0.176
+vision,microsoft/swinv2-base-patch4-window8-256,Intel(R) Xeon(R) 6975P-C,?,True,1.9625198412698412,0.176
+vision,microsoft/swinv2-large-patch4-window12-192-22k,AMD EPYC 9V45 96-Core Processor,?,False,4.034678375693087,0.458
+vision,microsoft/swinv2-large-patch4-window12to16-192to256-22kto1k-ft,AMD EPYC 7763 64-Core Processor,?,False,1.549793310785419,0.394
+vision,microsoft/swinv2-large-patch4-window12to24-192to384-22kto1k-ft,Intel(R) Xeon(R) 6975P-C,?,True,1.352551114385706,0.394
+vision,microsoft/swinv2-small-patch4-window16-256,AMD EPYC 9V45 96-Core Processor,?,False,2.3372060273200956,0.1
+vision,microsoft/swinv2-tiny-patch4-window16-256,AMD EPYC 9V45 96-Core Processor,?,False,1.9715153685329148,0.057
+vision,microsoft/swinv2-tiny-patch4-window8-256,AMD EPYC 9V74 80-Core Processor,?,False,2.1222187738731857,0.057
+vision,microsoft/table-transformer-detection,AMD EPYC 9V45 96-Core Processor,full,False,1.1858220211161388,0.029
+vision,microsoft/table-transformer-structure-recognition,Intel(R) Xeon(R) 6975P-C,full,True,1.0793615044621492,0.029
+vision,microsoft/table-transformer-structure-recognition-v1.1-all,Intel(R) Xeon(R) 6975P-C,full,True,1.0241861293290204,0.029
+vision,microsoft/table-transformer-structure-recognition-v1.1-pub,Intel(R) Xeon(R) 6975P-C,full,True,1.0414338627660242,0.029
+vision,mo-thecreator/vit-Facial-Expression-Recognition,AMD EPYC 9V45 96-Core Processor,?,False,5.334913956232329,0.086
+vision,nateraw/food,AMD EPYC 9V45 96-Core Processor,?,False,5.672664154777529,0.172
+vision,nateraw/vit-age-classifier,AMD EPYC 7763 64-Core Processor,full,False,1.9151503164556962,0.086
+vision,nateraw/vit-base-patch16-224-cifar10,AMD EPYC 9V74 80-Core Processor,?,False,3.8951667801225325,0.172
+vision,nickmuchi/yolos-small-finetuned-license-plate-detection,INTEL(R) XEON(R) PLATINUM 8573C,?,False,1.3241836793046262,0.061
+vision,nielsr/slimsam-50-uniform,AMD EPYC 9V74 80-Core Processor,full,False,1.2935343117810394,0.028
+vision,nielsr/slimsam-77-uniform,Intel(R) Xeon(R) 6975P-C,full,True,0.9886196769456682,0.01
+vision,nvidia/mit-b0,AMD EPYC 9V74 80-Core Processor,?,False,1.146716073694227,0.007
+vision,nvidia/mit-b1,AMD EPYC 9V74 80-Core Processor,?,False,1.6226886704258063,0.027
+vision,nvidia/mit-b2,AMD EPYC 9V74 80-Core Processor,?,False,1.6774201388607584,0.049
+vision,nvidia/mit-b3,Intel(R) Xeon(R) 6975P-C,?,True,1.3417804950112502,0.089
+vision,nvidia/mit-b4,Intel(R) Xeon(R) 6975P-C,?,True,1.147410358565737,0.123
+vision,nvidia/mit-b5,Intel(R) Xeon(R) 6975P-C,?,True,1.2241115654399786,0.164
+vision,nvidia/segformer-b0-finetuned-ade-512-512,Intel(R) Xeon(R) 6975P-C,full,True,0.9726356324060721,0.004
+vision,nvidia/segformer-b0-finetuned-cityscapes-1024-1024,AMD EPYC 9V74 80-Core Processor,?,False,1.0780426415891253,0.007
+vision,nvidia/segformer-b0-finetuned-cityscapes-512-1024,AMD EPYC 9V45 96-Core Processor,?,False,1.1493189007541098,0.007
+vision,nvidia/segformer-b1-finetuned-ade-512-512,AMD EPYC 7763 64-Core Processor,?,False,1.4042086085174221,0.027
+vision,nvidia/segformer-b1-finetuned-cityscapes-1024-1024,Intel(R) Xeon(R) 6975P-C,?,True,0.9335295135883677,0.027
+vision,nvidia/segformer-b2-finetuned-ade-512-512,Intel(R) Xeon(R) 6975P-C,?,True,1.0677387994529486,0.055
+vision,nvidia/segformer-b2-finetuned-cityscapes-1024-1024,Intel(R) Xeon(R) 6975P-C,?,True,1.0747286489574406,0.055
+vision,nvidia/segformer-b3-finetuned-ade-512-512,AMD EPYC 7763 64-Core Processor,?,False,1.1597595697564063,0.095
+vision,nvidia/segformer-b3-finetuned-cityscapes-1024-1024,AMD EPYC 7763 64-Core Processor,?,False,1.1148867786705625,0.095
+vision,nvidia/segformer-b4-finetuned-ade-512-512,AMD EPYC 7763 64-Core Processor,?,False,1.1578947368421053,0.128
+vision,nvidia/segformer-b4-finetuned-cityscapes-1024-1024,AMD EPYC 7763 64-Core Processor,?,False,1.0825646794150732,0.128
+vision,nvidia/segformer-b5-finetuned-ade-640-640,AMD EPYC 9V45 96-Core Processor,?,False,1.5685477224023296,0.17
+vision,nvidia/segformer-b5-finetuned-cityscapes-1024-1024,AMD EPYC 7763 64-Core Processor,?,False,1.1929358146600837,0.169
+vision,omlab/omdet-turbo-swin-tiny-hf,AMD EPYC 7763 64-Core Processor,full,False,1.3258597182245113,0.115
+vision,openmmlab-community/mm_grounding_dino_large_all,AMD EPYC 7763 64-Core Processor,full,False,1.2635379061371843,0.344
+vision,openmmlab/upernet-convnext-base,AMD EPYC 9V74 80-Core Processor,full,False,1.277404169468729,0.122
+vision,openmmlab/upernet-convnext-small,AMD EPYC 9V74 80-Core Processor,?,False,1.177561282212445,0.164
+vision,openmmlab/upernet-convnext-tiny,AMD EPYC 9V74 80-Core Processor,full,False,1.0884795018162947,0.06
+vision,openmmlab/upernet-swin-small,AMD EPYC 9V45 96-Core Processor,full,False,1.3314264624469458,0.081
+vision,openmmlab/upernet-swin-tiny,AMD EPYC 7763 64-Core Processor,?,False,1.0609756097560976,0.12
+vision,pamixsun/segformer_for_optic_disc_cup_segmentation,Intel(R) Xeon(R) 6975P-C,full,True,1.0863518693182959,0.047
+vision,porntech/sex-position,AMD EPYC 7763 64-Core Processor,?,False,1.2411869503180195,0.047
+vision,prithivMLmods/Age-Classification-SigLIP2,AMD EPYC 9V45 96-Core Processor,?,False,4.972891752259021,0.093
+vision,prithivMLmods/Deep-Fake-Detector-v2-Model,AMD EPYC 9V45 96-Core Processor,?,False,5.377351902062278,0.086
+vision,prithivMLmods/Face-Mask-Detection,AMD EPYC 9V74 80-Core Processor,?,False,3.47145051332489,0.093
+vision,prithivMLmods/Gender-Classifier-Mini,AMD EPYC 7763 64-Core Processor,?,False,1.9605756401296142,0.093
+vision,prithivMLmods/Watermark-Detection-SigLIP2,AMD EPYC 7763 64-Core Processor,?,False,1.8763995023991469,0.093
+vision,prithivMLmods/deepfake-detector-model-v1,AMD EPYC 9V45 96-Core Processor,?,False,4.680574483698502,0.093
+vision,prithivMLmods/facial-age-detection,AMD EPYC 7763 64-Core Processor,?,False,1.8513613604716617,0.093
+vision,prithivMLmods/open-age-detection,Intel(R) Xeon(R) 6975P-C,?,True,1.9523536688586496,0.093
+vision,prithivMLmods/siglip2-x256-explicit-content,AMD EPYC 9V45 96-Core Processor,?,False,4.426977429849532,0.093
+vision,rizvandwiki/gender-classification,AMD EPYC 9V45 96-Core Processor,full,False,4.370509125840538,0.086
+vision,rizvandwiki/gender-classification-2,AMD EPYC 7763 64-Core Processor,full,False,1.9153633592570434,0.086
+vision,sayeed99/segformer-b3-fashion,Intel(R) Xeon(R) 6975P-C,full,True,1.0582029468340373,0.047
+vision,sayeed99/segformer_b3_clothes,AMD EPYC 7763 64-Core Processor,full,False,1.1249767297548867,0.047
+vision,shi-labs/oneformer_ade20k_swin_large,AMD EPYC 7763 64-Core Processor,?,False,1.3526785714285714,0.915
+vision,shi-labs/oneformer_ade20k_swin_tiny,Intel(R) Xeon(R) 6975P-C,?,True,1.1098780487804878,0.238
+vision,shi-labs/oneformer_cityscapes_swin_large,AMD EPYC 7763 64-Core Processor,?,False,1.2927927927927927,0.914
+vision,shi-labs/oneformer_coco_swin_large,AMD EPYC 7763 64-Core Processor,?,False,1.4335106382978724,0.915
+vision,strangerguardhf/nsfw-image-detection,AMD EPYC 9V45 96-Core Processor,?,False,4.663786524204099,0.093
+vision,syscv-community/sam-hq-vit-base,AMD EPYC 9V74 80-Core Processor,full,False,1.5752773375594293,0.095
+vision,tech4humans/conditional-detr-50-signature-detector,Intel(R) Xeon(R) 6975P-C,?,True,1.0543873169657603,0.044
+vision,therealcyberlord/stanford-car-vit-patch16,Intel(R) Xeon(R) 6975P-C,full,True,2.0936859321370163,0.086
+vision,timm/caformer_b36.sail_in22k_ft_in1k_384,AMD EPYC 7763 64-Core Processor,full,False,1.4251033692225816,0.099
+vision,timm/coatnet_0_rw_224.sw_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9635576894579296,0.027
+vision,timm/convnext_base.clip_laion2b_augreg_ft_in12k_in1k_384,Intel(R) Xeon(R) 6975P-C,full,True,1.9761944838531276,0.089
+vision,timm/convnext_base.fb_in22k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.7456682485376889,0.089
+vision,timm/convnext_large.fb_in22k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,2.2358208262775756,0.198
+vision,timm/convnext_large_mlp.clip_laion2b_soup_ft_in12k_in1k_320,Intel(R) Xeon(R) 6975P-C,full,True,2.1008127152794973,0.2
+vision,timm/convnext_large_mlp.clip_laion2b_soup_ft_in12k_in1k_384,AMD EPYC 9V74 80-Core Processor,full,False,3.597064275336907,0.2
+vision,timm/convnext_small.fb_in22k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.6588093962564325,0.05
+vision,timm/convnext_tiny.fb_in22k,Intel(R) Xeon(R) 6975P-C,full,True,1.8792527733461952,0.045
+vision,timm/convnext_tiny.in12k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.6448072327829095,0.029
+vision,timm/convnext_xxlarge.clip_laion2b_soup_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,4.184328837508028,0.846
+vision,timm/convnextv2_base.fcmae_ft_in22k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.5591332558421958,0.089
+vision,timm/convnextv2_huge.fcmae_ft_in22k_in1k_384,AMD EPYC 9V74 80-Core Processor,full,False,3.6223665730337076,0.66
+vision,timm/convnextv2_huge.fcmae_ft_in22k_in1k_512,INTEL(R) XEON(R) PLATINUM 8573C,full,False,2.2745119543759595,0.66
+vision,timm/convnextv2_large.fcmae_ft_in22k_in1k_384,AMD EPYC 7763 64-Core Processor,full,False,1.7489848402815376,0.198
+vision,timm/convnextv2_nano.fcmae_ft_in22k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9972439607994883,0.016
+vision,timm/convnextv2_tiny.fcmae_ft_in22k_in1k,AMD EPYC 9V74 80-Core Processor,full,False,2.6499233813727425,0.029
+vision,timm/convnextv2_tiny.fcmae_ft_in22k_in1k_384,Intel(R) Xeon(R) 6975P-C,full,True,1.4598288814691152,0.029
+vision,timm/davit_base.msft_in1k,AMD EPYC 9V45 96-Core Processor,full,False,3.807445712724139,0.088
+vision,timm/edgenext_small.usi_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.2692295223527816,0.006
+vision,timm/edgenext_xx_small.in1k,AMD EPYC 9V45 96-Core Processor,full,False,1.2099100794705335,0.001
+vision,timm/efficientnet_b0.ra_in1k,AMD EPYC 9V74 80-Core Processor,full,False,0.9354264674067507,0.005
+vision,timm/efficientnet_b3.ra2_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.0698044143356644,0.012
+vision,timm/efficientvit_b0.r224_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9938835682640736,0.003
+vision,timm/eva02_base_patch14_448.mim_in22k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.4951306662930006,0.087
+vision,timm/eva02_base_patch14_448.mim_in22k_ft_in22k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.4215120274914088,0.087
+vision,timm/eva02_large_patch14_448.mim_in22k_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,2.68958223162348,0.305
+vision,timm/eva02_large_patch14_448.mim_in22k_ft_in22k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.6245605812045933,0.305
+vision,timm/eva02_large_patch14_448.mim_m38m_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.7186198691255206,0.305
+vision,timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.6224235560588902,0.305
+vision,timm/eva02_large_patch14_clip_336.merged2b_ft_inat21,Intel(R) Xeon(R) 6975P-C,full,True,2.063824574298665,0.314
+vision,timm/eva_large_patch14_196.in22k_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,3.831305114638448,0.304
+vision,timm/eva_large_patch14_196.in22k_ft_in22k_in1k,AMD EPYC 9V74 80-Core Processor,full,False,4.053365087765723,0.304
+vision,timm/eva_large_patch14_336.in22k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,2.297796543079562,0.305
+vision,timm/eva_large_patch14_336.in22k_ft_in22k_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.8586432018166337,0.305
+vision,timm/hrnet_w18.ms_aug_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.0263001566128425,0.021
+vision,timm/inception_v4.tf_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.0392670928211625,0.043
+vision,timm/levit_256.fb_dist_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.461547741573076,0.019
+vision,timm/maxvit_base_tf_512.in21k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.1953380851473705,0.12
+vision,timm/maxvit_large_tf_384.in21k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.2312604530941158,0.212
+vision,timm/maxvit_large_tf_512.in21k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.2100538599640933,0.213
+vision,timm/maxvit_xlarge_tf_384.in21k_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,1.82803738317757,0.476
+vision,timm/maxvit_xlarge_tf_512.in21k_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,1.47438330170778,0.476
+vision,timm/mobilenetv2_100.ra_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.0152495641285824,0.004
+vision,timm/mobilenetv3_large_100.miil_in21k_ft_in1k,AMD EPYC 9V45 96-Core Processor,full,False,0.998965684755708,0.006
+vision,timm/mobilenetv3_large_100.ra_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.0004608016584964,0.006
+vision,timm/mobilenetv3_small_100.lamb_in1k,AMD EPYC 9V74 80-Core Processor,full,False,0.9878450084193036,0.003
+vision,timm/mobilenetv4_conv_aa_large.e230_r448_in12k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.0238142151500533,0.033
+vision,timm/mobilenetv4_conv_blur_medium.e500_r224_in1k,AMD EPYC 7763 64-Core Processor,full,False,0.929390779363337,0.01
+vision,timm/mobilenetv4_conv_large.e600_r384_in1k,AMD EPYC 9V45 96-Core Processor,full,False,1.00175197835037,0.033
+vision,timm/mobilenetv4_conv_medium.e500_r256_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9962880748648324,0.01
+vision,timm/mobilenetv4_conv_small.e2400_r224_in1k,AMD EPYC 9V45 96-Core Processor,full,False,0.8923802878372334,0.004
+vision,timm/mobilenetv4_conv_small_050.e3000_r224_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9583569894792264,0.002
+vision,timm/mobilenetv4_hybrid_medium.ix_e550_r384_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9921220296177248,0.011
+vision,timm/mobilevit_s.cvnets_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.0313284987489166,0.006
+vision,timm/mobilevitv2_050.cvnets_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.0275641430849085,0.001
+vision,timm/naflexvit_base_patch16_gap.e300_s576_in1k,AMD EPYC 9V45 96-Core Processor,full,False,5.477727366467312,0.087
+vision,timm/regnety_1280.swag_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9946074201898188,0.645
+vision,timm/resnet18.a1_in1k,AMD EPYC 9V74 80-Core Processor,full,False,0.9906577022936248,0.012
+vision,timm/resnet50.a1_in1k,Intel(R) Xeon(R) 6975P-C,full,True,0.9291571983379525,0.026
+vision,timm/resnetv2_50x1_bit.goog_in21k,AMD EPYC 9V45 96-Core Processor,full,False,1.005710666709604,0.068
+vision,timm/seresnextaa101d_32x8d.sw_in12k_ft_in1k_288,AMD EPYC 9V45 96-Core Processor,full,False,0.9980842358604092,0.094
+vision,timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,3.306597459363475,0.088
+vision,timm/tf_efficientnet_b0.ns_jft_in1k,AMD EPYC 9V45 96-Core Processor,full,False,1.0301803547146637,0.005
+vision,timm/tf_efficientnet_l2.ns_jft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,0.9812772885369645,0.481
+vision,timm/tf_efficientnet_l2.ns_jft_in1k_475,AMD EPYC 9V74 80-Core Processor,full,False,1.0216275089466313,0.481
+vision,timm/tf_efficientnet_lite4.in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.162218418299252,0.013
+vision,timm/tf_efficientnetv2_m.in21k,AMD EPYC 9V74 80-Core Processor,full,False,0.9980798577073501,0.081
+vision,timm/tf_efficientnetv2_m.in21k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.0017086659362446,0.054
+vision,timm/tf_efficientnetv2_s.in21k,AMD EPYC 7763 64-Core Processor,full,False,0.9280748362956034,0.048
+vision,timm/tf_efficientnetv2_s.in21k_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,1.003042057855318,0.022
+vision,timm/tf_efficientnetv2_xl.in21k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,0.9811341095299699,0.209
+vision,timm/tiny_vit_21m_384.dist_in22k_ft_in1k,AMD EPYC 9V45 96-Core Processor,full,False,1.353845336544421,0.021
+vision,timm/tiny_vit_21m_512.dist_in22k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.0629193109700814,0.021
+vision,timm/vgg16.tv_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.0090690392546204,0.138
+vision,timm/vgg19.tv_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.0029976540099053,0.144
+vision,timm/vit_base_patch16_224.augreg2_in21k_ft_in1k,AMD EPYC 9V45 96-Core Processor,full,False,5.298843516528502,0.087
+vision,timm/vit_base_patch16_224.augreg_in21k,AMD EPYC 7763 64-Core Processor,full,False,1.9586189530231388,0.103
+vision,timm/vit_base_patch16_224.orig_in21k_ft_in1k,AMD EPYC 9V45 96-Core Processor,full,False,5.298888307085028,0.087
+vision,timm/vit_base_patch16_clip_384.laion2b_ft_in12k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,2.030997703873787,0.087
+vision,timm/vit_base_patch32_clip_224.laion2b_ft_in12k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,2.764551246366054,0.088
+vision,timm/vit_base_patch8_224.augreg2_in21k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.7456985967053082,0.087
+vision,timm/vit_base_r50_s16_384.orig_in21k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.5728077986596054,0.099
+vision,timm/vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k,AMD EPYC 9V74 80-Core Processor,full,False,4.220260428161554,0.632
+vision,timm/vit_huge_patch14_clip_336.laion2b_ft_in12k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,2.521313941825477,0.632
+vision,timm/vit_large_patch14_clip_224.openai_ft_in12k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,2.411035761330927,0.304
+vision,timm/vit_large_patch14_clip_336.laion2b_ft_in12k_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.8592550469149844,0.305
+vision,timm/vit_large_patch14_clip_336.openai_ft_in12k_in1k,Intel(R) Xeon(R) 6975P-C,full,True,2.2741473574589954,0.305
+vision,timm/vit_mediumd_patch16_reg4_gap_384.sbb2_e200_in12k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.8828408338326657,0.064
+vision,timm/vit_small_patch16_224.augreg_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.6882033326235932,0.022
+vision,timm/vit_small_patch16_224.augreg_in21k_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.6951257647313518,0.022
+vision,timm/vit_so150m2_patch16_reg1_gap_448.sbb_e200_in12k_ft_in1k,Intel(R) Xeon(R) 6975P-C,full,True,1.9148342632097144,0.136
+vision,timm/vit_so400m_patch14_siglip_378.webli_ft_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.8085002442598925,0.429
+vision,timm/vit_so400m_patch14_siglip_gap_378.webli_ft_in1k,AMD EPYC 9V74 80-Core Processor,full,False,3.20218818380744,0.414
+vision,timm/vit_tiny_patch16_224.augreg_in21k,AMD EPYC 9V74 80-Core Processor,full,False,1.8844490256163065,0.01
+vision,timm/vit_tiny_patch16_224.augreg_in21k_ft_in1k,AMD EPYC 9V45 96-Core Processor,full,False,2.0050267962354726,0.006
+vision,timm/volo_d1_224.sail_in1k,AMD EPYC 7763 64-Core Processor,full,False,1.3703660632373273,0.027
+vision,timm/xception41.tf_in1k,AMD EPYC 9V45 96-Core Processor,full,False,0.9162971175166298,0.027
+vision,tonyassi/celebrity-classifier,Intel(R) Xeon(R) 6975P-C,full,True,2.195325649002907,0.087
+vision,trpakov/vit-face-expression,Intel(R) Xeon(R) 6975P-C,full,True,2.2260093751381946,0.086
+vision,tue-mps/coco_panoptic_eomt_large_640,AMD EPYC 7763 64-Core Processor,full,False,1.4908916586768934,0.317
+vision,ufal/vit-historical-page,Intel(R) Xeon(R) 6975P-C,full,True,0.9744302194710186,0.081
+vision,umm-maybe/AI-image-detector,AMD EPYC 7763 64-Core Processor,?,False,1.775273324149251,0.174
+vision,ustc-community/dfine-large-obj2coco-e25,Intel(R) Xeon(R) 6975P-C,full,True,0.9893287121488508,0.031
+vision,ustc-community/dfine-medium-coco,AMD EPYC 9V45 96-Core Processor,full,False,1.2009609642217276,0.02
+vision,ustc-community/dfine-medium-obj2coco,AMD EPYC 7763 64-Core Processor,full,False,1.052778673546168,0.02
+vision,ustc-community/dfine-nano-coco,Intel(R) Xeon(R) 6975P-C,full,True,0.9723038741133191,0.004
+vision,ustc-community/dfine-small-coco,AMD EPYC 9V45 96-Core Processor,full,False,1.2361856595154581,0.01
+vision,ustc-community/dfine-small-obj365,AMD EPYC 9V74 80-Core Processor,full,False,1.179155390166892,0.011
+vision,ustc-community/dfine-xlarge-coco,AMD EPYC 7763 64-Core Processor,full,False,1.0154639175257731,0.063
+vision,ustc-community/dfine-xlarge-obj2coco,Intel(R) Xeon(R) 6975P-C,full,True,1.016134648868253,0.063
+vision,ustc-community/dfine-xlarge-obj365,Intel(R) Xeon(R) 6975P-C,full,True,0.9929608938547486,0.063
+vision,valentinafevu/yolos-fashionpedia,AMD EPYC 9V45 96-Core Processor,?,False,1.8429955182882751,0.061
+vision,viddexa/nsfw-detection-2-mini,AMD EPYC 9V45 96-Core Processor,full,False,0.877587993250644,0.018
+vision,vil-uob/sam3-litetext-s0,AMD EPYC 7763 64-Core Processor,full,False,1.444915254237288,0.529
+vision,wanglab/medsam-vit-base,AMD EPYC 7763 64-Core Processor,?,False,1.2721575649059984,0.188
+vision,yainage90/fashion-object-detection,AMD EPYC 7763 64-Core Processor,full,False,0.9841565703634668,0.044
+vision,yonigozlan/EdgeTAM-hf,Intel(R) Xeon(R) 6975P-C,full,True,0.9933811362382792,0.014

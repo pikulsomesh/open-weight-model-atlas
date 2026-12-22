@@ -1,0 +1,12 @@
+version,small,larger,cells,small models in those cells %,small scored %,larger scored %,larger minus small,lo,hi
+main: area x downloads,3378,542,15,67.4,12.7,29.3,16.5,5.9,26.6
+area x downloads x release period,3378,542,28,56.8,11.8,38.9,27.1,17.1,35.7
+raw-score rule,3378,542,15,67.4,17.9,34.5,16.6,5.5,26.8
+download bar 100,3945,660,17,84.4,11.9,31.4,19.5,9.7,27.3
+"download bar 10,000",1529,333,9,59.6,17.8,37.0,19.2,4.2,30.1
+without the two frozen sources,3378,542,15,67.4,6.5,16.4,9.8,0.0,19.4
+language only,1097,203,3,100.0,14.4,28.1,13.7,4.0,22.4
+"language only, with release period",1097,203,9,100.0,14.4,34.3,19.9,8.2,31.1
+all but language,2281,339,12,51.7,11.2,30.3,19.2,1.6,35.0
+"all but language, with release period",2281,339,19,36.0,8.3,45.1,36.8,22.3,48.0
+"all but language, raw-score rule",2281,339,12,51.7,11.2,30.3,19.2,1.6,35.0
