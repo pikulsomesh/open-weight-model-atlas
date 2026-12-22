@@ -385,7 +385,7 @@
     const use = LIC.USE_PRESETS.find((u) => u.tiers === [...st.lic].sort().join(""));
     $("sub-info").innerHTML = `<h2>${esc(sm.name)}</h2>
       <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong>` : ""}</p>
-      <p class="task-def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}
+      <p class="task-def"><span class="def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}</span>
         ${sm.proxy_of ? `Scores here are borrowed from a related task, ${esc(subMeta(sm.proxy_of).name.toLowerCase())}.` : ""}
         ${sm.benchmark_gap ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
     $("score-info").innerHTML = `      <details class="how-scored"><summary>How the score works for this task</summary>
@@ -585,7 +585,7 @@
       ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
       <ol class="picks">${top.map(card).join("")}</ol>
       <section id="run-panel" class="run-panel" aria-labelledby="run-h" hidden></section>
-      <p class="next-links"><a href="kit.html#tier=${esc(st.hw)}&lic=${[...st.lic].some((t) => !"AB".includes(t)) ? "any" : "commercial"}">See the best model for every task on this device</a></p>`;
+      <p class="next-links"><a href="kit.html#tier=${esc(st.hw)}&lic=${[...st.lic].some((t) => !"AB".includes(t)) ? "any" : "commercial"}">See the best model for every task on this device</a> · <a href="guide.html#own-test">How to test your favorites</a></p>`;
   }
   // Open the steps for one card; the same button closes them.
   function toggleRun(b) {

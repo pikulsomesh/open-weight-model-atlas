@@ -155,7 +155,7 @@
           <!-- AUTHOR-VERIFY: qp.if.median = -1.0 over qp.if.n = 24 same-uploader Q4_K_M vs Q8_0 pairs. --></li>
       </ul>
       <p>
-        Either way, the atlas is a shortlist. Before you commit, run a few dozen of your own hardest examples through the file you plan to use.
+        Either way, the atlas is a shortlist. <a href="#own-test">Test your favorites on your own examples</a> before you commit.
       </p>
       <p class="small">
         Results differ by model family. <a href="findings.html#family">Does the model family change what 4-bit costs?</a> shows each one.
@@ -213,6 +213,12 @@
         <li>A score for the full-size model is an upper bound for its smaller files. Step 4 shows how much a 4-bit file usually keeps.</li>
         <li>No score does not mean a bad model. It means no public benchmark or atlas run covers that model for that task yet.</li>
       </ul>
+      <h3 id="own-test">Test your favorites on your own examples</h3>
+      <p>
+        Public tests are not your work. Collect a few dozen real examples of what you need done, the hard ones included, and write down
+        what a good answer looks like. Run the same examples through two or three of the top picks, in the exact files you plan to use,
+        and keep the one that does best on your list.
+      </p>
       <p>
         Ready? <a class="btn-primary" href="index.html">Open the model finder</a>
         <a class="btn-secondary" href="about.html#research">Read the research behind it</a>
