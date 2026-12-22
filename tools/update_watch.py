@@ -5,7 +5,8 @@
     python tools/update_watch.py watchdog                     # restart missed runs, report stale data
 
 gate      live: stops while a full rebuild is running (its snapshot replaces the one a live run
-          starts from) and, for scheduled runs, while a data PR waits for review.
+          starts from) and, for scheduled runs, while a data PR waits for review or the weekly
+          rebuild is due within QUIET_H hours (the rebuild picks up the same models).
           full: waits until live runs that already started have finished, so the rebuild starts
           from a main that holds every model they added.
 alert     one open issue per kind of update, assigned to the repository owner (GitHub emails the
@@ -34,6 +35,8 @@ TITLES = {"live": "Daily atlas update needs attention", "full": "Weekly atlas re
           "stale": "Atlas data is not being updated"}
 FULL_WEEKDAY, FULL_HOUR, FULL_MINUTE = 5, 5, 17   # Saturday 05:17 UTC, as in the workflow
 FULL_GRACE_H = 5       # GitHub started some scheduled runs up to 9 h late; a second full run is harmless
+QUIET_H = 16           # no scheduled live run this long before the rebuild: with a runner backlog one took over 5 h
+FULL_WAIT_MIN = 330    # how long the rebuild waits for a live run; the job itself may take 6 h
 LIVE_GAP_H = 30
 STALE_DAYS = 3
 
@@ -47,7 +50,16 @@ def active(runs: list[dict], name: str, me: str) -> list[dict]:
     return [r for r in runs if r["status"] != "completed" and r["display_title"] == name and str(r["id"]) != me]
 
 
-def gate_live(runs: list[dict], prs: list[dict], me: str, forced: bool) -> str | None:
+def full_is_due(runs: list[dict], now: datetime) -> bool:
+    """True from QUIET_H hours before the weekly slot until the rebuild has started (or is clearly not coming)."""
+    if last_full_slot(now + timedelta(hours=QUIET_H)) > now:
+        return True
+    slot = last_full_slot(now)
+    started = any(r["display_title"] == FULL_NAME and ts(r["created_at"]) >= slot for r in runs)
+    return not started and now - slot <= timedelta(hours=FULL_GRACE_H + 7)
+
+
+def gate_live(runs: list[dict], prs: list[dict], me: str, forced: bool, now: datetime) -> str | None:
     """Reason a live run must not start now, or None."""
     full = active(runs, FULL_NAME, me)
     if full:
@@ -55,6 +67,8 @@ def gate_live(runs: list[dict], prs: list[dict], me: str, forced: bool) -> str |
     waiting = [p["number"] for p in prs if p["head"]["ref"].startswith(PR_PREFIXES)]
     if waiting and not forced:
         return "data PR(s) " + ", ".join(f"#{n}" for n in waiting) + " wait for review; merge or close them to resume"
+    if not forced and full_is_due(runs, now):
+        return "the weekly rebuild is due and will pick up the same models"
     return None
 
 
@@ -152,7 +166,8 @@ def report(kind: str, reason: str | None, run_url: str) -> None:
 def cmd_gate(a) -> int:
     me = os.environ.get("GITHUB_RUN_ID", "")
     if a.mode == "live":
-        why = gate_live(main_runs(), gh("pulls?state=open&base=main&per_page=100"), me, a.forced)
+        why = gate_live(main_runs(), gh("pulls?state=open&base=main&per_page=100"), me, a.forced,
+                        datetime.now(timezone.utc))
         output(go="false" if why else "true")
         if why:
             print(f"::{'error' if a.forced else 'warning'}::Live update not started: {why}")
@@ -205,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--mode", choices=["live", "full"], required=True)
     g.add_argument("--forced", action="store_true", help="a person asked for this live run (force_ids)")
     g.add_argument("--scheduled", action="store_true", help="started by the schedule, not by a person")
-    g.add_argument("--wait-min", type=int, default=240)
+    g.add_argument("--wait-min", type=int, default=FULL_WAIT_MIN)
     al = sub.add_parser("alert")
     al.add_argument("--mode", choices=["live", "full"], required=True)
     al.add_argument("--results", required=True, help="gate=success,catalog=failure,...")
