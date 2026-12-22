@@ -2,7 +2,7 @@
 # Language codes and English names come from ISO 639 (pycountry); this file holds only the exceptions.
 
 # Codes publishers use that are not ISO 639, or mean something else there -> the intended code.
-code_fixes: {jp: ja, cn: zh, kr: ko, ua: uk, gr: el, cz: cs, vn: vi, iw: he, ji: yi, dk: da}
+code_fixes: {jp: ja, cn: zh, kr: ko, ua: uk, gr: el, cz: cs, vn: vi, iw: he, ji: yi, dk: da, jw: jv, zhs: zh, zht: zh, ns: nso}
 
 # Individual codes folded into the language a visitor would pick (macrolanguage or standard form).
 fold: {arb: ar, cmn: zh, pes: fa, swh: sw, zsm: ms, ekk: et, lvs: lv, npi: ne, ory: or, uzn: uz, khk: mn,
@@ -17,10 +17,10 @@ names: {el: Greek, "no": Norwegian, fa: Persian, tl: Filipino, sw: Swahili, ms: 
 
 # Other names found in model cards -> code. Matched with this capitalization.
 aliases: {Mandarin: zh, Farsi: fa, Tagalog: tl, Oriya: or, Bangla: bn, Castilian: es, Flemish: nl, Bokmål: "no",
-          Nynorsk: "no", Hokkien: nan, Minnan: nan, Cantonese: yue, Taiwanese: nan, Moldovan: ro, Valencian: ca,
+          Nynorsk: "no", Hokkien: nan, Minnan: nan, Min Nan: nan, 한국어: ko, 영어: en, Cantonese: yue, Moldovan: ro, Valencian: ca,
           Kiswahili: sw, isiZulu: zu, isiXhosa: xh, Burmese: my, Myanmar: my, Lao: lo, Uighur: ug, Kirghiz: ky,
           Brazilian: pt, Français: fr, Deutsch: de, Español: es, Português: pt, Italiano: it, Русский: ru,
-          中文: zh, 日本語: ja, 한국어: ko, 粤语: yue, 英文: en, 英语: en, 日语: ja, 韩语: ko}
+          中文: zh, 日本語: ja, 粤语: yue, 英文: en, 英语: en, 日语: ja, 韩语: ko}
 
 # ISO names that are too short or too ambiguous to read out of running text.
 not_in_text: [Ido, Pali, Twi, Afar, Akan, Ewe, Herero, Ndonga, Interlingue, Volapük, Latin, Avestan, Cree, Luba-Katanga]

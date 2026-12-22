@@ -136,18 +136,22 @@ def meta_languages(meta: dict) -> tuple[list[str], bool]:
     raw = raw if isinstance(raw, list) else re.split(r"[,\s]+", raw) if isinstance(raw, str) else []
     vals = [str(x) for x in raw if isinstance(x, (str, int))]
     codes = [c for c in (code_of(v) for v in vals) if c]
-    multi = any(v.lower() in ("multilingual", "mul") for v in vals)
+    multi = any(v.lower() in ("multilingual", "multi-lingual", "mul") for v in vals)
     return list(dict.fromkeys(codes)), multi
 
 
-CLAIM = re.compile(r"\b(support\w*|languages?|multilingual|bilingual|monolingual|speaks?|pre-?trained (?:on|for|in)|"
-                   r"trained (?:on|for|in)|fine-?tuned (?:on|for|in)|transcri\w+|speech recognition|text-to-speech|"
+CLAIM = re.compile(r"\b(support\w*|languages?|multilingual|bilingual|monolingual|speaks?|"
+                   r"(?:pre-?|fine-?)?trained|fine-?tuned|caters|works? (?:best )?(?:in|with)|performs best (?:in|with)|corpus|transcri\w+|speech recognition|text-to-speech|"
                    r"understands?|optimi[sz]ed for|designed for)\b|支持|语言", re.I)
 # Lines about something other than what the model can do in a language.
 NOT_CLAIM = re.compile(r"\b(benchmark\w*|evaluat\w+|scores?|accuracy|BLEU|leaderboard|not (?:yet )?support\w*|"
                        r"does ?n[o']t|do not|cannot|only supports? .{0,40}(?:currently)|except|coming soon|planned|"
                        r"future|roadmap|unlike|compared|programming|license|licen[cs]ed|tokenizer|citation|arxiv|"
-                       r"limitations?|may (?:not|produce)|other than|besides|outperform\w*|WER|CER)\b", re.I)
+                       r"limitations?|may (?:not|produce)|other than|besides|outperform\w*|WER|CER|exclud\w+|not (?:explicitly |specifically |yet )?trained|"
+                       r"instructions? (?:only )?in|TODO|teacher|originally published|MMLU|CMMLU|government|librar(?:y|ies)|universit\w+|"
+                       r"cent(?:er|re) for|researchers|(?:non-)?native \w+ speakers|loss|soon)\b|\w=[\["']|即将", re.I)
+PERCENT = re.compile(r"\d ?%")
+SHARE = re.compile(r"\btrain|\bdata\b|\blanguages\b", re.I)   # "87% code, 13% English": a share of the training data
 HEAD = re.compile(r"^\s{0,3}(?:#{1,6}\s+(.*)|\*\*([^*]{3,60})\*\*:?\s*)$")
 LANG_HEAD = re.compile(r"\b(?:supported|available|covered|target)?\s*languages?\b(?! models?)|language (?:support|coverage)", re.I)
 BAD_HEAD = re.compile(r"programming|coding|evaluat|benchmark|result|performance|limitation|unsupported|language model", re.I)
@@ -155,7 +159,27 @@ FIELD = re.compile(r"^\W*(?:supported\s+)?languages?(?:\(s\))?(?:\s*\(NLP\))?(?:
 COUNT = re.compile(r"\b(\d{2,4})\s*\+?\s+(?:(?!programming|coding)[\w-]+\s+){0,2}languages\b", re.I)
 
 
-def text_languages(body: str) -> tuple[list[str], list[str], int | None]:
+def about_other_model(line: str, model: str) -> bool:
+    """A list or table line that opens with another model's name ("| Qwen3-ASR-1.7B | Chinese, ..."), or a
+    comparison table's language row, where the columns are different models."""
+    cells = [c.strip(" *`[]") for c in line.strip("| ").split("|")]
+    if line.startswith("|") and len(cells) > 2 and re.match(r"(?:supported )?languages?\b", cells[0], re.I):
+        return True
+    first = cells[0] if line.startswith("|") else re.sub(r"^[-*+]\s*", "", line)
+    if not line.startswith("|") and not re.match(r"[-*+]?\s*\W?[\[`]", line):
+        return False
+    name = re.split(r"[\]:]| [-–] ", first.strip(" *`["))[0]
+    # "Qwen3-ASR-1.7B", "BAAI/llm-embedder"
+    if not re.search(r"(?<!\S)(?=\S*[A-Za-z])(?:\S*-\S*\d|\S*\d\S*-|[\w.-]+/[\w.-]+)", name):
+        return False
+
+    def squeeze(x):
+        return re.sub(r"[^a-z0-9]", "", x.lower())
+    own = squeeze(model.split("/")[-1])
+    return not own or own not in squeeze(name)
+
+
+def text_languages(body: str, model: str = "") -> tuple[list[str], list[str], int | None]:
     """(codes, the lines they were read from, "N languages" if the card gives a number)."""
     body = re.sub(r"```.*?(?:```|\Z)", "\n", body, flags=re.S)
     body = re.sub(r"<!--.*?-->|<[^>\n]+>|\]\([^)\n]*\)|!\[", " ", body, flags=re.S)
@@ -177,9 +201,20 @@ def text_languages(body: str) -> tuple[list[str], list[str], int | None]:
         if m and not NOT_CLAIM.search(s) and not 1900 < int(m.group(1)) < 2100:
             count = max(count or 0, int(m.group(1)))
         found = []
+        if about_other_model(s, model):
+            continue
+        # "**Min Nan (nan)** language": the ISO code in the card beats the name
+        if m := re.search(r"\(([a-z]{3})\)\W* language\b", s):
+            c = code_of(m.group(1))
+            if c:
+                codes[c] = None
+                quotes.append(s[:MAX_CHARS])
+                continue
         # long paragraphs hold unrelated sentences: judge each one alone
         for part in re.split(r"(?<=[.!?。])\s+", s):
             got = langs_in(part)
+            if got and PERCENT.search(part) and not SHARE.search(part):
+                continue                  # an error rate or another score
             if got and not NOT_CLAIM.search(part) and (in_section or FIELD.match(part) or CLAIM.search(part)):
                 found += got
                 if len(quotes) < MAX_LINES:
@@ -221,13 +256,15 @@ def card_tests(meta: dict) -> list[dict]:
     return out
 
 
-def read_card(text: str) -> dict:
-    meta, body = split_card(text)
+def read_meta(meta: dict) -> dict:
     listed, multi = meta_languages(meta)
-    stated, quotes, count = text_languages(body)
-    out = {"listed": listed, "multilingual": multi, "stated": stated, "quotes": quotes, "count": count,
-           "tests": card_tests(meta)}
-    return {k: v for k, v in out.items() if v}
+    return {k: v for k, v in {"listed": listed, "multilingual": multi, "tests": card_tests(meta)}.items() if v}
+
+
+def read_card(text: str, model: str = "") -> dict:
+    meta, body = split_card(text)
+    stated, quotes, count = text_languages(body, model)
+    return {**read_meta(meta), **{k: v for k, v in {"stated": stated, "quotes": quotes, "count": count}.items() if v}}
 
 
 # ------------------------------------------------------------------ store, outputs
@@ -254,13 +291,18 @@ def fetch(ids: list[str], store: dict, today: str, max_minutes: float = 0) -> in
             break
         url = f"https://huggingface.co/{mid}/raw/main/README.md"
         body = http.get(url)
+        meta = None
+        if body is None and http._cache_path(url).exists():
+            # cards behind a license click: the Hub still gives out their metadata, not their text
+            meta = (http.get_json(f"https://huggingface.co/api/models/{mid}") or {}).get("cardData")
         if body is None and not http._cache_path(url).exists():
             continue                      # the Hub did not answer (as opposed to "no such card"): try next time
-        if body is None and mid in store and not store[mid].get("no_card"):
+        if body is None and not meta and mid in store and not store[mid].get("no_card"):
             continue                      # keep the earlier reading when the card disappears
         n += 1
         try:
-            got = read_card(body.decode("utf-8", "replace")) if body else {"no_card": True}
+            got = (read_card(body.decode("utf-8", "replace"), mid) if body
+                   else {**read_meta(meta), "no_text": True} if meta else {"no_card": True})
         except Exception as e:            # one odd card must not stop the run; it counts as unread
             log(f"language_claims: could not read the card of {mid}: {e!r}")
             continue
@@ -339,7 +381,8 @@ def report(models: dict[str, dict], data: dict, store: dict, today: str) -> str:
     L = [f"# Languages each model supports ({today})", "",
          "Generated by `tools/language_claims.py` from each model's card. Listed and stated languages are claims by "
          "the publisher, not test results.", "",
-         f"- Cards read: {sum(1 for m in models if m in store and not store[m].get('no_card'))} of {len(models)} models",
+         f"- Cards read: {sum(1 for m in models if m in store and not store[m].get('no_card'))} of {len(models)} models "
+         f"({sum(1 for m in models if store.get(m, {}).get('no_text'))} of them metadata only, because their text is behind a license click)",
          f"- Different languages claimed: {len(langs)}", "",
          "| Task | Models | Listed in card metadata | Only in card text | No list, base model has one | Only \"multilingual\" or a number | Nothing | Claims a language other than English | Tested in English | Tested in another language |",
          "|---|---|---|---|---|---|---|---|---|---|"]

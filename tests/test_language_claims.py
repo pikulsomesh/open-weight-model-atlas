@@ -28,6 +28,11 @@ def test_text_claims():
     assert stated("- **Language(s) (NLP):** English, Hindi\n") == ["en", "hi"]
     assert stated("## Supported Languages\n\n| Code | Name |\n|---|---|\n| pl | Polish |\n| sw | Swahili |\n") == ["pl", "sw"]
     assert stated("A model fine-tuned for speech recognition in Portuguese.\n") == ["pt"]
+    assert stated("This repository contains the **Chinese, Min Nan (nan)** language text-to-speech model.\n") == ["nan"]
+    assert stated("Trained on 87% code and 13% text in both English and Chinese.\n") == ["en", "zh"]
+    assert stated("| **Transcription-ready (19 locales)** | Supported: English, Dutch |\n") == ["en", "nl"]
+    assert stated("This model exclusively caters to English texts.\n") == ["en"]
+    assert lc.read_card("- `my-model-2`: supports Thai.\n", "org/My-Model-2")["stated"] == ["th"]
     assert stated("支持中文和英文\n") == ["zh", "en"]
     assert lc.read_card("It supports 99 languages.\n") == {"count": 99}
 
@@ -38,6 +43,11 @@ def test_text_non_claims():
               "French users wrote to us.\n",
               "Supports 40 programming languages.\n",
               "```\nlanguage = 'Spanish'  # supported\n```\n",
+              "* Excluding Chinese language.\n",
+              "We advise users to write their instructions in English.\n",
+              "| Languages | English | German, English | French |\n",
+              "- [`other-model-2-base` : a German-English bilingual model.\n",
+              "| Other-ASR-1.7B | Supported languages: Hindi |\n",
               "## Results by language\n\n| Greek | 12.1 |\n"):
         assert lc.read_card(t) == {}, t
 

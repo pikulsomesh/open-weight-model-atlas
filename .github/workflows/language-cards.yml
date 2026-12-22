@@ -35,7 +35,6 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python tools/language_claims.py --max-minutes 0 --max-age-days "${{ inputs.max_age_days || '0' }}"
-          if [ -f tools/language_review_sample.py ]; then python tools/language_review_sample.py; fi
           cat docs/reports/languages.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: {name: languages, path: "data/languages/\nsite/data/languages.json\ndocs/reports/languages.md\n", retention-days: 30}
