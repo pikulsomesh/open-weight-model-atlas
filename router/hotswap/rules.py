@@ -129,6 +129,9 @@ SUMMARY = _rx(r"""
 SUMMARY_NOT = _rx(r"""\b(?:don'?t|do\ not|dont|no|without|not|instead\ of)\ (?:\w+\ ){0,2}(?:a\ )?summar\w+
   | \b(?:say|speak|read|hear|play|put|translate|turn|record|send|narrate|voice|with|of|from|email)\ (?:me\ )?(?:the|that|this|your)\ (?:\w+\ )?(?:summary|recap|gist|digest|short(?:er)?\ version)\b
   | \b(?:write|tell|explain|describe|compose|answer|say|draft|why|how)\b [^.?!]{0,60} \b(?:in|to|with)\ (?:\w+\ )?(?:one|two|three|four|five|a\ single|\d+)\ (?:short\ )?(?:sentences?|words|lines|bullets?|paragraphs?)\b""")
+# "In one sentence, what is X known for?" asks for a short answer, not a summary.
+SHORT_ANSWER = _rx(r"""^\W*in\ (?:one|two|three|a\ single|\d+)\ (?:short\ )?(?:sentences?|words|lines),?\ (?=(?:what|who|why|how|where|when|which)\b
+    (?![^.?!]*\b(?:this|it|article|text|report|email|document|above)\b))""")
 LANG = r"(?:python|java|javascript|typescript|js|sql|html|css|rust|golang|kotlin|swift|php|ruby|bash|powershell|perl|scala|matlab|c\+\+|c\#|react|django|flask|node(?:\.js)?|numpy|pandas|vba|excel\ (?:formula|macro)|arduino|jquery)"
 CODE = _rx(rf"""
     \bformula\b [^.?!]{{0,60}} \b(?:column|cell|sheet|excel|row)s?\b | \b(?:excel|sheets|spreadsheet)\b [^.?!]{{0,60}} \bformula\b |
@@ -291,7 +294,7 @@ def _continue(ask: str, prev: str | None) -> str | None:
 def find_steps(text: str, attachments: list[str] | None = None, prev_route: str | None = None) -> list[tuple[str, str]]:
     att = list(attachments or [])
     ask, pasted = set_aside(text)
-    clauses = _clauses(ask)
+    clauses = _clauses(SHORT_ANSWER.sub("", ask))
     has_picture = "image" in att or prev_route in ("imagegen.t2i", "vision.vqa", "video.i2v")
     steps: list[tuple[str, str]] = []
     lead: list[str] = []                      # background said before the first request

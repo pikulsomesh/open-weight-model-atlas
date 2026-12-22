@@ -252,8 +252,8 @@ deliberately misleading. A plan counts only if every step is right and in order.
 
 Limits. Each batch has one author (a language model) and no second annotator, and all requests are
 English. The kept-aside halves were scored twice with totals visible (v2, v3), so v3 is slightly less
-blind than v2. After v3 two small rules were added (asking for a file that was not attached; "write
-the function, then summarize it") and the test halves were not scored again. The m&m's plan errors
+blind than v2. After v3 three small rules were added (asking for a file that was not attached; "write
+the function, then summarize it"; "in one sentence, what is ...") and the test halves were not scored again. The m&m's plan errors
 of the old planner were looked at early in this work, so m&m's is no longer held out for v2 and later.
 
 ## 9. Threats to validity

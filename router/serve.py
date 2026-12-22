@@ -119,8 +119,11 @@ class LlamaServer:
         except Exception:
             return None
 
-    def chat(self, messages: list[dict], max_tokens: int = 512, stream: bool = True, timeout: float = 3600, **kw) -> dict:
-        """Greedy chat completion. Returns text, ttft_s, total_s, n_tokens, server timings."""
+    def chat(self, messages: list[dict], max_tokens: int = 512, stream: bool = True, timeout: float = 3600,
+             first_text_s: float | None = None, **kw) -> dict:
+        """Greedy chat completion. Returns text, ttft_s, total_s, n_tokens, server timings.
+        first_text_s (streaming only): give up, with empty text, when a thinking model has written
+        no answer text after this many seconds."""
         body = {"messages": messages, "max_tokens": max_tokens, "temperature": 0, "stream": stream,
                 "cache_prompt": False, **kw}
         t0 = time.perf_counter()
@@ -134,6 +137,8 @@ class LlamaServer:
             for line in r.iter_lines():
                 if not line or not line.startswith(b"data: ") or line == b"data: [DONE]":
                     continue
+                if first_text_s and ttft is None and time.perf_counter() - t0 > first_text_s:
+                    break
                 ev = json.loads(line[6:])
                 timings = ev.get("timings", timings)
                 for ch in ev.get("choices", []):

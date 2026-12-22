@@ -119,9 +119,27 @@ def test_missing_extra_and_full_disk(monkeypatch, tmp_path):
     ("Write a python function to add two numbers, then summarize it", [], ["text.coding", "text.summarization"]),
     ("Write a function that sorts a list and explain how it works.", [], ["text.coding"]),
     ("Paint me a picture of how the economy works", [], ["text.chat"]),
+    ("In one sentence, what is the capital of France known for?", [], ["text.chat"]),
+    ("In one sentence, what does this article say?", [], ["text.summarization"]),
     ("Transcribe my recording", [], ["speech.asr"]),
     ("Summarize this: \"Draw a cat, then animate it, he said.\"", [], ["text.summarization"]),
     ("What does she say in this? Give me the short version.", ["audio"], ["speech.asr", "text.summarization"]),
 ])
 def test_planner_on_wordings_outside_the_benchmark(text, att, routes):
     assert RulePlanner().plan(text, att).routes() == routes
+
+
+def test_thinking_stops_after_the_limit_and_the_answer_is_asked_for_directly(monkeypatch):
+    from router.hotswap.workers.llama import LlamaWorker
+    calls = []
+
+    class Server:
+        def chat(self, msgs, **kw):
+            calls.append(kw)
+            return {"text": "" if kw["chat_template_kwargs"]["enable_thinking"] else "205", "n_tokens": 1}
+
+    w = LlamaWorker.__new__(LlamaWorker)
+    w.srv = Server()
+    monkeypatch.setenv("HOTSWAP_THINK_S", "7")
+    out = w.run({"messages": [{"role": "user", "content": "How long?"}], "think": True})
+    assert out["text"] == "205" and calls[0]["first_text_s"] == 7 and "first_text_s" not in calls[1]

@@ -93,8 +93,11 @@ class LlamaWorker:
                   timeout=float(os.environ.get("HOTSWAP_STEP_TIMEOUT", 1800)))
         if "think" in req:
             kw["chat_template_kwargs"] = {"enable_thinking": bool(req["think"])}
-        out = self.srv.chat(msgs, **kw)
-        if not (out["text"] or "").strip() and req.get("think"):     # spent every token thinking: ask for the answer directly
+        # Thinking helps with maths, but a small computer can spend ten minutes on it. After the limit,
+        # or when thinking used every token, ask for the answer directly.
+        limit = {"first_text_s": float(os.environ.get("HOTSWAP_THINK_S", 120))} if req.get("think") and kw["stream"] else {}
+        out = self.srv.chat(msgs, **kw, **limit)
+        if not (out["text"] or "").strip() and req.get("think"):
             out = self.srv.chat(msgs, **{**kw, "chat_template_kwargs": {"enable_thinking": False}, "max_tokens": 1024})
         return {"text": out["text"], "ttft_s": out.get("ttft_s"), "run_s": time.perf_counter() - t0,
                 "n_tokens": out.get("n_tokens")}
