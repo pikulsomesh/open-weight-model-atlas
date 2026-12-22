@@ -169,7 +169,7 @@ def text_languages(body: str) -> tuple[list[str], list[str], int | None]:
             continue
         h = HEAD.match(line)
         if h:
-            title = h.group(1) or h.group(2)
+            title = h.group(1) or h.group(2) or ""
             in_section = 60 if LANG_HEAD.search(title) and not BAD_HEAD.search(title) else 0
             if not in_section:
                 continue
@@ -259,7 +259,12 @@ def fetch(ids: list[str], store: dict, today: str, max_minutes: float = 0) -> in
         if body is None and mid in store and not store[mid].get("no_card"):
             continue                      # keep the earlier reading when the card disappears
         n += 1
-        store[mid] = {"read": today, **(read_card(body.decode("utf-8", "replace")) if body else {"no_card": True})}
+        try:
+            got = read_card(body.decode("utf-8", "replace")) if body else {"no_card": True}
+        except Exception as e:            # one odd card must not stop the run; it counts as unread
+            log(f"language_claims: could not read the card of {mid}: {e!r}")
+            continue
+        store[mid] = {"read": today, **got}
         if i % 500 == 499:
             log(f"language_claims: {i + 1}/{len(ids)} cards")
     return n

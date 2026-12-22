@@ -42,6 +42,12 @@ def test_text_non_claims():
         assert lc.read_card(t) == {}, t
 
 
+def test_odd_cards_do_not_crash():
+    for t in ("", "---\n---\n", "## \n\n#\n**  **\n", "---\nlanguage:\n---\n", "---\nlanguage: {a: 1}\nmodel-index: x\n---\n",
+              "---\n- a\n---\nEnglish\n", "---\nmodel-index:\n- results:\n  - dataset: x\n  - null\n---\n"):
+        assert lc.read_card(t) == {}, t
+
+
 def test_card_tests():
     def one(cfg, typ="mozilla-foundation/common_voice_11_0"):
         return {"model-index": [{"results": [{"dataset": {"name": "Common Voice", "type": typ, "config": cfg},
