@@ -14,11 +14,13 @@ import argparse
 import collections
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import yaml
 
-from atlas_counts import is_original
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atlas_counts import is_original  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/pikulsomesh/open-weight-model-atlas"
@@ -148,6 +150,12 @@ def summarize(atlas: dict) -> dict:
     }
 
 
+def readable_fields(rows: list[dict], fields: list[tuple]) -> list[tuple]:
+    """The declared fields that every row carries. mlcroissant reads one column per jsonPath and fails when their
+    lengths differ, so a field the build leaves out of some rows (empty cell fields, since 2026-12-22) can't be declared."""
+    return [f for f in fields if all(f[0] in r for r in rows)]
+
+
 def field(rs: str, root: str, name: str, dtype: str, desc: str) -> dict:
     return {
         "@type": "cr:Field", "@id": f"{rs}/{name}", "name": name, "description": desc, "dataType": dtype,
@@ -155,9 +163,9 @@ def field(rs: str, root: str, name: str, dtype: str, desc: str) -> dict:
     }
 
 
-def build(atlas_path: Path, version: str) -> dict:
+def build(atlas_path: Path, version: str, tax_path: Path | None = None) -> dict:
     atlas = json.loads(atlas_path.read_text())
-    tax = yaml.safe_load((ROOT / "config" / "taxonomy.yaml").read_text())
+    tax = yaml.safe_load((tax_path or ROOT / "config" / "taxonomy.yaml").read_text())
     subs = v1_subareas(tax)
     areas = [a["name"] for a in tax["areas"] if a.get("scope") == "v1"]
     n = summarize(atlas)
@@ -183,13 +191,15 @@ def build(atlas_path: Path, version: str) -> dict:
                          f"atlas.json (same file and checksum), read for the {rs} record set ($.{root}[*])."))
     distribution = []
     for fid, path, fmt, desc in files:
-        rel = path.resolve().relative_to(ROOT).as_posix()
+        rel = path.resolve()
+        rel = rel.relative_to(ROOT).as_posix() if rel.is_relative_to(ROOT) else rel.name
         distribution.append({
             "@type": "cr:FileObject", "@id": fid, "name": fid, "description": desc,
             "contentUrl": RAW + rel, "encodingFormat": fmt, "sha256": sha256(path),
         })
     record_sets = []
     for rs, root, key, fields in RECORD_SETS:
+        fields = readable_fields(atlas.get(root, []), fields)
         entry = {"@type": "cr:RecordSet", "@id": rs, "name": rs,
                  "description": {"records": "One entry per model x quantization variant.",
                                  "cells": "Compute-tier x model matrix per sub-area: the best feasible variant of each model on each tier.",

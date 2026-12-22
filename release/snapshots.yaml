@@ -1,0 +1,13 @@
+# Where each released snapshot comes from. tools/build_release.py and release-snapshot.yml read this.
+# Optional keys: patch (applied to the build commit), raw_artifact (default raw-<build_run>), extras (more tables).
+2026-12.2:
+  file: snapshots/2026-12.2/atlas-2026-12.2.json
+  # must equal the file's checksum: a snapshot never changes after it is cited
+  sha256: 654ce4377e61370d7c5d42efe53828b4cfa134ecf5e4c40efde7ffb3e0770af3
+  frozen: snapshots/2026-12.2/frozen      # license audit, schema, taxonomy and tiers as of this snapshot
+  documents: [CHANGELOG.md, rules_after.txt, rules_after.json, rebuild_identity.txt]
+  raw_manifest: snapshots/2026-12.2/raw_manifest.tsv
+  build_run: "48736974820"                # Actions run whose raw-<run> artifact holds the inputs (expires 2027-03-11)
+  build_commit: a7ac8df2d9b931718a4b225b9798cc00a3c57a00
+  build_date: 2026-12-11
+  patch: snapshots/fix-2026-12.2/pipeline.patch
