@@ -21,6 +21,7 @@ import pandas as pd
 
 from pipeline.common import (CURATED, RAW, edge_cfg, load_config, load_yaml, log, none_nan, size_band, slug,
                              sub_areas, write_json)
+from pipeline import whole_size
 from pipeline.variant_match import helper_file, plausible_size, same_model
 
 # Model types (a Hub tag) that always read images. Their cards often carry the text-generation task
@@ -245,11 +246,13 @@ def kv_gb(kv: dict, ctx: int, bpe: int) -> float | None:
 
 MID_NOTE = ("Above the full-ladder bound: only the quantized variants that fit the 16 GB / 4-core CPU tier "
             "are in the primary set; the original weights are listed for reference.")
+STAGED_NOTE = ("Above the full-ladder bound: in the primary set because it runs on the 16 GB / 4-core CPU tier when its "
+               "text encoder and its denoiser are loaded one after the other (PREDICTED).")
 DEMOTED_NOTE = ("Reference ceiling: no variant of this model fits the 16 GB / 4-core CPU tier at 4k context, "
                 "so it gets published scores only, no variants, speed or cells.")
 
 
-def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edge_max_note: str) -> None:
+def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edge_max_note: str, runs: bool = False) -> None:
     """For a 4-10B model (records[orig_idx] and the variants appended after it): keep only
     the variants that fit a fit_tiers tier. If none fits (the original included), demote the
     model to a reference ceiling: original record only, role reference, no size band."""
@@ -258,7 +261,9 @@ def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edg
     fits = lambda r: any(r["compute_fit"].get(t) == "fits" for t in fit_tiers)
     keep = [r for r in tail if fits(r)]
     del records[orig_idx + 1:]
-    if keep or fits(orig):
+    if runs and not keep and not fits(orig):
+        edge_max_note = STAGED_NOTE
+    if keep or fits(orig) or runs:
         records.extend(keep)
         orig["notes"] = "; ".join(x for x in (orig.get("notes"), edge_max_note) if x)
         return
@@ -317,6 +322,7 @@ def main() -> int:
     fit_frac = ct["fit_rule"]["fits_fraction"]
     fmt_ok = pipe["format_support"]
     gpu_only = set(pipe["gpu_only_quant"])
+    whole = whole_size.curated_sizes()
     overrides = {o["model_id"]: o for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []}
     lic = Licenser()
 
@@ -384,6 +390,19 @@ def main() -> int:
             params_fix = f"params_total from curated/model_overrides.yaml: {overrides[mid].get('reason', '')}"
         if ov.get("base_weight_bytes"):
             wbytes = (float(wbytes) if pd.notna(wbytes) and wbytes else 0.0) + float(ov["base_weight_bytes"])
+        # image, video and music models: count every part the model needs (whole_size.py). `main_params` stays
+        # the main network, which is what a separately published quantized file holds.
+        main_params, main_est, whole_note, added, parts = params, params_est, None, (0.0, 0.0), {}
+        cur = whole.get(mid)
+        parts = {} if area == "text" else whole_size.component_params(
+            m.get("weights_bytes_components"), float(m["params_total"]) if pd.notna(m["params_total"]) else None)
+        if cur and cur["params_total"]:
+            params, params_est, added = cur["params_total"], True, (cur["added_encoder_gb"], cur["added_other_gb"])
+            whole_note = f"{whole_size.NOTE}: {cur['parts']}."
+        elif not cur and len(parts) > 1:
+            params, params_est = sum(parts.values()), True
+            whole_note = f"{whole_size.NOTE}: {whole_size.parts_text(parts)}."
+        params_fix = whole_note or params_fix
         role = "edge" if params and params <= edge_max else "reference"
         # above the full-ladder bound a model is edge only through a variant that fits a
         # fit_tiers tier (decided after its variants are built, below)
@@ -455,7 +474,27 @@ def main() -> int:
 
         # original weights
         wgb = float(wbytes) / 1e9 if pd.notna(wbytes) and wbytes else None
+        oh = mem["overhead_gb"]
+        stages = None   # ([(GB, parameters) per encoder], (GB, parameters) of denoiser + VAE)
+        if any(added) and wgb:   # parts that another repository holds, or that the file rules left out
+            stages = ([(added[0], 0)], (wgb + added[1], (main_params or 0) + added[1] / 2 * 1e9))
+            wgb += sum(added)
+            wbytes = wgb * 1e9
+        elif parts:
+            comp = json.loads(m["weights_bytes_components"])
+            enc = [k for k in parts if whole_size.ENCODER.search(k)]
+            stages = ([(comp[k] / 1e9, parts[k]) for k in enc],
+                      (sum(comp[k] for k in parts if k not in enc) / 1e9, sum(v for k, v in parts.items() if k not in enc)))
         staged = staged_video_mem(m, mem) if area == "video" else None
+        if area == "video" and any(added) and stages:
+            peak = whole_size.staged_peak_gb(*stages, oh.get("video_encode", 0.5), oh.get("video", 2.0))
+            staged = {"min_mem_gb": round(peak, 2),
+                      "note": "Memory PREDICTED for staged loading, with the parts that other files or repositories hold."}
+        # a 4-10B pipeline is edge if it runs on a fit_tiers tier in stages: FLUX.2-klein-4B, Wan2.1-T2V-1.3B
+        # and LTX-Video ran this way on the 16 GB runner, although their parts do not fit together
+        pipeline_runs = bool(mid_band and stages and whole_size.staged_peak_gb(
+            *stages, oh.get("video_encode", 0.5), oh.get(area, 1.5)) <= max(
+            (usable_mem(t, pipe["fit_fallback"]) or 0 for t in tiers if t["id"] in fit_tiers), default=0))
         st = json.loads(m["params_by_dtype"] or "{}")
         dom = max(st, key=st.get) if st else None
         bits = {"F32": 32, "F16": 16, "BF16": 16, "F8_E4M3": 8, "F8_E5M2": 8, "I8": 8, "U8": 8}.get(dom, 16)
@@ -515,7 +554,7 @@ def main() -> int:
 
         if vdf.empty:
             if mid_band:
-                prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
+                prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE, runs=pipeline_runs)
             continue
         for _, v in vdf[vdf["model_id"] == mid].iterrows():
             vb = float(v["bytes"]) if pd.notna(v["bytes"]) and v["bytes"] else None
@@ -537,10 +576,10 @@ def main() -> int:
             if not qb:
                 continue
             vfile = v["variant_file"] if pd.notna(v["variant_file"]) else None
-            bpw = vb * 8 / params if vb else None
+            bpw = vb * 8 / main_params if vb else None
             why = ("another model" if mid not in pinned_repo and not same_model(mid, v["variant_repo_id"])
                    else "helper file" if vfile and helper_file(vfile, mid)
-                   else "size does not match its label" if not params_est
+                   else "size does not match its label" if not main_est
                    and not plausible_size(bpw, qb, area == "text") else None)
             if why:
                 rejected.append({"model_id": mid, "variant_repo_id": v["variant_repo_id"], "file": vfile,
@@ -551,7 +590,7 @@ def main() -> int:
                             "variant_file": vfile,
                             "quant_method": qm_v, "native_low_bit": False, "quant_type": qt,
                             "quant_bits": qb,
-                            "bits_per_weight": round(bpw, 2) if bpw and not params_est else None,
+                            "bits_per_weight": round(bpw, 2) if bpw and not main_est else None,
                             "format": vfmt, "disk_gb": round(vgb, 3) if vgb else None, "min_mem_gb": vm,
                             "compute_fit": fit_for(area, vm, vfmt, qm_v),
                             "evidence": {k: val for k, val in {
@@ -565,7 +604,7 @@ def main() -> int:
                             "is_variant": True, "variant_license": vlic, "variant_accessed": v["accessed"],
                             "notes": None})
         if mid_band:
-            prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
+            prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE, runs=pipeline_runs)
 
     # 2026-12.2 fix (R6, transitive): a base model can itself inherit a stricter tier from its own base, so the
     # inheritance is repeated over the catalog's originals until nothing changes. Only rule-decided A/B/C records

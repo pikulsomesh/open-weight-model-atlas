@@ -52,6 +52,10 @@ pipeline, so the next rebuild applies them:
 - Image models tagged text-generation (LLaVA, VILA, Idefics and similar) are listed under image questions.
 - Three measured scores that did not test the named model are left out (`curated/measurement_exclusions.csv`).
 - Helper repositories (draft heads, adapters, single parts) are no longer admitted (`pipeline/helper_repos.py`).
+- A model's size counts everything it needs to run (`pipeline/whole_size.py`, decided 2026-12-22): text encoders, VAEs and
+  the base model of an adapter. Diffusers repositories are summed from their component folders; single files and adapters are
+  listed in `curated/whole_sizes.csv`. R19 lists small image, video and music models whose parts are not known. Totals are
+  PREDICTED. 17 repositories are marked unconfirmed there because their model card does not name the missing parts.
 
 Checks added: R11, R12 and R14 stop a build; R13, R15, R16 and R17 are reported.
 

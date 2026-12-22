@@ -35,6 +35,9 @@ edge:
   # to full_ladder_max_params keep every quant variant; larger models up to max_params are
   # kept only at the variants that fit a fit_tiers tier ("fits" at 4k context, see
   # 02_schema.md min_mem_gb), and become reference ceilings when none fits.
+  # A model's size counts everything it needs to run (text encoder, VAE, base model of an adapter;
+  # pipeline/whole_size.py). A 4-10B image, video or music pipeline is edge when it runs on a fit_tiers
+  # tier with its text encoder and its main network loaded one after the other.
   max_params: 1.0e+10
   full_ladder_max_params: 4.0e+9
   fit_tiers: [cpu_4c_16g]

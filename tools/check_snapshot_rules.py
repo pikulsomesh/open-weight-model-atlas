@@ -1,7 +1,7 @@
-"""Check that a released atlas snapshot obeys the atlas data rules (R1-R18).
+"""Check that a released atlas snapshot obeys the atlas data rules (R1-R19).
 
 Usage: python3 tools/check_snapshot_rules.py ATLAS_JSON [--json OUT]
-Exit code 1 if a rule has violations; R9, R10, R13, R16, R17 and R18 are report-only (listed, never fail). Rules:
+Exit code 1 if a rule has violations; R9, R10, R13, R16, R17, R18 and R19 are report-only (listed, never fail). Rules:
   R1 load-time int8: no torch_dynamic record fits/tight on a tier where its original does not
   R2 unknown size: no record with params_total null; no reference defined by such a model
   R3 GPU speeds: no CPU-model (llama_cpp_cpu) speed on a GPU tier, in records or cells
@@ -30,6 +30,8 @@ Exit code 1 if a rule has violations; R9, R10, R13, R16, R17 and R18 are report-
       score in the atlas is over a year older than the build
   R18 size below the name (report only): the parameter count is under 45% of the size in the model's name, so it
       may cover an adapter, a packed file or one small part (Ultravox 70B was listed at 0.7B)
+  R19 parts not counted (report only): the size of a small image, video or music model is not known to cover its text
+      encoder and base model: no component folders, and no row in curated/whole_sizes.csv
 """
 import argparse
 import collections
@@ -42,6 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pipeline.common import load_config  # noqa: E402
 from pipeline.helper_repos import helper_kind  # noqa: E402
+from pipeline import whole_size  # noqa: E402
 from pipeline.variant_match import helper_file, plausible_size, same_model  # noqa: E402
 
 MIN_BITS = 3.5
@@ -50,7 +53,7 @@ MIN_BPW_ORIG = 1.0
 VARIANT_SUFFIX = re.compile(r"[-_](fp8|nvfp4|fp4|int8|int4|df11)$", re.I)
 REPORT_ONLY = {"R9_bits_per_weight_implausible", "R10_precision_variant_unlinked",
                "R13_file_size_label_mismatch", "R16_helper_repository_as_model", "R17_stale_reference",
-               "R18_size_below_name"}
+               "R18_size_below_name", "R19_parts_not_counted"}
 BUILD_ERRORS = ("R11_file_of_another_model", "R12_helper_file_as_model", "R14_placeholder_release_date")
 UNIT_MAX = {"fraction": 1.0, "cosine": 1.0, "iou": 1.0, "ndcg": 1.0, "percent": 100.0, "points_0_1000": 1000.0}
 RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)
@@ -215,6 +218,11 @@ def check(d):
                                          if r.get("params_total") and not helper_kind(r["model_id"])
                                          and r["params_total"] < 0.45e9 * max((float(x.replace("_", ".")) for x in
                                              NAME_SIZE.findall(r["model_id"].split("/")[-1].lower())), default=0)})
+    known = whole_size.curated_sizes()
+    out["R19_parts_not_counted"] = sorted({f"{r['sub_area']} {r['model_id']}" for r in recs
+                                           if r.get("role") == "edge" and whole_size.is_pipeline_task(r["sub_area"])
+                                           and r["model_id"] not in known and not helper_kind(r["model_id"])
+                                           and whole_size.NOTE not in (orig.get(r["model_id"], r).get("notes") or "")})
     return out
 
 
