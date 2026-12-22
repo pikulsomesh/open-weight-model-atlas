@@ -1,0 +1,449 @@
+{
+ "measured_on": "2026-12-22",
+ "evidence_level": "MEASURED",
+ "run_id": "50954528985",
+ "job_id": "157317649586",
+ "llama_sha": "3f463db4e79139350ce5ab235de63bcc4bb5efdd",
+ "machine": {
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cores": 4,
+  "mem_total_gb": 16.76,
+  "mem_available_gb": 15.33,
+  "disk_dev": "nvme0n1p1",
+  "disk_free_gb": 90,
+  "seq_1m_mb_s": 417,
+  "rand_128k_mb_s": 417
+ },
+ "context": 4096,
+ "gen_tokens": 64,
+ "cases": [
+  {
+   "model_id": "LiquidAI/LFM2.5-8B-A1B",
+   "dense": false,
+   "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+   "file": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 5.16,
+   "expert_gb": 4.66,
+   "mem_limit_gib": null,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 40.824,
+     "gen_n": 64,
+     "gen_tok_s": 20.485,
+     "wall_s": 3.5,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nThe user asks: \"Explain in simple words why the sky is blue.\" That's a straightforward request. Provide a simple explanation: Rayleigh scattering, short"
+    },
+    {
+     "prompt_n": 25,
+     "prompt_tok_s": 43.391,
+     "gen_n": 64,
+     "gen_tok_s": 20.496,
+     "wall_s": 3.7,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nThe user wants a short email asking a landlord to repair a leaking kitchen tap. We need to produce a short email. No extra commentary. No markdown unles"
+    },
+    {
+     "prompt_n": 27,
+     "prompt_tok_s": 44.913,
+     "gen_n": 64,
+     "gen_tok_s": 19.69,
+     "wall_s": 3.8,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nWe need to write a Python function that returns the n-th Fibonacci number, then explain how it works. The user didn't specify any constraints like handl"
+    },
+    {
+     "prompt_n": 24,
+     "prompt_tok_s": 40.46,
+     "gen_n": 64,
+     "gen_tok_s": 19.639,
+     "wall_s": 3.8,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nThe user asks: \"Summarize the main causes of the First World War in one paragraph.\" That's a straightforward request. No disallowed content. Provide a c"
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 50.919,
+     "gen_n": 64,
+     "gen_tok_s": 19.703,
+     "wall_s": 3.8,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nWe need to answer: A shop sells pens at 3 for 2 euros. How much do 12 pens cost? Show steps.\n\nWe need to compute cost: 3 pens cost 2 euros, so price per"
+    }
+   ],
+   "load_s": 13.0,
+   "mem_peak_gb": 5.33,
+   "first_gen_tok_s": 20.485,
+   "gen_tok_s": 19.882,
+   "gen_tok_s_std": 0.41,
+   "n_repeats": 4,
+   "prompt_tok_s": 44.921,
+   "disk_mb_per_token": 0.0
+  },
+  {
+   "model_id": "LiquidAI/LFM2.5-8B-A1B",
+   "dense": false,
+   "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+   "file": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 5.16,
+   "expert_gb": 4.66,
+   "mem_limit_gib": 4.5,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 7.427,
+     "gen_n": 64,
+     "gen_tok_s": 10.549,
+     "wall_s": 8.5,
+     "disk_mb_per_token": 17.3,
+     "text": "<think>\nThe user asks: \"Explain in simple words why the sky is blue.\" That's a straightforward request. Provide a simple explanation: Rayleigh scattering, short"
+    },
+    {
+     "prompt_n": 25,
+     "prompt_tok_s": 21.144,
+     "gen_n": 64,
+     "gen_tok_s": 14.887,
+     "wall_s": 5.4,
+     "disk_mb_per_token": 3.0,
+     "text": "<think>\nThe user wants a short email asking a landlord to repair a leaking kitchen tap. We need to produce a short email. No extra commentary. No markdown unles"
+    },
+    {
+     "prompt_n": 27,
+     "prompt_tok_s": 19.868,
+     "gen_n": 64,
+     "gen_tok_s": 15.607,
+     "wall_s": 5.4,
+     "disk_mb_per_token": 7.0,
+     "text": "<think>\nWe need to write a Python function that returns the n-th Fibonacci number, then explain how it works. The user didn't specify any constraints like handl"
+    },
+    {
+     "prompt_n": 24,
+     "prompt_tok_s": 19.936,
+     "gen_n": 64,
+     "gen_tok_s": 15.521,
+     "wall_s": 5.3,
+     "disk_mb_per_token": 5.4,
+     "text": "<think>\nThe user asks: \"Summarize the main causes of the First World War in one paragraph.\" That's a straightforward request. No disallowed content. Provide a c"
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 22.662,
+     "gen_n": 64,
+     "gen_tok_s": 13.576,
+     "wall_s": 6.1,
+     "disk_mb_per_token": 10.1,
+     "text": "<think>\nWe need to answer: A shop sells pens at 3 for 2 euros. How much do 12 pens cost? Show steps.\n\nWe need to compute cost: 3 pens cost 2 euros, so price per"
+    }
+   ],
+   "load_s": 14.1,
+   "mem_peak_gb": 4.83,
+   "first_gen_tok_s": 10.549,
+   "gen_tok_s": 14.898,
+   "gen_tok_s_std": 0.938,
+   "n_repeats": 4,
+   "prompt_tok_s": 20.902,
+   "disk_mb_per_token": 6.4
+  },
+  {
+   "model_id": "LiquidAI/LFM2.5-8B-A1B",
+   "dense": false,
+   "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+   "file": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 5.16,
+   "expert_gb": 4.66,
+   "mem_limit_gib": 3.5,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 3.018,
+     "gen_n": 64,
+     "gen_tok_s": 7.049,
+     "wall_s": 15.3,
+     "disk_mb_per_token": 69.6,
+     "text": "<think>\nThe user asks: \"Explain in simple words why the sky is blue.\" That's a straightforward request. Provide a simple explanation: Rayleigh scattering, short"
+    },
+    {
+     "prompt_n": 25,
+     "prompt_tok_s": 6.395,
+     "gen_n": 64,
+     "gen_tok_s": 8.242,
+     "wall_s": 11.6,
+     "disk_mb_per_token": 43.8,
+     "text": "<think>\nThe user wants a short email asking a landlord to repair a leaking kitchen tap. We need to produce a short email. No extra commentary. No markdown unles"
+    },
+    {
+     "prompt_n": 27,
+     "prompt_tok_s": 6.515,
+     "gen_n": 64,
+     "gen_tok_s": 7.926,
+     "wall_s": 12.1,
+     "disk_mb_per_token": 45.1,
+     "text": "<think>\nWe need to write a Python function that returns the n-th Fibonacci number, then explain how it works. The user didn't specify any constraints like handl"
+    },
+    {
+     "prompt_n": 24,
+     "prompt_tok_s": 6.946,
+     "gen_n": 64,
+     "gen_tok_s": 6.965,
+     "wall_s": 12.5,
+     "disk_mb_per_token": 50.6,
+     "text": "<think>\nThe user asks: \"Summarize the main causes of the First World War in one paragraph.\" That's a straightforward request. No disallowed content. Provide a c"
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 6.608,
+     "gen_n": 64,
+     "gen_tok_s": 6.22,
+     "wall_s": 15.2,
+     "disk_mb_per_token": 57.7,
+     "text": "<think>\nWe need to answer: A shop sells pens at 3 for 2 euros. How much do 12 pens cost? Show steps.\n\nWe need to compute cost: 3 pens cost 2 euros, so price per"
+    }
+   ],
+   "load_s": 15.0,
+   "mem_peak_gb": 3.76,
+   "first_gen_tok_s": 7.049,
+   "gen_tok_s": 7.338,
+   "gen_tok_s_std": 0.922,
+   "n_repeats": 4,
+   "prompt_tok_s": 6.616,
+   "disk_mb_per_token": 49.3
+  },
+  {
+   "model_id": "LiquidAI/LFM2.5-8B-A1B",
+   "dense": false,
+   "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+   "file": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 5.16,
+   "expert_gb": 4.66,
+   "mem_limit_gib": 2.5,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 2.347,
+     "gen_n": 64,
+     "gen_tok_s": 2.712,
+     "wall_s": 31.4,
+     "disk_mb_per_token": 156.1,
+     "text": "<think>\nThe user asks: \"Explain in simple words why the sky is blue.\" That's a straightforward request. Provide a simple explanation: Rayleigh scattering, short"
+    },
+    {
+     "prompt_n": 25,
+     "prompt_tok_s": 2.913,
+     "gen_n": 64,
+     "gen_tok_s": 2.971,
+     "wall_s": 29.8,
+     "disk_mb_per_token": 138.6,
+     "text": "<think>\nThe user wants a short email asking a landlord to repair a leaking kitchen tap. We need to produce a short email. No extra commentary. No markdown unles"
+    },
+    {
+     "prompt_n": 27,
+     "prompt_tok_s": 3.08,
+     "gen_n": 64,
+     "gen_tok_s": 2.949,
+     "wall_s": 30.2,
+     "disk_mb_per_token": 136.3,
+     "text": "<think>\nWe need to write a Python function that returns the n-th Fibonacci number, then explain how it works. The user didn't specify any constraints like handl"
+    },
+    {
+     "prompt_n": 24,
+     "prompt_tok_s": 3.02,
+     "gen_n": 64,
+     "gen_tok_s": 2.995,
+     "wall_s": 29.0,
+     "disk_mb_per_token": 137.1,
+     "text": "<think>\nThe user asks: \"Summarize the main causes of the First World War in one paragraph.\" That's a straightforward request. No disallowed content. Provide a c"
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 3.366,
+     "gen_n": 64,
+     "gen_tok_s": 2.348,
+     "wall_s": 36.7,
+     "disk_mb_per_token": 156.1,
+     "text": "<think>\nWe need to answer: A shop sells pens at 3 for 2 euros. How much do 12 pens cost? Show steps.\n\nWe need to compute cost: 3 pens cost 2 euros, so price per"
+    }
+   ],
+   "load_s": 17.1,
+   "mem_peak_gb": 2.68,
+   "first_gen_tok_s": 2.712,
+   "gen_tok_s": 2.816,
+   "gen_tok_s_std": 0.312,
+   "n_repeats": 4,
+   "prompt_tok_s": 3.095,
+   "disk_mb_per_token": 142.0
+  },
+  {
+   "model_id": "Qwen/Qwen3-8B",
+   "dense": true,
+   "repo": "Qwen/Qwen3-8B-GGUF",
+   "file": "Qwen3-8B-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 5.03,
+   "expert_gb": 0,
+   "mem_limit_gib": null,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 15.173,
+     "gen_n": 64,
+     "gen_tok_s": 4.645,
+     "wall_s": 14.8,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nOkay, the user wants to know why the sky is blue in simple words. Let me start by recalling what I know. The sky appears blue because of Rayleigh scatte"
+    },
+    {
+     "prompt_n": 22,
+     "prompt_tok_s": 16.847,
+     "gen_n": 64,
+     "gen_tok_s": 4.589,
+     "wall_s": 15.0,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nOkay, the user wants to write a short email to their landlord about a leaking kitchen tap. Let me start by thinking about the key elements that should b"
+    },
+    {
+     "prompt_n": 26,
+     "prompt_tok_s": 19.817,
+     "gen_n": 64,
+     "gen_tok_s": 4.61,
+     "wall_s": 15.0,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nOkay, I need to write a Python function that returns the nth Fibonacci number. Let me think about how the Fibonacci sequence works. The Fibonacci sequen"
+    },
+    {
+     "prompt_n": 23,
+     "prompt_tok_s": 17.948,
+     "gen_n": 64,
+     "gen_tok_s": 4.628,
+     "wall_s": 14.9,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nOkay, the user wants a summary of the main causes of the First World War in one paragraph. Let me start by recalling the key factors. The assassination "
+    },
+    {
+     "prompt_n": 33,
+     "prompt_tok_s": 19.722,
+     "gen_n": 64,
+     "gen_tok_s": 4.615,
+     "wall_s": 15.3,
+     "disk_mb_per_token": 0.0,
+     "text": "<think>\nOkay, let's see. The problem is about figuring out how much 12 pens cost if they're sold at 3 for 2 euros. Hmm, so first, I need to understand the prici"
+    }
+   ],
+   "load_s": 14.0,
+   "mem_peak_gb": 5.79,
+   "first_gen_tok_s": 4.645,
+   "gen_tok_s": 4.611,
+   "gen_tok_s_std": 0.016,
+   "n_repeats": 4,
+   "prompt_tok_s": 18.584,
+   "disk_mb_per_token": 0.0
+  },
+  {
+   "model_id": "Qwen/Qwen3-8B",
+   "dense": true,
+   "repo": "Qwen/Qwen3-8B-GGUF",
+   "file": "Qwen3-8B-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 5.03,
+   "expert_gb": 0,
+   "mem_limit_gib": 3.5,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 2.866,
+     "gen_n": 64,
+     "gen_tok_s": 0.127,
+     "wall_s": 503.6,
+     "disk_mb_per_token": 2505.6,
+     "text": "<think>\nOkay, the user wants to know why the sky is blue in simple words. Let me start by recalling what I know. The sky appears blue because of Rayleigh scatte"
+    },
+    {
+     "prompt_n": 22,
+     "prompt_tok_s": 2.102,
+     "gen_n": 64,
+     "gen_tok_s": 0.11,
+     "wall_s": 583.9,
+     "disk_mb_per_token": 2804.3,
+     "text": "<think>\nOkay, the user wants to write a short email to their landlord about a leaking kitchen tap. Let me start by thinking about the key elements that should b"
+    },
+    {
+     "prompt_n": 26,
+     "prompt_tok_s": 2.928,
+     "gen_n": 64,
+     "gen_tok_s": 0.118,
+     "wall_s": 541.1,
+     "disk_mb_per_token": 2483.0,
+     "text": "<think>\nOkay, I need to write a Python function that returns the nth Fibonacci number. Let me think about how the Fibonacci sequence works. The Fibonacci sequen"
+    }
+   ],
+   "load_s": 23.1,
+   "note": "stopped after 3 of 5 prompts (time budget)",
+   "mem_peak_gb": 3.76,
+   "first_gen_tok_s": 0.127,
+   "gen_tok_s": 0.114,
+   "gen_tok_s_std": 0.006,
+   "n_repeats": 2,
+   "prompt_tok_s": 2.515,
+   "disk_mb_per_token": 2643.7
+  },
+  {
+   "model_id": "Qwen/Qwen3-8B",
+   "dense": true,
+   "repo": "Qwen/Qwen3-8B-GGUF",
+   "file": "Qwen3-8B-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 5.03,
+   "expert_gb": 0,
+   "mem_limit_gib": 2.5,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 19,
+     "prompt_tok_s": 1.889,
+     "gen_n": 64,
+     "gen_tok_s": 0.058,
+     "wall_s": 1095.4,
+     "disk_mb_per_token": 3480.5,
+     "text": "<think>\nOkay, the user wants to know why the sky is blue in simple words. Let me start by recalling what I know. The sky appears blue because of Rayleigh scatte"
+    },
+    {
+     "prompt_n": 22,
+     "prompt_tok_s": 1.268,
+     "gen_n": 64,
+     "gen_tok_s": 0.058,
+     "wall_s": 1106.6,
+     "disk_mb_per_token": 3344.8,
+     "text": "<think>\nOkay, the user wants to write a short email to their landlord about a leaking kitchen tap. Let me start by thinking about the key elements that should b"
+    },
+    {
+     "prompt_n": 26,
+     "prompt_tok_s": 1.475,
+     "gen_n": 64,
+     "gen_tok_s": 0.059,
+     "wall_s": 1091.7,
+     "disk_mb_per_token": 3153.7,
+     "text": "<think>\nOkay, I need to write a Python function that returns the nth Fibonacci number. Let me think about how the Fibonacci sequence works. The Fibonacci sequen"
+    }
+   ],
+   "load_s": 24.1,
+   "note": "stopped after 3 of 5 prompts (time budget)",
+   "mem_peak_gb": 2.68,
+   "first_gen_tok_s": 0.058,
+   "gen_tok_s": 0.058,
+   "gen_tok_s_std": 0.001,
+   "n_repeats": 2,
+   "prompt_tok_s": 1.372,
+   "disk_mb_per_token": 3249.2
+  }
+ ]
+}

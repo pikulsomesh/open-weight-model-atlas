@@ -1,0 +1,153 @@
+{
+ "measured_on": "2026-12-22",
+ "evidence_level": "MEASURED",
+ "run_id": "50954528985",
+ "job_id": "157385985323",
+ "llama_sha": "3f463db4e79139350ce5ab235de63bcc4bb5efdd",
+ "machine": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cores": 4,
+  "mem_total_gb": 16.76,
+  "mem_available_gb": 15.45,
+  "disk_dev": "nvme0n1p1",
+  "disk_free_gb": 90,
+  "seq_1m_mb_s": 414,
+  "rand_128k_mb_s": 293
+ },
+ "context": 4096,
+ "gen_tokens": 64,
+ "cases": [
+  {
+   "model_id": "Qwen/Qwen3.6-35B-A3B",
+   "dense": false,
+   "repo": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+   "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 22.66,
+   "expert_gb": 20.06,
+   "mem_limit_gib": null,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 21,
+     "prompt_tok_s": 1.381,
+     "gen_n": 64,
+     "gen_tok_s": 2.254,
+     "wall_s": 43.3,
+     "disk_mb_per_token": 91.9,
+     "text": "Here's a thinking process:\n\n1.  **Analyze User Request:**\n   - **Topic:** Why the sky is blue\n   - **Requirement:** Explain in simple words\n   - **Target Audien"
+    },
+    {
+     "prompt_n": 24,
+     "prompt_tok_s": 3.31,
+     "gen_n": 64,
+     "gen_tok_s": 3.569,
+     "wall_s": 25.0,
+     "disk_mb_per_token": 49.6,
+     "text": "Here's a thinking thinking sequence\n\n1.  **Deconstruct the user's request:**\n    *   Goal: Write a short email.\n    *   Recipient: Landlord.\n    *   Topic: Repa"
+    },
+    {
+     "prompt_n": 28,
+     "prompt_tok_s": 1.978,
+     "gen_n": 64,
+     "gen_tok_s": 2.747,
+     "wall_s": 37.4,
+     "disk_mb_per_token": 31.3,
+     "text": "Here's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write a Python function that returns the n-th Fibonacci number.\n   - **Requirement:*"
+    },
+    {
+     "prompt_n": 25,
+     "prompt_tok_s": 2.07,
+     "gen_n": 64,
+     "gen_tok_s": 4.158,
+     "wall_s": 27.7,
+     "disk_mb_per_token": 23.7,
+     "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Topic:** Main causes of the First World War\n   - **Format:** One paragraph summary\n   - **Key Req"
+    },
+    {
+     "prompt_n": 35,
+     "prompt_tok_s": 5.563,
+     "gen_n": 64,
+     "gen_tok_s": 3.37,
+     "wall_s": 25.1,
+     "disk_mb_per_token": 23.5,
+     "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Given:** A shop sells pens at 3 for 2 euros.\n   - **Question:** How much do 12 pens cost?\n   - **"
+    }
+   ],
+   "load_s": 86.2,
+   "mem_peak_gb": 16.16,
+   "first_gen_tok_s": 2.254,
+   "gen_tok_s": 3.461,
+   "gen_tok_s_std": 0.582,
+   "n_repeats": 4,
+   "prompt_tok_s": 3.23,
+   "disk_mb_per_token": 32.0
+  },
+  {
+   "model_id": "Qwen/Qwen3.6-35B-A3B",
+   "dense": false,
+   "repo": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+   "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+   "quant": "Q4_K_M",
+   "file_gb": 22.66,
+   "expert_gb": 20.06,
+   "mem_limit_gib": 12,
+   "status": "ok",
+   "replies": [
+    {
+     "prompt_n": 21,
+     "prompt_tok_s": 0.675,
+     "gen_n": 64,
+     "gen_tok_s": 2.248,
+     "wall_s": 59.4,
+     "disk_mb_per_token": 147.3,
+     "text": "Here's a thinking process:\n\n1.  **Analyze User Request:**\n   - **Topic:** Why the sky is blue\n   - **Requirement:** Explain in simple words\n   - **Target Audien"
+    },
+    {
+     "prompt_n": 24,
+     "prompt_tok_s": 2.12,
+     "gen_n": 64,
+     "gen_tok_s": 1.651,
+     "wall_s": 49.6,
+     "disk_mb_per_token": 88.1,
+     "text": "Here's a thinking thinking sequence\n\n1.  **Deconstruct the user's request:**\n    *   Goal: Write a short email.\n    *   Recipient: Landlord.\n    *   Topic: Repa"
+    },
+    {
+     "prompt_n": 28,
+     "prompt_tok_s": 2.493,
+     "gen_n": 64,
+     "gen_tok_s": 2.464,
+     "wall_s": 36.9,
+     "disk_mb_per_token": 85.2,
+     "text": "Here's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write a Python function that returns the n-th Fibonacci number.\n   - **Requirement:*"
+    },
+    {
+     "prompt_n": 25,
+     "prompt_tok_s": 2.083,
+     "gen_n": 64,
+     "gen_tok_s": 2.337,
+     "wall_s": 39.1,
+     "disk_mb_per_token": 81.1,
+     "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Topic:** Main causes of the First World War\n   - **Format:** One paragraph summary\n   - **Key Req"
+    },
+    {
+     "prompt_n": 35,
+     "prompt_tok_s": 2.727,
+     "gen_n": 64,
+     "gen_tok_s": 1.787,
+     "wall_s": 48.2,
+     "disk_mb_per_token": 88.2,
+     "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Given:** A shop sells pens at 3 for 2 euros.\n   - **Question:** How much do 12 pens cost?\n   - **"
+    }
+   ],
+   "load_s": 117.8,
+   "mem_peak_gb": 12.88,
+   "first_gen_tok_s": 2.248,
+   "gen_tok_s": 2.06,
+   "gen_tok_s_std": 0.401,
+   "n_repeats": 4,
+   "prompt_tok_s": 2.356,
+   "disk_mb_per_token": 85.7
+  }
+ ]
+}
