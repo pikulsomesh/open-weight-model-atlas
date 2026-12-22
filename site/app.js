@@ -292,7 +292,7 @@
         st.cache[st.sub] = await getJson("data/atlas/" + f);
       }
       if (my !== seqR) return;
-      st.atlas = { ...st.index, records: st.cache[st.sub].records, cells: st.cache[st.sub].cells };
+      st.atlas = { ...st.index, records: st.cache[st.sub].records, cells: st.cache[st.sub].cells, lineage: st.cache[st.sub].lineage };
     }
     draw();
   }
@@ -407,7 +407,9 @@
       return;
     }
     const tier = st.meta.tiers.find((t) => t.id === st.hw) || { name: st.hw };
-    const top = models.filter((m) => !m.large).slice(0, 3);
+    // A re-upload or converted copy of a model already picked does not take a second place.
+    const picked = new Set(), self = (m) => st.atlas.lineage?.[m.id]?.same_as || m.id;
+    const top = models.filter((m) => !m.large && !picked.has(self(m)) && picked.add(self(m))).slice(0, 3);
     if (!top.length) { box.innerHTML = `<h2>Top picks</h2><p class="muted">No model fits ${esc(tier.name)} with these filters. Try another device or license choice.</p>`; return; }
     // Three cards, three facts each (quality, speed, license). Everything else is one click away.
     const card = (m, k) => {
