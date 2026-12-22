@@ -237,3 +237,29 @@ def test_estimate_speed_parses_config_once(tmp_path, monkeypatch):
     p.write_text('{"a": 2}')
     os.utime(p, ns=(1, 1))
     assert es.load_cached(p) == {"a": 2}
+
+
+def test_measured_scores_keep_their_interval():
+    import csv
+    import json
+    from pathlib import Path
+
+    from pipeline.normalize import score_interval
+
+    assert score_interval(0.05, {"ci95": [0.04, 0.06], "n": 500}) == {"ci95": [0.04, 0.06], "n": 500}
+    for bad in ({}, {"ci95": None}, {"ci95": [0.06, 0.07]}, {"ci95": [0.04]}):
+        assert score_interval(0.05, bad) == {}
+    for f in (Path(__file__).resolve().parent.parent / "data/measured/quality").glob("*.csv"):
+        for r in csv.DictReader(f.open()):
+            assert score_interval(float(r["value"]), json.loads(r["extra"])), (f.name, r["source_model"], r["metric"])
+
+
+def test_atlas_size_check():
+    from pipeline import validate as v
+
+    got = []
+    for mb in (85, 97, 103):
+        r = v.Report()
+        v.check_size(r, int(mb * 1e6))
+        got.append((len(r.errors), len(r.warnings)))
+    assert got == [(0, 0), (0, 1), (1, 0)]
