@@ -25,4 +25,5 @@ run_id,started_at,event,conclusion,pr,outcome
 50685143760,2026-12-20T21:55:29Z,schedule,success,131,merged
 50841536952,2026-12-21T16:04:58Z,schedule,success,132,merged
 50940360910,2026-12-22T00:59:48Z,schedule,success,165,merged
-51047425859,2026-12-22T11:36:13Z,workflow_dispatch,queued,,queued
+51047425859,2026-12-22T11:36:13Z,workflow_dispatch,cancelled,,cancelled
+51083242417,2026-12-22T14:32:07Z,schedule,queued,,queued
