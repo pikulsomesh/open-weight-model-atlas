@@ -96,3 +96,16 @@ def test_every_source_without_clear_terms_has_an_address():
     left_out = {s["id"] for s in load_sources()["sources"] if s.get("redistributable") is not True}
     known = set(yaml.safe_load((ROOT / "release" / "restore" / "addresses.yaml").read_text()))
     assert left_out <= known, "say in release/restore/addresses.yaml where these scores can be read again"
+
+
+def test_only_a_source_that_overwrites_its_file_may_change():
+    need = {("a/b", "m"): {}, ("a/c", "m"): {}}
+    live, fixed = {"url": "https://x.hf.space/config", "digest": "0"}, {"url": f"https://raw/{'a' * 40}/x.json", "digest": "0"}
+    web = rs.Web(live)
+    for got in ({("a/b", "m"): 1.0, ("a/c", "m"): 2.0}, {("a/b", "m"): 1.0}):      # another value; a row that is gone
+        why = rs.check(live, web, got, need)
+        assert rs.expected(live, why) and not rs.expected(fixed, why)
+        assert not rs.expected({"revisions": {}, "digest": "0"}, why)
+    assert not rs.expected(live, rs.check(live, web, {}, need))      # a page we can't read any more is a failure
+    web.note = "HTTP 404 from https://x.hf.space/config"
+    assert not rs.expected(live, rs.check(live, web, {}, need))

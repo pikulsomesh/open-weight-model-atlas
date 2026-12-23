@@ -1,6 +1,7 @@
 name: restore-scores
 # Can readers still fetch the scores that the release leaves out (tools/restore_scores.py)?
 # Monthly and on changes: read every source and compare with the recorded checksums.
+# A source that overwrites its file and has changed since the snapshot shows as OLD and is no error.
 # By hand, for a new snapshot: record its addresses and checksums on the branch restore-pins/<snapshot>.
 # The logs of a public repository are public: this prints counts and results, never a score, and keeps no file.
 on:
@@ -43,7 +44,7 @@ jobs:
             snap=$(basename "$pins" .json)
             python tools/restore_scores.py blank --snapshot "$snap" --out "$RUNNER_TEMP/public.json" || bad=1
             echo "### $snap" >> "$GITHUB_STEP_SUMMARY"
-            python tools/restore_scores.py restore --public "$RUNNER_TEMP/public.json" --pins "$pins" --check \
+            python tools/restore_scores.py restore --public "$RUNNER_TEMP/public.json" --pins "$pins" --check --allow-changed \
               | tee -a "$GITHUB_STEP_SUMMARY" || bad=1
           done
           exit $bad

@@ -46,6 +46,8 @@ PINS = ROOT / "release" / "restore"
 HF = "https://huggingface.co"
 MIN_DIGEST = 20
 MIN_COVERAGE = 0.5           # pipeline/normalize.py: a normalized score needs half of its task's metric weight
+FIXED = re.compile(r"/[0-9a-f]{40}/|web\.archive\.org/web/\d{14}")      # an address whose content can't change
+CHANGED = "some scores changed at the source"
 Key = tuple[str, str]        # (model id, metric)
 
 
@@ -234,21 +236,26 @@ def pick(rows: list[dict], names: list[list[str]], need: dict[Key, dict]) -> dic
 def check(pin: dict, web: Web, got: dict[Key, float], need: dict[Key, dict]) -> str:
     """Why a source does not give back the snapshot's scores, or "" when it does."""
     if set(got) != set(need):
-        return web.note or f"{len(set(need) - set(got))} rows are missing"
+        return web.note or (f"{CHANGED}: {len(set(need) - set(got))} rows are missing" if got else "none of the rows were found")
     if "digest" in pin:
-        return "" if digest(got) == pin["digest"] else "some scores changed at the source"
+        return "" if digest(got) == pin["digest"] else CHANGED
     return "" if web.seen == pin["sha256"] else "the file is not the pinned one"
 
 
+def expected(pin: dict, why: str) -> bool:
+    """The owner overwrites this file in place and has done so since the snapshot. Nothing is broken."""
+    return why.startswith(CHANGED) and not FIXED.search(pin.get("url", "")) and "revisions" not in pin
+
+
 def collect(public: dict, pins: dict, sources: dict, from_dir: Path | None, save_dir: Path | None):
-    """(values, names of the sources that failed). Prints counts, never a score."""
+    """(values, {source that failed: is that expected}). Prints counts, never a score."""
     import pipeline.ingest_benchmarks as adapters
     adapters.log = lambda *_: None
     need_all, config = needed(public), {s["id"]: s for s in sources["sources"]}
     unpinned = {e["source"] for e in need_all.values()} - {p["name"] for p in pins["sources"].values()}
     if unpinned:
         raise SystemExit(f"no address recorded for: {', '.join(sorted(unpinned))}")
-    values, failed = {}, []
+    values, failed = {}, {}
     for sid, pin in pins["sources"].items():
         need = {k: e for k, e in need_all.items() if e["source"] == pin["name"]}
         web = Web(pin, from_dir, save_dir)
@@ -258,9 +265,9 @@ def collect(public: dict, pins: dict, sources: dict, from_dir: Path | None, save
             got, web.note = {}, f"the file could not be read ({type(e).__name__})"
         why = check(pin, web, got, need)
         note = why or (web.note if web.note.startswith("read from") else "")
-        print(f"{'FAIL' if why else 'OK  '} {pin['name']}: {len(got)} of {len(need)} scores{'; ' + note if note else ''}", flush=True)
+        print(f"{'OK  ' if not why else 'OLD ' if expected(pin, why) else 'FAIL'} {pin['name']}: {len(got)} of {len(need)} scores{'; ' + note if note else ''}", flush=True)
         if why:
-            failed.append(pin["name"])
+            failed[pin["name"]] = expected(pin, why)
         values.update(got)
     return values, failed
 
@@ -365,6 +372,8 @@ def main() -> int:
     r.add_argument("--public", type=Path, required=True, help="the released atlas-<snapshot>.json")
     r.add_argument("--out", type=Path, help="where to write the complete snapshot")
     r.add_argument("--check", action="store_true", help="report on each source and write nothing")
+    r.add_argument("--allow-changed", action="store_true",
+                   help="with --check: no error for a source that overwrites its file and has changed since the snapshot (OLD)")
     r.add_argument("--pins", type=Path, help="default: release/restore/<snapshot>.json")
     r.add_argument("--taxonomy", type=Path, help="default: taxonomy.yaml next to --public, else config/taxonomy.yaml")
     r.add_argument("--from-dir", type=Path)
@@ -391,12 +400,14 @@ def main() -> int:
         return 0
     if not a.check and not a.out:
         ap.error("give --out, or --check")
+    if a.allow_changed and not a.check:
+        ap.error("--allow-changed goes with --check")
     public = json.loads(a.public.read_bytes())
     pins = json.loads((a.pins or PINS / f"{public['atlas_version']}.json").read_text())
     values, failed = collect(public, pins, sources, a.from_dir, a.save_dir)
     if failed:
-        print(f"\nNothing written: {len(failed)} source(s) could not be read or have changed; see the lines marked FAIL.")
-        return 1
+        print(f"\nNothing written: {len(failed)} source(s) could not be read or have changed; see the lines marked FAIL or OLD.")
+        return 0 if a.allow_changed and all(failed.values()) else 1
     beside = a.public.parent / "taxonomy.yaml"
     tax = a.taxonomy or (beside if beside.exists() else ROOT / "config" / "taxonomy.yaml")
     full = dump(fill(public, values, yaml.safe_load(tax.read_text())))
