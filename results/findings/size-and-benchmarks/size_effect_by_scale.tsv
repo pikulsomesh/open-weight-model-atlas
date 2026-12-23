@@ -1,0 +1,49 @@
+## vision-language, 141 models (43 above 10B)
+scale	benchmark	slope	ci_low	ci_high	best_le10B_pct_of_gt10B	top3_pct	top3_ci_low	top3_ci_high
+SD units	OCRBench	0.346	0.112	0.589	100.2	98.9	97.5	101.4
+SD units	MathVista	0.94	0.739	1.13	98.1	97.3	91.0	102.1
+SD units	MMMU	1.239	1.054	1.447	89.6	88.7	83.9	93.5
+ranks	OCRBench	0.539	0.281	0.752	100.2	98.9	97.5	101.4
+ranks	MathVista	0.933	0.721	1.136	98.1	97.3	91.0	102.1
+ranks	MMMU	1.241	1.057	1.451	89.6	88.7	83.9	93.5
+raw points	OCRBench	6.819	2.491	10.296	100.2	98.9	97.5	101.4
+raw points	MathVista	13.871	11.208	15.98	98.1	97.3	91.0	102.1
+raw points	MMMU	13.856	12.012	15.28	89.6	88.7	83.9	93.5
+above chance, % of possible range	OCRBench	6.819	2.491	10.296	100.2	98.9	97.5	101.4
+above chance, % of possible range	MathVista	16.895	13.652	19.464	98.1	97.3	91.0	102.1
+above chance, % of possible range	MMMU	17.787	15.419	19.614	89.6	88.7	83.9	93.5
+log-odds above chance	OCRBench	0.376	0.124	0.552	100.2	98.9	97.5	101.4
+log-odds above chance	MathVista	0.746	0.595	0.871	98.1	97.3	91.0	102.1
+log-odds above chance	MMMU	0.872	0.715	1.001	89.6	88.7	83.9	93.5
+## base text, 114 models (32 above 10B)
+scale	benchmark	slope	ci_low	ci_high	best_le10B_pct_of_gt10B	top3_pct	top3_ci_low	top3_ci_high
+SD units	MMLU	0.444	0.233	0.758	85.8	88.2	82.9	89.0
+SD units	ARC-C	0.831	0.703	1.052	95.8	90.3	85.4	91.4
+SD units	HellaSwag	0.955	0.848	1.119	93.7	93.2	91.5	94.2
+SD units	Winograd	0.862	0.727	1.079	96.0	93.7	90.7	95.1
+SD units	XWinograd	0.747	0.593	0.967	98.3	95.5	91.5	96.2
+SD units	GSM8K	0.418	0.242	0.675	87.4	84.8	73.0	87.3
+ranks	MMLU	0.539	0.32	0.862	85.8	88.2	82.9	89.0
+ranks	ARC-C	0.909	0.817	1.108	95.8	90.3	85.4	91.4
+ranks	HellaSwag	0.953	0.848	1.163	93.7	93.2	91.5	94.2
+ranks	Winograd	0.914	0.817	1.111	96.0	93.7	90.7	95.1
+ranks	XWinograd	0.752	0.596	0.993	98.3	95.5	91.5	96.2
+ranks	GSM8K	0.671	0.603	0.806	87.4	84.8	73.0	87.3
+raw points	MMLU	8.723	4.143	14.735	85.8	88.2	82.9	89.0
+raw points	ARC-C	12.119	10.338	14.267	95.8	90.3	85.4	91.4
+raw points	HellaSwag	16.586	14.623	18.014	93.7	93.2	91.5	94.2
+raw points	Winograd	9.284	7.979	10.786	96.0	93.7	90.7	95.1
+raw points	XWinograd	8.025	6.478	9.642	98.3	95.5	91.5	96.2
+raw points	GSM8K	11.183	5.545	18.652	87.4	84.8	73.0	87.3
+above chance, % of possible range	MMLU	11.631	5.524	19.647	85.8	88.2	82.9	89.0
+above chance, % of possible range	ARC-C	16.158	13.784	19.023	95.8	90.3	85.4	91.4
+above chance, % of possible range	HellaSwag	22.114	19.497	24.018	93.7	93.2	91.5	94.2
+above chance, % of possible range	Winograd	18.567	15.957	21.572	96.0	93.7	90.7	95.1
+above chance, % of possible range	XWinograd	16.05	12.955	19.283	98.3	95.5	91.5	96.2
+above chance, % of possible range	GSM8K	11.183	5.545	18.652	87.4	84.8	73.0	87.3
+log-odds above chance	MMLU	0.826	0.489	1.31	85.8	88.2	82.9	89.0
+log-odds above chance	ARC-C	1.353	1.16	1.511	95.8	90.3	85.4	91.4
+log-odds above chance	HellaSwag	1.178	0.982	1.373	93.7	93.2	91.5	94.2
+log-odds above chance	Winograd	1.236	1.104	1.38	96.0	93.7	90.7	95.1
+log-odds above chance	XWinograd	1.167	0.928	1.385	98.3	95.5	91.5	96.2
+log-odds above chance	GSM8K	0.831	0.533	1.209	87.4	84.8	73.0	87.3

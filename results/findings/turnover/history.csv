@@ -1,0 +1,3 @@
+data,label,builds,changes_release,changes_evaluation,changes_coverage,changes_record,tenure_fit,tenure_open,catchup_16gb,records_observed,records_chance,scored6m_2026_low,scored6m_2026_high
+2026-12-11T12:00:02Z,2026-12.2,32,0,0,19,22,5.4,2.8,7.1,73,30,0.2,3.1
+2026-12-21T19:13:02Z,live,32,0,0,19,22,5.4,2.8,7.1,72,31,0.2,2.9

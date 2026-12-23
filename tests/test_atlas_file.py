@@ -105,7 +105,10 @@ def test_site_build_stops_without_an_atlas(tmp_path):
 def test_every_workflow_job_that_reads_the_atlas_unpacks_it():
     import yaml
     pinned = {"snapshot-correct.yml", "offline-rebuild.yml", "release-snapshot.yml"}   # work on (or name) old commits that hold the plain file
-    fine = {"tools/build_site.sh", "tools/check_anonymity.py"}   # unpacks the file itself; only names it
+    fine = {"tools/build_site.sh",             # unpacks the file itself
+            "tools/check_anonymity.py",        # only names it
+            "tools/freeze_snapshot.py",        # reads it from git, in either form
+            "tools/build_release.py", "tools/check_release_rebuild.py"}   # write and read the copy inside the release package
     direct = re.compile(r"site/data/atlas\.json\b(?!\.gz)|make (build|validate|ingest)|atlas_offline")
     called = re.compile(r"[\w./-]+\.(?:py|sh|mjs)\b|(?<=-m )(?:pipeline|tools)\.\w+")
 

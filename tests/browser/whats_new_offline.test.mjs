@@ -34,6 +34,14 @@ try {
     const rows = await page.$$eval(`${sel} [data-full=models] details:first-child tbody tr`, (r) => r.length);
     if (rows !== full.added.length) fail(`${rows} rows for ${full.added.length} new models`);
   }
+  // Best picks: one row per task, every device on demand.
+  const p = idx.weeks.find((x) => x.picks.length);
+  if (p) {
+    await page.evaluate((s) => (document.querySelector(s).open = true), `#week-${p.start}`);
+    const n = await page.$$eval(`#week-${p.start} > table:first-of-type tbody tr`, (r) => r.length);
+    const tasks = new Set(p.picks.map((x) => x.task)).size;
+    if (n !== tasks) fail(`${n} best pick rows for ${tasks} tasks`);
+  }
   await page.setViewportSize({ width: 375, height: 800 });
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

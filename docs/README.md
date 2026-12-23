@@ -1,6 +1,6 @@
 # Documentation
 
-Start with [results.md](results.md) to find the measurements, and with `project-knowledge/` for the definitions behind them.
+New to the project? Read [Taking over the project](handover.md) first. [../results/](../results/README.md) holds the findings, the negative results and the run records. [results.md](results.md) says which file holds which measurement, and `project-knowledge/` has the definitions behind them.
 
 ## Definitions
 

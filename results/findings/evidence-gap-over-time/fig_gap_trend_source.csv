@@ -1,0 +1,84 @@
+panel,x,series,n,certain_pct,possible_pct
+a,2024 Q1,text,90,18.889,23.333
+a,2024 Q1,other,120,0.833,5.833
+a,2024 Q2,text,121,28.926,35.537
+a,2024 Q2,other,108,0.926,21.296
+a,2024 Q3,text,126,33.333,36.508
+a,2024 Q3,other,113,0.885,11.504
+a,2024 Q4,text,76,39.474,46.053
+a,2024 Q4,other,128,1.562,20.312
+a,2025 Q1,text,70,21.429,21.429
+a,2025 Q1,other,150,2.667,14.667
+a,2025 Q2,text,102,0.000,2.941
+a,2025 Q2,other,149,5.369,8.725
+a,2025 Q3,text,75,0.000,0.000
+a,2025 Q3,other,120,2.500,10.000
+a,2025 Q4,text,59,0.000,0.000
+a,2025 Q4,other,133,0.000,3.759
+a,2026 Q1,text,68,0.000,0.000
+a,2026 Q1,other,187,0.535,4.813
+b,0 months,early,882,0.227,13.605
+b,1 months,early,882,7.483,18.934
+b,2 months,early,882,9.637,20.522
+b,3 months,early,882,11.338,21.882
+b,4 months,early,882,12.698,22.902
+b,5 months,early,882,13.719,23.810
+b,6 months,early,882,14.626,24.263
+b,7 months,early,882,15.079,24.717
+b,8 months,early,882,15.193,24.717
+b,9 months,early,882,15.760,24.943
+b,10 months,early,882,16.553,24.943
+b,11 months,early,882,16.780,24.943
+b,12 months,early,882,17.687,24.943
+b,13 months,early,882,18.027,24.943
+b,14 months,early,882,18.594,24.943
+b,15 months,early,882,19.161,24.943
+b,16 months,early,882,19.388,24.943
+b,17 months,early,882,19.615,24.943
+b,18 months,early,882,19.728,24.943
+b,19 months,early,882,19.841,24.943
+b,20 months,early,882,19.955,24.943
+b,21 months,early,882,20.068,24.943
+b,22 months,early,882,20.068,24.943
+b,23 months,early,882,20.068,24.943
+b,0 months,late,842,0.000,3.682
+b,1 months,late,842,0.000,3.682
+b,2 months,late,842,0.238,3.682
+b,3 months,late,842,0.356,3.682
+b,4 months,late,842,0.356,3.682
+b,5 months,late,842,0.356,3.682
+b,6 months,late,842,0.475,3.682
+c,Language,early,413,30.024,35.109
+c,Language,late,254,0.000,0.394
+c,Vision,early,150,1.333,27.333
+c,Vision,late,220,1.818,2.273
+c,Retrieval,early,139,0.000,17.266
+c,Retrieval,late,111,0.000,21.622
+c,Speech,early,66,0.000,0.000
+c,Speech,late,124,0.000,0.000
+c,Audio and music,early,34,0.000,0.000
+c,Audio and music,late,41,0.000,2.439
+c,Image generation,early,54,0.000,0.000
+c,Image generation,late,21,0.000,0.000
+c,Video,early,23,13.043,13.043
+c,Video,late,38,0.000,0.000
+c,Any-to-any,early,3,0.000,33.333
+c,Any-to-any,late,33,0.000,0.000
+d,2024 H1,ollb,343,,
+d,2024 H1,timm,65,,
+d,2024 H1,other,108,,
+d,2024 H2,ollb,808,,
+d,2024 H2,timm,60,,
+d,2024 H2,other,96,,
+d,2025 H1,ollb,391,,
+d,2025 H1,timm,35,,
+d,2025 H1,other,64,,
+d,2025 H2,ollb,0,,
+d,2025 H2,timm,14,,
+d,2025 H2,other,28,,
+d,2026 H1,ollb,0,,
+d,2026 H1,timm,0,,
+d,2026 H1,other,25,,
+d,2026 H2,ollb,0,,
+d,2026 H2,timm,0,,
+d,2026 H2,other,18,,

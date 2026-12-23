@@ -50,7 +50,14 @@ jobs:
           TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: python main/tools/growth_stats.py --main main --out stats --repo "${{ github.repository }}"
+      # GitHub deletes run logs after 90 days, so keep every daily and weekly update run, failed ones included
+      - name: Record of every update run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python main/tools/run_history.py --out stats --repo "${{ github.repository }}" --notes main/data/live/run_notes.json
       - name: Commit
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           cd stats

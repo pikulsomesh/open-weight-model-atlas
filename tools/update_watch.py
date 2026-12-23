@@ -5,15 +5,19 @@
     python tools/update_watch.py watchdog                     # restart missed runs, report stale data
 
 gate      live: stops while a full rebuild is running (its snapshot replaces the one a live run
-          starts from) and, for scheduled runs, while a data PR waits for review or the weekly
-          rebuild is due within QUIET_H hours (the rebuild picks up the same models).
+          starts from) and, for scheduled runs, while a data PR waits for review (HOLD_DAYS at
+          most, so that updates go on when nobody is there to review) or the weekly
+          rebuild is due within QUIET_H hours (the rebuild picks up the same models). Also stops a
+          run that waited in the queue while the workflow file changed on main: its old steps would
+          run main's new scripts. The next run starts with both up to date.
           full: waits until live runs that already started have finished, so the rebuild starts
           from a main that holds every model they added.
 alert     one open issue per kind of update, assigned to the repository owner (GitHub emails the
           assignee). It is commented on when the reason changes and closed by the next good run.
+          Once data has landed, older automated data PRs are closed: they no longer apply.
 watchdog  GitHub can drop or delay scheduled runs. Starts the weekly rebuild if Saturday's run is
           missing, starts a live run if none ran for LIVE_GAP_H hours, and raises an alert if no
-          update reached main for STALE_DAYS days.
+          update reached main for STALE_DAYS days or an access token fails or is about to expire.
 
 Uses GH_TOKEN and GITHUB_REPOSITORY (set by Actions) through the gh CLI. Tests: tests/test_update_watch.py.
 """
@@ -25,6 +29,8 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -32,13 +38,16 @@ WORKFLOW = "monthly-refresh.yml"
 FULL_NAME, LIVE_NAME = "monthly-refresh (full)", "monthly-refresh (live)"   # run-name in the workflow
 PR_PREFIXES = ("data-live/", "data-refresh/")
 TITLES = {"live": "Daily atlas update needs attention", "full": "Weekly atlas rebuild needs attention",
-          "stale": "Atlas data is not being updated"}
+          "stale": "Atlas data is not being updated", "token": "An access token of the atlas needs renewal",
+          "snapshot": "Monthly atlas snapshot needs attention"}
 FULL_WEEKDAY, FULL_HOUR, FULL_MINUTE = 5, 5, 17   # Saturday 05:17 UTC, as in the workflow
 FULL_GRACE_H = 5       # GitHub started some scheduled runs up to 9 h late; a second full run is harmless
 QUIET_H = 16           # no scheduled live run this long before the rebuild: with a runner backlog one took over 5 h
 FULL_WAIT_MIN = 330    # how long the rebuild waits for a live run; the job itself may take 6 h
 LIVE_GAP_H = 30
 STALE_DAYS = 3
+HOLD_DAYS = 2          # how long a data PR that waits for review keeps the daily runs paused
+TOKEN_DAYS = 14        # warn this long before a token expires
 
 
 # ---------------------------------------------------------------- decisions (pure)
@@ -64,7 +73,8 @@ def gate_live(runs: list[dict], prs: list[dict], me: str, forced: bool, now: dat
     full = active(runs, FULL_NAME, me)
     if full:
         return f"a full rebuild is running (run {full[0]['id']})"
-    waiting = [p["number"] for p in prs if p["head"]["ref"].startswith(PR_PREFIXES)]
+    waiting = [p["number"] for p in prs if p["head"]["ref"].startswith(PR_PREFIXES)
+               and now - ts(p["created_at"]) < timedelta(days=HOLD_DAYS)]
     if waiting and not forced:
         return "data PR(s) " + ", ".join(f"#{n}" for n in waiting) + " wait for review; merge or close them to resume"
     if not forced and full_is_due(runs, now):
@@ -107,14 +117,30 @@ def watchdog(runs: list[dict], source_date: str | None, now: datetime) -> dict:
     return out
 
 
-def problem(mode: str, results: dict, landed: str) -> str | None:
+def outdated(prs: list[dict], run_id: str) -> list[int]:
+    """Automated data PRs left over from other runs, now that this run's data is on main."""
+    return [p["number"] for p in prs if p["head"]["ref"].startswith(PR_PREFIXES)
+            and p["user"]["login"] == "github-actions[bot]" and not p["head"]["ref"].endswith(f"-{run_id}")]
+
+
+def token_problem(name: str, status: int, expires: str | None, now: datetime) -> str | None:
+    """status = HTTP answer to a call with the token; expires = GitHub's 'YYYY-MM-DD HH:MM:SS UTC' header."""
+    if status == 401:   # 403 can also be a rate limit
+        return f"{name} is no longer accepted."
+    if expires and datetime.fromisoformat(expires[:10]).date() - now.date() <= timedelta(days=TOKEN_DAYS):
+        return f"{name} expires on {expires[:10]}."
+    return None
+
+
+def problem(mode: str, results: dict, landed: str, why: str = "") -> str | None:
     """Why this run needs a person, or None. results = job name -> GitHub result."""
     for job in ("gate", "catalog", "publish"):
         if results.get(job) in ("failure", "cancelled"):
             return f"The {job} job ended with: {results[job]}."
     if landed == "review":
-        return ("The new data waits as a pull request for review. The daily update is paused until it is "
-                "merged or closed.")
+        return ("The new data waits as a pull request for review" + (f": {why}" if why else "") + ". Merge it within "
+                f"{HOLD_DAYS} days to publish it. After that the daily updates go on without it, and the next run "
+                "tries again.")
     if landed == "unmerged":
         return "The new data passed its checks but its pull request could not be merged."
     if results.get("publish") == "success" and not landed:
@@ -163,11 +189,20 @@ def report(kind: str, reason: str | None, run_url: str) -> None:
         gh(f"issues/{n}/comments", "POST", {"body": text})
 
 
+def workflow_changed() -> bool:
+    """True if this run was queued with another version of the workflow file than the one on main now."""
+    path = f".github/workflows/{WORKFLOW}"
+    mine, main = (gh(f"contents/{path}?ref={ref}")["sha"] for ref in (os.environ["GITHUB_SHA"], "main"))
+    return mine != main
+
+
 def cmd_gate(a) -> int:
     me = os.environ.get("GITHUB_RUN_ID", "")
     if a.mode == "live":
         why = gate_live(main_runs(), gh("pulls?state=open&base=main&per_page=100"), me, a.forced,
                         datetime.now(timezone.utc))
+        if not why and workflow_changed():
+            why = "the update workflow changed while this run was queued; the next run uses the new version"
         output(go="false" if why else "true")
         if why:
             print(f"::{'error' if a.forced else 'warning'}::Live update not started: {why}")
@@ -193,12 +228,28 @@ def cmd_gate(a) -> int:
 
 def cmd_alert(a) -> int:
     results = {k: v for k, _, v in (x.partition("=") for x in a.results.split(","))}
-    why = problem(a.mode, results, a.landed)
+    why = problem(a.mode, results, a.landed, a.why)
     print(why or "nothing to report")
     # a live run that was held back or found nothing says nothing about an earlier problem
     if why or a.landed in ("merged", "nochange"):
         report(a.mode, why, a.run_url)
+    if a.landed == "merged":
+        for n in outdated(gh("pulls?state=open&base=main&per_page=100"), a.run_url.rstrip("/").rsplit("/", 1)[-1]):
+            gh(f"issues/{n}/comments", "POST", {"body": f"Closed: newer data reached main in [this run]({a.run_url}), "
+                                                "so this update no longer applies. Later runs pick up its changes."})
+            gh(f"pulls/{n}", "PATCH", {"state": "closed"})
     return 0
+
+
+def token_answer(url: str, token: str) -> tuple[int, str | None]:
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "User-Agent": "atlas-watchdog"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, r.headers.get("github-authentication-token-expiration")
+    except urllib.error.HTTPError as e:
+        return e.code, None
+    except OSError:      # the service is down: says nothing about the token
+        return 0, None
 
 
 def cmd_watchdog(a) -> int:
@@ -210,6 +261,14 @@ def cmd_watchdog(a) -> int:
         gh(f"actions/workflows/{WORKFLOW}/dispatches", "POST", {"ref": "main", "inputs": {"mode": res["dispatch"]}})
         print(f"::warning::Started the missed {res['dispatch']} run")
     report("stale", res["stale"], a.run_url)
+    now = datetime.now(timezone.utc)
+    bad = [token_problem(name, *token_answer(url, os.environ[name]), now) for name, url in (
+        ("HF_TOKEN", "https://huggingface.co/api/whoami-v2"),
+        ("TRAFFIC_TOKEN", f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/traffic/views"),
+    ) if os.environ.get(name)]
+    text = " ".join(filter(None, bad))
+    print("tokens:", text or "ok")
+    report("token", f"{text} Replace it under Settings > Secrets and variables > Actions." if text else None, a.run_url)
     return 0
 
 
@@ -225,10 +284,18 @@ def main(argv: list[str] | None = None) -> int:
     al.add_argument("--mode", choices=["live", "full"], required=True)
     al.add_argument("--results", required=True, help="gate=success,catalog=failure,...")
     al.add_argument("--landed", default="", help="merged | review | unmerged | nochange | superseded")
+    al.add_argument("--why", default="", help="what holds a weekly rebuild (tools/weekly_losses.py)")
     al.add_argument("--run-url", required=True)
+    r = sub.add_parser("report", help="open, update or (empty reason) close an alert for another workflow")
+    r.add_argument("--kind", choices=sorted(TITLES), required=True)
+    r.add_argument("--reason", default="")
+    r.add_argument("--run-url", required=True)
     w = sub.add_parser("watchdog")
     w.add_argument("--run-url", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "report":
+        report(a.kind, a.reason or None, a.run_url)
+        return 0
     return {"gate": cmd_gate, "alert": cmd_alert, "watchdog": cmd_watchdog}[a.cmd](a)
 
 

@@ -1,0 +1,31 @@
+Every model each benchmark has (follow-up)
+            n larger  top1  top3       top3_ci equal_numbers_top3                         best_small                                best_large
+MMLU-Pro  444    153  75.5  76.3  [73.3, 81.1]               74.5  microsoft/Phi-3-small-8k-instruct                          Qwen/Qwen2.5-72B
+GPQA      444    153  86.8  87.6  [81.4, 93.4]               85.0                    01-ai/Yi-1.5-9B     mistralai/Mistral-Large-Instruct-2411
+MATH      444    153  88.7  88.7  [49.3, 92.1]               81.9         nvidia/AceMath-7B-Instruct               nvidia/AceMath-72B-Instruct
+BBH       444    153  94.6  89.1  [79.8, 91.4]               84.8       internlm/internlm2_5-7b-chat             internlm/internlm2_5-20b-chat
+IFEval    444    153  91.9  91.3  [86.5, 96.1]               89.0        allenai/Llama-3.1-Tulu-3-8B         meta-llama/Llama-3.3-70B-Instruct
+MUSR      444    153  94.2  96.8  [90.7, 99.8]               95.2            Intel/neural-chat-7b-v3  deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+0 main, resampling models                  n=443/153 IFEval 0.57 -> MMLU-Pro 1.02; ratio=1.8 [1.52, 2.25] diff CI [0.338, 0.583]; rank agreement with main 1.00
+5 main, resampling families                n=443/153 IFEval 0.57 -> MMLU-Pro 1.02; ratio=1.8 [1.48, 2.38] diff CI [0.305, 0.662]; rank agreement with main 1.00
+1 above chance, share of possible range    n=443/153 MUSR 4.53 -> BBH 15.18; ratio=3.35 [2.69, 4.32] diff CI [8.791, 12.091]; rank agreement with main 0.46
+1 log-odds above chance                    n=443/153 IFEval 0.56 -> MMLU-Pro 1.25; ratio=2.25 [1.8, 2.93] diff CI [0.482, 0.884]; rank agreement with main 0.52
+1 log-odds above chance, SD units          n=443/153 IFEval 0.58 -> BBH 1.00; ratio=1.73 [1.46, 2.21] diff CI [0.292, 0.593]; rank agreement with main 0.99
+1 without top tenth of any range           n=420/132 MATH 0.50 -> BBH 1.02; ratio=2.04 [1.55, 2.96] diff CI [0.358, 0.684]; rank agreement with main 0.93
+2 rank-based                               n=443/153 IFEval 0.60 -> BBH 1.00; ratio=1.65 [1.39, 2.1] diff CI [0.265, 0.567]; rank agreement with main 0.99
+2 raw points                               n=443/153 MUSR 3.04 -> MMLU-Pro 13.21; ratio=4.35 [3.52, 5.63] diff CI [8.266, 11.614]; rank agreement with main 0.46
+2 share of observed range                  n=443/153 MATH 0.11 -> MMLU-Pro 0.27; ratio=2.37 [1.88, 3.38] diff CI [0.129, 0.183]; rank agreement with main 0.93
+5 within family                            n=443/153 IFEval 0.54 -> BBH 1.08; ratio=2.0 [1.68, 2.55] diff CI [0.395, 0.725]; rank agreement with main 0.99
+5 no family or date term                   n=443/153 IFEval 0.72 -> MMLU-Pro 1.15; ratio=1.6 [1.37, 1.98] diff CI [0.299, 0.62]; rank agreement with main 0.99
+6 without 5% most influential              n=420/144 IFEval 0.69 -> BBH 1.20; ratio=1.73 [1.48, 2.16] diff CI [0.362, 0.704]; rank agreement with main 0.99
+7 within quarter                           n=443/153 IFEval 0.68 -> BBH 1.09; ratio=1.6 [1.32, 2.01] diff CI [0.251, 0.59]; rank agreement with main 0.99
+7 without date                             n=443/153 IFEval 0.72 -> MMLU-Pro 1.15; ratio=1.6 [1.37, 1.98] diff CI [0.299, 0.62]; rank agreement with main 0.99
+7 since 2025                               n=25/11 IFEval -0.07 -> MMLU-Pro 0.86; ratio=None [1.94, None] diff CI [0.259, 2.938]; rank agreement with main 0.67
+7 before 2025                              n=418/142 IFEval 0.60 -> BBH 1.04; ratio=1.74 [1.45, 2.28] diff CI [0.302, 0.635]; rank agreement with main 0.99
+8 1B and up                                n=411/153 IFEval 0.65 -> MMLU-Pro 1.30; ratio=2.0 [1.63, 2.53] diff CI [0.462, 0.85]; rank agreement with main 0.99
+8 up to 10B                                n=290/0 MATH 0.37 -> BBH 1.12; ratio=3.01 [1.81, 44.25] diff CI [0.482, 1.155]; rank agreement with main 0.81
+8 above 10B                                n=153/153 MATH 0.72 -> MMLU-Pro 1.20; ratio=1.66 [1.13, 2.74] diff CI [0.115, 0.792]; rank agreement with main 0.72
+8 equal weight per size band               n=443/153 MATH 0.52 -> BBH 0.88; ratio=1.68 [1.4, 2.43] diff CI [0.256, 0.515]; rank agreement with main 0.93
+4 slope divided by general-ability loading n=/ MATH 0.80 -> MUSR 1.15; ratio=1.44 [1.13, 1.9] diff CI [0.107, 0.608]; rank agreement with main 0.58
+luck {'observed_ratio': 1.8, 'median_ratio_if_equal': 1.21, 'p95_ratio_if_equal': 1.4, 'p': 0.0009995002498750624} slope-gap {'pct': 0.26, 'points': 0.09, 'above_chance': 0.31, 'top3': 0.6, 'pct_ci': [-0.257, 0.886]}
+{'5 leave one family out, smallest max/min': 1.74, '3 noise-corrected upper limit of slope': {'IFEval': 0.888, 'BBH': 1.077, 'MATH': 0.822, 'GPQA': 1.035, 'MUSR': 1.123, 'MMLU-Pro': 1.078}, '3 reliability needed for slope to equal the top one': {'IFEval': 0.31, 'BBH': 0.999, 'MATH': 0.318, 'GPQA': 0.738, 'MUSR': 0.522, 'MMLU-Pro': 1.0}, '3 lower bound on reliability': {'IFEval': 0.413, 'BBH': 0.904, 'MATH': 0.494, 'GPQA': 0.724, 'MUSR': 0.435, 'MMLU-Pro': 0.904}}

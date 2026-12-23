@@ -1,0 +1,86 @@
+[
+ [
+  "BigCodeBench",
+  "bigcodebench_complete"
+ ],
+ [
+  "Epoch AI",
+  "gpqa_diamond"
+ ],
+ [
+  "Epoch AI",
+  "swebench_verified"
+ ],
+ [
+  "LMArena",
+  "edit_arena"
+ ],
+ [
+  "LMArena",
+  "lmarena_text"
+ ],
+ [
+  "LMArena",
+  "t2i_arena"
+ ],
+ [
+  "LiveCodeBench",
+  "livecodebench"
+ ],
+ [
+  "LongBench v2",
+  "longbench_v2"
+ ],
+ [
+  "MMAU",
+  "mmau"
+ ],
+ [
+  "MTEB",
+  "mteb_mean"
+ ],
+ [
+  "OmniBench",
+  "omnibench"
+ ],
+ [
+  "Open LLM Leaderboard",
+  "ifeval"
+ ],
+ [
+  "OpenVLM",
+  "mathvista"
+ ],
+ [
+  "OpenVLM",
+  "mmmu_val"
+ ],
+ [
+  "OpenVLM",
+  "ocrbench"
+ ],
+ [
+  "RULER",
+  "ruler_128k"
+ ],
+ [
+  "VBench",
+  "vbench_i2v"
+ ],
+ [
+  "VBench",
+  "vbench_total"
+ ],
+ [
+  "Video-MME",
+  "videomme"
+ ],
+ [
+  "VoiceBench",
+  "voicebench"
+ ],
+ [
+  "timm ImageNet",
+  "imagenet_top1"
+ ]
+]

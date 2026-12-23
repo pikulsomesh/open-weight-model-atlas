@@ -1,0 +1,14 @@
+{
+ "48672499554": "Likely cause: the run had started from an older version of main. Fixed in PR 157.",
+ "49083382804": "Likely cause: new speed measurements shifted the predicted speeds of other models. Fixed in PR 157, which compares like with like.",
+ "49242726574": "Likely cause: new speed measurements shifted the predicted speeds of other models. Fixed in PR 157, which compares like with like.",
+ "49447848785": "Likely cause: new speed measurements shifted the predicted speeds of other models. Fixed in PR 157, which compares like with like.",
+ "50066732388": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
+ "50173245087": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
+ "50303074607": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
+ "50401462730": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
+ "50488740903": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
+ "50543227648": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
+ "50627150999": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
+ "51047425859": "Cancelled on purpose: the corrected data of PR 183 had reached main, so its result would have been dropped."
+}

@@ -1,0 +1,55 @@
+models,area,group,n,with outside score,%,% raw rule
+all,all areas,small,3981,455,11.4,14.7
+all,all areas,large,678,175,25.8,29.5
+all,all areas,other,468,78,16.7,19.9
+all,audio,small,171,2,1.2,1.2
+all,audio,large,16,0,0.0,0.0
+all,audio,other,42,2,4.8,4.8
+all,image_generation,small,154,0,0.0,0.0
+all,image_generation,large,84,9,10.7,10.7
+all,image_generation,other,58,3,5.2,5.2
+all,multimodal,small,50,3,6.0,6.0
+all,multimodal,large,49,2,4.1,4.1
+all,multimodal,other,26,4,15.4,15.4
+all,retrieval,small,614,84,13.7,13.7
+all,retrieval,large,8,2,25.0,25.0
+all,retrieval,other,43,13,30.2,30.2
+all,speech,small,550,0,0.0,0.0
+all,speech,large,9,0,0.0,0.0
+all,speech,other,30,2,6.7,6.7
+all,text,small,1324,194,14.7,24.4
+all,text,large,239,87,36.4,46.9
+all,text,other,96,16,16.7,32.3
+all,video,small,130,9,6.9,6.9
+all,video,large,154,9,5.8,5.8
+all,video,other,82,8,9.8,9.8
+all,vision,small,988,163,16.5,16.5
+all,vision,large,119,66,55.5,55.5
+all,vision,other,91,30,33.0,33.0
+"1,000+ downloads",all areas,small,3378,345,10.2,13.7
+"1,000+ downloads",all areas,large,542,131,24.2,27.1
+"1,000+ downloads",all areas,other,325,40,12.3,13.8
+"1,000+ downloads",audio,small,115,1,0.9,0.9
+"1,000+ downloads",audio,large,9,0,0.0,0.0
+"1,000+ downloads",audio,other,23,1,4.3,4.3
+"1,000+ downloads",image_generation,small,154,0,0.0,0.0
+"1,000+ downloads",image_generation,large,84,9,10.7,10.7
+"1,000+ downloads",image_generation,other,56,3,5.4,5.4
+"1,000+ downloads",multimodal,small,36,3,8.3,8.3
+"1,000+ downloads",multimodal,large,31,2,6.5,6.5
+"1,000+ downloads",multimodal,other,12,3,25.0,25.0
+"1,000+ downloads",retrieval,small,508,53,10.4,10.4
+"1,000+ downloads",retrieval,large,5,1,20.0,20.0
+"1,000+ downloads",retrieval,other,28,6,21.4,21.4
+"1,000+ downloads",speech,small,538,0,0.0,0.0
+"1,000+ downloads",speech,large,6,0,0.0,0.0
+"1,000+ downloads",speech,other,30,2,6.7,6.7
+"1,000+ downloads",text,small,1097,158,14.4,25.2
+"1,000+ downloads",text,large,203,73,36.0,43.8
+"1,000+ downloads",text,other,72,9,12.5,19.4
+"1,000+ downloads",video,small,66,7,10.6,10.6
+"1,000+ downloads",video,large,112,6,5.4,5.4
+"1,000+ downloads",video,other,37,5,13.5,13.5
+"1,000+ downloads",vision,small,864,123,14.2,14.2
+"1,000+ downloads",vision,large,92,40,43.5,43.5
+"1,000+ downloads",vision,other,67,11,16.4,16.4

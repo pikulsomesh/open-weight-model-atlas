@@ -1,0 +1,9 @@
+area,edge,outside,after_missed,after_unread,pct_before,pct_after
+audio,171,2,4,8,1.2,4.7
+image_generation,154,0,0,1,0.0,0.6
+multimodal,50,3,4,11,6.0,22.0
+retrieval,614,84,121,211,13.7,34.4
+speech,550,0,0,43,0.0,7.8
+text,1324,194,220,268,14.7,20.2
+video,130,9,9,13,6.9,10.0
+vision,988,163,165,246,16.5,24.9

@@ -45,7 +45,7 @@ RAW_KEEP = {
         "license_link", "gated", "downloads", "likes", "created_at", "last_modified", "params_total",
         "params_by_dtype", "weights_bytes_files", "weights_bytes_components", "weights_bytes_dtype",
         "base_model_card", "base_models", "conversational", "kv", "has_license_file", "license_files", "sha",
-        "accessed"},
+        "weight_files", "accessed"},
     "variants.parquet": {
         "model_id", "variant_repo_id", "quant_method", "variant_license", "quant_type", "quant_bits", "format",
         "variant_file", "bytes", "downloads", "accessed"},
@@ -210,6 +210,9 @@ def release_schema(schema: dict) -> dict:
         d[k]["properties"]["value"] = {"type": ["number", "null"]}
         d[k]["properties"]["withheld"] = link
     d["cell"]["properties"]["withheld"] = {"type": "boolean", "description": "Normalized score withheld."}
+    for name, prop in d["cell"]["properties"].items():   # load_snapshot() writes a left-out field as null
+        if "enum" in prop and None not in prop["enum"] and name not in d["cell"].get("required", []):
+            prop["enum"] = [*prop["enum"], None]
     ns = d["norm_score"]
     ns = ns if "properties" in ns else ns["additionalProperties"]
     ns["properties"]["withheld"] = {"type": "array", "items": {"type": "string"},

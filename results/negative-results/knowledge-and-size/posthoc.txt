@@ -1,0 +1,4 @@
+>=0B points per tenfold {'MMLU': 8.7, 'ARC-C': 12.1, 'HellaSwag': 16.6, 'Winograd': 9.3, 'XWinograd': 8.0, 'GSM8K': 11.2} SD in points {'MMLU': 19.7, 'ARC-C': 14.6, 'HellaSwag': 17.4, 'Winograd': 10.8, 'XWinograd': 10.7, 'GSM8K': 26.7}
+  HellaSwag minus GSM8K, SD units 0.54 [0.27, 0.78]
+>=1B points per tenfold {'MMLU': 12.9, 'ARC-C': 13.1, 'HellaSwag': 13.1, 'Winograd': 10.1, 'XWinograd': 8.6, 'GSM8K': 15.8} SD in points {'MMLU': 20.0, 'ARC-C': 12.8, 'HellaSwag': 12.3, 'Winograd': 9.3, 'XWinograd': 9.4, 'GSM8K': 27.7}
+  HellaSwag minus GSM8K, SD units 0.49 [0.19, 0.75]

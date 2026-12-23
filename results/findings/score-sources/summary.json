@@ -1,0 +1,52 @@
+{
+ "edge_with_downloads": 3306,
+ "top100_unscored_by_case": [
+  49,
+  43,
+  37,
+  27
+ ],
+ "mteb_partial": 88,
+ "mteb_other": 62,
+ "mteb_uncat_unknown": 47,
+ "union_missed_edge": 79,
+ "missed_newly_outside": 68,
+ "missed_newly_scored": 68,
+ "unread_union": 231,
+ "unread_newly_outside": 190,
+ "uncat_unique": 2641,
+ "uncat_qualify": 2401,
+ "taken_unique": 677,
+ "years": {
+  "2022": [
+   567,
+   57,
+   60,
+   91
+  ],
+  "2023": [
+   557,
+   78,
+   92,
+   122
+  ],
+  "2024": [
+   885,
+   220,
+   266,
+   326
+  ],
+  "2025": [
+   860,
+   70,
+   73,
+   141
+  ],
+  "2026": [
+   1112,
+   30,
+   32,
+   121
+  ]
+ }
+}

@@ -2,6 +2,8 @@
 
 Every result in the atlas, the file that holds it and the code that made it. Numbers are kept in those files and on the site, so this page never goes out of date with them.
 
+Analyses built on this data, [negative results](../results/negative-results/README.md), run records and limitations are in [`results/`](../results/README.md).
+
 ## The atlas itself
 
 | What | File | On the site |

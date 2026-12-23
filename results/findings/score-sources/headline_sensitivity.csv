@@ -1,0 +1,6 @@
+case,edge_models,outside,outside_pct,any,any_pct,y2026,y2026_n,outside_downloads_pct,any_downloads_pct
+As published,3981,455,11.4,617,15.5,30,1112,33.1,51.3
++ joins the atlas missed in its own sources,3981,523,13.1,685,17.2,32,1112,42.2,60.4
++ any MTEB result on the pinned tasks,3981,611,15.3,773,19.4,52,1112,51.7,69.9
+"+ boards not read (Hub boards, OmniDocBench, Roboflow, EvalPlus, one reranker paper)",3981,801,20.1,937,23.5,121,1112,65.6,76.1
+"Row 2, and catalog every small model its sources list",6382,2924,45.8,3086,48.4,,,,

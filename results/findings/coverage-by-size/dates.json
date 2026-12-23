@@ -1,0 +1,373 @@
+{
+ "vlm all": {
+  "small": 150,
+  "larger": 70,
+  "best": {
+   "MMMU_VAL": 89.6,
+   "MMBench_TEST_CN_V11": 95.2,
+   "MMBench_TEST_EN_V11": 96.8,
+   "AI2D": 97.4,
+   "MathVista": 98.1,
+   "MMStar": 98.9,
+   "MMVet": 102.1,
+   "OCRBench": 100.2,
+   "HallusionBench": 106.7
+  },
+  "top3": {
+   "MMMU_VAL": 88.7,
+   "MMBench_TEST_CN_V11": 95.1,
+   "MMBench_TEST_EN_V11": 96.2,
+   "AI2D": 97.6,
+   "MathVista": 97.7,
+   "MMStar": 97.7,
+   "MMVet": 99.0,
+   "OCRBench": 99.4,
+   "HallusionBench": 100.8
+  },
+  "contrast": [
+   10.78,
+   4.9,
+   16.18,
+   0.0
+  ]
+ },
+ "vlm 2024": {
+  "small": 88,
+  "larger": 46,
+  "best": {
+   "MMMU_VAL": 81.4,
+   "MMBench_TEST_CN_V11": 93.1,
+   "MMBench_TEST_EN_V11": 94.7,
+   "AI2D": 94.8,
+   "MathVista": 88.6,
+   "MMStar": 90.4,
+   "MMVet": 92.2,
+   "OCRBench": 97.0,
+   "HallusionBench": 86.6
+  },
+  "top3": {
+   "MMMU_VAL": 83.0,
+   "MMBench_TEST_CN_V11": 93.5,
+   "MMBench_TEST_EN_V11": 94.7,
+   "AI2D": 94.8,
+   "MathVista": 89.9,
+   "MMStar": 90.2,
+   "MMVet": 90.1,
+   "OCRBench": 96.5,
+   "HallusionBench": 86.2
+  },
+  "contrast": [
+   13.53,
+   6.75,
+   17.91,
+   0.0
+  ]
+ },
+ "vlm 2025": {
+  "small": 47,
+  "larger": 19,
+  "best": {
+   "MMMU_VAL": 89.6,
+   "MMBench_TEST_CN_V11": 95.2,
+   "MMBench_TEST_EN_V11": 96.8,
+   "AI2D": 97.4,
+   "MathVista": 98.1,
+   "MMStar": 98.9,
+   "MMVet": 102.1,
+   "OCRBench": 100.3,
+   "HallusionBench": 106.7
+  },
+  "top3": {
+   "MMMU_VAL": 89.1,
+   "MMBench_TEST_CN_V11": 95.6,
+   "MMBench_TEST_EN_V11": 96.5,
+   "AI2D": 98.0,
+   "MathVista": 97.8,
+   "MMStar": 98.4,
+   "MMVet": 99.0,
+   "OCRBench": 100.7,
+   "HallusionBench": 101.4
+  },
+  "contrast": [
+   11.57,
+   4.26,
+   16.08,
+   0.0
+  ]
+ },
+ "vlm no thinking models": {
+  "small": 147,
+  "larger": 67,
+  "best": {
+   "MMMU_VAL": 86.1,
+   "MMBench_TEST_CN_V11": 95.2,
+   "MMBench_TEST_EN_V11": 96.8,
+   "AI2D": 97.4,
+   "MathVista": 98.0,
+   "MMStar": 96.5,
+   "MMVet": 102.1,
+   "OCRBench": 100.2,
+   "HallusionBench": 106.9
+  },
+  "top3": {
+   "MMMU_VAL": 84.9,
+   "MMBench_TEST_CN_V11": 95.1,
+   "MMBench_TEST_EN_V11": 96.2,
+   "AI2D": 97.6,
+   "MathVista": 97.0,
+   "MMStar": 96.3,
+   "MMVet": 99.0,
+   "OCRBench": 99.4,
+   "HallusionBench": 99.0
+  },
+  "contrast": [
+   14.5,
+   11.28,
+   17.64,
+   0.0
+  ]
+ },
+ "vlm winners": {
+  "MMMU_VAL": [
+   "R-4B",
+   "2025-08-11",
+   "InternVL3-78B",
+   "2025-04-14",
+   3.9,
+   89.6,
+   86.1
+  ],
+  "MMBench_TEST_CN_V11": [
+   "SAIL-VL-1.6-8B",
+   "2025-04-24",
+   "InternVL3-78B",
+   "2025-04-14",
+   0.3,
+   95.2,
+   94.9
+  ],
+  "MMBench_TEST_EN_V11": [
+   "Ola-7b",
+   "2025-02-05",
+   "Qwen2.5-VL-72B",
+   "2025-02-02",
+   0.1,
+   96.8,
+   94.2
+  ],
+  "AI2D": [
+   "SAIL-VL-1.5-8B",
+   "2025-04-23",
+   "InternVL3-78B",
+   "2025-04-14",
+   0.3,
+   97.4,
+   96.4
+  ],
+  "MathVista": [
+   "R-4B",
+   "2025-08-11",
+   "Kimi-VL-A3B-Thinking-2506",
+   "2025-07-02",
+   1.3,
+   98.1,
+   97.4
+  ],
+  "MMStar": [
+   "R-4B",
+   "2025-08-11",
+   "InternVL3-78B",
+   "2025-04-14",
+   3.9,
+   98.9,
+   96.5
+  ],
+  "MMVet": [
+   "InternVL3-8B",
+   "2025-04-14",
+   "InternVL3-38B",
+   "2025-04-14",
+   0.0,
+   102.1,
+   102.1
+  ],
+  "OCRBench": [
+   "Ovis2-4B",
+   "2025-02-18",
+   "InternVL2.5-78B-MPO",
+   "2024-12-29",
+   1.7,
+   100.2,
+   97.0
+  ],
+  "HallusionBench": [
+   "MiMo-VL-7B",
+   "2025-07-02",
+   "Kimi-VL-A3B-Thinking-2506",
+   "2025-07-02",
+   0.0,
+   106.7,
+   106.7
+  ]
+ },
+ "text all": {
+  "small": 291,
+  "larger": 153,
+  "best": {
+   "IFEval": 91.9,
+   "BBH": 94.6,
+   "MATH": 88.7,
+   "GPQA": 86.8,
+   "MUSR": 94.2,
+   "MMLU-Pro": 75.5
+  },
+  "top3": {
+   "IFEval": 91.3,
+   "BBH": 89.1,
+   "MATH": 88.7,
+   "GPQA": 87.6,
+   "MUSR": 96.8,
+   "MMLU-Pro": 76.3
+  },
+  "contrast": [
+   12.76,
+   5.43,
+   21.27,
+   0.0
+  ]
+ },
+ "text 2024": {
+  "small": 183,
+  "larger": 104,
+  "best": {
+   "IFEval": 91.9,
+   "BBH": 94.6,
+   "MATH": 92.9,
+   "GPQA": 86.8,
+   "MUSR": 95.9,
+   "MMLU-Pro": 75.5
+  },
+  "top3": {
+   "IFEval": 91.3,
+   "BBH": 89.1,
+   "MATH": 80.6,
+   "GPQA": 87.6,
+   "MUSR": 94.3,
+   "MMLU-Pro": 76.3
+  },
+  "contrast": [
+   12.76,
+   5.92,
+   20.8,
+   0.0
+  ]
+ },
+ "text 2025": {
+  "small": 14,
+  "larger": 11,
+  "best": {
+   "IFEval": 88.5,
+   "BBH": 87.7,
+   "MATH": 88.7,
+   "GPQA": 81.4,
+   "MUSR": 85.0,
+   "MMLU-Pro": 77.3
+  },
+  "top3": {
+   "IFEval": 107.9,
+   "BBH": 85.8,
+   "MATH": 88.5,
+   "GPQA": 81.4,
+   "MUSR": 90.4,
+   "MMLU-Pro": 76.8
+  },
+  "contrast": [
+   9.02,
+   0.81,
+   17.77,
+   0.0
+  ]
+ },
+ "text no thinking models": {
+  "small": 291,
+  "larger": 153,
+  "best": {
+   "IFEval": 91.9,
+   "BBH": 94.6,
+   "MATH": 88.7,
+   "GPQA": 86.8,
+   "MUSR": 94.2,
+   "MMLU-Pro": 75.5
+  },
+  "top3": {
+   "IFEval": 91.3,
+   "BBH": 89.1,
+   "MATH": 88.7,
+   "GPQA": 87.6,
+   "MUSR": 96.8,
+   "MMLU-Pro": 76.3
+  },
+  "contrast": [
+   12.76,
+   5.43,
+   21.27,
+   0.0
+  ]
+ },
+ "text winners": {
+  "IFEval": [
+   "allenai/Llama-3.1-Tulu-3-8B",
+   "2024-11-20",
+   "meta-llama/Llama-3.3-70B-Instruct",
+   "2024-11-26",
+   -0.2,
+   91.9,
+   91.9
+  ],
+  "BBH": [
+   "internlm/internlm2_5-7b-chat",
+   "2024-06-27",
+   "internlm/internlm2_5-20b-chat",
+   "2024-07-30",
+   -1.1,
+   94.6,
+   94.6
+  ],
+  "MATH": [
+   "nvidia/AceMath-7B-Instruct",
+   "2025-01-13",
+   "nvidia/AceMath-72B-Instruct",
+   "2025-01-14",
+   -0.0,
+   88.7,
+   88.7
+  ],
+  "GPQA": [
+   "01-ai/Yi-1.5-9B",
+   "2024-05-11",
+   "mistralai/Mistral-Large-Instruct-2411",
+   "2024-11-14",
+   -6.1,
+   86.8,
+   86.8
+  ],
+  "MUSR": [
+   "Intel/neural-chat-7b-v3",
+   "2023-10-25",
+   "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+   "2025-01-20",
+   -14.9,
+   94.2,
+   94.2
+  ],
+  "MMLU-Pro": [
+   "microsoft/Phi-3-small-8k-instruct",
+   "2024-05-07",
+   "Qwen/Qwen2.5-72B",
+   "2024-09-15",
+   -4.3,
+   75.5,
+   75.5
+  ]
+ }
+}

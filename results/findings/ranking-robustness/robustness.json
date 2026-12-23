@@ -1,0 +1,2374 @@
+{
+ "items": [
+  {
+   "n": 22,
+   "tau": 0.9047619047619048,
+   "tau_lo": 0.8354978354978355,
+   "tau_hi": 0.9567099567099567,
+   "top1": 0.343,
+   "top3": 0.7473333333333333,
+   "ranks": [
+    {
+     "model": "facebook/mask2former-swin-large-ade-panoptic",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "facebook/mask2former-swin-large-ade-semantic",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "microsoft/beit-large-finetuned-ade-640-640",
+     "rank": 3,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "facebook/maskformer-swin-base-ade",
+     "rank": 4,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "facebook/mask2former-swin-base-IN21k-ade-semantic",
+     "rank": 5,
+     "lo": 2.0,
+     "hi": 7.0
+    },
+    {
+     "model": "nvidia/segformer-b5-finetuned-ade-640-640",
+     "rank": 6,
+     "lo": 5.0,
+     "hi": 9.0
+    },
+    {
+     "model": "nvidia/segformer-b4-finetuned-ade-512-512",
+     "rank": 7,
+     "lo": 5.0,
+     "hi": 10.0
+    },
+    {
+     "model": "facebook/mask2former-swin-base-ade-semantic",
+     "rank": 8,
+     "lo": 6.0,
+     "hi": 12.0
+    },
+    {
+     "model": "facebook/mask2former-swin-small-ade-semantic",
+     "rank": 9,
+     "lo": 6.0,
+     "hi": 13.0
+    },
+    {
+     "model": "openmmlab/upernet-convnext-base",
+     "rank": 10,
+     "lo": 7.0,
+     "hi": 13.0
+    },
+    {
+     "model": "openmmlab/upernet-convnext-small",
+     "rank": 11,
+     "lo": 8.0,
+     "hi": 15.0
+    },
+    {
+     "model": "Intel/dpt-large-ade",
+     "rank": 12,
+     "lo": 9.0,
+     "hi": 16.0
+    },
+    {
+     "model": "facebook/mask2former-swin-tiny-ade-semantic",
+     "rank": 13,
+     "lo": 9.0,
+     "hi": 16.0
+    },
+    {
+     "model": "nvidia/segformer-b2-finetuned-ade-512-512",
+     "rank": 14,
+     "lo": 10.0,
+     "hi": 16.0
+    },
+    {
+     "model": "facebook/maskformer-swin-tiny-ade",
+     "rank": 15,
+     "lo": 11.0,
+     "hi": 17.0
+    },
+    {
+     "model": "nvidia/segformer-b3-finetuned-ade-512-512",
+     "rank": 16,
+     "lo": 13.0,
+     "hi": 18.0
+    },
+    {
+     "model": "openmmlab/upernet-convnext-tiny",
+     "rank": 17,
+     "lo": 15.0,
+     "hi": 18.0
+    },
+    {
+     "model": "openmmlab/upernet-swin-tiny",
+     "rank": 18,
+     "lo": 16.0,
+     "hi": 18.0
+    },
+    {
+     "model": "microsoft/beit-base-finetuned-ade-640-640",
+     "rank": 19,
+     "lo": 19.0,
+     "hi": 19.0
+    },
+    {
+     "model": "nvidia/segformer-b1-finetuned-ade-512-512",
+     "rank": 20,
+     "lo": 20.0,
+     "hi": 20.0
+    },
+    {
+     "model": "nvidia/segformer-b0-finetuned-ade-512-512",
+     "rank": 21,
+     "lo": 21.0,
+     "hi": 21.0
+    },
+    {
+     "model": "Xpitfire/segformer-finetuned-segments-cmp-facade",
+     "rank": 22,
+     "lo": 22.0,
+     "hi": 22.0
+    }
+   ],
+   "metric": "ade20k_miou",
+   "label": "ADE20K IoU*",
+   "items": 500,
+   "kind": "items",
+   "rank_width_median": 4.5,
+   "best": "facebook/mask2former-swin-large-ade-panoptic",
+   "best_share": 0.343
+  },
+  {
+   "n": 14,
+   "tau": 0.8241758241758241,
+   "tau_lo": 0.6483516483516484,
+   "tau_hi": 0.9346153846153842,
+   "top1": 0.908,
+   "top3": 0.7909999999999998,
+   "ranks": [
+    {
+     "model": "SG161222/RealVisXL_V5.0",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 2.0
+    },
+    {
+     "model": "segmind/SSD-1B",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 4.0
+    },
+    {
+     "model": "segmind/Segmind-Vega",
+     "rank": 3,
+     "lo": 2.0,
+     "hi": 9.0
+    },
+    {
+     "model": "stabilityai/stable-diffusion-xl-base-1.0",
+     "rank": 4,
+     "lo": 2.0,
+     "hi": 7.0
+    },
+    {
+     "model": "Efficient-Large-Model/Sana_600M_512px_diffusers",
+     "rank": 5,
+     "lo": 3.0,
+     "hi": 8.024999999999977
+    },
+    {
+     "model": "stabilityai/sdxl-turbo",
+     "rank": 6,
+     "lo": 3.0,
+     "hi": 10.0
+    },
+    {
+     "model": "OFA-Sys/small-stable-diffusion-v0",
+     "rank": 7,
+     "lo": 3.0,
+     "hi": 11.0
+    },
+    {
+     "model": "CompVis/stable-diffusion-v1-4",
+     "rank": 8,
+     "lo": 4.0,
+     "hi": 11.0
+    },
+    {
+     "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+     "rank": 9,
+     "lo": 3.0,
+     "hi": 12.0
+    },
+    {
+     "model": "segmind/tiny-sd",
+     "rank": 10,
+     "lo": 6.0,
+     "hi": 12.0
+    },
+    {
+     "model": "sd2-community/stable-diffusion-2-1-base",
+     "rank": 11,
+     "lo": 7.0,
+     "hi": 12.0
+    },
+    {
+     "model": "stabilityai/sd-turbo",
+     "rank": 12,
+     "lo": 8.0,
+     "hi": 13.0
+    },
+    {
+     "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+     "rank": 13,
+     "lo": 12.0,
+     "hi": 13.0
+    },
+    {
+     "model": "Laxhar/noobai-XL-1.1",
+     "rank": 14,
+     "lo": 14.0,
+     "hi": 14.0
+    }
+   ],
+   "metric": "clipscore_parti",
+   "label": "CLIPScore (Parti)",
+   "items": 32,
+   "kind": "items",
+   "rank_width_median": 5.012499999999989,
+   "best": "SG161222/RealVisXL_V5.0",
+   "best_share": 0.908
+  },
+  {
+   "n": 5,
+   "tau": 0.8819171036881969,
+   "tau_lo": 0.47140452079103173,
+   "tau_hi": 1.0,
+   "top1": 0.729,
+   "top3": 0.8473333333333333,
+   "ranks": [
+    {
+     "model": "openbmb/VoxCPM2",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 3.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 4.0
+    },
+    {
+     "model": "openbmb/VoxCPM1.5",
+     "rank": 3,
+     "lo": 1.0,
+     "hi": 4.0
+    },
+    {
+     "model": "ResembleAI/chatterbox",
+     "rank": 4,
+     "lo": 1.0,
+     "hi": 4.0
+    },
+    {
+     "model": "coqui/XTTS-v2",
+     "rank": 5,
+     "lo": 5.0,
+     "hi": 5.0
+    }
+   ],
+   "metric": "clone_wer",
+   "label": "Clone WER",
+   "items": 40,
+   "kind": "items",
+   "rank_width_median": 3.0,
+   "best": "openbmb/VoxCPM2",
+   "best_share": 0.729
+  },
+  {
+   "n": 18,
+   "tau": 0.9470198675496688,
+   "tau_lo": 0.8807947019867549,
+   "tau_hi": 0.9867549668874173,
+   "top1": 0.463,
+   "top3": 0.804,
+   "ranks": [
+    {
+     "model": "jetjodh/sam3",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "facebook/sam2.1-hiera-base-plus",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 4.0
+    },
+    {
+     "model": "facebook/sam2.1-hiera-large",
+     "rank": 3,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "facebook/sam2-hiera-base-plus",
+     "rank": 4,
+     "lo": 1.0,
+     "hi": 6.0
+    },
+    {
+     "model": "facebook/sam2-hiera-large",
+     "rank": 5,
+     "lo": 3.0,
+     "hi": 8.0
+    },
+    {
+     "model": "facebook/sam2-hiera-small",
+     "rank": 6,
+     "lo": 4.0,
+     "hi": 8.0
+    },
+    {
+     "model": "facebook/sam2.1-hiera-small",
+     "rank": 7,
+     "lo": 5.0,
+     "hi": 9.0
+    },
+    {
+     "model": "facebook/sam2-hiera-tiny",
+     "rank": 8,
+     "lo": 6.0,
+     "hi": 9.0
+    },
+    {
+     "model": "facebook/sam-vit-large",
+     "rank": 9,
+     "lo": 6.0,
+     "hi": 10.0
+    },
+    {
+     "model": "facebook/sam2.1-hiera-tiny",
+     "rank": 10,
+     "lo": 9.0,
+     "hi": 10.0
+    },
+    {
+     "model": "facebook/sam-vit-base",
+     "rank": 11,
+     "lo": 11.0,
+     "hi": 11.0
+    },
+    {
+     "model": "Zigeng/SlimSAM-uniform-50",
+     "rank": 12,
+     "lo": 12.0,
+     "hi": 12.0
+    },
+    {
+     "model": "nielsr/slimsam-50-uniform",
+     "rank": 13,
+     "lo": 13.0,
+     "hi": 13.0
+    },
+    {
+     "model": "Zigeng/SlimSAM-uniform-77",
+     "rank": 14,
+     "lo": 14.0,
+     "hi": 14.0
+    },
+    {
+     "model": "nielsr/slimsam-77-uniform",
+     "rank": 15,
+     "lo": 15.0,
+     "hi": 15.0
+    },
+    {
+     "model": "syscv-community/sam-hq-vit-large",
+     "rank": 16,
+     "lo": 16.0,
+     "hi": 16.0
+    },
+    {
+     "model": "syscv-community/sam-hq-vit-base",
+     "rank": 17,
+     "lo": 17.0,
+     "hi": 17.0
+    },
+    {
+     "model": "vil-uob/sam3-litetext-s0",
+     "rank": 18,
+     "lo": 18.0,
+     "hi": 18.0
+    }
+   ],
+   "metric": "coco_box_miou",
+   "label": "COCO box IoU",
+   "items": 500,
+   "kind": "items",
+   "rank_width_median": 2.0,
+   "best": "jetjodh/sam3",
+   "best_share": 0.463
+  },
+  {
+   "n": 58,
+   "tau": 0.898418491484185,
+   "tau_lo": 0.8404223593917426,
+   "tau_hi": 0.937108689829058,
+   "top1": 0.399,
+   "top3": 0.7613333333333333,
+   "ranks": [
+    {
+     "model": "Qwen/Qwen3-ASR-1.7B",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "ibm-granite/granite-speech-3.3-2b",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 5.024999999999977
+    },
+    {
+     "model": "nvidia/parakeet-rnnt-1.1b",
+     "rank": 3,
+     "lo": 1.0,
+     "hi": 6.0
+    },
+    {
+     "model": "nvidia/canary-1b-flash",
+     "rank": 4,
+     "lo": 1.0,
+     "hi": 6.0
+    },
+    {
+     "model": "nvidia/parakeet-tdt-0.6b-v2",
+     "rank": 5,
+     "lo": 3.0,
+     "hi": 9.0
+    },
+    {
+     "model": "nectec/Pathumma-whisper-th-large-v3",
+     "rank": 6,
+     "lo": 2.0,
+     "hi": 10.0
+    },
+    {
+     "model": "nvidia/parakeet-rnnt-0.6b",
+     "rank": 7,
+     "lo": 4.0,
+     "hi": 11.0
+    },
+    {
+     "model": "nvidia/parakeet-tdt-0.6b-v3",
+     "rank": 8,
+     "lo": 7.0,
+     "hi": 17.0
+    },
+    {
+     "model": "nvidia/parakeet-ctc-1.1b",
+     "rank": 9,
+     "lo": 6.0,
+     "hi": 22.0
+    },
+    {
+     "model": "openai/whisper-large-v3",
+     "rank": 10,
+     "lo": 5.0,
+     "hi": 24.0
+    },
+    {
+     "model": "facebook/wav2vec2-large-960h-lv60-self",
+     "rank": 11,
+     "lo": 7.0,
+     "hi": 19.0
+    },
+    {
+     "model": "nvidia/canary-180m-flash",
+     "rank": 12,
+     "lo": 6.0,
+     "hi": 19.0
+    },
+    {
+     "model": "nvidia/parakeet-ctc-0.6b",
+     "rank": 13,
+     "lo": 8.0,
+     "hi": 20.0
+    },
+    {
+     "model": "nvidia/canary-1b-v2",
+     "rank": 14,
+     "lo": 9.0,
+     "hi": 22.0
+    },
+    {
+     "model": "facebook/wav2vec2-conformer-rope-large-960h-ft",
+     "rank": 15,
+     "lo": 8.0,
+     "hi": 23.0
+    },
+    {
+     "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+     "rank": 16,
+     "lo": 8.0,
+     "hi": 24.0
+    },
+    {
+     "model": "Systran/faster-whisper-large-v3",
+     "rank": 17,
+     "lo": 7.0,
+     "hi": 28.0
+    },
+    {
+     "model": "facebook/hubert-large-ls960-ft",
+     "rank": 18,
+     "lo": 13.0,
+     "hi": 27.0
+    },
+    {
+     "model": "openai/whisper-large-v2",
+     "rank": 19,
+     "lo": 11.975000000000001,
+     "hi": 28.0
+    },
+    {
+     "model": "distil-whisper/distil-large-v3",
+     "rank": 20,
+     "lo": 15.0,
+     "hi": 27.0
+    },
+    {
+     "model": "Systran/faster-whisper-large-v2",
+     "rank": 21,
+     "lo": 13.0,
+     "hi": 29.0
+    },
+    {
+     "model": "Systran/faster-distil-whisper-large-v3",
+     "rank": 22,
+     "lo": 16.0,
+     "hi": 27.024999999999977
+    },
+    {
+     "model": "openai/whisper-large",
+     "rank": 23,
+     "lo": 13.0,
+     "hi": 29.0
+    },
+    {
+     "model": "distil-whisper/distil-large-v3.5-ct2",
+     "rank": 24,
+     "lo": 17.0,
+     "hi": 28.0
+    },
+    {
+     "model": "distil-whisper/distil-large-v3.5",
+     "rank": 25,
+     "lo": 18.0,
+     "hi": 28.0
+    },
+    {
+     "model": "openai/whisper-large-v3-turbo",
+     "rank": 26,
+     "lo": 9.975000000000001,
+     "hi": 38.0
+    },
+    {
+     "model": "unsloth/whisper-large-v3-turbo",
+     "rank": 27,
+     "lo": 9.0,
+     "hi": 39.0
+    },
+    {
+     "model": "facebook/wav2vec2-large-robust-ft-libri-960h",
+     "rank": 28,
+     "lo": 21.0,
+     "hi": 35.0
+    },
+    {
+     "model": "facebook/wav2vec2-large-960h",
+     "rank": 29,
+     "lo": 25.0,
+     "hi": 39.0
+    },
+    {
+     "model": "facebook/data2vec-audio-base-960h",
+     "rank": 30,
+     "lo": 26.0,
+     "hi": 38.0
+    },
+    {
+     "model": "distil-whisper/distil-large-v2",
+     "rank": 31,
+     "lo": 26.0,
+     "hi": 38.0
+    },
+    {
+     "model": "Oriserve/Whisper-Hindi2Hinglish-Prime",
+     "rank": 32,
+     "lo": 26.0,
+     "hi": 39.0
+    },
+    {
+     "model": "Systran/faster-whisper-small.en",
+     "rank": 33,
+     "lo": 27.0,
+     "hi": 38.0
+    },
+    {
+     "model": "openai/whisper-small.en",
+     "rank": 34,
+     "lo": 27.0,
+     "hi": 40.0
+    },
+    {
+     "model": "Systran/faster-whisper-medium",
+     "rank": 35,
+     "lo": 28.0,
+     "hi": 41.02499999999998
+    },
+    {
+     "model": "guillaumekln/faster-whisper-medium",
+     "rank": 36,
+     "lo": 27.975,
+     "hi": 41.0
+    },
+    {
+     "model": "kotoba-tech/kotoba-whisper-bilingual-v1.0",
+     "rank": 37,
+     "lo": 24.0,
+     "hi": 46.0
+    },
+    {
+     "model": "openai/whisper-medium",
+     "rank": 38,
+     "lo": 29.0,
+     "hi": 43.0
+    },
+    {
+     "model": "openai/whisper-medium.en",
+     "rank": 39,
+     "lo": 26.0,
+     "hi": 47.0
+    },
+    {
+     "model": "facebook/wav2vec2-base-960h",
+     "rank": 40,
+     "lo": 33.0,
+     "hi": 45.0
+    },
+    {
+     "model": "nyralabs/CrisperWhisper",
+     "rank": 41,
+     "lo": 35.0,
+     "hi": 47.0
+    },
+    {
+     "model": "distil-whisper/distil-small.en",
+     "rank": 42,
+     "lo": 38.0,
+     "hi": 47.0
+    },
+    {
+     "model": "distil-whisper/distil-medium.en",
+     "rank": 43,
+     "lo": 38.0,
+     "hi": 47.0
+    },
+    {
+     "model": "openai/whisper-small",
+     "rank": 44,
+     "lo": 38.0,
+     "hi": 48.0
+    },
+    {
+     "model": "Systran/faster-whisper-small",
+     "rank": 45,
+     "lo": 39.0,
+     "hi": 47.0
+    },
+    {
+     "model": "guillaumekln/faster-whisper-small",
+     "rank": 46,
+     "lo": 39.0,
+     "hi": 48.0
+    },
+    {
+     "model": "TheirStory/whisper-medium-zulu",
+     "rank": 47,
+     "lo": 38.0,
+     "hi": 50.0
+    },
+    {
+     "model": "Oriserve/Whisper-Hindi2Hinglish-Apex",
+     "rank": 48,
+     "lo": 43.0,
+     "hi": 50.0
+    },
+    {
+     "model": "openai/whisper-base.en",
+     "rank": 49,
+     "lo": 48.0,
+     "hi": 50.0
+    },
+    {
+     "model": "Systran/faster-whisper-base.en",
+     "rank": 50,
+     "lo": 49.0,
+     "hi": 54.0
+    },
+    {
+     "model": "openai/whisper-base",
+     "rank": 51,
+     "lo": 48.0,
+     "hi": 51.0
+    },
+    {
+     "model": "Systran/faster-whisper-base",
+     "rank": 52,
+     "lo": 50.0,
+     "hi": 52.0
+    },
+    {
+     "model": "openai/whisper-tiny.en",
+     "rank": 53,
+     "lo": 52.0,
+     "hi": 53.0
+    },
+    {
+     "model": "Systran/faster-whisper-tiny.en",
+     "rank": 54,
+     "lo": 53.0,
+     "hi": 55.0
+    },
+    {
+     "model": "jonatasgrosman/wav2vec2-large-xlsr-53-english",
+     "rank": 55,
+     "lo": 54.0,
+     "hi": 56.0
+    },
+    {
+     "model": "hf-audio/wav2vec2-bert-CV16-en",
+     "rank": 56,
+     "lo": 55.0,
+     "hi": 58.0
+    },
+    {
+     "model": "openai/whisper-tiny",
+     "rank": 57,
+     "lo": 56.0,
+     "hi": 58.0
+    },
+    {
+     "model": "Systran/faster-whisper-tiny",
+     "rank": 58,
+     "lo": 56.0,
+     "hi": 58.0
+    }
+   ],
+   "metric": "librispeech_clean_wer",
+   "label": "LibriSpeech WER",
+   "items": 500,
+   "kind": "items",
+   "rank_width_median": 12.0,
+   "best": "Qwen/Qwen3-ASR-1.7B",
+   "best_share": 0.399
+  },
+  {
+   "n": 25,
+   "tau": 0.9,
+   "tau_lo": 0.8466666666666667,
+   "tau_hi": 0.9466666666666667,
+   "top1": 0.545,
+   "top3": 0.7533333333333333,
+   "ranks": [
+    {
+     "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 4.0
+    },
+    {
+     "model": "jinaai/jina-reranker-v2-base-multilingual",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "ibm-granite/granite-embedding-reranker-english-r2",
+     "rank": 3,
+     "lo": 1.0,
+     "hi": 6.0
+    },
+    {
+     "model": "Alibaba-NLP/gte-reranker-modernbert-base",
+     "rank": 4,
+     "lo": 1.0,
+     "hi": 7.0
+    },
+    {
+     "model": "hindsight-ai/hs-rerank-1",
+     "rank": 5,
+     "lo": 2.0,
+     "hi": 8.0
+    },
+    {
+     "model": "jinaai/jina-reranker-v1-turbo-en",
+     "rank": 6,
+     "lo": 4.0,
+     "hi": 11.0
+    },
+    {
+     "model": "Alibaba-NLP/gte-multilingual-reranker-base",
+     "rank": 7,
+     "lo": 4.0,
+     "hi": 12.0
+    },
+    {
+     "model": "BAAI/bge-reranker-large",
+     "rank": 8,
+     "lo": 5.0,
+     "hi": 11.0
+    },
+    {
+     "model": "nlpai-lab/KURE-Reranker-nano",
+     "rank": 9,
+     "lo": 5.0,
+     "hi": 12.0
+    },
+    {
+     "model": "mixedbread-ai/mxbai-rerank-base-v1",
+     "rank": 10,
+     "lo": 5.0,
+     "hi": 13.0
+    },
+    {
+     "model": "jinaai/jina-reranker-v1-tiny-en",
+     "rank": 11,
+     "lo": 8.0,
+     "hi": 13.0
+    },
+    {
+     "model": "BAAI/bge-reranker-v2-m3",
+     "rank": 12,
+     "lo": 8.0,
+     "hi": 13.0
+    },
+    {
+     "model": "NeuML/biomedbert-base-reranker",
+     "rank": 13,
+     "lo": 8.0,
+     "hi": 14.0
+    },
+    {
+     "model": "BAAI/bge-reranker-base",
+     "rank": 14,
+     "lo": 13.0,
+     "hi": 19.0
+    },
+    {
+     "model": "mixedbread-ai/mxbai-rerank-xsmall-v1",
+     "rank": 15,
+     "lo": 14.0,
+     "hi": 19.0
+    },
+    {
+     "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+     "rank": 16,
+     "lo": 14.0,
+     "hi": 18.0
+    },
+    {
+     "model": "tomaarsen/reranker-ModernBERT-large-gooaq-bce",
+     "rank": 17,
+     "lo": 14.0,
+     "hi": 20.0
+    },
+    {
+     "model": "cross-encoder/ms-marco-MiniLM-L12-v2",
+     "rank": 18,
+     "lo": 16.0,
+     "hi": 20.0
+    },
+    {
+     "model": "cross-encoder/ms-marco-TinyBERT-L2-v2",
+     "rank": 19,
+     "lo": 16.0,
+     "hi": 21.0
+    },
+    {
+     "model": "cross-encoder/ms-marco-electra-base",
+     "rank": 20,
+     "lo": 16.0,
+     "hi": 21.0
+    },
+    {
+     "model": "redis/langcache-reranker-v2-mnrl",
+     "rank": 21,
+     "lo": 19.0,
+     "hi": 22.0
+    },
+    {
+     "model": "2013khansohail/cartographer-ecommerce-reranker-MiniLM-L6-v2",
+     "rank": 22,
+     "lo": 21.0,
+     "hi": 22.0
+    },
+    {
+     "model": "cross-encoder/stsb-TinyBERT-L4",
+     "rank": 23,
+     "lo": 23.0,
+     "hi": 23.0
+    },
+    {
+     "model": "thebajajra/RexReranker-base",
+     "rank": 24,
+     "lo": 24.0,
+     "hi": 24.0
+    },
+    {
+     "model": "AQ-MedAI/Diver-Retriever-0.6B",
+     "rank": 25,
+     "lo": 25.0,
+     "hi": 25.0
+    }
+   ],
+   "metric": "rerank_ndcg10",
+   "label": "Rerank nDCG@10",
+   "items": 623,
+   "kind": "items",
+   "rank_width_median": 5.0,
+   "best": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
+   "best_share": 0.545
+  },
+  {
+   "n": 5,
+   "tau": 1.0,
+   "tau_lo": 0.6,
+   "tau_hi": 1.0,
+   "top1": 0.735,
+   "top3": 0.9166666666666665,
+   "ranks": [
+    {
+     "model": "openbmb/VoxCPM1.5",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 2.0
+    },
+    {
+     "model": "openbmb/VoxCPM2",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 3.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+     "rank": 3,
+     "lo": 1.9750000000000014,
+     "hi": 4.0
+    },
+    {
+     "model": "ResembleAI/chatterbox",
+     "rank": 4,
+     "lo": 3.0,
+     "hi": 4.0
+    },
+    {
+     "model": "coqui/XTTS-v2",
+     "rank": 5,
+     "lo": 5.0,
+     "hi": 5.0
+    }
+   ],
+   "metric": "speaker_sim",
+   "label": "Speaker sim.",
+   "items": 40,
+   "kind": "items",
+   "rank_width_median": 1.0,
+   "best": "openbmb/VoxCPM1.5",
+   "best_share": 0.735
+  },
+  {
+   "n": 27,
+   "tau": 0.8712020700326569,
+   "tau_lo": 0.7976205836646014,
+   "tau_hi": 0.92778303232201,
+   "top1": 0.483,
+   "top3": 0.7436666666666665,
+   "ranks": [
+    {
+     "model": "KittenML/kitten-tts-2",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "kyutai/pocket-tts",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 5.0
+    },
+    {
+     "model": "KittenML/kitten-tts-nano-0.8-fp32",
+     "rank": 3,
+     "lo": 1.0,
+     "hi": 10.0
+    },
+    {
+     "model": "KittenML/kitten-tts-mini-0.8",
+     "rank": 4,
+     "lo": 1.0,
+     "hi": 7.0
+    },
+    {
+     "model": "openbmb/VoxCPM1.5",
+     "rank": 5,
+     "lo": 1.0,
+     "hi": 13.0
+    },
+    {
+     "model": "KittenML/kitten-tts-2-nano",
+     "rank": 6,
+     "lo": 3.0,
+     "hi": 12.0
+    },
+    {
+     "model": "KittenML/kitten-tts-2-mini",
+     "rank": 7,
+     "lo": 4.0,
+     "hi": 13.0
+    },
+    {
+     "model": "KittenML/kitten-tts-2-pico",
+     "rank": 8,
+     "lo": 4.0,
+     "hi": 14.0
+    },
+    {
+     "model": "microsoft/speecht5_tts",
+     "rank": 9,
+     "lo": 3.0,
+     "hi": 14.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+     "rank": 10,
+     "lo": 4.0,
+     "hi": 14.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+     "rank": 11,
+     "lo": 4.0,
+     "hi": 15.0
+    },
+    {
+     "model": "hexgrad/Kokoro-82M",
+     "rank": 12,
+     "lo": 6.0,
+     "hi": 14.0
+    },
+    {
+     "model": "SWivid/F5-TTS",
+     "rank": 13,
+     "lo": 6.0,
+     "hi": 15.0
+    },
+    {
+     "model": "openbmb/VoxCPM2",
+     "rank": 14,
+     "lo": 6.0,
+     "hi": 17.0
+    },
+    {
+     "model": "ekwek/Soprano-1.1-80M",
+     "rank": 15,
+     "lo": 13.0,
+     "hi": 19.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+     "rank": 16,
+     "lo": 12.975000000000001,
+     "hi": 22.0
+    },
+    {
+     "model": "coqui/XTTS-v2",
+     "rank": 17,
+     "lo": 9.0,
+     "hi": 23.0
+    },
+    {
+     "model": "SWivid/E2-TTS",
+     "rank": 18,
+     "lo": 15.0,
+     "hi": 22.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+     "rank": 19,
+     "lo": 15.0,
+     "hi": 22.0
+    },
+    {
+     "model": "ResembleAI/chatterbox",
+     "rank": 20,
+     "lo": 15.0,
+     "hi": 23.0
+    },
+    {
+     "model": "parler-tts/parler-tts-mini-v1",
+     "rank": 21,
+     "lo": 17.0,
+     "hi": 23.0
+    },
+    {
+     "model": "suno/bark-small",
+     "rank": 22,
+     "lo": 18.0,
+     "hi": 23.0
+    },
+    {
+     "model": "parler-tts/parler_tts_mini_v0.1",
+     "rank": 23,
+     "lo": 18.0,
+     "hi": 24.0
+    },
+    {
+     "model": "facebook/mms-tts-eng",
+     "rank": 24,
+     "lo": 22.0,
+     "hi": 24.0
+    },
+    {
+     "model": "suno/bark",
+     "rank": 25,
+     "lo": 25.0,
+     "hi": 26.0
+    },
+    {
+     "model": "parler-tts/parler-tts-mini-multilingual-v1.1",
+     "rank": 26,
+     "lo": 25.0,
+     "hi": 26.0
+    },
+    {
+     "model": "parler-tts/parler-tts-mini-v1.1",
+     "rank": 27,
+     "lo": 27.0,
+     "hi": 27.0
+    }
+   ],
+   "metric": "tts_intel_wer",
+   "label": "TTS intellig. WER",
+   "items": 100,
+   "kind": "items",
+   "rank_width_median": 8.0,
+   "best": "KittenML/kitten-tts-2",
+   "best_share": 0.483
+  },
+  {
+   "n": 27,
+   "tau": 0.9601139601139601,
+   "tau_lo": 0.9259259259259259,
+   "tau_hi": 0.9886039886039886,
+   "top1": 0.583,
+   "top3": 1.0,
+   "ranks": [
+    {
+     "model": "hexgrad/Kokoro-82M",
+     "rank": 1,
+     "lo": 1.0,
+     "hi": 2.0
+    },
+    {
+     "model": "KittenML/kitten-tts-2",
+     "rank": 2,
+     "lo": 1.0,
+     "hi": 2.0
+    },
+    {
+     "model": "KittenML/kitten-tts-2-mini",
+     "rank": 3,
+     "lo": 3.0,
+     "hi": 3.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+     "rank": 4,
+     "lo": 4.0,
+     "hi": 4.0
+    },
+    {
+     "model": "KittenML/kitten-tts-2-nano",
+     "rank": 5,
+     "lo": 5.0,
+     "hi": 5.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+     "rank": 6,
+     "lo": 6.0,
+     "hi": 8.0
+    },
+    {
+     "model": "kyutai/pocket-tts",
+     "rank": 7,
+     "lo": 6.0,
+     "hi": 8.0
+    },
+    {
+     "model": "ResembleAI/chatterbox",
+     "rank": 8,
+     "lo": 6.0,
+     "hi": 8.0
+    },
+    {
+     "model": "KittenML/kitten-tts-2-pico",
+     "rank": 9,
+     "lo": 9.0,
+     "hi": 10.0
+    },
+    {
+     "model": "ekwek/Soprano-1.1-80M",
+     "rank": 10,
+     "lo": 9.0,
+     "hi": 11.0
+    },
+    {
+     "model": "parler-tts/parler-tts-mini-v1",
+     "rank": 11,
+     "lo": 10.0,
+     "hi": 13.0
+    },
+    {
+     "model": "facebook/mms-tts-eng",
+     "rank": 12,
+     "lo": 11.0,
+     "hi": 14.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+     "rank": 13,
+     "lo": 11.0,
+     "hi": 17.0
+    },
+    {
+     "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+     "rank": 14,
+     "lo": 12.0,
+     "hi": 17.0
+    },
+    {
+     "model": "openbmb/VoxCPM1.5",
+     "rank": 15,
+     "lo": 12.0,
+     "hi": 19.0
+    },
+    {
+     "model": "KittenML/kitten-tts-nano-0.8-fp32",
+     "rank": 16,
+     "lo": 14.0,
+     "hi": 19.0
+    },
+    {
+     "model": "KittenML/kitten-tts-mini-0.8",
+     "rank": 17,
+     "lo": 15.0,
+     "hi": 19.0
+    },
+    {
+     "model": "SWivid/F5-TTS",
+     "rank": 18,
+     "lo": 15.975000000000001,
+     "hi": 20.0
+    },
+    {
+     "model": "SWivid/E2-TTS",
+     "rank": 19,
+     "lo": 16.0,
+     "hi": 20.0
+    },
+    {
+     "model": "openbmb/VoxCPM2",
+     "rank": 20,
+     "lo": 15.0,
+     "hi": 21.0
+    },
+    {
+     "model": "microsoft/speecht5_tts",
+     "rank": 21,
+     "lo": 20.0,
+     "hi": 22.0
+    },
+    {
+     "model": "coqui/XTTS-v2",
+     "rank": 22,
+     "lo": 21.0,
+     "hi": 23.0
+    },
+    {
+     "model": "parler-tts/parler_tts_mini_v0.1",
+     "rank": 23,
+     "lo": 21.0,
+     "hi": 24.0
+    },
+    {
+     "model": "suno/bark",
+     "rank": 24,
+     "lo": 23.0,
+     "hi": 24.0
+    },
+    {
+     "model": "parler-tts/parler-tts-mini-multilingual-v1.1",
+     "rank": 25,
+     "lo": 25.0,
+     "hi": 25.0
+    },
+    {
+     "model": "suno/bark-small",
+     "rank": 26,
+     "lo": 26.0,
+     "hi": 26.0
+    },
+    {
+     "model": "parler-tts/parler-tts-mini-v1.1",
+     "rank": 27,
+     "lo": 27.0,
+     "hi": 27.0
+    }
+   ],
+   "metric": "tts_utmos",
+   "label": "UTMOS",
+   "items": 100,
+   "kind": "items",
+   "rank_width_median": 2.0,
+   "best": "hexgrad/Kokoro-82M",
+   "best_share": 0.583
+  }
+ ],
+ "published": [
+  {
+   "n": 31,
+   "tau": 0.9331896551724138,
+   "tau_lo": 0.897519400322613,
+   "tau_hi": 0.9622443570766477,
+   "top1": 0.499,
+   "top3": 0.8119999999999998,
+   "metric": "bigcodebench_complete",
+   "label": "BigCodeBench",
+   "items": 1140,
+   "kind": "binomial",
+   "best": "01-ai/Yi-Coder-9B-Chat",
+   "best_share": 0.499
+  },
+  {
+   "n": 214,
+   "tau": 0.926277213260758,
+   "tau_lo": 0.9167863964427417,
+   "tau_hi": 0.9350382257141836,
+   "top1": 0.587,
+   "top3": 0.7096666666666667,
+   "metric": "ifeval",
+   "label": "IFEval",
+   "items": 541,
+   "kind": "binomial",
+   "best": "allenai/Llama-3.1-Tulu-3-8B",
+   "best_share": 0.587
+  },
+  {
+   "n": 101,
+   "tau": 0.9623174236228556,
+   "tau_lo": 0.9519754477801925,
+   "tau_hi": 0.971974422609337,
+   "top1": 0.71,
+   "top3": 0.88,
+   "metric": "imagenet_top1",
+   "label": "ImageNet top-1",
+   "items": 50000,
+   "kind": "binomial",
+   "best": "timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
+   "best_share": 0.71
+  },
+  {
+   "n": 18,
+   "tau": 0.9607843137254902,
+   "tau_lo": 0.9215686274509803,
+   "tau_hi": 1.0,
+   "top1": 0.997,
+   "top3": 1.0,
+   "metric": "lmarena_text",
+   "label": "LMArena text",
+   "items": null,
+   "kind": "arena CI",
+   "best": "ibm-granite/granite-4.2-8b",
+   "best_share": 0.997
+  },
+  {
+   "n": 65,
+   "tau": 0.9340236477537829,
+   "tau_lo": 0.9167022834160525,
+   "tau_hi": 0.9503796710091471,
+   "top1": 0.631,
+   "top3": 0.905,
+   "metric": "mathvista",
+   "label": "MathVista",
+   "items": 1000,
+   "kind": "binomial",
+   "best": "YannQi/R-4B",
+   "best_share": 0.631
+  },
+  {
+   "n": 65,
+   "tau": 0.8945216092017341,
+   "tau_lo": 0.8665156280714947,
+   "tau_hi": 0.9176539861965823,
+   "top1": 0.853,
+   "top3": 0.8643333333333333,
+   "metric": "mmmu_val",
+   "label": "MMMU",
+   "items": 900,
+   "kind": "binomial",
+   "best": "YannQi/R-4B",
+   "best_share": 0.853
+  }
+ ],
+ "repeats": [
+  {
+   "n": 721,
+   "tau": 0.9940204430104553,
+   "tau_lo": 0.9935600672995564,
+   "tau_hi": 0.9944673531551532,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "LLM decode (tg128)",
+   "cv_median": 0.6291644446455161
+  },
+  {
+   "n": 721,
+   "tau": 0.9952284176119496,
+   "tau_lo": 0.9948043588412457,
+   "tau_hi": 0.9956022578728179,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "LLM prefill (pp512)",
+   "cv_median": 0.4219020002583118
+  },
+  {
+   "n": 68,
+   "tau": 0.9874863026116056,
+   "tau_lo": 0.9824351532330156,
+   "tau_hi": 0.9920983318700615,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "LLM decode @4k ctx",
+   "cv_median": 0.6401052089109482
+  },
+  {
+   "n": 337,
+   "tau": 0.990267597081085,
+   "tau_lo": 0.9889249734173514,
+   "tau_hi": 0.991645323832161,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "ASR speed (RTFx)",
+   "cv_median": 0.6580625247405097
+  },
+  {
+   "n": 637,
+   "tau": 0.9918939999802534,
+   "tau_lo": 0.9905807854341042,
+   "tau_hi": 0.992782599251602,
+   "top1": 1.0,
+   "top3": 0.8886666666666665,
+   "group": "Embedding batch",
+   "cv_median": 0.839185922972136
+  },
+  {
+   "n": 16,
+   "tau": 1.0,
+   "tau_lo": 0.9833333333333333,
+   "tau_hi": 1.0,
+   "top1": 0.898,
+   "top3": 1.0,
+   "group": "Embedding (GGUF pp512)",
+   "cv_median": 0.8252149116785991
+  }
+ ],
+ "quality_reruns": [
+  {
+   "metric": "rerank_ndcg10",
+   "label": "Rerank nDCG@10",
+   "n": 2,
+   "max_abs": 5.4012841091521935e-05,
+   "median_abs": 2.7006420545760967e-05,
+   "identical_items": 0.9839486356340289
+  },
+  {
+   "metric": "tts_intel_wer",
+   "label": "TTS intellig. WER",
+   "n": 2,
+   "max_abs": 0.0,
+   "median_abs": 0.0,
+   "identical_items": 0.0
+  }
+ ],
+ "hosts": [
+  {
+   "n": 65,
+   "tau": 0.8134615384615385,
+   "tau_lo": 0.7893990384615385,
+   "tau_hi": 0.8442307692307692,
+   "top1": 0.643,
+   "top3": 0.749,
+   "group": "LLM decode (tg128)",
+   "skus": 6,
+   "spread_median": 50.48378522062733
+  },
+  {
+   "n": 65,
+   "tau": 0.6836538461538462,
+   "tau_lo": 0.6192307692307693,
+   "tau_hi": 0.7451923076923077,
+   "top1": 0.113,
+   "top3": 0.479,
+   "group": "LLM prefill (pp512)",
+   "skus": 6,
+   "spread_median": 100.76591427846817
+  },
+  {
+   "n": 50,
+   "tau": 0.603265306122449,
+   "tau_lo": 0.5232653061224489,
+   "tau_hi": 0.688204081632653,
+   "top1": 0.096,
+   "top3": 0.36266666666666664,
+   "group": "LLM decode @4k ctx",
+   "skus": 6,
+   "spread_median": 62.235348708405226
+  },
+  {
+   "n": 141,
+   "tau": 0.7508611955420466,
+   "tau_lo": 0.7225886524822694,
+   "tau_hi": 0.7805521783181357,
+   "top1": 0.757,
+   "top3": 0.878,
+   "group": "ASR speed (RTFx)",
+   "skus": 5,
+   "spread_median": 56.16049716292893
+  },
+  {
+   "n": 112,
+   "tau": 0.786036036036036,
+   "tau_lo": 0.752895752895753,
+   "tau_hi": 0.8211068211068211,
+   "top1": 0.504,
+   "top3": 0.5286666666666666,
+   "group": "Embedding batch",
+   "skus": 4,
+   "spread_median": 113.53740505235615
+  },
+  {
+   "n": 11,
+   "tau": 0.8545454545454545,
+   "tau_lo": 0.7454545454545455,
+   "tau_hi": 0.9272727272727272,
+   "top1": 0.473,
+   "top3": 1.0,
+   "group": "Embedding (GGUF pp512)",
+   "skus": 3,
+   "spread_median": 155.43812908739386
+  }
+ ],
+ "sku_pairs": [
+  {
+   "n": 11,
+   "tau": 0.6727272727272727,
+   "tau_lo": 0.1834933973589436,
+   "tau_hi": 1.0,
+   "top1": 1.0,
+   "top3": 1.0,
+   "a": "AMD EPYC 7763 64-Core Processor",
+   "b": "AMD EPYC 9V45 96-Core Processor"
+  },
+  {
+   "n": 24,
+   "tau": 0.7246376811594203,
+   "tau_lo": 0.562138844879735,
+   "tau_hi": 0.8550028805991645,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "a": "AMD EPYC 7763 64-Core Processor",
+   "b": "Intel(R) Xeon(R) 6975P-C"
+  },
+  {
+   "n": 16,
+   "tau": 0.8333333333333334,
+   "tau_lo": 0.5854914004914005,
+   "tau_hi": 0.9823008849557522,
+   "top1": 0.0,
+   "top3": 1.0,
+   "a": "AMD EPYC 9V45 96-Core Processor",
+   "b": "Intel(R) Xeon(R) 6975P-C"
+  },
+  {
+   "n": 19,
+   "tau": 0.8128654970760234,
+   "tau_lo": 0.6147182105704379,
+   "tau_hi": 0.9627329192546584,
+   "top1": 1.0,
+   "top3": 1.0,
+   "a": "AMD EPYC 9V74 80-Core Processor",
+   "b": "Intel(R) Xeon(R) 6975P-C"
+  },
+  {
+   "n": 11,
+   "tau": 1.0,
+   "tau_lo": 1.0,
+   "tau_hi": 1.0,
+   "top1": 1.0,
+   "top3": 1.0,
+   "a": "AMD EPYC 9V74 80-Core Processor",
+   "b": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+  }
+ ],
+ "sku_reruns": [
+  {
+   "n": 34,
+   "tau": 0.964349376114082,
+   "tau_lo": 0.9186615866309555,
+   "tau_hi": 0.9963369963369964,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "LLM decode (tg128)",
+   "diff_median": 2.6661409068082786
+  },
+  {
+   "n": 34,
+   "tau": 0.9500891265597148,
+   "tau_lo": 0.8933823529411765,
+   "tau_hi": 0.9852670349907919,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM prefill (pp512)",
+   "diff_median": 2.624040605912481
+  },
+  {
+   "n": 34,
+   "tau": 0.9536541889483066,
+   "tau_lo": 0.9012477148080439,
+   "tau_hi": 0.9890510948905109,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "LLM decode @4k ctx",
+   "diff_median": 1.5870375692391192
+  },
+  {
+   "n": 75,
+   "tau": 0.9120720720720721,
+   "tau_lo": 0.8592743107205867,
+   "tau_hi": 0.9562936852434935,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "ASR speed (RTFx)",
+   "diff_median": 2.6112992686398773
+  },
+  {
+   "n": 20,
+   "tau": 0.968421052631579,
+   "tau_lo": 0.8983050847457628,
+   "tau_hi": 1.0,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "Embedding batch",
+   "diff_median": 1.86648764561963
+  }
+ ],
+ "arch": [
+  {
+   "n": 95,
+   "tau": 0.7402015677491601,
+   "tau_lo": 0.6674923024870536,
+   "tau_hi": 0.7992318611805643,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM decode (tg128)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_ubuntu_arm64_4c",
+   "quality": false
+  },
+  {
+   "n": 82,
+   "tau": 0.6976814212586571,
+   "tau_lo": 0.6173235130242731,
+   "tau_hi": 0.7673902317001416,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM decode (tg128)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 76,
+   "tau": 0.7178947368421053,
+   "tau_lo": 0.6370106761565836,
+   "tau_hi": 0.7891061845817433,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM decode (tg128)",
+   "a": "gh_ubuntu_arm64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 111,
+   "tau": 0.5711711711711712,
+   "tau_lo": 0.4765319005832411,
+   "tau_hi": 0.6617196387626869,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM prefill (pp512)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_ubuntu_arm64_4c",
+   "quality": false
+  },
+  {
+   "n": 97,
+   "tau": 0.6443298969072165,
+   "tau_lo": 0.5563699246171931,
+   "tau_hi": 0.7234560633831785,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "LLM prefill (pp512)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 91,
+   "tau": 0.748962148962149,
+   "tau_lo": 0.6641665980287181,
+   "tau_hi": 0.8213248936333705,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM prefill (pp512)",
+   "a": "gh_ubuntu_arm64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 76,
+   "tau": 0.5817543859649122,
+   "tau_lo": 0.4356687149499404,
+   "tau_hi": 0.7147962758256601,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM decode @4k ctx",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_ubuntu_arm64_4c",
+   "quality": false
+  },
+  {
+   "n": 73,
+   "tau": 0.5570776255707762,
+   "tau_lo": 0.4186798521579507,
+   "tau_hi": 0.6739205859676175,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM decode @4k ctx",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 67,
+   "tau": 0.6879240162822252,
+   "tau_lo": 0.5687956235196765,
+   "tau_hi": 0.7716167655880102,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "LLM decode @4k ctx",
+   "a": "gh_ubuntu_arm64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 21,
+   "tau": 0.7333333333333333,
+   "tau_lo": 0.5720858208955223,
+   "tau_hi": 0.8667005076142132,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "ASR speed (RTFx)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_ubuntu_arm64_4c",
+   "quality": false
+  },
+  {
+   "n": 16,
+   "tau": 0.8333333333333334,
+   "tau_lo": 0.6426948051948053,
+   "tau_hi": 0.963302752293578,
+   "top1": 0.0,
+   "top3": 1.0,
+   "group": "ASR speed (RTFx)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 15,
+   "tau": 0.6,
+   "tau_lo": 0.3408915182755389,
+   "tau_hi": 0.8351348536915547,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "ASR speed (RTFx)",
+   "a": "gh_ubuntu_arm64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 16,
+   "tau": 0.8,
+   "tau_lo": 0.6,
+   "tau_hi": 0.962272967730559,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "Embedding (GGUF pp512)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_ubuntu_arm64_4c",
+   "quality": false
+  },
+  {
+   "n": 10,
+   "tau": 0.8666666666666667,
+   "tau_lo": 0.5897435897435898,
+   "tau_hi": 1.0,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "Embedding (GGUF pp512)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 10,
+   "tau": 0.8666666666666667,
+   "tau_lo": 0.5675675675675675,
+   "tau_hi": 1.0,
+   "top1": 1.0,
+   "top3": 1.0,
+   "group": "Embedding (GGUF pp512)",
+   "a": "gh_ubuntu_arm64_4c",
+   "b": "gh_macos_arm64",
+   "quality": false
+  },
+  {
+   "n": 19,
+   "tau": 0.9645645879599744,
+   "tau_lo": 0.8888541941549727,
+   "tau_hi": 1.0,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "ASR WER (200 utt.)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_ubuntu_arm64_4c",
+   "quality": true,
+   "mad": 0.020000000000000018
+  },
+  {
+   "n": 13,
+   "tau": 0.8421781695485042,
+   "tau_lo": 0.5356832298136647,
+   "tau_hi": 0.9929327736346234,
+   "top1": 1.0,
+   "top3": 0.6666666666666666,
+   "group": "ASR WER (200 utt.)",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_macos_arm64",
+   "quality": true,
+   "mad": 0.020000000000000018
+  },
+  {
+   "n": 10,
+   "tau": 0.847117449603021,
+   "tau_lo": 0.6111111111111112,
+   "tau_hi": 0.9753048303966928,
+   "top1": 0.0,
+   "top3": 0.6666666666666666,
+   "group": "ASR WER (200 utt.)",
+   "a": "gh_ubuntu_arm64_4c",
+   "b": "gh_macos_arm64",
+   "quality": true,
+   "mad": 0.010000000000000009
+  },
+  {
+   "n": 12,
+   "tau": 0.9090909090909091,
+   "tau_lo": 0.7418297197250132,
+   "tau_hi": 1.0,
+   "top1": 0.0,
+   "top3": 1.0,
+   "group": "Embedding nDCG@10",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_ubuntu_arm64_4c",
+   "quality": true,
+   "mad": 0.15000000000000568
+  },
+  {
+   "n": 10,
+   "tau": 0.8666666666666667,
+   "tau_lo": 0.5554166666666667,
+   "tau_hi": 1.0,
+   "top1": 0.0,
+   "top3": 1.0,
+   "group": "Embedding nDCG@10",
+   "a": "gh_ubuntu_x64_4c",
+   "b": "gh_macos_arm64",
+   "quality": true,
+   "mad": 0.134999999999998
+  },
+  {
+   "n": 10,
+   "tau": 0.8666666666666667,
+   "tau_lo": 0.6307894736842106,
+   "tau_hi": 1.0,
+   "top1": 0.0,
+   "top3": 1.0,
+   "group": "Embedding nDCG@10",
+   "a": "gh_ubuntu_arm64_4c",
+   "b": "gh_macos_arm64",
+   "quality": true,
+   "mad": 0.10749999999999482
+  }
+ ],
+ "reference": {
+  "invariance_reversals": 0,
+  "n_inv": 83,
+  "composite": [
+   {
+    "n": 12,
+    "tau": 0.9923953268977462,
+    "tau_lo": 0.9486832980505138,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "imagegen.t2i",
+    "ref": "second",
+    "ref_label": "2nd-best open",
+    "both": 0
+   },
+   {
+    "n": 12,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "imagegen.t2i",
+    "ref": "commercial",
+    "ref_label": "Best commercial",
+    "both": 0
+   },
+   {
+    "n": 12,
+    "tau": 0.9923953268977462,
+    "tau_lo": 0.9495469152507922,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "imagegen.t2i",
+    "ref": "top3",
+    "ref_label": "Mean of top 3",
+    "both": 0
+   },
+   {
+    "n": 12,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "imagegen.t2i",
+    "ref": "edge",
+    "ref_label": "Best edge model",
+    "both": 0
+   },
+   {
+    "n": 23,
+    "tau": 0.9920948616600791,
+    "tau_lo": 0.9510153897624624,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "speech.tts",
+    "ref": "second",
+    "ref_label": "2nd-best open",
+    "both": 23
+   },
+   {
+    "n": 23,
+    "tau": 0.9920948616600791,
+    "tau_lo": 0.9506172839506173,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "speech.tts",
+    "ref": "commercial",
+    "ref_label": "Best commercial",
+    "both": 23
+   },
+   {
+    "n": 23,
+    "tau": 0.9920948616600791,
+    "tau_lo": 0.950207468879668,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "speech.tts",
+    "ref": "top3",
+    "ref_label": "Mean of top 3",
+    "both": 23
+   },
+   {
+    "n": 23,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "speech.tts",
+    "ref": "edge",
+    "ref_label": "Best edge model",
+    "both": 23
+   },
+   {
+    "n": 6,
+    "tau": 0.9660917830792959,
+    "tau_lo": 0.8320502943378436,
+    "tau_hi": 1.0,
+    "top1": 0.0,
+    "top3": 1.0,
+    "sub": "speech.voice_cloning",
+    "ref": "second",
+    "ref_label": "2nd-best open",
+    "both": 6
+   },
+   {
+    "n": 6,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "speech.voice_cloning",
+    "ref": "commercial",
+    "ref_label": "Best commercial",
+    "both": 6
+   },
+   {
+    "n": 6,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "speech.voice_cloning",
+    "ref": "top3",
+    "ref_label": "Mean of top 3",
+    "both": 6
+   },
+   {
+    "n": 6,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "speech.voice_cloning",
+    "ref": "edge",
+    "ref_label": "Best edge model",
+    "both": 6
+   },
+   {
+    "n": 90,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "text.chat",
+    "ref": "second",
+    "ref_label": "2nd-best open",
+    "both": 3
+   },
+   {
+    "n": 90,
+    "tau": 0.9995004995004995,
+    "tau_lo": 0.9969643308879332,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "text.chat",
+    "ref": "commercial",
+    "ref_label": "Best commercial",
+    "both": 3
+   },
+   {
+    "n": 90,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "text.chat",
+    "ref": "top3",
+    "ref_label": "Mean of top 3",
+    "both": 3
+   },
+   {
+    "n": 90,
+    "tau": 0.9843886675996635,
+    "tau_lo": 0.9648546006568061,
+    "tau_hi": 0.9979814035688013,
+    "top1": 1.0,
+    "top3": 0.6666666666666666,
+    "sub": "text.chat",
+    "ref": "edge",
+    "ref_label": "Best edge model",
+    "both": 3
+   },
+   {
+    "n": 8,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "text.coding",
+    "ref": "second",
+    "ref_label": "2nd-best open",
+    "both": 0
+   },
+   {
+    "n": 8,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "text.coding",
+    "ref": "commercial",
+    "ref_label": "Best commercial",
+    "both": 0
+   },
+   {
+    "n": 8,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "text.coding",
+    "ref": "top3",
+    "ref_label": "Mean of top 3",
+    "both": 0
+   },
+   {
+    "n": 8,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "text.coding",
+    "ref": "edge",
+    "ref_label": "Best edge model",
+    "both": 0
+   },
+   {
+    "n": 37,
+    "tau": 0.9833848077616222,
+    "tau_lo": 0.9476034954373338,
+    "tau_hi": 1.0,
+    "top1": 0.0,
+    "top3": 0.6666666666666666,
+    "sub": "vision.segmentation",
+    "ref": "second",
+    "ref_label": "2nd-best open",
+    "both": 0
+   },
+   {
+    "n": 37,
+    "tau": 0.8338889399460717,
+    "tau_lo": 0.7226431925103312,
+    "tau_hi": 0.9265038374104174,
+    "top1": 0.0,
+    "top3": 0.0,
+    "sub": "vision.segmentation",
+    "ref": "commercial",
+    "ref_label": "Best commercial",
+    "both": 0
+   },
+   {
+    "n": 37,
+    "tau": 0.9803636562784835,
+    "tau_lo": 0.9416231321458907,
+    "tau_hi": 1.0,
+    "top1": 0.0,
+    "top3": 0.6666666666666666,
+    "sub": "vision.segmentation",
+    "ref": "top3",
+    "ref_label": "Mean of top 3",
+    "both": 0
+   },
+   {
+    "n": 37,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "sub": "vision.segmentation",
+    "ref": "edge",
+    "ref_label": "Best edge model",
+    "both": 0
+   }
+  ],
+  "order": [
+   {
+    "n": 8,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "ref": "second",
+    "ref_label": "2nd-best open",
+    "median_gap": 86.03031501364957,
+    "median_gap_base": 84.00861883159003,
+    "n_all": 21
+   },
+   {
+    "n": 8,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "ref": "commercial",
+    "ref_label": "Best commercial",
+    "median_gap": 85.68398817706786,
+    "median_gap_base": 84.00861883159003,
+    "n_all": 21
+   },
+   {
+    "n": 8,
+    "tau": 1.0,
+    "tau_lo": 1.0,
+    "tau_hi": 1.0,
+    "top1": 1.0,
+    "top3": 1.0,
+    "ref": "top3",
+    "ref_label": "Mean of top 3",
+    "median_gap": 85.5803686955042,
+    "median_gap_base": 84.00861883159003,
+    "n_all": 21
+   }
+  ]
+ },
+ "metric": [
+  {
+   "n": 22,
+   "tau": 0.4425173100960156,
+   "tau_lo": 0.18628309361838266,
+   "tau_hi": 0.7091206457094308,
+   "top1": 0.0,
+   "top3": 0.3333333333333333,
+   "a": "bigcodebench_complete",
+   "b": "ifeval",
+   "label": "BigCodeBench vs IFEval",
+   "same_sub": false
+  },
+  {
+   "n": 14,
+   "tau": 0.5384615384615384,
+   "tau_lo": 0.07312717770034843,
+   "tau_hi": 0.8827941176470584,
+   "top1": 0.0,
+   "top3": 1.0,
+   "a": "ifeval",
+   "b": "lmarena_text",
+   "label": "IFEval vs LMArena text",
+   "same_sub": true
+  },
+  {
+   "n": 65,
+   "tau": 0.5865905758504818,
+   "tau_lo": 0.43104929802219705,
+   "tau_hi": 0.7241504185798832,
+   "top1": 1.0,
+   "top3": 0.3333333333333333,
+   "a": "mathvista",
+   "b": "mmmu_val",
+   "label": "MathVista vs MMMU",
+   "same_sub": false
+  },
+  {
+   "n": 65,
+   "tau": 0.6949193555657944,
+   "tau_lo": 0.6044350662113491,
+   "tau_hi": 0.7777549595020253,
+   "top1": 0.0,
+   "top3": 0.0,
+   "a": "mathvista",
+   "b": "ocrbench",
+   "label": "MathVista vs OCRBench",
+   "same_sub": false
+  },
+  {
+   "n": 65,
+   "tau": 0.4521116217887251,
+   "tau_lo": 0.3064213466340525,
+   "tau_hi": 0.5775337342178825,
+   "top1": 0.0,
+   "top3": 0.0,
+   "a": "mmmu_val",
+   "b": "ocrbench",
+   "label": "MMMU vs OCRBench",
+   "same_sub": false
+  },
+  {
+   "n": 24,
+   "tau": 0.4817646590408716,
+   "tau_lo": 0.20182567819561148,
+   "tau_hi": 0.7067180938979668,
+   "top1": 0.0,
+   "top3": 0.3333333333333333,
+   "a": "tts_intel_wer",
+   "b": "tts_utmos",
+   "label": "TTS intellig. WER vs UTMOS",
+   "same_sub": true
+  }
+ ],
+ "ade_proxy": {
+  "n": 22,
+  "tau": 0.8874458874458875
+ }
+}

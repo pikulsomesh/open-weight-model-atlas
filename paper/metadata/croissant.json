@@ -49,12 +49,12 @@
  "@type": "sc:Dataset",
  "conformsTo": "http://mlcommons.org/croissant/1.0",
  "name": "open-weight-model-atlas",
- "description": "A versioned atlas, rebuilt weekly, of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 6,010 models (4,303 edge, 1,707 larger reference models), 10,891 quantized files and 1,772 load-time 8-bit settings (18,673 records in total), 63,460 compute-tier x model cells and 98 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 248, PUBLISHED 1,822; records with a MEASURED speed: 2,891). Not legal advice; scores compare models within a sub-area only.",
+ "description": "A versioned atlas, rebuilt weekly, of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 6,102 models (4,373 edge, 1,729 larger reference models), 11,033 quantized files and 1,802 load-time 8-bit settings (18,937 records in total), 64,700 compute-tier x model cells and 98 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 256, PUBLISHED 1,822; records with a MEASURED speed: 2,905). Not legal advice; scores compare models within a sub-area only.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "url": "https://github.com/pikulsomesh/open-weight-model-atlas",
  "version": "0.9.0-dev",
- "datePublished": "2026-12-22",
- "dateModified": "2026-12-22",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-23",
  "isLiveDataset": true,
  "inLanguage": "en",
  "keywords": [
@@ -76,10 +76,10 @@
    "@type": "cr:FileObject",
    "@id": "atlas.json",
    "name": "atlas.json",
-   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-22T13:23:42Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12). Compressed with gzip.",
+   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-23T03:29:41Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12). Compressed with gzip.",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json.gz",
    "encodingFormat": "application/json",
-   "sha256": "87af82298a4c4b2d4cd0547e46a92cf65773bd1918372d6c2293f913881d08b7"
+   "sha256": "ffa89984e166a843dd1f2073de6629a16e38435adacb06b95bf549f235aecc47"
   },
   {
    "@type": "cr:FileObject",
@@ -88,7 +88,7 @@
    "description": "atlas.json (same file and checksum), read for the references record set ($.references[*]). Compressed with gzip.",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json.gz",
    "encodingFormat": "application/json",
-   "sha256": "87af82298a4c4b2d4cd0547e46a92cf65773bd1918372d6c2293f913881d08b7"
+   "sha256": "ffa89984e166a843dd1f2073de6629a16e38435adacb06b95bf549f235aecc47"
   },
   {
    "@type": "cr:FileObject",
@@ -97,7 +97,7 @@
    "description": "atlas.json (same file and checksum), read for the cells record set ($.cells[*]). Compressed with gzip.",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json.gz",
    "encodingFormat": "application/json",
-   "sha256": "87af82298a4c4b2d4cd0547e46a92cf65773bd1918372d6c2293f913881d08b7"
+   "sha256": "ffa89984e166a843dd1f2073de6629a16e38435adacb06b95bf549f235aecc47"
   },
   {
    "@type": "cr:FileObject",
@@ -106,7 +106,7 @@
    "description": "atlas.json (same file and checksum), read for the records record set ($.records[*]). Compressed with gzip.",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json.gz",
    "encodingFormat": "application/json",
-   "sha256": "87af82298a4c4b2d4cd0547e46a92cf65773bd1918372d6c2293f913881d08b7"
+   "sha256": "ffa89984e166a843dd1f2073de6629a16e38435adacb06b95bf549f235aecc47"
   },
   {
    "@type": "cr:FileObject",
@@ -646,7 +646,7 @@
   "Manual Human Curation",
   "Experiments"
  ],
- "rai:dataCollectionTimeframe": "Weekly full refreshes, monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-22T13:23:42Z.",
+ "rai:dataCollectionTimeframe": "Weekly full refreshes, monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-23T03:29:41Z.",
  "rai:dataCollectionMissingData": "Missing benchmark values are never imputed. Scores with coverage below 0.5 are null. Sub-areas without a credible benchmark use a documented proxy metric. Speed for variants without a measurement is PREDICTED from a bandwidth model fitted on measured runs only, or null.",
  "rai:dataCollectionRawData": "Raw measurement rows (all repeats, machine spec, runtime version) are in data/measured/ and bench/ results; raw ingested source files are kept per run as CI artifacts.",
  "rai:dataPreprocessingProtocol": "Matching of benchmark entries to Hub repositories (auto-accept above a confidence threshold, human review below; precision audited on a 50-item sample), unit normalization, ratio-to-best normalization per sub-area and metric against the overall and commercial references, memory and fit estimates. Evidence levels propagate as the weakest input.",

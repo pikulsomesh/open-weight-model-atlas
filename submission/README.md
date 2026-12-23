@@ -1,5 +1,13 @@
 # Anonymous copies for double-blind review
 
+**Off since 2026-12-22.** The anonymous repository, website and anonymous.4open.science copy were removed. To use them again:
+
+1. Uncomment the triggers in `.github/workflows/anon-sync.yml`, and run it once.
+2. Make a new anonymous repository with `anon-org-host/setup.sh`, and a new anonymous.4open.science copy.
+3. Put their addresses under `placeholders` in `anonymize.yaml`.
+
+The rest of this page describes how it works when it is on.
+
 The anonymous copies are generated from `main`, so they hold the same code, data and results as this repository.
 
 | Copy | How it follows `main` |
