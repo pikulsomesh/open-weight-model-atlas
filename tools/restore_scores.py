@@ -236,7 +236,7 @@ def pick(rows: list[dict], names: list[list[str]], need: dict[Key, dict]) -> dic
 def check(pin: dict, web: Web, got: dict[Key, float], need: dict[Key, dict]) -> str:
     """Why a source does not give back the snapshot's scores, or "" when it does."""
     if set(got) != set(need):
-        return web.note or (f"{CHANGED}: {len(set(need) - set(got))} rows are missing" if got else "none of the rows were found")
+        return web.note or (f"{CHANGED}: {len(set(need) - set(got))} rows are missing" if got else "all rows are missing")
     if "digest" in pin:
         return "" if digest(got) == pin["digest"] else CHANGED
     return "" if web.seen == pin["sha256"] else "the file is not the pinned one"
