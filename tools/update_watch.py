@@ -7,7 +7,9 @@
 gate      live: stops while a full rebuild is running (its snapshot replaces the one a live run
           starts from) and, for scheduled runs, while a data PR waits for review (HOLD_DAYS at
           most, so that updates go on when nobody is there to review) or the weekly
-          rebuild is due within QUIET_H hours (the rebuild picks up the same models).
+          rebuild is due within QUIET_H hours (the rebuild picks up the same models). Also stops a
+          run that waited in the queue while the workflow file changed on main: its old steps would
+          run main's new scripts. The next run starts with both up to date.
           full: waits until live runs that already started have finished, so the rebuild starts
           from a main that holds every model they added.
 alert     one open issue per kind of update, assigned to the repository owner (GitHub emails the
@@ -186,11 +188,20 @@ def report(kind: str, reason: str | None, run_url: str) -> None:
         gh(f"issues/{n}/comments", "POST", {"body": text})
 
 
+def workflow_changed() -> bool:
+    """True if this run was queued with another version of the workflow file than the one on main now."""
+    path = f".github/workflows/{WORKFLOW}"
+    mine, main = (gh(f"contents/{path}?ref={ref}")["sha"] for ref in (os.environ["GITHUB_SHA"], "main"))
+    return mine != main
+
+
 def cmd_gate(a) -> int:
     me = os.environ.get("GITHUB_RUN_ID", "")
     if a.mode == "live":
         why = gate_live(main_runs(), gh("pulls?state=open&base=main&per_page=100"), me, a.forced,
                         datetime.now(timezone.utc))
+        if not why and workflow_changed():
+            why = "the update workflow changed while this run was queued; the next run uses the new version"
         output(go="false" if why else "true")
         if why:
             print(f"::{'error' if a.forced else 'warning'}::Live update not started: {why}")

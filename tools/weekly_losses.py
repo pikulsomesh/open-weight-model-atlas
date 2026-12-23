@@ -24,7 +24,7 @@ from tools.score_changes import compare, scores  # noqa: E402
 RENAMED = "renamed on the Hub to "   # pipeline/ingest_hf.py moved_reason
 
 LISTED = 20   # models named per task; the count is always complete
-FIRST_UNATTENDED = "2026-12-27"   # the first weekly rebuild (2026-12-26) is always reviewed
+FIRST_UNATTENDED = "2026-12-26"   # the trial rebuild before that Saturday is always reviewed
 MAX_DELETED = 25       # models gone from the Hub that may leave unattended; the changelog lists each one
 MAX_LOST_SCORES = 2    # per task, or MAX_LOST_SHARE of the task's scores if that is more
 MAX_LOST_SHARE = 0.1

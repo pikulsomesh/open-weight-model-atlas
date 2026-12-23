@@ -154,3 +154,20 @@ def test_token_problem():
 def test_review_alert_names_the_reason():
     why = uw.problem("full", {"publish": "success"}, "review", "text.chat loses 40 of 300 scores")
     assert "text.chat loses 40" in why and "2 days" in why
+
+
+def test_a_run_queued_with_an_old_workflow_stops(monkeypatch, tmp_path, capsys):
+    sha = {"old": "1", "main": "2"}
+    def gh(path, *_):
+        if path.startswith("contents/"):
+            return {"sha": sha[path.rsplit("=", 1)[1]]}
+        return {"workflow_runs": []} if path.startswith("actions/") else []
+    monkeypatch.setattr(uw, "gh", gh)
+    monkeypatch.setattr(uw, "full_is_due", lambda *_: False)
+    monkeypatch.setenv("GITHUB_SHA", "old")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "out"))
+    assert uw.main(["gate", "--mode", "live"]) == 0
+    assert (tmp_path / "out").read_text() == "go=false\n" and "workflow changed" in capsys.readouterr().out
+    sha["old"] = "2"
+    uw.main(["gate", "--mode", "live"])
+    assert (tmp_path / "out").read_text().endswith("go=true\n")

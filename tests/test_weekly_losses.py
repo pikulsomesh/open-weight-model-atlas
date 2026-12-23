@@ -43,7 +43,7 @@ def test_weekly_check():
     old = atlas(*(rec(f"a/m{i:02d}", 0.5) for i in range(40)))
     keep = [rec(f"a/m{i:02d}", 0.5) for i in range(1, 40)]
     assert holds(old, old, {}, day) == []
-    assert "always reviewed" in holds(old, old, {}, "2026-12-26")[0]
+    assert "always reviewed" in holds(old, old, {}, "2026-12-25")[0]
     assert "without a confirmed reason" in holds(old, atlas(*keep), {}, day)[0]
     deleted = {f"a/m{i:02d}": "deleted or made private on the Hub" for i in range(40)}
     assert holds(old, atlas(*keep), deleted, day) == []

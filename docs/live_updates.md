@@ -95,6 +95,8 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
 - A full rebuild waits for live runs that already started, so it starts from every model they added.
   Live runs do not start while a full rebuild is running, or (scheduled ones) while a `data-live/` or
   `data-refresh/` PR opened less than 2 days ago waits. The models wait for the next run.
+- A live run that was queued while `monthly-refresh.yml` changed on main stops at once, because its old steps
+  would run main's new scripts. The next run carries on.
 - Scheduled live runs also pause from 16 hours before the weekly rebuild until it has started, because a
   live run can wait hours for runners. The rebuild picks up the same models.
 - If main gets other data while a live run is building, that run is dropped and the next one picks
@@ -105,7 +107,7 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
   missing model is explained (renamed and there under its new name, or gone from the Hub, 25 at most; the
   changelog lists each one) and no task loses more than
   2 scores or 10% of its scores, whichever is more. Otherwise it waits for a person for 2 days; the next
-  rebuild tries again. The rebuild of 2026-12-26 always waits. The repository variable
+  rebuild tries again. Rebuilds before 2026-12-26 always wait. The repository variable
   `WEEKLY_AUTOMERGE=false` makes every weekly PR wait.
 - A failed run, or data waiting for review, opens an issue assigned to the repository owner ("Daily
   atlas update needs attention" or "Weekly atlas rebuild needs attention"). The next good run closes it.
