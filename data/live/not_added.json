@@ -1,0 +1,170 @@
+{
+ "77ethers/alpa-svara": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "Forgis/saturn-10m": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "Forgis/saturn-1m": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "Forgis/saturn-20m": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "OrangeJuicy/mind-eeg": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "Remtir/AksonOCR-Lite": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "ZhuYuhan/VideoJev-0.8B": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "ai-sage/GigaEdge-Enhance": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "bigai/GS1-0.8B": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "datalab-to/indra-tiny": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "dena-ai/Haas-ja-v1.0-dialogue": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "desert-ant-labs/groove": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "eltokh7/inkling-2-mini-decision": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "fishaudio/realtime1-mini-atd": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "iapp/OpenThai2.1-ASR-Streaming-20261202": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "inclusionAI/Duo-1.0-distill": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "inclusionAI/LingSante-Pulse-1.0": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "kakaocorp/kanana-2-audio-encoder-mediumplus": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "kakaocorp/kanana-2-audio-encoder-tiny": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "lion-ai/wilga": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "lombalo/persian-lombalo": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "nasa-compbio/NASA-BridgeRNA-Foundation-Model": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
+ "nurikw3/stt_kk_ru_fastconformer_kazmedspeech": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "third-intelligence/Haas-ja-v1.5": {
+  "first_tried": "2026-12-23",
+  "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ }
+}
