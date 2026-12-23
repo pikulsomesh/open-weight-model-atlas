@@ -1,12 +1,464 @@
-# License batch 30 (2026-12-22)
+# License batch 30 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `akhooli/arabic-sbert`
+## Family `breezeblue/breeze-tts-2`
 
-- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (18,181 downloads)
+- Representative repo: https://huggingface.co/BreezeBlue/Breeze-TTS-2 (18,631 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE
+
+```text
+BREEZEBLUE RESEARCH AND NON-COMMERCIAL LICENSE AGREEMENT
+
+Version 1.1
+Last Updated: September 1, 2026
+
+This BreezeBlue Research and Non-Commercial License Agreement (the
+"Agreement") is entered into between RESONIA, INC., doing business as
+BreezeBlue ("BreezeBlue," "Licensor," "we," or "us"), and the individual or
+entity accessing, using, modifying, or distributing any Model Materials
+("You," "Your," or "Licensee").
+
+By accessing, downloading, using, modifying, or distributing any portion of
+the Model Materials or a Derivative Model, You acknowledge that You have read,
+understood, and agreed to this Agreement. If You act on behalf of an entity,
+You represent that You have authority to bind that entity, and "You" includes
+both You and that entity.
+
+This Agreement permits research and non-commercial use of the Model Materials
+free of charge. It does not grant any commercial rights and is not an open
+source license. Commercial use requires a separate written license from
+BreezeBlue.
+
+
+1. DEFINITIONS
+
+1.1 "Model" means the Breeze TTS 2 model.
+
+1.2 "Model Materials" means the Model weights, checkpoints, parameters,
+adapters, model-specific tokenizer or codec weights, embeddings, and other
+machine-learning artifacts that BreezeBlue expressly makes available under
+this Agreement, together with any accompanying documentation expressly
+designated as part of the Model Materials.
+
+Model Materials do not include source code expressly licensed under the
+Apache License, Version 2.0, or any third-party component made available under
+its own license.
+
+1.3 "Derivative Model" means any modification, adaptation, fine-tune, LoRA,
+merge, quantization, distillation, or other model that is based on or derived
+from the Model Materials, including a model created using the weights,
+parameters, activations, embeddings, or Outputs of the Model Materials to
+replicate or materially transfer their speech or audio generation
+capabilities. Outputs themselves are not Derivative Models.
+
+1.4 "Output" means audio, speech, text, metadata, or other content generated
+by the Model Materials or a Derivative Model in response to an input.
+
+1.5 "Research Purpose" means academic or scientific research that is not
+primarily intended for commercial advantage or monetary compensation,
+including peer-reviewed research, reproducibility studies, benchmarking,
+evaluation, security testing, and red-teaming.
+
+1.6 "Non-Commercial Purpose" means personal, educational, hobbyist, or other
+use that is not primarily intended for commercial advantage or monetary
+compensation, including limited evaluation and testing.
+
+1.7 "Commercial Purpose" means any use primarily intended for or directed
+toward commercial advantage, business benefit, or monetary compensation,
+whether direct or indirect. Commercial Purpose includes, without limitation:
+
+(a) production use or use in a product, service, or business operation;
+
+(b) hosting or making the Model Materials, a Derivative Model, or their
+functionality available through an API, SaaS offering, application, plug-in,
+website, or other service;
+
+(c) creating or providing content, products, or services for a fee, for a
+client, in connection with advertising, sponsorship, subscription revenue,
+or any other monetized activity;
+
+(d) using the Model Materials, a Derivative Model, or Outputs for an
+organization's internal operations beyond limited evaluation; or
+
+(e) distributing, licensing, selling, or otherwise commercializing the Model
+Materials or a Derivative Model.
+
+The status of a Licensee as a for-profit entity does not, by itself, make
+limited internal research, benchmarking, evaluation, security testing, or
+red-teaming a Commercial Purpose, provided that the use is not deployed in
+production, made available to customers or other external end users, used to
+generate revenue, or used to train or improve a non-BreezeBlue generative
+model.
+
+1.8 "Affiliate" means an entity that directly or indirectly controls, is
+controlled by, or is under common control with a party, where "control" means
+ownership or control of more than fifty percent (50%) of the voting interests
+of that entity.
+
+
+2. RESEARCH AND NON-COMMERCIAL LICENSE
+
+Subject to Your continued compliance with this Agreement, BreezeBlue grants
+You a limited, non-exclusive, worldwide, non-transferable, non-sublicensable,
+royalty-free license under BreezeBlue's intellectual property rights in the
+Model Materials to:
+
+(a) access, use, reproduce, and modify the Model Materials;
+
+(b) create Derivative Models; and
+
+(c) distribute the Model Materials and Derivative Models as expressly
+permitted by Section 4,
+
+in each case solely for a Research Purpose or Non-Commercial Purpose.
+
+No rights are granted except as expressly stated in this Agreement.
+
+
+3. COMMERCIAL USE
+
+No Commercial Purpose is permitted under this Agreement. Any Commercial
+Purpose involving the Model Materials, a Derivative Model, or an Output
+requires a separate written commercial license from BreezeBlue.
+
+For clarity, this Agreement does not include a creator, content monetization,
+small-business, revenue-threshold, or other implied commercial-use exception.
+
+This Agreement governs only the open-weight Model Materials and their
+self-hosted use. Outputs generated through BreezeBlue's hosted products or
+APIs are governed by the applicable Terms of Service, plan terms, and any
+separate written agreement, rather than this Agreement.
+
+For commercial licensing inquiries, contact:
+
+Website: https://breezeblue.ai
+Email: contact@breeze.blue
+
+
+4. DISTRIBUTION AND ATTRIBUTION
+
+You may distribute the Model Materials or a Derivative Model solely for a
+Research Purpose or Non-Commercial Purpose and only if You:
+
+(a) provide every recipient with a complete copy of this Agreement and any
+NOTICE file accompanying the Model Materials;
+
+(b) retain all copyright, attribution, provenance, and proprietary notices;
+
+(c) include the following notice in a NOTICE file distributed with the Model
+Materials or Derivative Model:
+
+"Breeze TTS 2 is licensed under the BreezeBlue Research and Non-Commercial
+License Agreement. Copyright (c) 2026 RESONIA, INC. All Rights Reserved.";
+
+(d) clearly identify any modifications You made and, for a Derivative Model,
+state prominently in its model card, repository, and documentation:
+
+"Derived from Breeze TTS 2 by BreezeBlue and licensed for research and
+non-commercial use only.";
+
+(e) license the distributed Model Materials or Derivative Model under this
+Agreement without adding terms that conflict with or reduce the protections
+of this Agreement.
+
+You may not use "BreezeBlue," "Breeze TTS 2," or any confusingly similar name
+as the primary name of a Derivative Model, product, or service, or in any way
+that suggests endorsement, affiliation, official status, or successor status.
+Reasonable descriptive attribution required by this Section is permitted.
+
+Publication of non-commercial research results, benchmark results, and
+illustrative samples in papers, reports, conference presentations, model
+cards, repositories, or non-monetized demonstrations is permitted, provided
+that You reasonably acknowledge Breeze TTS 2 and comply with this Agreement.
+
+
+5. USE RESTRICTIONS
+
+You will not, and will not permit any third party to:
+
+(a) use the Model Materials, a Derivative Model, or any Output for a
+Commercial Purpose without a separate written commercial license;
+
+(b) use the Model Materials, a Derivative Model, or any Output to create,
+train, fine-tune, distill, evaluate for training selection, or otherwise
+improve any non-BreezeBlue foundational or generative speech, audio,
+language, or multimodal model, except for creating a Derivative Model solely
+for a Research Purpose or Non-Commercial Purpose under this Agreement;
+
+(c) use the Model Materials, a Derivative Model, or any Output to clone,
+simulate, imitate, or impersonate a real person's voice, identity, likeness,
+or persona without that person's explicit and legally sufficient consent;
+
+(d) submit or use reference audio, speaker embeddings, voice prompts,
+recordings, performances, or other materials unless You have all rights,
+licenses, permissions, and consents necessary for that use;
+
+(e) use the Model Materials, a Derivative Model, or any Output to defraud,
+deceive, harass, stalk, threaten, defame, exploit, or cause harm to any person;
+
+(f) generate or distribute sexual, exploitative, or otherwise harmful content
+involving a minor;
+
+(g) engage in deceptive political persuasion, election interference, voter
+suppression, synthetic robocalls, or false impersonation of a candidate,
+public official, or other person in a political context;
+
+(h) identify, authenticate, track, surveil, or profile a person using voice or
+other biometric characteristics without a lawful basis and all consent
+required by applicable law;
+
+(i) distribute synthetic audio in circumstances where a reasonable person
+would be materially misled about its origin or authenticity, or fail to make
+any disclosure required by applicable law;
+
+(j) remove, obscure, alter, or circumvent any copyright notice, attribution,
+watermark, provenance signal, safety mechanism, or other proprietary notice
+included in the Model Materials or Outputs;
+
+(k) attempt to extract or reconstruct non-public training data, source data,
+trade secrets, or proprietary components from the Model Materials, except to
+the extent such a restriction is prohibited by applicable law; or
+
+(l) use, export, re-export, transfer, or make available the Model Materials or
+a Derivative Model in violation of any applicable law, regulation, export
+control, or trade sanction.
+
+Nothing in Section 5(k) prohibits ordinary inspection, loading, conversion,
+quantization, modification, or fine-tuning of the released Model Materials as
+expressly permitted by this Agreement.
+
+
+6. LEGAL COMPLIANCE AND THIRD-PARTY RIGHTS
+
+You are solely responsible for ensuring that Your use of the Model Materials,
+Derivative Models, inputs, and Outputs complies with all applicable laws and
+regulations and does not infringe or violate any third-party right, including
+intellectual property, privacy, publicity, biometric privacy,
+recording-consent, consumer-protection, election, and other applicable rights.
+
+This Agreement grants no right to use, reproduce, clone, simulate, imitate,
+or otherwise exploit any third-party voice, identity, likeness, persona,
+performance, recording, copyrighted work, trademark, or other protected
+material. You are solely responsible for obtaining all necessary rights,
+licenses, permissions, notices, and consents.
+
+BreezeBlue does not represent or warrant that any Model Material or Output is
+cleared for Your intended use, unique, accurate, non-infringing, or suitable
+for any particular purpose.
+
+
+7. INTELLECTUAL PROPERTY
+
+7.1 Model Materials. BreezeBlue and its licensors retain all right, title, and
+interest in and to the Model Materials. Except for the limited license granted
+in Section 2, no right or interest in the Model Materials is transferred to
+You.
+
+7.2 Derivative Models. As between You and BreezeBlue, You own the original
+modifications You contribute to a Derivative Model, to the extent permitted by
+applicable law. That ownership is subject to BreezeBlue's ownership of the
+underlying Model Materials and to every restriction in this Agreement. A
+Derivative Model remains governed by this Agreement.
+
+7.3 Outputs. As between You and BreezeBlue, and to the extent permitted by
+applicable law, You own Outputs You lawfully generate. Output ownership does
+not remove or limit the non-commercial restrictions in this Agreement, grant
+rights in third-party material, or authorize any use prohibited by this
+Agreement.
+
+7.4 Trademarks. No trademark license is granted except the limited right to
+make accurate descriptive references required for attribution under Section
+4. All goodwill arising from permitted use of BreezeBlue's marks belongs to
+BreezeBlue.
+
+7.5 Feedback. If You voluntarily provide suggestions, comments, or other
+feedback about the Model Materials, You grant BreezeBlue a perpetual,
+irrevocable, worldwide, royalty-free, fully paid, transferable, sublicensable,
+non-exclusive license to use and exploit that feedback without restriction or
+compensation.
+
+7.6 Intellectual Property Claims. If You or Your Affiliate brings a claim or
+legal proceeding alleging that the Model Materials, a Derivative Model, or an
+Output infringes intellectual property rights owned or licensable by You or
+Your Affiliate, the licenses granted to You under this Agreement terminate
+automatically when the claim or proceeding is filed.
+
+
+8. REPRESENTATIONS
+
+You represent and warrant that:
+
+(a) You have legal capacity and authority to enter into this Agreement;
+
+(b) You will use and distribute the Model Materials, Derivative Models, and
+Outputs only as permitted by this Agreement;
+
+(c) You have all necessary rights and consents for Your inputs and intended
+uses; and
+
+(d) You are not prohibited from receiving or using the Model Materials under
+applicable export-control, sanctions, or other laws.
+
+
+9. DISCLAIMER OF WARRANTIES
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE MODEL MATERIALS,
+DERIVATIVE MODELS, OUTPUTS, AND ALL RELATED MATERIALS ARE PROVIDED "AS IS" AND
+"AS AVAILABLE," WITH ALL FAULTS AND WITHOUT WARRANTIES OF ANY KIND, WHETHER
+EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE.
+
+BREEZEBLUE DISCLAIMS ALL WARRANTIES, INCLUDING WARRANTIES OF TITLE,
+NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+ACCURACY, RELIABILITY, SECURITY, AND ANY WARRANTY THAT THE MODEL MATERIALS OR
+OUTPUTS WILL BE ERROR-FREE, UNINTERRUPTED, UNIQUE, OR SUITABLE FOR YOUR USE.
+
+YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS AND LAWFULNESS
+OF YOUR USE AND ASSUME ALL RISKS ARISING FROM THAT USE.
+
+
+10. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BREEZEBLUE AND ITS
+AFFILIATES, LICENSORS, OFFICERS, DIRECTORS, EMPLOYEES, CONTRACTORS, AND AGENTS
+WILL NOT BE LIABLE UNDER ANY THEORY OF LIABILITY FOR ANY INDIRECT, INCIDENTAL,
+SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
+PROFITS, REVENUE, BUSINESS, GOODWILL, DATA, OR USE, ARISING OUT OF OR RELATING
+TO THIS AGREEMENT, THE MODEL MATERIALS, ANY DERIVATIVE MODEL, OR ANY OUTPUT,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BREEZEBLUE'S TOTAL
+AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT WILL NOT
+EXCEED ONE HUNDRED U.S. DOLLARS (US$100).
+
+
+11. INDEMNIFICATION
+
+You agree to defend, indemnify, and hold harmless BreezeBlue and its
+Affiliates, licensors, officers, directors, employees, contractors, and agents
+from and against any third-party claim, demand, action, proceeding, damage,
+loss, liability, judgment, settlement, cost, or expense, including reasonable
+attorneys' fees, arising out of or relating to:
+
+(a) Your access to, use, modification, or distribution of the Model Materials
+or a Derivative Model;
+
+(b) Your inputs or Outputs;
+
+(c) Your violation of this Agreement or applicable law; or
+
+(d) Your infringement, misappropriation, or violation of any third-party
+right.
+
+
+12. TERM AND TERMINATION
+
+This Agreement begins when You first access or use the Model Materials and
+continues until terminated.
+
+BreezeBlue may terminate this Agreement if You materially breach it. For a
+material breach that is reasonably capable of cure, BreezeBlue will provide
+written notice and at least thirty (30) days to cure before termination.
+BreezeBlue may terminate immediately for a breach of Section 3, Section 5, or
+applicable law, or where delay would reasonably create legal, security, fraud,
+or safety risk.
+
+Upon termination, You must immediately cease using and distributing the Model
+Materials and Derivative Models, delete all copies under Your control, and,
+upon reasonable request, confirm deletion in writing. Termination does not
+require deletion of an Output lawfully created before termination, but no
+Output may be used in violation of this Agreement or applicable law.
+
+BreezeBlue may stop distributing the Model Materials prospectively. Such
+discontinuation alone does not terminate rights already granted to a Licensee
+that remains in compliance with this Agreement.
+
+Sections 3, 5, 6, 7, 9, 10, 11, 12, and 13 survive termination to the extent
+necessary to give them effect.
+
+
+13. GOVERNING LAW AND JURISDICTION
+
+This Agreement is governed by and construed in accordance with the laws of the
+State of Delaware, without regard to its conflict-of-laws principles. The
+United Nations Convention on Contracts for the International Sale of Goods
+does not apply.
+
+To the extent permitted by applicable law, any dispute arising out of or
+relating to this Agreement shall be brought exclusively in the state or
+federal courts located in the State of Delaware, and each party consents to
+the personal jurisdiction and venue of those courts.
+
+
+14. MISCELLANEOUS
+
+14.1 Entire Agreement. This Agreement and any NOTICE file accompanying the
+Model Materials constitute the entire agreement concerning the Model
+Materials and supersede prior or contemporaneous understandings concerning
+the same subject matter.
+
+14.2 Separate Software Licenses. Source code and third-party components may be
+made available under separate licenses. Those separate licenses govern only
+the materials expressly identified as subject to them and do not grant any
+right to use the Model Materials.
+
+14.3 Assignment. You may not assign or transfer this Agreement or any right
+under it without BreezeBlue's prior written consent. BreezeBlue may assign
+this Agreement in connection with a merger, acquisition, reorganization, sale
+of assets, or operation of law.
+
+14.4 Severability. If any provision is held invalid or unenforceable, it will
+be enforced to the maximum extent permitted, and the remaining provisions
+will remain in effect.
+
+14.5 No Waiver. Failure to enforce a provision is not a waiver of the right to
+enforce it later.
+
+14.6 No Endorsement. Nothing in this Agreement creates an agency,
+partnership, joint venture, employment, fiduciary, sponsorship, or endorsement
+relationship between the parties.
+
+14.7 Updates. BreezeBlue may publish new versions of this Agreement. A new
+version applies only if You expressly accept it or access Model Materials
+released under that new version. Your continued use of a previously obtained
+version of the Model Materials remains governed by the version You accepted,
+unless applicable law requires otherwise.
+
+
+15. CONTACT
+
+Questions and commercial licensing requests may be sent to:
+
+RESONIA, INC., doing business as BreezeBlue
+Website: https://breezeblue.ai
+Email: contact@breeze.blue
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+The source code is licensed under the [Apache License, Version 2.0](https://github.com/breezeblue-ai/breeze-tts/blob/main/LICENSE). The audio tokenizer is based on [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) by the Alibaba Qwen Team and is licensed under the Apache License, Version 2.0. Model weights, checkpoints, adapters, derivative models, and self-hosted outputs are governed separately by the [BreezeBlue Research and Non-Commercial License](https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE). The Apache License does not grant rights to use the model commercially.
+
+If you have an active paid subscription, outputs you generate through BreezeBlue's hosted platform or API at [breezeblue.ai](https://breezeblue.ai/) can be used commercially, subject to our [Terms of Service](https://breezeblue.ai/legal/terms). A paid subscription does not grant commercial rights to the open-weight model or self-hosted outputs.
+
+You are responsible for complying with applicable laws and obtaining all necessary rights and consents for inputs, reference audio, voices, and outputs. Unauthorized voice cloning, impersonation, fraud, and other unlawful or harmful uses are prohibited.
+
+The code and Model Materials are provided "AS IS," without warranties or liability to the maximum extent permitted by law. Third-party components remain subject to their respective licenses.
+```
+
+## Family `monadical-labs/minecraft-skin-generator-sdxl`
+
+- Representative repo: https://huggingface.co/monadical-labs/minecraft-skin-generator-sdxl (18,230 downloads)
+- Other repos: none
+- HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -15,7 +467,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `seallms/seallm`
 
-- Representative repo: https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5 (9,216 downloads)
+- Representative repo: https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5 (9,211 downloads)
 - Other repos: SeaLLMs/SeaLLM-7B-v2
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -24,9 +476,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `upstage/solar-0`
+## Family `akhooli/arabic-sbert`
 
-- Representative repo: https://huggingface.co/upstage/SOLAR-0-70b-16bit (18,146 downloads)
+- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (18,120 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -37,7 +489,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mlabonne/chimerallama-3`
 
-- Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v2 (9,061 downloads)
+- Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v2 (9,052 downloads)
 - Other repos: mlabonne/ChimeraLlama-3-8B-v3
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -46,32 +498,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `argmaxinc/whisperkit-pro`
+## Family `upstage/solar-0`
 
-- Representative repo: https://huggingface.co/argmaxinc/whisperkit-pro (17,951 downloads)
+- Representative repo: https://huggingface.co/upstage/SOLAR-0-70b-16bit (18,007 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
+- Card license_link: none
 - Gated: no
 
-### `LICENSE_NOTICE.txt` (verbatim)
-Source: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
-
-```text
-Argmax proprietary and confidential. Under NDA.
-
-Copyright 2024 Argmax, Inc. All rights reserved.
-
-Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
-
-Please contact Argmax for licensing information at info@argmaxinc.com.
-
-```
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mistralai/mistral-medium-3.5`
 
-- Representative repo: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B (17,772 downloads)
+- Representative repo: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B (17,826 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -104,7 +544,7 @@ This model is licensed under a [Modified MIT License](https://huggingface.co/mis
 
 ## Family `dfloat11/wan2.2-i2v`
 
-- Representative repo: https://huggingface.co/DFloat11/Wan2.2-I2V-A14B-DF11 (12,934 downloads)
+- Representative repo: https://huggingface.co/DFloat11/Wan2.2-I2V-A14B-DF11 (12,929 downloads)
 - Other repos: DFloat11/Wan2.2-I2V-A14B-2-DF11
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -115,7 +555,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `fancyfeast/big-asp-v2`
 
-- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (17,602 downloads)
+- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (17,654 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -124,60 +564,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `microsoft/maira-2`
-
-- Representative repo: https://huggingface.co/microsoft/maira-2 (17,085 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/microsoft/maira-2/blob/main/LICENSE
-- Gated: yes
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/microsoft/maira-2/blob/main/LICENSE
-
-```text
-MICROSOFT RESEARCH LICENSE TERMS
-IF YOU LIVE IN THE UNITED STATES, PLEASE READ THE “BINDING ARBITRATION AND CLASS ACTION WAIVER” SECTION BELOW. IT AFFECTS HOW DISPUTES ARE RESOLVED.
-These license terms are an agreement between you and Microsoft Corporation (or one of its affiliates). They apply to the source code, object code, machine learning models, or data (collectively “Materials”) that accompany this license. IF YOU COMPLY WITH THESE LICENSE TERMS, YOU HAVE THE RIGHTS BELOW. BY USING THE MATERIALS, YOU ACCEPT THESE TERMS.
-1) INSTALLATION AND USE RIGHTS TO THE MATERIALS.
-Subject to the terms of this agreement, you have the below rights, if applicable, to use the Materials solely for non-commercial, non-revenue generating, research purposes:
-a) Source Code. If source code is included, you may use and modify the source code, but you may not distribute the source code. 
-b) Object Code. If object code is included, you may use the object code, but you may not distribute the object code.
-c) Models.  If machine learning model(s) are included, you may use the model(s), but you may not distribute the models.
-d) Data. If data is included, you may use and modify the data, but your use and modification must be consistent with the consent under which the data was provided and/or gathered and you may not distribute the data or your modifications to the data.
-2) SCOPE OF LICENSE. The Materials are licensed, not sold. Microsoft reserves all other rights. Unless applicable law gives you more rights despite this limitation, you will not (and have no right to):
-a) work around any technical limitations in the Materials that only allow you to use it in certain ways;
-b) reverse engineer, decompile or disassemble the Materials;
-c) remove, minimize, block, or modify any notices of Microsoft or its suppliers in the Materials;
-d) use the Materials in any way that is against the law or to create or propagate malware; or
-e) share, publish, distribute or lend the Materials, provide the Materials as a stand-alone hosted solution for others to use, or transfer the Materials or this agreement to any third party.
-3) PERSONAL DATA.  If the data (set forth in Section 1(c) above) includes or is found to include any data that enables any ability to identify an individual (“Personal Data”), you will not use such Personal Data for any purpose other than was authorized and consented to by the data subject/research participant.  You will not use Personal Data to contact any person.  You will keep Personal Data in strict confidence.  You will not share any Personal Data that is collected or in your possession with any third party for any reason and as required under the original consent agreement.  Further, you will destroy the Personal Data and any backup or copies, immediately upon the completion of your research.  
-4) LICENSE TO MICROSOFT.  Notwithstanding the limitations in Section 1, you may distribute your modifications back to Microsoft, and if you do provide Microsoft with modifications of the Materials, you hereby grant Microsoft, without any restrictions or limitations, a non-exclusive, perpetual, irrevocable, royalty-free, assignable and sub-licensable license, to reproduce, publicly perform or display, install, use, modify, post, distribute, make and have made, sell and transfer such modifications and derivatives for any purpose.
-5) PUBLICATION.  You may publish (or present papers or articles) on your results from using the Materials provided that no material or substantial portion of the Materials is included in any such publication or presentation.
-6) FEEDBACK. Any feedback about the Materials provided by you to us is voluntarily given, and Microsoft shall be free to use the feedback as it sees fit without obligation or restriction of any kind, even if the feedback is designated by you as confidential.  Such feedback shall be considered a contribution and licensed to Microsoft under the terms of Section 4 above.
-7) COMPLIANCE WITH TRADE LAWS. You acknowledge that the Materials may be subject to applicable trade laws in one or more countries.  You will comply with all relevant laws and regulations applicable to the import or export of the Materials, including but not limited to, trade laws such as the U.S. Export Administration Regulations or other end-user, end use, and destination restrictions by the U.S. and other governments, as well as sanctions regulations administered by the U.S. Office of Foreign Assets Control. Microsoft may suspend or terminate the agreement immediately to the extent that Microsoft reasonably concludes that continued performance would violate trade laws or put it at risk of becoming subject to sanctions or penalties under trade laws. For additional information, see www.microsoft.com/exporting.
-8) SUPPORT SERVICES. Microsoft is not obligated under this agreement to provide any support services for the Materials. Any support provided is “as is”, “with all faults”, and without warranty of any kind.
-9) BINDING ARBITRATION AND CLASS ACTION WAIVER. This Section applies if you live in (or, if a business, your principal place of business is in) the United States.  If you and Microsoft have a dispute, you and Microsoft agree to try for 60 days to resolve it informally. If you and Microsoft can’t, you and Microsoft agree to binding individual arbitration before the American Arbitration Association under the Federal Arbitration Act (“FAA”), and not to sue in court in front of a judge or jury. Instead, a neutral arbitrator will decide. Class action lawsuits, class-wide arbitrations, private attorney-general actions, and any other proceeding where someone acts in a representative capacity are not allowed; nor is combining individual proceedings without the consent of all parties. The complete Arbitration Agreement contains more terms and is at aka.ms/arb-agreement-1. You and Microsoft agree to these terms.
-10) ENTIRE AGREEMENT. This agreement, and any other terms Microsoft may provide for supplements, updates, or third-party applications, is the entire agreement for the Materials.
-11) APPLICABLE LAW AND PLACE TO RESOLVE DISPUTES. If you acquired the Materials in the United States or Canada, the laws of the state or province where you live (or, if a business, where your principal place of business is located) govern the interpretation of this agreement, claims for its breach, and all other claims (including consumer protection, unfair competition, and tort claims), regardless of conflict of laws principles, except that the FAA governs everything related to arbitration. If you acquired the Materials in any other country, its laws apply, except that the FAA governs everything related to arbitration. If U.S. federal jurisdiction exists, you and Microsoft consent to exclusive jurisdiction and venue in the federal court in King County, Washington for all disputes heard in court (excluding arbitration). If not, you and Microsoft consent to exclusive jurisdiction and venue in the Superior Court of King County, Washington for all disputes heard in court (excluding arbitration).
-12) CONSUMER RIGHTS; REGIONAL VARIATIONS. This agreement describes certain legal rights. You may have other rights, including consumer rights, under the laws of your state, province, or country. Separate and apart from your relationship with Microsoft, you may also have rights with respect to the party from which you acquired the Materials. This agreement does not change those other rights if the laws of your state, province, or country do not permit it to do so. For example, if you acquired the Materials in one of the below regions, or mandatory country law applies, then the following provisions apply to you:
-a) Australia. You have statutory guarantees under the Australian Consumer Law and nothing in this agreement is intended to affect those rights.
-b) Canada. If you acquired this software in Canada, you may stop receiving updates by turning off the automatic update feature, disconnecting your device from the Internet (if and when you re-connect to the Internet, however, the Materials will resume checking for and installing updates), or uninstalling the Materials. The product documentation, if any, may also specify how to turn off updates for your specific device or software.
-c) Germany and Austria.
- i. Warranty. The properly licensed software will perform substantially as described in any Microsoft materials that accompany the Materials. However, Microsoft gives no contractual guarantee in relation to the licensed software.
- ii. Limitation of Liability. In case of intentional conduct, gross negligence, claims based on the Product Liability Act, as well as, in case of death or personal or physical injury, Microsoft is liable according to the statutory law.
-Subject to the foregoing clause (ii), Microsoft will only be liable for slight negligence if Microsoft is in breach of such material contractual obligations, the fulfillment of which facilitate the due performance of this agreement, the breach of which would endanger the purpose of this agreement and the compliance with which a party may constantly trust in (so-called "cardinal obligations"). In other cases of slight negligence, Microsoft will not be liable for slight negligence.
-13) DISCLAIMER OF WARRANTY. THE MATERIALS ARE LICENSED “AS IS.” YOU BEAR THE RISK OF USING THEM. MICROSOFT GIVES NO EXPRESS WARRANTIES, GUARANTEES, OR CONDITIONS. TO THE EXTENT PERMITTED UNDER APPLICABLE LAWS, MICROSOFT EXCLUDES ALL IMPLIED WARRANTIES, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
-
-14) LIMITATION ON AND EXCLUSION OF DAMAGES. IF YOU HAVE ANY BASIS FOR RECOVERING DAMAGES DESPITE THE PRECEDING DISCLAIMER OF WARRANTY, YOU CAN RECOVER FROM MICROSOFT AND ITS SUPPLIERS ONLY DIRECT DAMAGES UP TO U.S. $5.00. YOU CANNOT RECOVER ANY OTHER DAMAGES, INCLUDING CONSEQUENTIAL, LOST PROFITS, SPECIAL, INDIRECT OR INCIDENTAL DAMAGES.
-This limitation applies to (a) anything related to the Materials, services, content (including code) on third party Internet sites, or third party applications; and (b) claims for breach of contract, warranty, guarantee, or condition; strict liability, negligence, or other tort; or any other claim; in each case to the extent permitted by applicable law.
-It also applies even if Microsoft knew or should have known about the possibility of the damages. The above limitation or exclusion may not apply to you because your state, province, or country may not allow the exclusion or limitation of incidental, consequential, or other damages.
-```
-
 ## Family `1aurent/vit-small-patch8-224.lunit-dino`
 
-- Representative repo: https://huggingface.co/1aurent/vit_small_patch8_224.lunit_dino (16,760 downloads)
+- Representative repo: https://huggingface.co/1aurent/vit_small_patch8_224.lunit_dino (17,579 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

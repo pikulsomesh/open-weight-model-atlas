@@ -1,10 +1,43 @@
-# License batch 48 (2026-12-22)
+# License batch 48 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli`
+## Family `muinez/ltxvideo`
 
-- Representative repo: https://huggingface.co/jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli (2,834 downloads)
+- Representative repo: https://huggingface.co/Muinez/ltxvideo-2b-nsfw (2,906 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `reaperdoesntknow/symbiotic`
+
+- Representative repo: https://huggingface.co/reaperdoesntknow/Symbiotic-1B (2,900 downloads)
+- Other repos: none
+- HF license tags in family: afl-3.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mbzuai/swiftformer-xs`
+
+- Representative repo: https://huggingface.co/MBZUAI/swiftformer-xs (2,853 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `inclusionai/singvl-s1`
+
+- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (2,817 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -26,7 +59,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `skywork/skyreels-v1-hunyuan-i2v`
 
-- Representative repo: https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-I2V (2,766 downloads)
+- Representative repo: https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-I2V (2,788 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -78,9 +111,20 @@ The community usage of Skywork model requires [Skywork Community License](https:
 
 ```
 
+## Family `gsai-ml/llada-v`
+
+- Representative repo: https://huggingface.co/GSAI-ML/LLaDA-V (2,772 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `dreamlike-art/dreamlike-photoreal-2.0`
 
-- Representative repo: https://huggingface.co/dreamlike-art/dreamlike-photoreal-2.0 (2,755 downloads)
+- Representative repo: https://huggingface.co/dreamlike-art/dreamlike-photoreal-2.0 (2,761 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -190,20 +234,9 @@ This model is licesed under a **modified** CreativeML OpenRAIL-M license.
 - You may re-distribute the weights. If you do, please be aware you have to include the same use restrictions as the ones in the license and share a copy of the **modified** CreativeML OpenRAIL-M to all your users (please read the license entirely and carefully) Please read the full license here: https://huggingface.co/dreamlike-art/dreamlike-photoreal-2.0/blob/main/LICENSE.md
 ```
 
-## Family `inclusionai/singvl-s1`
-
-- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (2,751 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `facebook/maskformer-swin`
 
-- Representative repo: https://huggingface.co/facebook/maskformer-swin-base-ade (2,076 downloads)
+- Representative repo: https://huggingface.co/facebook/maskformer-swin-base-ade (2,063 downloads)
 - Other repos: facebook/maskformer-swin-base-coco
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -212,20 +245,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `gsai-ml/llada-v`
-
-- Representative repo: https://huggingface.co/GSAI-ML/LLaDA-V (2,735 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/audio-flamingo-next`
 
-- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-hf (2,704 downloads)
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-hf (2,739 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -238,39 +260,5 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ```text
 The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
-```
-
-## Family `aida-upm/star`
-
-- Representative repo: https://huggingface.co/AIDA-UPM/star (2,683 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `edge0/audio8-tts`
-
-- Representative repo: https://huggingface.co/Edge0/Audio8-TTS-Preview-0.6b (2,155 downloads)
-- Other repos: Edge0/Audio8-TTS-Preview-0.1b
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The code and model weights are released under the
-[Apache License 2.0](https://github.com/Edge0-AI/Audio8_TTS/blob/master/LICENSE).
-See the upstream [NOTICE](https://github.com/Edge0-AI/Audio8_TTS/blob/master/NOTICE)
-for attribution details.
-
-We thank the Fish Audio team for publishing the DualAR architecture used in
-Fish Audio S2 Pro.
 ```
 
