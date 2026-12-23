@@ -90,3 +90,9 @@ def test_saved_files_are_used_and_kept(tmp_path):
 def test_model_index_is_read_from_the_card_header():
     assert rs.model_index(b"---\nmodel-index:\n- name: x\n---\n# Card") == [{"name": "x"}]
     assert rs.model_index(b"# No header") is None and rs.model_index(None) is None
+
+
+def test_every_source_without_clear_terms_has_an_address():
+    left_out = {s["id"] for s in load_sources()["sources"] if s.get("redistributable") is not True}
+    known = set(yaml.safe_load((ROOT / "release" / "restore" / "addresses.yaml").read_text()))
+    assert left_out <= known, "say in release/restore/addresses.yaml where these scores can be read again"
