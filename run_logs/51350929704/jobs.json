@@ -1,0 +1,156 @@
+[
+ {
+  "id": 158646092960,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-23T14:53:55Z",
+  "completed_at": "2026-12-23T15:49:48Z"
+ },
+ {
+  "id": 158724648235,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-23T16:25:05Z",
+  "completed_at": "2026-12-23T16:28:05Z"
+ },
+ {
+  "id": 158753410023,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-23T16:37:59Z",
+  "completed_at": "2026-12-23T16:38:18Z"
+ },
+ {
+  "id": 158753410121,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:13:55Z",
+  "completed_at": "2026-12-23T17:14:12Z"
+ },
+ {
+  "id": 158761019466,
+  "name": "speed / cat0 asr 3 models from third-intelligence/Haas-ja-v1.0 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:04:30Z",
+  "completed_at": "2026-12-23T17:06:26Z"
+ },
+ {
+  "id": 158761019487,
+  "name": "speed / cat1 llm 1 models from i1see1you/VirbiusGuard (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:47:58Z",
+  "completed_at": "2026-12-23T17:52:22Z"
+ },
+ {
+  "id": 158761019539,
+  "name": "speed / cat0 embed 2 models from cl-nagoya/ruri-v3-310m (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:56:07Z",
+  "completed_at": "2026-12-23T18:24:25Z"
+ },
+ {
+  "id": 158761019547,
+  "name": "speed / cat3 vision 2 models from timm/efficientnetv2_rw_m.agc_in1k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-23T18:14:32Z",
+  "completed_at": "2026-12-23T18:15:52Z"
+ },
+ {
+  "id": 158761019551,
+  "name": "speed / cat2 rerank 2 models from nvidia/Nemotron-Labs-Agent-Context-Aware-Rerank-4B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:49:15Z",
+  "completed_at": "2026-12-23T17:50:27Z"
+ },
+ {
+  "id": 158761019564,
+  "name": "speed / cat2 tts 3 models from Supertone/supertonic-3 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:11:27Z",
+  "completed_at": "2026-12-23T17:12:43Z"
+ },
+ {
+  "id": 158761019569,
+  "name": "speed / cat1 image 1 models from EK12317/Ekmix-Diffusion (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:14:14Z",
+  "completed_at": "2026-12-23T17:15:14Z"
+ },
+ {
+  "id": 158761022705,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-23T16:38:18Z",
+  "completed_at": "2026-12-23T16:38:18Z"
+ },
+ {
+  "id": 158761022718,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-23T16:38:18Z",
+  "completed_at": "2026-12-23T16:38:18Z"
+ },
+ {
+  "id": 158761023511,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-23T16:38:18Z",
+  "completed_at": "2026-12-23T16:38:18Z"
+ },
+ {
+  "id": 158761023696,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-23T16:38:18Z",
+  "completed_at": "2026-12-23T16:38:18Z"
+ },
+ {
+  "id": 158761023964,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-23T16:38:18Z",
+  "completed_at": "2026-12-23T16:38:18Z"
+ },
+ {
+  "id": 158787386624,
+  "name": "quality / data t2i",
+  "conclusion": "success",
+  "started_at": "2026-12-23T17:52:36Z",
+  "completed_at": "2026-12-23T17:52:51Z"
+ },
+ {
+  "id": 158815205775,
+  "name": "quality / t2i ek12317-ekmix-diffusion",
+  "conclusion": "success",
+  "started_at": "2026-12-23T18:09:38Z",
+  "completed_at": "2026-12-23T18:14:30Z"
+ },
+ {
+  "id": 158830729958,
+  "name": "quality / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-23T18:23:14Z",
+  "completed_at": "2026-12-23T18:23:29Z"
+ },
+ {
+  "id": 158837859407,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-23T18:32:47Z",
+  "completed_at": "2026-12-23T18:33:08Z"
+ },
+ {
+  "id": 158844095446,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-23T18:37:15Z",
+  "completed_at": "2026-12-23T18:47:26Z"
+ },
+ {
+  "id": 158854112385,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-23T18:48:30Z",
+  "completed_at": "2026-12-23T18:48:43Z"
+ }
+]

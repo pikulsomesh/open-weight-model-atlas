@@ -35,3 +35,4 @@ committed_at,commit,kind,pr,built_at,records,models,edge_models,reference_models
 2026-12-22T03:56:42Z,3ca4279,live,165,2026-12-22T03:39:18Z,17661,5520,4212,1308,12141,19,24,162,467,153,1863,1429,10,621,"data: Live atlas update 2026-12-22: 25 new model(s) in speech.tts,text.chat,vision.ocr_document,vision.reasoning,vision."
 2026-12-22T16:45:21Z,3a84662,manual,183,2026-12-22T13:23:42Z,18673,6010,4303,1707,12663,20,24,160,631,192,1854,1445,11,664,Correct model records and rebuild the atlas data (#183)
 2026-12-23T03:31:45Z,afacbe9,live,198,2026-12-23T03:29:41Z,18937,6102,4373,1729,12835,20,24,160,631,192,1862,1470,11,666,"data: Live atlas update 2026-12-23: 116 new model(s) in audio.understanding,imagegen.editing,retrieval.embeddings,speech"
+2026-12-23T20:02:23Z,4709b37,manual,204,2026-12-23T18:38:30Z,18975,6125,4388,1737,12850,20,24,160,635,192,1866,1468,11,667,data: Weekly atlas refresh 2026-12-23 (#204)

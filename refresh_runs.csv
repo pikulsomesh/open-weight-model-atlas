@@ -29,3 +29,5 @@ run_id,started_at,event,conclusion,pr,outcome
 51083242417,2026-12-22T14:32:07Z,schedule,success,198,merged
 51198734105,2026-12-22T23:33:20Z,schedule,success,,no new models
 51255988904,2026-12-23T05:25:04Z,workflow_dispatch,success,,no new models
+51350929704,2026-12-23T14:03:21Z,workflow_dispatch,success,,no new models
+51353414162,2026-12-23T14:15:14Z,schedule,success,,no new models

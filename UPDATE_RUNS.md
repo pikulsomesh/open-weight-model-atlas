@@ -1,12 +1,14 @@
 # Every update run of the atlas
 
-30 finished runs on main from 2026-12-10 to 2026-12-23: 16 published, 12 not published, 1 not started, 1 waiting for review. Data was published on 11 days.
+32 finished runs on main from 2026-12-10 to 2026-12-23: 17 published, 13 not published, 2 not started. Data was published on 12 days.
 
 Daily runs add new models; weekly runs rebuild everything. Changes merged by hand are in atlas_builds.csv, not here. Full logs: run_logs/. Written by tools/run_history.py.
 
 | Started (UTC) | Kind | Trigger | Tried | New in its build | Still waiting | Outcome | Why | Run | Pull request |
 |---|---|---|---:|---:|---:|---|---|---|---|
-| 2026-12-23 05:25 | weekly | by hand or watchdog |  |  |  | waiting for review | the weekly check asked for a person: the first weekly rebuild is always reviewed; 5 published models are missing without a confirmed reason (LiquidAI/LFM3-1.7B-DFlash2, LiquidAI/LFM3-1.7B-DSpark, LiquidAI/LFM3-VL-2B-DFlash2) | 51255988904 | #200 |
+| 2026-12-23 14:15 | daily | schedule |  |  |  | not started | a full rebuild is running (run 51350929704) | 51353414162 |  |
+| 2026-12-23 14:03 | weekly | by hand or watchdog |  |  |  | published | Held for review as planned (first rebuild with the new rules). Reviewed and merged as PR 204. | 51350929704 | #204 |
+| 2026-12-23 05:25 | weekly | by hand or watchdog |  |  |  | not published | the weekly check asked for a person: the first weekly rebuild is always reviewed; 5 published models are missing without a confirmed reason (LiquidAI/LFM3-1.7B-DFlash2, LiquidAI/LFM3-1.7B-DSpark, LiquidAI/LFM3-VL-2B-DFlash2); Held for review: a model renamed on the Hub would have been lost. Fixed in PR 202 and replaced by run 51350929704. | 51255988904 | #200 |
 | 2026-12-22 23:33 | daily | schedule |  |  |  | not started | the update workflow changed while this run was queued; the next run uses the new version | 51198734105 |  |
 | 2026-12-22 14:32 | daily | schedule | 116 | 92 | 0 | published |  | 51083242417 | #198 |
 | 2026-12-22 11:36 | daily | by hand or watchdog | 150 |  | 74 | not published | the run was cancelled; Cancelled on purpose: the corrected data of PR 183 had reached main, so its result would have been dropped. | 51047425859 |  |
