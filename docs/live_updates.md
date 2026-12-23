@@ -156,9 +156,10 @@ one ingest (about 2 hours) plus the measurements of the week's new models.
 Weekly refreshes are not new snapshots. The citable, versioned unit stays monthly:
 
 - The first full refresh of a month (Saturday on day 1 to 7; its PR title ends in
-  `(monthly snapshot YYYY-MM)`) is frozen as snapshot `YYYY-MM` under `snapshots/YYYY-MM/`, with
-  `release-snapshot.yml` for the archive. The 2027-01 snapshot is the refresh of Saturday
-  2027-01-02.
+  `(monthly snapshot YYYY-MM)`) is frozen as snapshot `YYYY-MM` under `snapshots/YYYY-MM/`. From 2027-01 on,
+  `freeze-snapshot.yml` does this by itself: it takes the first full rebuild of the month that reached main,
+  also if that was held and merged later, commits the frozen folder, and has `release-snapshot.yml` prepare
+  the citable package as a draft release. Publishing the draft, and a DOI, stay with the author.
 - Corrections of a frozen snapshot are `YYYY-MM.1`, `YYYY-MM.2` (as for 2026-12.1 and 2026-12.2).
 - Every other weekly refresh is identified by its date and run (`docs/changelog/<date>.md`,
   branch `data-refresh/<date>-<run>`) and can be rebuilt from its `refresh-raw` artifact.

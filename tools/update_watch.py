@@ -38,7 +38,8 @@ WORKFLOW = "monthly-refresh.yml"
 FULL_NAME, LIVE_NAME = "monthly-refresh (full)", "monthly-refresh (live)"   # run-name in the workflow
 PR_PREFIXES = ("data-live/", "data-refresh/")
 TITLES = {"live": "Daily atlas update needs attention", "full": "Weekly atlas rebuild needs attention",
-          "stale": "Atlas data is not being updated", "token": "An access token of the atlas needs renewal"}
+          "stale": "Atlas data is not being updated", "token": "An access token of the atlas needs renewal",
+          "snapshot": "Monthly atlas snapshot needs attention"}
 FULL_WEEKDAY, FULL_HOUR, FULL_MINUTE = 5, 5, 17   # Saturday 05:17 UTC, as in the workflow
 FULL_GRACE_H = 5       # GitHub started some scheduled runs up to 9 h late; a second full run is harmless
 QUIET_H = 16           # no scheduled live run this long before the rebuild: with a runner backlog one took over 5 h
@@ -285,9 +286,16 @@ def main(argv: list[str] | None = None) -> int:
     al.add_argument("--landed", default="", help="merged | review | unmerged | nochange | superseded")
     al.add_argument("--why", default="", help="what holds a weekly rebuild (tools/weekly_losses.py)")
     al.add_argument("--run-url", required=True)
+    r = sub.add_parser("report", help="open, update or (empty reason) close an alert for another workflow")
+    r.add_argument("--kind", choices=sorted(TITLES), required=True)
+    r.add_argument("--reason", default="")
+    r.add_argument("--run-url", required=True)
     w = sub.add_parser("watchdog")
     w.add_argument("--run-url", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "report":
+        report(a.kind, a.reason or None, a.run_url)
+        return 0
     return {"gate": cmd_gate, "alert": cmd_alert, "watchdog": cmd_watchdog}[a.cmd](a)
 
 

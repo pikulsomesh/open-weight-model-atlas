@@ -368,6 +368,10 @@ jobs:
           python tools/build_site_meta.py
           python tools/annotate_demo_models.py
           python tools/build_kits.py
+      # refresh-raw plus this run's measurements: exactly what atlas.json was built from (freeze-snapshot.yml)
+      - uses: actions/upload-artifact@v4
+        if: needs.catalog.outputs.mode == 'full'
+        with: {name: snapshot-raw, path: raw/, retention-days: 90}
       - name: Expert sizes of new mixture-of-experts models
         # docs/moe_partial_memory.md; feeds only the finder's separate box, so it never blocks the update
         env:
