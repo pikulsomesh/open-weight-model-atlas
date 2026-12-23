@@ -384,6 +384,7 @@ def main() -> int:
     b = sub.add_parser("blank", help="make the released file from the repository's snapshot, to test with")
     b.add_argument("--snapshot", required=True)
     b.add_argument("--out", type=Path, required=True)
+    b.add_argument("--code", type=Path, help="also write the pipeline archive's files here, to test with the snapshot's own code")
     a = ap.parse_args()
     sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text())
     if a.cmd == "pin":
@@ -393,10 +394,14 @@ def main() -> int:
         (PINS / f"{a.snapshot}.json").write_text(text + "\n")
         return 0 if pins["complete"] else 1
     if a.cmd == "blank":
-        from tools.build_release import load_snapshot
+        from tools.build_release import load_snapshot, snapshot_code
         from tools.redistribution import redact
         spec = yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text())[a.snapshot]
-        a.out.write_bytes(dump(redact(load_snapshot(ROOT / spec["file"]), sources)))
+        public = redact(load_snapshot(ROOT / spec["file"]), sources)
+        a.out.write_bytes(dump(public))
+        for name, body in (snapshot_code(spec, sources, public) if a.code else {}).items():
+            (a.code / name).parent.mkdir(parents=True, exist_ok=True)
+            (a.code / name).write_bytes(body)
         return 0
     if not a.check and not a.out:
         ap.error("give --out, or --check")
