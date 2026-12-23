@@ -327,6 +327,9 @@ def feed_xml(ws: list[dict], names: dict, site: str, now: datetime) -> str:
                 f"{plural(len(w['added_reference']), 'larger model')} kept for comparison. "
                 f"The best pick changed in {n_tasks} on at least one device.</p>"]
         shown = [p for p in picks if not NOT_HIGHLIGHTED.search(p["now"][0])]
+        shown = [p for i, p in enumerate(shown) if p["task"] not in {q["task"] for q in shown[:i]}]  # one per task
+        if sum(p["why"] == "fix" for p in picks) > len(picks) / 2:
+            body.append("<p>Most best picks changed because the atlas corrected its own data, not because a new model came out.</p>")
         if shown:
             body.append("<p>New best picks:</p><ul>" + "".join(
                 f"<li>{escape(names['tasks'].get(p['task'], p['task']))}: {escape(short(p['now'][0]))} "
