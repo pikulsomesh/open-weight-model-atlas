@@ -55,6 +55,7 @@ Many listed models have no quality score yet. The atlas shows them as unscored a
 ```bash
 python3 -m pip install -e ".[dev]"   # Python 3.11+
 cp .env.example .env                 # optional keys; scripts fall back to no-key tiers
+make unpack                          # site/data/atlas.json from the committed atlas.json.gz
 make validate                        # check configs + schema fixture
 tools/build_site.sh _site            # build the site; then: python3 -m http.server -d _site
 ```

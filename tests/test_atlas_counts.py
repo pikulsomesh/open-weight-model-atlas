@@ -10,6 +10,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import atlas_counts as ac  # noqa: E402
 
+from pipeline.atlas_file import present  # noqa: E402
+
 META = {"edge": {"fit_tiers": ["cpu_4c_16g"]}, "tiers": [{"id": "cpu_4c_16g", "name": "PC"}, {"id": "phone_8g", "name": "Phone"}],
         "areas": [{"name": "Text", "sub_areas": [{"id": "text.chat", "name": "Chat", "proxy_of": None}]}]}
 
@@ -89,7 +91,7 @@ def test_bigger_machines_and_extra_tasks_stay_outside_the_totals():
 
 def test_live_atlas_matches_build_report():
     atlas_p, cov_p = ROOT / "site/data/atlas.json", ROOT / "docs/reports/coverage.json"
-    if not atlas_p.exists() or not cov_p.exists():
+    if not present(atlas_p) or not cov_p.exists():
         pytest.skip("no built atlas")
     data, cov = json.loads(atlas_p.read_text()), json.loads(cov_p.read_text())
     if data["generated_at"] != cov["generated_at"]:

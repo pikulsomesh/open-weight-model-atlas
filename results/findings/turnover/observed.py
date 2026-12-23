@@ -32,6 +32,12 @@ def git(repo, *a):
     return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True).stdout
 
 
+def read_atlas(repo, sha):
+    """The atlas of one commit: compressed since 2026-12, the plain file before that."""
+    got = subprocess.run(["git", "-C", str(repo), "show", f"{sha}:site/data/atlas.json.gz"], capture_output=True)
+    return json.loads(gzip.decompress(got.stdout) if got.returncode == 0 else git(repo, "show", f"{sha}:site/data/atlas.json"))
+
+
 def compact(atlas):
     orig, scored = {}, {}
     for r in atlas["records"]:
@@ -60,14 +66,15 @@ def cache(repo, sha):
     p = HERE / "cache" / f"{sha[:12]}.json.gz"
     if not p.exists():
         p.parent.mkdir(exist_ok=True)
-        st = compact(json.loads(git(repo, "show", f"{sha}:site/data/atlas.json")))
+        st = compact(read_atlas(repo, sha))
         with gzip.open(p, "wt") as f:
             json.dump(st, f)
 
 
 def builds(repo, ref):
     out = []
-    log = git(repo, "log", "--first-parent", "--reverse", "--format=%H%x09%cI%x09%s", ref, "--", "site/data/atlas.json")
+    log = git(repo, "log", "--first-parent", "--reverse", "--format=%H%x09%cI%x09%s", ref, "--",
+              "site/data/atlas.json", "site/data/atlas.json.gz")
     with ThreadPoolExecutor(2) as pool:            # git show waits on the network the first time; parsing is one core
         list(pool.map(lambda x: cache(repo, x.split("\t")[0]), log.splitlines()))
     for line in log.splitlines():

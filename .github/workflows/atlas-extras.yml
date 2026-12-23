@@ -58,6 +58,9 @@ jobs:
         with: {python-version: "3.11", cache: pip}
       - if: steps.landed.outputs.go == 'true'
         run: pip install --quiet -e ".[dev]"
+      - name: Unpack the atlas
+        if: steps.landed.outputs.go == 'true'
+        run: python3 -m pipeline.atlas_file unpack
       - name: Bigger machines
         id: larger
         if: steps.landed.outputs.go == 'true'

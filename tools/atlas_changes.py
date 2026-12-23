@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import io
 import json
 import re
@@ -398,11 +399,13 @@ def _show(ref: str, path: str) -> str:
 
 
 def _state_at(sha: str) -> dict:
-    return extract(json.loads(_show(sha, "site/data/atlas.json")))
+    """The atlas of one commit: compressed since 2026-12, the plain file before that."""
+    got = subprocess.run(["git", "show", f"{sha}:site/data/atlas.json.gz"], cwd=ROOT, capture_output=True)
+    return extract(json.loads(gzip.decompress(got.stdout) if got.returncode == 0 else _show(sha, "site/data/atlas.json")))
 
 
 def backfill(since: str, jobs: int = 3) -> None:
-    log = subprocess.run(["git", "log", "--reverse", "--format=%H%x09%cI%x09%s", f"{since}..HEAD", "--", "site/data/atlas.json"],
+    log = subprocess.run(["git", "log", "--reverse", "--format=%H%x09%cI%x09%s", f"{since}..HEAD", "--", "site/data/atlas.json", "site/data/atlas.json.gz"],
                          cwd=ROOT, check=True, capture_output=True, text=True).stdout.splitlines()
     commits = [line.split("\t", 2) for line in log]
     with ProcessPoolExecutor(jobs) as pool:

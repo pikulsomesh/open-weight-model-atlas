@@ -131,6 +131,8 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - name: Unpack the atlas
+        run: python3 -m pipeline.atlas_file unpack
       - name: Keep the current build for the changelog
         run: |
           mkdir -p refresh/old
@@ -299,6 +301,8 @@ jobs:
         with: {name: refresh-raw, path: raw/}
       - uses: actions/download-artifact@v4
         with: {name: refresh-meta, path: refresh/}
+      - name: Unpack the atlas
+        run: python3 -m pipeline.atlas_file unpack
       - name: Is main still what this run started from?
         id: current
         run: |

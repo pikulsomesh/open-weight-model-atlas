@@ -26,6 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
+from pipeline.atlas_file import present
 from pipeline.classify import hub_params, settle_params
 from pipeline.duplicates import KnownWeights, weight_files
 from pipeline.helper_repos import helper_kind, refused
@@ -347,7 +348,7 @@ def previous_atlas() -> dict:
     """Model ids and GGUF repos of the published atlas (site/data/atlas.json in the checkout)."""
     path = ROOT / "site" / "data" / "atlas.json"
     out = {"models": set(), "gguf_repo": {}}
-    if not path.exists():
+    if not present(path):
         return out
     for r in json.loads(path.read_text()).get("records", []):
         out["models"].add(r["model_id"])
