@@ -1,10 +1,65 @@
-# License batch 14 (2026-12-22)
+# License batch 14 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `falconsai/nsfw-image-detection`
+
+- Representative repo: https://huggingface.co/Falconsai/nsfw_image_detection (1,243,224 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `meta-models/muse-glimmer-1.5`
+
+- Representative repo: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF (1,193,847 downloads)
+- Other repos: meta-models/Muse-Glimmer-1.5-30B, meta-models/Muse-Glimmer-1.5-30B-INT4
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/main/LICENSE
+
+## Family `openbmb/minicpm-v-4.7`
+
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B (680,429 downloads)
+- Other repos: openbmb/MiniCPM-V-4.7-1B
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `comfy-org/flux-1-dev`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Dev (1,207,352 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): D
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `alibaba-nlp/gte-reranker-modernbert`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base (1,198,533 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `huggingfacetb/smolvlm2`
 
-- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct (1,135,533 downloads)
+- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct (1,081,288 downloads)
 - Other repos: HuggingFaceTB/SmolVLM2-2.2B-Instruct, HuggingFaceTB/SmolVLM2-256M-Video-Instruct, HuggingFaceTB/SmolVLM2-2.2B-Base
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -21,53 +76,9 @@ SmolVLM2 is built upon [SigLIP](https://huggingface.co/google/siglip-base-patch1
 We release the SmolVLM2 checkpoints under the Apache 2.0 license.
 ```
 
-## Family `facebook/wav2vec2`
-
-- Representative repo: https://huggingface.co/facebook/wav2vec2-base-960h (1,248,943 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `comfy-org/flux-1-dev`
-
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Dev (1,234,188 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): D
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `alibaba-nlp/gte-reranker-modernbert`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base (1,200,550 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openbmb/minicpm-v-4.7`
-
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B (670,813 downloads)
-- Other repos: openbmb/MiniCPM-V-4.7-1B
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sentence-transformers/paraphrase-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,175,292 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,183,052 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -78,7 +89,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sg161222/realvisxl-v5.0`
 
-- Representative repo: https://huggingface.co/SG161222/RealVisXL_V5.0 (1,174,463 downloads)
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V5.0 (1,176,486 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): B
@@ -89,7 +100,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-reranker`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-base (1,168,498 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-base (1,165,738 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -106,7 +117,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `unsloth/qwen-image-2.1`
 
-- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1 (633,348 downloads)
+- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1 (644,910 downloads)
 - Other repos: unsloth/Qwen-Image-2.1-FP8
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
@@ -180,15 +191,4 @@ Subject to Section 2 (Grant of Rights), you may distribute copies or make the Ma
 ```text
 This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 ```
-
-## Family `cross-encoder/ms-marco-minilm-l12-v2`
-
-- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L12-v2 (1,132,243 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

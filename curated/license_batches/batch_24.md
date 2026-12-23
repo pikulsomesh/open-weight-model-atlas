@@ -1,11 +1,22 @@
-# License batch 24 (2026-12-22)
+# License batch 24 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `state-spaces/mamba`
+## Family `baichuan-inc/baichuan2`
 
-- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (37,521 downloads)
-- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-790m-hf
+- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (38,809 downloads)
+- Other repos: baichuan-inc/Baichuan2-13B-Chat, baichuan-inc/Baichuan2-7B-Base
+- HF license tags in family: (none), other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/Community%20License%20for%20Baichuan2%20Model.pdf
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `xenova/llama2.c-stories15m`
+
+- Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (48,410 downloads)
+- Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -15,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `fremycompany/biolord-2023-m`
 
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (46,989 downloads)
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (47,089 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -31,9 +42,9 @@ My own contributions for this model are covered by the MIT license.
 However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
 ```
 
-## Family `xenova/llama2.c-stories15m`
+## Family `mozilla/smart-tab-embedding`
 
-- Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (46,390 downloads)
+- Representative repo: https://huggingface.co/Mozilla/smart-tab-embedding (47,062 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -42,10 +53,10 @@ However, given the data used to train this model originates from UMLS and Snomed
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `mozilla/smart-tab-embedding`
+## Family `state-spaces/mamba`
 
-- Representative repo: https://huggingface.co/Mozilla/smart-tab-embedding (46,300 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (37,231 downloads)
+- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-790m-hf
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -55,7 +66,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `comfy-org/hunyuan-image-2.1`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Hunyuan-Image-2.1 (44,940 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Hunyuan-Image-2.1 (45,704 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -64,9 +75,26 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `facebook/sapiens2-seg`
+
+- Representative repo: https://huggingface.co/facebook/sapiens2-seg-0.4b (19,395 downloads)
+- Other repos: facebook/sapiens2-seg-1b, facebook/sapiens2-seg-5b, facebook/sapiens2-seg-0.8b
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
+```
+
 ## Family `upstage/solar-open2`
 
-- Representative repo: https://huggingface.co/upstage/Solar-Open2-250B (43,336 downloads)
+- Representative repo: https://huggingface.co/upstage/Solar-Open2-250B (43,593 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -192,66 +220,9 @@ Solar Open 2 is distributed under the [**Upstage Solar License**](https://huggin
 ---
 ```
 
-## Family `facebook/sapiens2-seg`
-
-- Representative repo: https://huggingface.co/facebook/sapiens2-seg-0.4b (19,214 downloads)
-- Other repos: facebook/sapiens2-seg-1b, facebook/sapiens2-seg-5b, facebook/sapiens2-seg-0.8b
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
-```
-
-## Family `digiplay/majicmix-realistic-v7`
-
-- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v7 (41,836 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-h`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K (40,590 downloads)
-- Other repos: nvidia/Nemotron-H-4B-Instruct-128K
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Use of this model is governed by the [NVIDIA Internal Scientific Research and Development Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/).
-
-**Model Developer:** NVIDIA
-
-**Model Dates:**
-
-October 2024 - March 2025
-
-**Data Freshness:**
-
-September 2024
-
-The pretraining data has a cutoff date of September 2024.
-```
-
 ## Family `baidu/ernie-5.5-flash`
 
-- Representative repo: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview (29,429 downloads)
+- Representative repo: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview (29,966 downloads)
 - Other repos: baidu/ERNIE-5.5-Flash-Preview-BF16, baidu/ERNIE-5.5-Flash-Base
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, E
@@ -473,4 +444,15 @@ Apache License
 ```text
 ERNIE 5.5 Flash Preview is released under the Apache License 2.0; see [LICENSE](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/main/LICENSE) for details. This license covers the ERNIE 5.5 Flash Preview weights only. [ERNIE 5.5 Flash Base](https://huggingface.co/baidu/ERNIE-5.5-Flash-Base) remains under its own license, the ERNIE 5.5 Flash Base Model License Agreement v1.0. Copyright © 2026 Baidu. All Rights Reserved.
 ```
+
+## Family `theimposterimposters/lustify-v2.0`
+
+- Representative repo: https://huggingface.co/TheImposterImposters/LUSTIFY-v2.0 (41,962 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

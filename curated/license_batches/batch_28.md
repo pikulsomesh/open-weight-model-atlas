@@ -1,10 +1,10 @@
-# License batch 28 (2026-12-22)
+# License batch 28 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `qwen/qwen-vl`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen-VL-Chat (17,739 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen-VL-Chat (17,531 downloads)
 - Other repos: Qwen/Qwen-VL
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,11 +13,22 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mask2former-swin-small-coco-instance`
+## Family `efederici/e5`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-coco-instance (26,936 downloads)
+- Representative repo: https://huggingface.co/efederici/e5-base-multilingual-4096 (25,280 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `bm-k/kosimcse-roberta-multitask`
+
+- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta-multitask (25,212 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -26,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3.8-2.4t`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B (25,277 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B (24,978 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -57,7 +68,7 @@ For any questions regarding this license, please contact model-business@notice.q
 
 ## Family `dicplay/rusmind-sokol-4.7`
 
-- Representative repo: https://huggingface.co/DICPlay/RusMind-Sokol-4.7 (24,843 downloads)
+- Representative repo: https://huggingface.co/DICPlay/RusMind-Sokol-4.7 (24,794 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -349,53 +360,9 @@ Source: https://huggingface.co/DICPlay/RusMind-Sokol-4.7/blob/main/LICENSE-APACH
 
 ```
 
-## Family `facebook/maskformer-swin-tiny-coco`
-
-- Representative repo: https://huggingface.co/facebook/maskformer-swin-tiny-coco (23,920 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `taylorai/bge-micro`
-
-- Representative repo: https://huggingface.co/TaylorAI/bge-micro (23,487 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sentence-transformers/multi-qa-distilbert-cos-v1`
-
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1 (23,289 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/mask2former-swin-large-coco-panoptic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-panoptic (23,204 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `chatrlabs/chatrxl-uncensored`
 
-- Representative repo: https://huggingface.co/chatrlabs/ChatrXL-Uncensored (21,574 downloads)
+- Representative repo: https://huggingface.co/chatrlabs/ChatrXL-Uncensored (24,641 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -501,11 +468,44 @@ Distributed under the [Chatr Labs Model License 1.0](./LICENSE). Commercial use 
 Licensing questions: [hello@chatrlabs.com](mailto:hello@chatrlabs.com)
 ```
 
-## Family `microsoft/trocr-small-printed`
+## Family `facebook/maskformer-swin-tiny-coco`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-small-printed (21,264 downloads)
+- Representative repo: https://huggingface.co/facebook/maskformer-swin-tiny-coco (23,933 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers/multi-qa-distilbert-cos-v1`
+
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1 (23,441 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `taylorai/bge-micro`
+
+- Representative repo: https://huggingface.co/TaylorAI/bge-micro (23,440 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-coco-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-panoptic (23,215 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

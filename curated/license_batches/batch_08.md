@@ -1,21 +1,10 @@
-# License batch 08 (2026-12-22)
+# License batch 08 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `systran/faster-whisper-medium`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,965,663 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `ornith-ai/ornith-1.5`
 
-- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.5-122B-FP8 (568,510 downloads)
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.5-122B-FP8 (589,774 downloads)
 - Other repos: ornith-ai/Ornith-1.5-9B, ornith-ai/Ornith-1.5-35B-A3B-FP8, ornith-ai/Ornith-1.5-122B, ornith-ai/Ornith-1.5-397B-FP8, ornith-ai/Ornith-1.5-35B-A3B, ornith-ai/Ornith-1.5-397B
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -24,9 +13,42 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `zai-org/glm-5.3-flash`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (2,869,599 downloads)
+- Other repos: zai-org/GLM-5.3-Flash-BF16
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE
+
+## Family `lightricks/ltx-2.3`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.3 (1,474,403 downloads)
+- Other repos: Lightricks/LTX-2.3-fp8
+- HF license tags in family: other
+- Current atlas tier (pre-audit): B
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `systran/faster-whisper-base.en`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (2,896,560 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `meta-llama/llama-3.2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,482,484 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,465,241 downloads)
 - Other repos: meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-11B-Vision, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): B
@@ -153,20 +175,31 @@ any dispute arising out of this Agreement.
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/USE_POLICY.md
 
-## Family `systran/faster-whisper-base.en`
+## Family `ornith-ai/ornith-1.0`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (2,856,378 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,362,536 downloads)
+- Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `comfy-org/flux-2-klein`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Klein-4B (2,004,860 downloads)
+- Other repos: Comfy-Org/Flux-2-Klein-9B
+- HF license tags in family: apache-2.0, other
+- Current atlas tier (pre-audit): A, D
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `pnnbao-ump/vieneu-tts-v3-turbo`
 
-- Representative repo: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (2,778,577 downloads)
+- Representative repo: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo (2,778,907 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -202,42 +235,9 @@ If you bundle additional third-party assets, their own licenses still apply as w
 ---
 ```
 
-## Family `comfy-org/flux-2-klein`
-
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Klein-4B (1,990,955 downloads)
-- Other repos: Comfy-Org/Flux-2-Klein-9B
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, D
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lightricks/ltx-2.3`
-
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.3 (1,425,123 downloads)
-- Other repos: Lightricks/LTX-2.3-fp8
-- HF license tags in family: other
-- Current atlas tier (pre-audit): B
-- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ornith-ai/ornith-1.0`
-
-- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,313,508 downloads)
-- Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `circlestone-labs/anima`
 
-- Representative repo: https://huggingface.co/circlestone-labs/Anima (2,732,003 downloads)
+- Representative repo: https://huggingface.co/circlestone-labs/Anima (2,774,917 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
@@ -330,7 +330,7 @@ Built on NVIDIA Cosmos.
 
 ## Family `sentence-transformers/distiluse`
 
-- Representative repo: https://huggingface.co/sentence-transformers/distiluse-base-multilingual-cased-v1 (1,815,717 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/distiluse-base-multilingual-cased-v1 (1,822,358 downloads)
 - Other repos: sentence-transformers/distiluse-base-multilingual-cased-v2, sentence-transformers/distiluse-base-multilingual-cased
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

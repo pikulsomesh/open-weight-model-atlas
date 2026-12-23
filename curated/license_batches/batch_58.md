@@ -1,10 +1,54 @@
-# License batch 58 (2026-12-22)
+# License batch 58 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `deepfloyd/if-i-m-v1.0`
+
+- Representative repo: https://huggingface.co/DeepFloyd/IF-I-M-v1.0 (1,460 downloads)
+- Other repos: none
+- HF license tags in family: deepfloyd-if-license
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `gronlp/gpt2-small-italian`
+
+- Representative repo: https://huggingface.co/GroNLP/gpt2-small-italian (1,460 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `supralabs/supra-router`
+
+- Representative repo: https://huggingface.co/SupraLabs/Supra-Router-51M (1,456 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ashen0209/flux-dev2pro`
+
+- Representative repo: https://huggingface.co/ashen0209/Flux-Dev2Pro (1,443 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `akahsizrr/voltron-1.2-mini`
 
-- Representative repo: https://huggingface.co/Akahsizrr/voltron-1.2-mini (1,395 downloads)
+- Representative repo: https://huggingface.co/Akahsizrr/voltron-1.2-mini (1,422 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -13,9 +57,37 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `inclusionai/zwz2`
+
+- Representative repo: https://huggingface.co/inclusionAI/ZwZ2-9B (1,413 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/real-time-re-use`
+
+- Representative repo: https://huggingface.co/nvidia/Real-time_RE-USE (1,410 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
+```
+
 ## Family `chenkinlab/chenkinnoob-xl-v0.1`
 
-- Representative repo: https://huggingface.co/ChenkinLab/ChenkinNoob-XL-V0.1 (1,366 downloads)
+- Representative repo: https://huggingface.co/ChenkinLab/ChenkinNoob-XL-V0.1 (1,371 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -26,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `davidau/gemma-3`
 
-- Representative repo: https://huggingface.co/DavidAU/gemma-3-1b-it-heretic-extreme-uncensored-abliterated (702 downloads)
+- Representative repo: https://huggingface.co/DavidAU/gemma-3-1b-it-heretic-extreme-uncensored-abliterated (690 downloads)
 - Other repos: DavidAU/Gemma-3-1B-it-GLM-4.7-Flash-Heretic-Uncensored-Thinking
 - HF license tags in family: (none), apache-2.0
 - Current atlas tier (pre-audit): A, E
@@ -35,20 +107,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `mukaj/fin-mpnet`
-
-- Representative repo: https://huggingface.co/mukaj/fin-mpnet-base (1,353 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `qwen/qvq`
 
-- Representative repo: https://huggingface.co/Qwen/QVQ-72B-Preview (1,346 downloads)
+- Representative repo: https://huggingface.co/Qwen/QVQ-72B-Preview (1,339 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -111,59 +172,4 @@ If you are commercially using the Materials, and your product or service has mor
     a. This Agreement and any dispute arising out of or relating to it will be governed by the laws of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
     b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
 ```
-
-## Family `deepfloyd/if-i-xl-v1.0`
-
-- Representative repo: https://huggingface.co/DeepFloyd/IF-I-XL-v1.0 (1,325 downloads)
-- Other repos: none
-- HF license tags in family: deepfloyd-if-license
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `xtuner/llava-llama-3`
-
-- Representative repo: https://huggingface.co/xtuner/llava-llama-3-8b-v1_1-transformers (1,244 downloads)
-- Other repos: xtuner/llava-llama-3-8b-v1_1
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `pierluigic/xl-lexeme`
-
-- Representative repo: https://huggingface.co/pierluigic/xl-lexeme (1,311 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `oddadmix/lahgtna-omnivoice-v2`
-
-- Representative repo: https://huggingface.co/oddadmix/lahgtna-omnivoice-v2 (1,289 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `fluently/fluently-xl-final`
-
-- Representative repo: https://huggingface.co/fluently/Fluently-XL-Final (1,277 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/spaces/fluently/License
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

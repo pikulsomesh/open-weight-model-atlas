@@ -1084,3 +1084,5 @@ talha2134/StructuraAI::gguf-q4_k_m,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,44.
 talha2134/StructuraAI::gguf-q8_0,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,45.864,0.179,3,43.254,34.0,0.639,0.8135
 ytu-ce-cosmos/CulTURLU-Gemma3-1B::gguf-q4_k_m,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,24.723,0.159,3,35.827,35.5,0.806,0.8135
 ytu-ce-cosmos/CulTURLU-Gemma3-1B::gguf-q8_0,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,28.147,0.274,3,27.007,35.5,1.069,0.8135
+i1see1you/VirbiusGuard::gguf-q4_k_m,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,45.184,0.614,3,57.793,34.4,0.484,0.8135
+i1see1you/VirbiusGuard::gguf-q8_0,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,45.366,0.379,3,34.774,34.4,0.805,0.8135

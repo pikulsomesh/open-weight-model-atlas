@@ -1,10 +1,10 @@
-# License batch 05 (2026-12-22)
+# License batch 05 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `intfloat/multilingual-e5`
 
-- Representative repo: https://huggingface.co/intfloat/multilingual-e5-base (5,043,472 downloads)
+- Representative repo: https://huggingface.co/intfloat/multilingual-e5-base (4,977,825 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `pyannote/speaker-diarization-community-1`
 
-- Representative repo: https://huggingface.co/pyannote/speaker-diarization-community-1 (4,921,259 downloads)
+- Representative repo: https://huggingface.co/pyannote/speaker-diarization-community-1 (4,961,445 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-4.0
 - Current atlas tier (pre-audit): B
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openai/whisper`
 
-- Representative repo: https://huggingface.co/openai/whisper-base (4,872,290 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-base (4,874,751 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `stabilityai/stable-diffusion-xl`
 
-- Representative repo: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0 (4,837,312 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0 (4,865,657 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): B
@@ -113,7 +113,7 @@ To generate or disseminate information for the purpose to be used for administra
 
 ## Family `meta-llama/llama-3.1`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct (3,453,697 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct (3,433,388 downloads)
 - Other repos: meta-llama/Llama-3.1-405B-FP8, meta-llama/Llama-3.1-70B-Instruct, meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-405B, meta-llama/Llama-3.1-405B-Instruct, meta-llama/Llama-3.1-70B
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): B
@@ -245,7 +245,7 @@ Link: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/USE_POLI
 
 ## Family `dphn/dolphin-2.9.1-yi-1.5`
 
-- Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-yi-1.5-34b (4,813,305 downloads)
+- Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-yi-1.5-34b (4,808,067 downloads)
 - Other repos: dphn/dolphin-2.9.1-yi-1.5-9b
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -256,7 +256,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `coqui/xtts-v2`
 
-- Representative repo: https://huggingface.co/coqui/XTTS-v2 (4,505,876 downloads)
+- Representative repo: https://huggingface.co/coqui/XTTS-v2 (4,532,556 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
@@ -361,7 +361,7 @@ This model is licensed under [Coqui Public Model License](https://coqui.ai/cpml)
 
 ## Family `qwen/qwen2.5-vl`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (2,541,513 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (2,519,144 downloads)
 - Other repos: Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-32B-Instruct, Qwen/Qwen2.5-VL-72B-Instruct
 - HF license tags in family: (none), apache-2.0, other
 - Current atlas tier (pre-audit): A, B, D
@@ -370,20 +370,9 @@ This model is licensed under [Coqui Public Model License](https://coqui.ai/cpml)
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `qwen/qwen3.6`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen3.6-35B-A3B (3,204,425 downloads)
-- Other repos: Qwen/Qwen3.6-27B
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE
-
 ## Family `openai/whisper-large-v3-turbo`
 
-- Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,427,883 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,463,707 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -391,4 +380,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `qwen/qwen3.6`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen3.6-35B-A3B (3,217,147 downloads)
+- Other repos: Qwen/Qwen3.6-27B
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE
 

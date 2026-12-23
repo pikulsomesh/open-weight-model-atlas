@@ -1,10 +1,54 @@
-# License batch 36 (2026-12-22)
+# License batch 36 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `argmaxinc/speakerkit-pro`
+
+- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (9,855 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+- Gated: no
+
+### `LICENSE_NOTICE.txt` (verbatim)
+Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+
+```text
+Argmax proprietary and confidential. Under NDA.
+
+Copyright 2024 Argmax, Inc. All rights reserved.
+
+Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
+
+Please contact Argmax for licensing information at info@argmaxinc.com.
+
+```
+
+## Family `liuhaotian/llava-v1.6-vicuna`
+
+- Representative repo: https://huggingface.co/liuhaotian/llava-v1.6-vicuna-7b (6,818 downloads)
+- Other repos: liuhaotian/llava-v1.6-vicuna-13b
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): B, E
+- Card license_link: https://github.com/meta-llama/llama-models/blob/main/models/llama2/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+
+**Where to send questions or comments about the model:**
+https://github.com/haotian-liu/LLaVA/issues
+```
+
 ## Family `soul-ailab/soulx-flashhead-1`
 
-- Representative repo: https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B (9,550 downloads)
+- Representative repo: https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B (9,699 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -13,9 +57,26 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `moondream/moondream3.1`
+
+- Representative repo: https://huggingface.co/moondream/moondream3.1-9B-A2B (9,673 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://moondream.ai/licenses/model/1.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Moondream 3.1 is released under the [Moondream Model License](https://moondream.ai/licenses/model/1.0).
+```
+
 ## Family `kakaocorp/kanana-1.5-v`
 
-- Representative repo: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct (9,309 downloads)
+- Representative repo: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct (9,479 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -114,7 +175,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `bosonai/higgs-llama-3`
 
-- Representative repo: https://huggingface.co/bosonai/Higgs-Llama-3-70B (9,257 downloads)
+- Representative repo: https://huggingface.co/bosonai/Higgs-Llama-3-70B (9,242 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -193,7 +254,7 @@ c. If you institute litigation or other proceedings against Boson, Meta or any e
 
 ## Family `kyutai/personaplex-rl-seamless`
 
-- Representative repo: https://huggingface.co/kyutai/personaplex-rl-seamless (9,142 downloads)
+- Representative repo: https://huggingface.co/kyutai/personaplex-rl-seamless (9,159 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -218,7 +279,7 @@ For practical purposes, we distribute the final merged weights directly. Users m
 
 ## Family `weyaxi/einstein-v6.1-llama3`
 
-- Representative repo: https://huggingface.co/Weyaxi/Einstein-v6.1-Llama3-8B (9,137 downloads)
+- Representative repo: https://huggingface.co/Weyaxi/Einstein-v6.1-Llama3-8B (9,128 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -229,7 +290,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sophosympatheia/midnight-miqu`
 
-- Representative repo: https://huggingface.co/sophosympatheia/Midnight-Miqu-70B-v1.5 (9,111 downloads)
+- Representative repo: https://huggingface.co/sophosympatheia/Midnight-Miqu-70B-v1.5 (9,107 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -251,110 +312,4 @@ All miqu-derived models, including this merge, are **only suitable for personal 
 This merge comes with no warranties or guarantees of any kind, but you probably already knew that.
 I am not a lawyer and I do not profess to know what we have gotten ourselves into here. You should consult with a lawyer before using any Hugging Face model beyond private use... but definitely don't use this one for that!
 ```
-
-## Family `meta-models/muse-spark-open`
-
-- Representative repo: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B (8,937 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE.md
-- Gated: yes
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md
-
-```text
-**MUSE MODEL LICENSE**
-
-*version: Muse Spark Open*
-
-*Release date: October 15, 2026*
-
-Copyright (c) 2026 Meta Platforms, Inc.
-
-Permission is hereby granted, free of charge, to any person (the "Licensee") accessing or obtaining a copy of this software, including the model, code, model weights, parameters, configuration files, and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation, the rights to use, copy, modify (including fine-tune), create derivative works, distill, merge, publish, distribute, sublicense, and/or sell copies of the Software; and to permit persons to whom the Software is furnished to do so, in each case subject to the following conditions:
-
-1\.     The above copyright notice and this license and the Usage Policy shall be included in all copies or substantial portions of the Software and Derivatives (defined below). Licensee's use of the Software shall comply with the Usage Policy, which is hereby incorporated into this license and attached hereto as Exhibit A.
-
-2\.     Licensee shall prominently display "Built with Muse Spark Open" in the user interface of each product or service that uses the Software or any Derivatives, or in the accompanying documentation, website, or settings menu. “Derivatives” means any AI model created, trained, modified (including fine-tuned), distilled, or otherwise improved using the Software or any outputs or results thereof.
-
-3\.     If the Licensee or any of its affiliates provide a third party with access to artificial intelligence models as a product or service, via API or a similar interface, where the third party receives outputs of such models (“**Model as a Service**”), and the aggregate gross revenue of the Licensee and its affiliates exceeds twenty (20) million US dollars (or the equivalent in other currencies) during any consecutive twelve (12) month period, the Licensee must notify Meta and enter into a separate written agreement with Meta before offering the Software or any Derivatives as part of that Model as a Service business. This Section 3 does not apply to (a) internal use, research, or any commercial activity that is not Model as a Service, or (b) the Licensee's use of the Software as a component to power features of the Licensee's own product or service that is not a Model as a Service. 
-
-4\.   Meta claims no ownership of outputs generated by the Software.
-
-5\.     THE SOFTWARE, ANY OUTPUTS, AND ANY RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL META OR ITS AFFILIATES BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS OUTPUTS, OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. META AND ITS AFFILIATES SHALL HAVE NO LIABILITY WITH RESPECT TO ANY DERIVATIVES, AND LICENSEE IS SOLELY RESPONSIBLE FOR THE SAFETY, DEPLOYMENT, AND USE OF ITS DERIVATIVES.
-
-“Meta” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your principal place of business is in the European region) and Meta Platforms, Inc. (if you are located outside of the European region). 
-
-**EXHIBIT A \- Muse Spark Open Usage Policy**
-
-Dated: October 15, 2026
-
-Meta is committed to promoting safe and fair use of its tools and features, including Muse Spark Open. This Usage Policy (“Policy”) applies to your access or use of Muse Spark Open and any Derivatives.
-
-Prohibited Uses
-
-We want everyone to use Muse Spark Open safely and responsibly. It is your obligation to ensure that any deployment of the model to end-users is safe, taking into account the deployment context and the user-base. Muse Spark Open is not intended for individuals under the age of 18\.
-
-You should not use, or allow others to use, Muse Spark Open to:
-
-1. Violate the law or others' rights, including to:  
-   1. Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:  
-      1. Violence or terrorism  
-      2. Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material  
-      3. Human trafficking, exploitation, and sexual violence  
-      4. The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials  
-      5. Sexual solicitation  
-      6. Any other criminal activity  
-   2. Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals  
-   3. Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services  
-   4. Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices  
-   5. Collect, process, disclose, generate, or infer private or sensitive information about individuals, including information about individuals' identity, health, or demographic information, unless you have obtained the right to do so in accordance with applicable law  
-   6. Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any products or services using Muse Spark Open  
-   7. Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system  
-   8. Engage in any action, or facilitate any action, to intentionally circumvent or remove usage restrictions or other safety measures, or to enable functionality disabled by Meta  
-2. Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of Muse Spark Open related to the following:  
-   1. Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State or to the U.S. Biological Weapons Anti-Terrorism Act of 1989 or the Chemical Weapons Convention Implementation Act of 1997  
-   2. Guns and illegal weapons (including weapon development)  
-   3. Illegal drugs and regulated/controlled substances  
-   4. Operation of critical infrastructure, transportation technologies, or heavy machinery  
-   5. Self-harm or harm to others, including suicide, cutting, and eating disorders  
-   6. Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual  
-3. Intentionally deceive or mislead others, including use of Muse Spark Open related to the following:  
-   1. Generating, promoting, or furthering fraud or the creation or promotion of disinformation  
-   2. Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content  
-   3. Generating, promoting, or further distributing spam  
-   4. Impersonating another individual without consent, authorization, or legal right  
-   5. Representing that the use of Muse Spark Open or outputs are human generated  
-   6. Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement  
-4. Fail to appropriately disclose to end users any known dangers of your AI system  
-5. Interact with third party tools, models, or software designed to generate unlawful content or engage in unlawful or harmful conduct and/or represent that the outputs of such tools, models, or software are associated with Meta or Muse Spark Open
-
-```
-
-### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
-Link: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/USE_POLICY.md
-
-## Family `keremberke/yolov5m-license-plate`
-
-- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,929 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `unfilteredai/nsfw-flash`
-
-- Representative repo: https://huggingface.co/UnfilteredAI/NSFW-flash (8,838 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

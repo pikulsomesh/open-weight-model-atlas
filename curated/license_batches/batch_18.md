@@ -1,10 +1,10 @@
-# License batch 18 (2026-12-22)
+# License batch 18 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `imvladikon/sentence-transformers-alephbert`
 
-- Representative repo: https://huggingface.co/imvladikon/sentence-transformers-alephbert (213,945 downloads)
+- Representative repo: https://huggingface.co/imvladikon/sentence-transformers-alephbert (213,730 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `briaai/rmbg-1.4`
 
-- Representative repo: https://huggingface.co/briaai/RMBG-1.4 (199,750 downloads)
+- Representative repo: https://huggingface.co/briaai/RMBG-1.4 (201,686 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `moka-ai/m3e`
 
-- Representative repo: https://huggingface.co/moka-ai/m3e-base (190,996 downloads)
+- Representative repo: https://huggingface.co/moka-ai/m3e-base (189,950 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tiiuae/falcon`
 
-- Representative repo: https://huggingface.co/tiiuae/falcon-7b (127,260 downloads)
+- Representative repo: https://huggingface.co/tiiuae/falcon-7b (128,032 downloads)
 - Other repos: tiiuae/falcon-7b-instruct, tiiuae/falcon-40b, tiiuae/falcon-11B, tiiuae/falcon-40b-instruct, tiiuae/falcon-11B-vlm
 - HF license tags in family: apache-2.0, unknown
 - Current atlas tier (pre-audit): A, E
@@ -54,18 +54,7 @@ Falcon-7B is made available under the Apache 2.0 license.
 
 ## Family `sentence-transformers/msmarco-minilm-l12-cos-v5`
 
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L12-cos-v5 (179,505 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nateraw/vit-age-classifier`
-
-- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (177,364 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L12-cos-v5 (180,111 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -76,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jinaai/jina-embeddings-v4`
 
-- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v4 (176,192 downloads)
+- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v4 (175,592 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -148,11 +137,11 @@ This model was initially released under cc-by-nc-4.0 due to an error.
 The correct license is the Qwen Research License, as this model is derived from Qwen-2.5-VL-3B which is governed by that license.
 ```
 
-## Family `facebook/mask2former-swin-large-mapillary-vistas-panoptic`
+## Family `nateraw/vit-age-classifier`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-panoptic (168,068 downloads)
+- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (175,275 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -161,7 +150,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tencent/hy3`
 
-- Representative repo: https://huggingface.co/tencent/Hy3-preview (150,760 downloads)
+- Representative repo: https://huggingface.co/tencent/Hy3-preview (151,676 downloads)
 - Other repos: tencent/Hy3
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, E
@@ -261,7 +250,7 @@ Hy3 preview is released under the **Tencent Hy Community License Agreement**. Se
 
 ## Family `deepseek-ai/deepseek-v4-pro`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro (154,713 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro (153,185 downloads)
 - Other repos: deepseek-ai/DeepSeek-V4-Pro-Base
 - HF license tags in family: (none), mit
 - Current atlas tier (pre-audit): A, E
@@ -300,4 +289,15 @@ SOFTWARE.
 ```text
 This repository and the model weights are licensed under the [MIT License](LICENSE).
 ```
+
+## Family `facebook/mask2former-swin-large-mapillary-vistas-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-panoptic (154,213 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
