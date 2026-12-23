@@ -53,8 +53,14 @@
       ? `<details class="more"><summary>The best open model of any size changed in ${count(w.references.length, "task")}</summary>
          <p class="small muted">Scores are a share of this model's score, so every score in the task moved with it.</p>${
         table(["Task", "Now", "Before"], w.references.map((r) => [task(r.task), model(r.after), model(r.before)]))}</details>` : "";
+    // One row per task (the change on the most devices comes first in the data); the rest on demand.
+    const main = w.picks.filter((x, i) => w.picks.findIndex((y) => y.task === x.task) === i);
+    const all = main.length < w.picks.length
+      ? `<details class="more"><summary>See all ${n(w.picks.length)} changes, device by device</summary>${picksTable(w.picks)}</details>` : "";
+    const fixed = w.picks.filter((x) => x.why === "fix").length > w.picks.length / 2
+      ? "<p>Most of these changed because the atlas corrected its own data, not because a new model came out.</p>" : "";
     const top = w.picks.length
-      ? `<p class="small muted">The top model for a task on a device. The score is a share of the best open model's score for that task. This table counts models of every license, also those the atlas has not checked yet. Find a model leaves the unchecked ones out at first, so its best pick can differ.</p>${picksTable(w.picks)}`
+      ? `<p class="small muted">The top model for a task on a device. The score is a share of the best open model's score for that task. This table counts models of every license, also those the atlas has not checked yet. Find a model leaves the unchecked ones out at first, so its best pick can differ.${all ? " One change per task is shown, the one on the most devices." : ""}</p>${fixed}${picksTable(main)}${all}`
       : `<p>No best pick changed. Models released days ago usually have no benchmark score yet, and a model needs one to become a best pick.</p>`;
     return `<h3>New best picks</h3>${top}${rest}${refs}`;
   }
