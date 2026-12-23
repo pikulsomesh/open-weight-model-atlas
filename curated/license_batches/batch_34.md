@@ -1,10 +1,49 @@
-# License batch 34 (2026-12-22)
+# License batch 34 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `nvidia/re-use`
+
+- Representative repo: https://huggingface.co/nvidia/RE-USE (11,737 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
+```
+
+## Family `helpingai/pixelgen`
+
+- Representative repo: https://huggingface.co/HelpingAI/PixelGen (11,720 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/OEvortex/vortex-3b/raw/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `minimaxai/minimax-m2.1`
+
+- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M2.1 (11,716 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/MiniMax-AI/MiniMax-M2.1/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openthaigpt/openthaigpt1.5`
 
-- Representative repo: https://huggingface.co/openthaigpt/openthaigpt1.5-7b-instruct (11,682 downloads)
+- Representative repo: https://huggingface.co/openthaigpt/openthaigpt1.5-7b-instruct (11,698 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -68,31 +107,9 @@ If you are commercially using the Materials, and your product or service has mor
     b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
 ```
 
-## Family `vikhyatk/moondream1`
-
-- Representative repo: https://huggingface.co/vikhyatk/moondream1 (11,478 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `aida-upm/mstsb-paraphrase-multilingual-mpnet`
 
-- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (11,449 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiny-random/qwen3-next-moe`
-
-- Representative repo: https://huggingface.co/tiny-random/qwen3-next-moe (11,355 downloads)
+- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (11,632 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -103,7 +120,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `purplesmartai/pony-v7`
 
-- Representative repo: https://huggingface.co/purplesmartai/pony-v7-base (11,300 downloads)
+- Representative repo: https://huggingface.co/purplesmartai/pony-v7-base (11,443 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -129,20 +146,9 @@ If you want to use this model commercially, please reach us at contact@purplesma
 Explicit permission for commercial inference has been granted to CivitAi and Hugging Face.
 ```
 
-## Family `helpingai/pixelgen`
+## Family `tiny-random/qwen3-next-moe`
 
-- Representative repo: https://huggingface.co/HelpingAI/PixelGen (11,233 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/OEvortex/vortex-3b/raw/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `jica98/qwen3.5`
-
-- Representative repo: https://huggingface.co/jica98/qwen3.5-4B-super-coder (11,160 downloads)
+- Representative repo: https://huggingface.co/tiny-random/qwen3-next-moe (11,352 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -151,37 +157,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `humarin/chatgpt-paraphraser-on-t5`
-
-- Representative repo: https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base (11,138 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/re-use`
-
-- Representative repo: https://huggingface.co/nvidia/RE-USE (10,995 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
-```
-
 ## Family `saidutta69/lfm2.5`
 
-- Representative repo: https://huggingface.co/saidutta69/lfm2.5-2.6b-fable5-coding-agent-heretic (10,956 downloads)
+- Representative repo: https://huggingface.co/saidutta69/lfm2.5-2.6b-fable5-coding-agent-heretic (11,255 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -194,5 +172,41 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ```text
 Inherits the [LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/LICENSE) from the base model.
+```
+
+## Family `humarin/chatgpt-paraphraser-on-t5`
+
+- Representative repo: https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base (11,206 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ideogram-ai/ideogram-4.6-dev`
+
+- Representative repo: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev (11,113 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+- **Code** (this repository, including the magic-prompt system prompts):
+  Apache-2.0, see [LICENSE.md](https://github.com/ideogram-oss/ideogram4.6/blob/main/LICENSE.md).
+- **Model weights** (all three repos in the [Model Zoo](#model-zoo)):
+  [Ideogram 4.6 Non-Commercial](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL).
+  It allows non-commercial use, and commercial use if your total annual revenue
+  (including affiliates) is under US$1M. Offering the model to others as an API
+  or hosting service is not covered and needs a separate agreement with
+  Ideogram. For commercial use beyond these terms or API deals, contact [sales@ideogram.ai](mailto:sales@ideogram.ai). The license also covers what you may do with generated images, so
+  read it before you build on the model.
 ```
 

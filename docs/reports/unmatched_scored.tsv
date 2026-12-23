@@ -220,28 +220,28 @@ openvlm	RBDashMM3-DPO-38B	ocrbench		points_0_1000	2026-09-03
 openvlm	Valley3	mmmu_val		percent	2026-09-03		
 openvlm	Valley3	mathvista		percent	2026-09-03		
 openvlm	Valley3	ocrbench		points_0_1000	2026-09-03		
-livecodebench	Claude-3-Haiku	livecodebench		fraction	2026-12-22		
-livecodebench	Claude-3.5-Sonnet-20241022	livecodebench		fraction	2026-12-22		
-livecodebench	Claude-Opus-4	livecodebench		fraction	2026-12-22		
-livecodebench	Claude-Opus-4 (Thinking)	livecodebench		fraction	2026-12-22		
-livecodebench	Claude-Sonnet-4	livecodebench		fraction	2026-12-22		
-livecodebench	Claude-Sonnet-4 (Thinking)	livecodebench		fraction	2026-12-22		
-livecodebench	GPT-4-Turbo-2024-04-09	livecodebench		fraction	2026-12-22		
-livecodebench	GPT-4O-2024-08-06	livecodebench		fraction	2026-12-22		
-livecodebench	GPT-4O-mini-2024-07-18	livecodebench		fraction	2026-12-22		
-livecodebench	Gemini-2.5-Flash-04-17	livecodebench		fraction	2026-12-22		
-livecodebench	Gemini-2.5-Flash-05-20	livecodebench		fraction	2026-12-22		
-livecodebench	Gemini-2.5-Pro-05-06	livecodebench		fraction	2026-12-22		
-livecodebench	Gemini-2.5-Pro-06-05	livecodebench		fraction	2026-12-22		
-livecodebench	Grok-3-Mini (High)	livecodebench		fraction	2026-12-22		
-livecodebench	O3 (High)	livecodebench		fraction	2026-12-22		
-livecodebench	O3-Mini-2025-01-31 (High)	livecodebench		fraction	2026-12-22		
-livecodebench	O3-Mini-2025-01-31 (Low)	livecodebench		fraction	2026-12-22		
-livecodebench	O3-Mini-2025-01-31 (Med)	livecodebench		fraction	2026-12-22		
-livecodebench	O4-Mini (High)	livecodebench		fraction	2026-12-22		
-livecodebench	O4-Mini (Low)	livecodebench		fraction	2026-12-22		
-livecodebench	O4-Mini (Medium)	livecodebench		fraction	2026-12-22		
-livecodebench	XBai-o4-medium	livecodebench		fraction	2026-12-22		
+livecodebench	Claude-3-Haiku	livecodebench		fraction	2026-12-23		
+livecodebench	Claude-3.5-Sonnet-20241022	livecodebench		fraction	2026-12-23		
+livecodebench	Claude-Opus-4	livecodebench		fraction	2026-12-23		
+livecodebench	Claude-Opus-4 (Thinking)	livecodebench		fraction	2026-12-23		
+livecodebench	Claude-Sonnet-4	livecodebench		fraction	2026-12-23		
+livecodebench	Claude-Sonnet-4 (Thinking)	livecodebench		fraction	2026-12-23		
+livecodebench	GPT-4-Turbo-2024-04-09	livecodebench		fraction	2026-12-23		
+livecodebench	GPT-4O-2024-08-06	livecodebench		fraction	2026-12-23		
+livecodebench	GPT-4O-mini-2024-07-18	livecodebench		fraction	2026-12-23		
+livecodebench	Gemini-2.5-Flash-04-17	livecodebench		fraction	2026-12-23		
+livecodebench	Gemini-2.5-Flash-05-20	livecodebench		fraction	2026-12-23		
+livecodebench	Gemini-2.5-Pro-05-06	livecodebench		fraction	2026-12-23		
+livecodebench	Gemini-2.5-Pro-06-05	livecodebench		fraction	2026-12-23		
+livecodebench	Grok-3-Mini (High)	livecodebench		fraction	2026-12-23		
+livecodebench	O3 (High)	livecodebench		fraction	2026-12-23		
+livecodebench	O3-Mini-2025-01-31 (High)	livecodebench		fraction	2026-12-23		
+livecodebench	O3-Mini-2025-01-31 (Low)	livecodebench		fraction	2026-12-23		
+livecodebench	O3-Mini-2025-01-31 (Med)	livecodebench		fraction	2026-12-23		
+livecodebench	O4-Mini (High)	livecodebench		fraction	2026-12-23		
+livecodebench	O4-Mini (Low)	livecodebench		fraction	2026-12-23		
+livecodebench	O4-Mini (Medium)	livecodebench		fraction	2026-12-23		
+livecodebench	XBai-o4-medium	livecodebench		fraction	2026-12-23		
 vbench	HiDream-O1-Video	vbench_total		percent	2026-08-07		
 vbench	LakeMeow	vbench_total		percent	2026-12-02		
 vbench	Vivy-R-Vision-3B	vbench_total		percent	2026-10-19		

@@ -1,10 +1,10 @@
-# License batch 01 (2026-12-22)
+# License batch 01 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `sentence-transformers/all-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (141,025,352 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (140,458,515 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `argmaxinc/whisperkit-coreml`
 
-- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (102,922,411 downloads)
+- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (102,765,213 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -26,18 +26,18 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507 (12,470,054 downloads)
-- Other repos: Qwen/Qwen3-14B, Qwen/Qwen3-0.6B, Qwen/Qwen3-8B, Qwen/Qwen3-32B, Qwen/Qwen3-4B, Qwen/Qwen3-1.7B, Qwen/Qwen3-8B-Base, Qwen/Qwen3-30B-A3B, Qwen/Qwen3-4B-Base, Qwen/Qwen3-1.7B-Base, Qwen/Qwen3-30B-A3B-Instruct-2507
+- Representative repo: https://huggingface.co/Qwen/Qwen3-14B (11,411,551 downloads)
+- Other repos: Qwen/Qwen3-0.6B, Qwen/Qwen3-4B-Instruct-2507, Qwen/Qwen3-8B, Qwen/Qwen3-32B, Qwen/Qwen3-4B, Qwen/Qwen3-1.7B, Qwen/Qwen3-8B-Base, Qwen/Qwen3-30B-A3B, Qwen/Qwen3-4B-Base, Qwen/Qwen3-1.7B-Base, Qwen/Qwen3-30B-A3B-Instruct-2507
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/blob/main/LICENSE
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3-14B/blob/main/LICENSE
 
 ## Family `cross-encoder/ms-marco-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (47,768,718 downloads)
+- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (47,644,536 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `unsloth/qwen4`
 
-- Representative repo: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (40,032,138 downloads)
+- Representative repo: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (41,164,875 downloads)
 - Other repos: unsloth/Qwen4-35B-A3B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -59,7 +59,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-small-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (37,556,908 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (37,447,932 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -76,7 +76,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `baai/bge-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-m3 (30,793,118 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-m3 (30,113,196 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -87,7 +87,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openai-community/gpt2`
 
-- Representative repo: https://huggingface.co/openai-community/gpt2 (28,398,828 downloads)
+- Representative repo: https://huggingface.co/openai-community/gpt2 (28,017,476 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -98,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/paraphrase-multilingual-minilm-l12-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (22,959,365 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (22,913,125 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -109,7 +109,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `comfy-org/wan-2.2`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Wan-2.2 (18,400,602 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Wan-2.2 (18,966,828 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

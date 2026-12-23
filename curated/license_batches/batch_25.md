@@ -1,10 +1,50 @@
-# License batch 25 (2026-12-22)
+# License batch 25 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `digiplay/majicmix-realistic-v7`
+
+- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v7 (41,474 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/nemotron-h`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K (39,192 downloads)
+- Other repos: nvidia/Nemotron-H-4B-Instruct-128K
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Use of this model is governed by the [NVIDIA Internal Scientific Research and Development Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/).
+
+**Model Developer:** NVIDIA
+
+**Model Dates:**
+
+October 2024 - March 2025
+
+**Data Freshness:**
+
+September 2024
+
+The pretraining data has a cutoff date of September 2024.
+```
+
 ## Family `facebook/contriever-msmarco`
 
-- Representative repo: https://huggingface.co/facebook/contriever-msmarco (40,508 downloads)
+- Representative repo: https://huggingface.co/facebook/contriever-msmarco (40,196 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,9 +53,9 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `theimposterimposters/lustify-v2.0`
+## Family `embaas/sentence-transformers-e5-large-v2`
 
-- Representative repo: https://huggingface.co/TheImposterImposters/LUSTIFY-v2.0 (40,128 downloads)
+- Representative repo: https://huggingface.co/embaas/sentence-transformers-e5-large-v2 (39,036 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -26,7 +66,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `alperkts/krea2`
 
-- Representative repo: https://huggingface.co/AlperKTS/Krea2_FP8 (38,932 downloads)
+- Representative repo: https://huggingface.co/AlperKTS/Krea2_FP8 (38,732 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -35,9 +75,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `guoyww/animatediff-motion-adapter-v1-5-2`
+
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-2 (38,422 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `deepseek-ai/deepseek-v2`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat (30,546 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat (30,028 downloads)
 - Other repos: deepseek-ai/DeepSeek-V2, deepseek-ai/DeepSeek-V2-Chat-0628
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -141,20 +192,9 @@ You agree not to use the Model or Derivatives of the Model:
 -	For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories.
 ```
 
-## Family `embaas/sentence-transformers-e5-large-v2`
-
-- Representative repo: https://huggingface.co/embaas/sentence-transformers-e5-large-v2 (38,525 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `baichuan-inc/baichuan`
 
-- Representative repo: https://huggingface.co/baichuan-inc/Baichuan-7B (30,673 downloads)
+- Representative repo: https://huggingface.co/baichuan-inc/Baichuan-7B (30,539 downloads)
 - Other repos: baichuan-inc/Baichuan-13B-Chat
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -374,20 +414,9 @@ x�[m��F��_�쑋g���~wA��K����`"�ND�CJ��
 <�ǜ�������#Y3t��ۋ֜�e��2=88U@�PE��>��7y�.�B��S��:��/ncOo���� �_����k����
 ```
 
-## Family `guoyww/animatediff-motion-adapter-v1-5-2`
-
-- Representative repo: https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-2 (37,797 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `mesolitica/wav2vec2-xls-r`
 
-- Representative repo: https://huggingface.co/mesolitica/wav2vec2-xls-r-300m-mixed (36,936 downloads)
+- Representative repo: https://huggingface.co/mesolitica/wav2vec2-xls-r-300m-mixed (36,878 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -398,22 +427,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/chatglm3`
 
-- Representative repo: https://huggingface.co/zai-org/chatglm3-6b (35,508 downloads)
+- Representative repo: https://huggingface.co/zai-org/chatglm3-6b (35,003 downloads)
 - Other repos: zai-org/chatglm3-6b-128k, zai-org/chatglm3-6b-32k
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): B, E
 - Card license_link: https://huggingface.co/zai-org/chatglm3-6b/blob/main/MODEL_LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `flax-sentence-embeddings/st-codesearch-distilroberta`
-
-- Representative repo: https://huggingface.co/flax-sentence-embeddings/st-codesearch-distilroberta-base (36,052 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

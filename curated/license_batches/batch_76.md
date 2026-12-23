@@ -1,0 +1,530 @@
+# License batch 76 (2026-12-23)
+
+> For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `allenai/olmo-research`
+
+- Representative repo: https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base (17 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `caskcsg/llama-3`
+
+- Representative repo: https://huggingface.co/caskcsg/Llama-3-8B-NExtLong-512K-Instruct (13 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/caskcsg/Llama-3-8B-NExtLong-512K-Instruct/blob/main/LICENSE
+
+```text
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```
+
+## Family `doctron/fd-rl`
+
+- Representative repo: https://huggingface.co/DocTron/FD-RL (8 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `doctron/ocrverse-text`
+
+- Representative repo: https://huggingface.co/DocTron/OCRVerse-text (8 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jcorners/ingot`
+
+- Representative repo: https://huggingface.co/JCorners/Ingot-8B-R3 (0 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://voxell.ai/forge/
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tencentarc/jit-world`
+
+- Representative repo: https://huggingface.co/TencentARC/JiT-World (0 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+JiT-World's code is licensed under the [Apache License 2.0](https://github.com/TencentARC/JiT-World/blob/main/LICENSE). Third-party components retain their respective licenses. Model weights are distributed separately under their own terms.
+```
+
+## Family `kandinskylab/kandinsky-wm-1.5-av`
+
+- Representative repo: https://huggingface.co/kandinskylab/Kandinsky-WM-1.5-AV (0 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `literal-labs/whittle`
+
+- Representative repo: https://huggingface.co/literal-labs/whittle-9b (0 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: yes
+
+### `LICENSE-Qwen3.5.txt`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/literal-labs/whittle-9b/blob/main/LICENSE-Qwen3.5.txt
+
+### `LICENSE.md` (verbatim, truncated)
+Source: https://huggingface.co/literal-labs/whittle-9b/blob/main/LICENSE.md
+
+```text
+# Literal Labs Non-Production Licence
+
+**Licence version 1.0 – issued 1 December 2026**
+
+## 1. Definitions
+
+“**Acceptable Use Policy**” means Literal Labs’ acceptable use of AI policy available at https\://www\.literal-labs.ai/about/acceptable-use-of-ai-policy.html, as updated by Literal Labs from time to time.
+
+“**Agreement**” means this licence agreement governing the access, use, and Distribution of the Models and Derivatives.
+
+“**Derivative**” means (except for Outputs) any: (a) modified version of the Model (including any customised or fine-tuned version); (b) work based on the Model; (c) any other derivative work of the Model; or (d) artificial-intelligence or machine-learning model trained, fine-tuned, or distilled using Intermediate Values to replicate or transfer the capabilities of a Model or Derivative and intended to serve as a substitute for it in performing substantially the same functions.
+
+“**Distribution**”, “**Distributing**”, “**Distribute**”, or “**Distributed**” means providing or making available, by any means, a copy of the Models and/or the Derivatives, subject to Section 4\.
+
+“**Intermediate Values**” means activations, logits, embeddings, gradients, attention maps, and other intermediate values or representations generated by, computed from, or extracted from any Model or Derivative in connection with its operation, testing, evaluation, or modification, whether or not exposed or returned as intended results.
+
+“**Literal Labs**”, “**We**”, “**Our**”, or “**Us**” means LITERAL LABS LTD, a company registered in England and Wales under company number 14746541, whose registered office is at 3rd Floor Maybrook House, 27-35 Grainger Street, Newcastle upon Tyne NE1 5JE, United Kingdom.
+
+“**Model**” means the artificial intelligence model(s) and all associated software to which this Agreement is attached or with which it is otherwise made available by Literal Labs under this Agreement, including, to the extent supplied as part of the relevant release, model weights, parameters, checkpoints, algorithms, source code and object code (including inference code, evaluation code, and, if applicable, fine-tuning code), any other associated elements, and any technical documentation, manuals, and instructions for their use and operation, but excluding Literal Labs’ underlying model-production or training process and Literal Labs’ proprietary platform known at the date of this Agreement as ModelMill.
+
+“**Non-Production Environment**” means any setting, use case, or application of the Models or Derivatives in which: (a) use is specifically and solely for research, testing, internal evaluation, or non-commercial development activity regarding the Model and/or Derivative prior to the same being placed on any market or put into service; (b) commercial exploitation and any activity intended to generate revenue are expressly excluded (but, for clarity, internal business evaluation is permitted under Section 4.2); (c) use is never in any real-world conditions; and (d) direct interactions with or impacts on third-party end users are expressly excluded.
+
+“**Outputs**” means any content generated by the Models or the Derivatives in response to prompts, instructions, or other inputs entered by You. Outputs do not include Models, Derivatives (including fine-tuned versions of Models), any components of either (including weights or parameters), or Intermediate Values.
+
+“**User Data**” means code, data, information, files, materials, inputs, and other content supplied or used by You or on Your behalf in connection with the Models or Derivatives.
+
+“**You**” or “**Your**” means the individual or entity entering into this Agreement with Literal Labs (and, to the extent that You are an entity, any individual engaged or employed by You to use the Models and/or Derivatives on Your behalf).
+
+## 2. Scope and acceptance
+
+**2.1. Scope of the Agreement.** Except to the extent that Your use, modification, or Distribution of a Model or Derivative, or Your use, copying, or sharing of Intermediate Values is expressly governed by a Commercial Agreement (as defined below) in force between You and Literal Labs, this Agreement applies to any such activities, regardless of the source from which You obtained the relevant Model, Derivative, or Intermediate Values. This Agreement does not permit commercial use, other than internal business evaluation permitted under Section 4.2, or use in real-world environments of any Model, Derivative, or Intermediate Values. You must contact Literal Labs and enter into a separate written agreement with Literal Labs expressly permitting any such use not permitted by this Agreement (a “**Commercial Agreement**”) before commencing that use. Entering into a Commercial Agreement does not affect any rights, remedies, obligations, or liabilities accrued under this Agreement before that Commercial Agreement takes effect.
+
+**2.2. Acceptance.** By accessing, using, modifying, or Distributing a Model, by creating, using, or Distributing a Derivative of the Model, or by accessing, using, copying, or sharing Intermediate Values, You agree to be bound by this Agreement. You represent and warrant that You have legal capacity to enter into this Agreement. If You accept this Agreement on behalf of Your employer or another person or entity, You warrant and represent that You have the authority to act and accept this Agreement on their behalf. You must ensure that anyone acting on Your behalf in connection with this Agreement complies with it, and You are responsible for their acts and omissions as if they were Your own.
+
+## 3. Licence
+
+**3.1. Grant of rights.** Subject to the terms of this Agreement, Literal Labs grants to You a revocable, non-exclusive, royalty-free, non-sublicensable, non-transferable, and limited licence to use, copy, modify, and Distribute the Model and any Derivatives made by or for Literal Labs, and to create Derivatives of the Model.
+
+**3.2. Distribution of Model and Derivatives made by or for Literal Labs.** Subject to Section 4 below, You may Distribute copies of the Model and/or Derivatives made by or for Literal Labs, under the following conditions:
+
+- You must make available a copy of this Agreement to third-party recipients of the Models and/or Derivatives made by or for Literal Labs that You Distribute. Rights to use those Models and/or Derivatives will be granted directly by Literal Labs to those third-party recipients under this Agreement; and
+
+- You must retain in all copies of the Models the following attribution notice within a “Notice” text file distributed as part of such copies: “Licensed by Literal Labs under the Literal Labs Non-Production Licence (version 1.0)”.
+
+**3.3. Distribution of Derivatives made by or for You.** You are not required to publish or otherwise Distribute Derivatives made by or for You. Subject to Section 4, You may Distribute any such Derivatives, provided that:
+
+- You grant to each third-party recipient a licence to Your rights in those Derivatives on the same terms as the licence granted by Literal Labs under this Agreement and provide each recipient with a copy of this Agreement in a licence file, which You must include in each published repository and with every copy of those Derivatives that You Distribute. The use and modification of the underlying Model and/or Derivatives made by or for Literal Labs remain governed by this Agreement;
+
+- You include in any such Derivatives made by or for You prominent notices stating that You modified the relevant Model, as well as a “Notice” text file containing the attribution notice specified in Section 3.2 in each published repository and with every copy of those Derivatives that You Distribute;
+
+- You do not Distribute any such Derivatives for commercial gain or in return for monetary consideration; and
+
+- You do not impose, on any third-party recipients of those Derivatives, terms relating to Derivatives made by or for You that: (a) restrict those recipients’ rights under this Agreement to use the Model or any Derivatives made by or for Literal Labs; or (b) conflict with this Agreement.
+
+## 4. Restrictions
+
+**4.1. Misrepresentation.** You must not misrepresent or imply, by any means, that any of the Derivatives made by or for You and/or modified versions of the Model You Distribute under Your name and responsibility is an official product of Literal Labs or has been endorsed, approved, or validated by Literal Labs, unless You are expressly authorised by Us to do so in writing.
+
+**4.2. Usage limitation.**
+
+- You must only use the Models and Derivatives (whether or not created by Literal Labs) for non-commercial development, testing, research, or internal evaluation purposes in Non-Production Environments (and, for clarity, never in any real-world conditions or, except for internal business evaluation as described in this paragraph, for commercial gain or exploitation). Internal evaluation by a business solely to assess the capabilities or suitability of the Models or Derivatives for potential future procurement or separately licensed commercial use is permitted, notwithstanding that business’s commercial objectives, provided it meets the other requirements of a Non-Production Environment. This exception does not permit production deployment, use in real-world conditions, or providing products or services to third parties;
+
+- Subject to the foregoing, You must not supply the Models or Derivatives to a third party in the course of a commercial activity, whether in return for payment or free of charge, in any medium or form, including through a hosted or managed service (for example, SaaS or cloud instances), or behind a software layer;
+
+- You must not: (a) circumvent any applicable licence, access, or usage restrictions, protective measures, or safety mitigations, or work around any technical limitations in the Models or Derivatives that restrict how they may be used; (b) remove, minimise, obscure, block, or modify any copyright, trade mark, licence, attribution, or other proprietary notices of Literal Labs or its licensors or suppliers in the Models or Derivatives; (c) use the Models, Derivatives, or Outputs in any way that is against the law or to create or propagate malware; (d) except as expressly permitted by this Agreement, share, publish, Distribute, lease, or otherwise make available the Models or Derivatives to any third party, whether as a stand-alone offering or otherwise; (e) assign or transfer this Agreement or any rights granted to You under it to any third party without Literal Labs' prior express written permission; (f) reverse-engineer, decompile, or disassemble the Models or Derivatives or any part of them, or otherwise attempt to derive their source code, except (i) solely for research permitted by this Agreement, but never for commercial exploitation or creating products or services that directly compete with Literal Labs’ business, (ii) in respect only of the relevant open-source components, to the extent permitted by the applicable third-party licences governing those components, or (iii) to the extent that the restriction cannot lawfully be imposed under applicable law; or (g) use any Model, Derivative, Output, or Intermediate Values as training material or otherwise to replicate or transfer the capabilities of a Model or Derivative into another artificial-intelligence or machine-learning model intended to serve (whether for commercial or non-commercial purposes, including research and development activities) as a substitute for that Model or Derivative in performing substantially the same functions, including through training, fine-tuning, distillation, or synthetic training data; and
+
+- You must comply with the Acceptable Use Policy, incorporated into this Agreement with these adaptations: (a) “Software” means the Models and Derivatives; (b) “Agreement”, “User Data”, and “Outputs” have the meanings given in this Agreement; (c) DPA references apply only to a data protection addendum expressly agreed between You and Us that applies to the relevant processing; (d) the “EU AI Act” paragraph is replaced by: “You must not use the Models, Derivatives, or Outputs: (i) for activities prohibited by Article 5 of Regulation (EU) 2024/1689 (the “**EU AI Act**”); or (ii) except as expressly agreed with Us in a separate, legally binding written agreement, for any military, defence, or national security purpose or for any activity outside Non-Production Environments falling within the scope of Article 6 or Annex III of the EU AI Act”; and (e) the “Updates to this AUP” paragraph is replaced by: “We may update this AUP by publishing the updated version at the website address specified in the definition of Acceptable Use Policy. You must check it regularly. Changes take effect 30 calendar days after publication, without individual notification. Your continued access to or use of the Models or Derivatives after that date constitutes acceptance of the updated AUP”. Despite the AUP, You may conduct research and benchmarking otherwise permitted by this Agreement and publish the methods, results, analyses, and comments without Our prior consent. You may use and copy Intermediate Values only for research, testing, internal evaluation, or non-commercial development otherwise permitted by this Agreement in Non-Production Environments, and may publish the results of such research, testing, and internal evaluation, provided this does not expose or divulge the Intermediate Values in raw form. You must make a copy of the applicable version of this Agreement available to recipients of Derivatives, either directly or through an accessible link, and include a prominent notice that their use is subject to this Agreement. Any publication that also includes a Model or Derivative, or a component of either, remains subject to Section 3\. The AUP’s restrictions on load or security testing and automated data extraction do not prevent such permitted activities on local copies of the Models or Derivatives in Your possession or control (but this does not authorise unauthorised access to, or interference with, Our or any third party’s systems, services, or infrastructure, prohibited circumvention, or infringement of third-party rights). The AUP’s words “or disparage” do not apply. In any conflict with the AUP, the other terms of this Agreement prevail.
+
+**4.3. Audit and inspection.** You must allow and procure access for Us and Our authorised representatives to the relevant systems on which any Model or Derivative is, or We reasonably believe may be, installed, integrated, or used, to the extent necessary to verify compliance with this Agreement by You and any individuals acting on Your behalf (and, if You are a business, then You must extend such right of access to Your premises, equipment, and hardware). Any such audit or inspection will be undertaken by remote access (or, if You are a business, physical attendance at the relevant premises) at reasonable times. You must, at Your own cost, provide reasonable assistance and cooperation to Us and Our authorised representatives. If any such audit or inspection identifies unauthorised use of any Model or Derivative or other non-compliance with this Agreement, You must, in addition to and without affecting Our other rights and remedies: (a) take all steps reasonably necessary to remedy that unauthorised use or non-compliance within 30 calendar days of Our request; and (b) on first demand fully reimburse Us for Our costs incurred in conducting the audit or inspection. That remediation period does not authorise any continued breach of this Agreement or limit Our termination rights.
+
+**4.4. Additional permissions.** If You wish to use a Model or a Derivative for any purpose not expressly authorised under this Agreement (including, without limitation, commercial exploitation), You must request a licence from Literal Labs at [service@literal-labs.ai](mailto:service@literal-labs.ai). Literal Labs may grant the licence in its sole and absolute discretion, but makes no representation that it will do so.
+
+## 5. Intellectual property
+
+**5.1. Reservation of rights.** All intellectual property rights, title, and interest in and to the Models remain owned by Literal Labs or, as applicable, its licensors. Except for the rights and licences expressly granted to You under this Agreement, You acquire no right, title, or interest in or to any Model or any part of it. Literal Labs and its licensors reserve all rights not expressly granted to You. We do not sell any part of any Model to You under this Agreement. Third-party components or materials included in the Models or Derivatives remain subject to their applicable third-party licences and notices. Nothing in this Agreement limits rights or imposes additional conditions in respect of those components or materials where doing so would conflict with those licences. This does not grant rights in separate Literal Labs materials not covered by those licences. Nothing in this Agreement transfers ownership of Your modifications or Derivatives to Us; Our and Our licensors’ rights in the underlying Models remain unaffected.
+
+**5.2. Trade marks.** No trade mark licences are granted under this Agreement, and in connection with the Models, You may not use any name or mark owned by or associated with Literal Labs or any of its affiliates, except (i) as required for reasonable and customary use in describing and Distributing the Models and Derivatives made by or for Literal Labs and (ii) for attribution purposes as required by this Agreement.
+
+**5.3. Outputs and Intermediate Values.** We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs You generate and their subsequent uses in accordance with this Agreement. You must exercise independent judgement when reviewing any Outputs and are solely responsible for any decisions that You make using the Models or Derivatives. Outputs are only for the purposes permitted by Section 4.2 and must not be relied upon in any live or production setting. Outputs may be inaccurate, erroneous, objectionable, derogatory, inappropriate, offensive, or otherwise unsuitable for Your intended purpose. There is no human involvement in generating Outputs to verify their accuracy, quality, or fitness for any particular use, reliance, or consumption. Outputs and how they are generated do not reflect Our views and are not endorsed or approved by Us. We do not guarantee that any information in an Output is accurate, complete, up to date, or applicable to Your or anyone else's needs. Subject to the first sentence of Section 6.1 and to the fullest extent permitted by applicable law, use of that information is solely at Your own risk, and We accept no responsibility for Your decisions after receiving or reviewing Outputs or Your interpretation of Outputs and exclude Our liability for any consequences of Your acts, omissions, or delays and any errors, omissions, or inaccuracies in Outputs.
+
+**5.4. Derivatives.** Any Derivatives made by or for You are subject to the restrictions in Section 4\.
+
+**5.5. Feedback.** You are encouraged to send feedback, suggestions, error reports, and evaluation or benchmark results concerning the Models or Derivatives ("**Feedback**") to Us at [service@literal-labs.ai](mailto:service@literal-labs.ai). Feedback is voluntary and is not a condition of Your rights under this Agreement. We may use any Feedback provided by You without limitation as to time, territory, or exploitation method (including for the commercialisation of Our products and services and use in Our marketing materials) and without further compensation to You. If You are an entity, You also authorise Us to identify You by Your business name as a user of the Models in Our publicity and marketing materials, provided that We do not imply Your endorsement.
+
+## 6. Liability
+
+**6.1. LIMITATION OF LIABILITY.** NOTHING IN THIS AGREEMENT WILL LIMIT OR EXCLUDE LIABILITY FOR (I) DEATH OR PERSONAL INJURY CAUSED BY NEGLIGENCE; (II) FRAUD OR FRAUDULENT MISREPRESENTATION; OR (III) ANY MATTER IN RESPECT OF WHICH IT WOULD BE UNLAWFUL TO EXCLUDE OR RESTRICT LIABILITY. SUBJECT TO THE FOREGOING, IN NO EVENT, UNLESS AGREED TO IN WRITING, WILL LITERAL LABS BE LIABLE TO YOU FOR ANY INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY LOSSES, LIABILITIES, OR DAMAGES OF ANY CHARACTER ARISING AS A RESULT OF THIS AGREEMENT OR OUT OF THE USE OR INABILITY TO USE THE MODELS, DERIVATIVES, INTERMEDIATE VALUES, OR OUTPUTS, OR ANY DIRECT OR INDIRECT LOSSES, LIABILITIES, OR DAMAGES FOR LOSS OF OR DAMAGE TO DATA (INCLUDING USER DATA AND OUTPUTS), SOFTWARE, OR INFORMATION, LOSS OF OR DAMAGE TO GOODWILL, PROFIT, SALES, SAVINGS, BUSINESS, OPPORTUNITY, REVENUE, TURNOVER, AGREEMENTS, OR REPUTATION, WASTED COSTS OR EXPENDITURE (INCLUDING MANAGEMENT TIME), LOSS OF USE OR CORRUPTION OF SOFTWARE, DATA, OR INFORMATION, WORK STOPPAGE, COMPUTER FAILURE OR MALFUNCTION, OR ANY DAMAGE CAUSED BY MALWARE OR SECURITY BREACHES, EVEN IF LITERAL LABS HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+SUBJECT TO THE FIRST SENTENCE OF THIS SECTION 6.1, LITERAL LABS WILL HAVE NO LIABILITY WHATSOEVER, HOWSOEVER ARISING, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, FOR ANY DIRECT OR INDIRECT LOSSES ARISING OUT OF THE LAWFUL TERMINATION OF THIS AGREEMENT OR ANY LOSSES, LIABILITIES, COSTS, CLAIMS, DAMAGES, OR EXPENSES ARISING DIRECTLY OR INDIRECTLY OUT OF YOUR ACCESS TO OR USE OF THE MODELS, DERIVATIVES, INTERMEDIATE VALUES, OR OUTPUTS IN A LIVE ENVIRONMENT OR OTHERWISE IN BREACH OF THIS AGREEMENT. LITERAL LABS WILL HAVE NO LIABILITY FOR ANY DELAY OR FAILURE TO PERFORM ANY OF ITS OBLIGATIONS CAUSED BY EVENTS OUTSIDE ITS REASONABLE CONTROL.
+
+SUBJECT TO THE FIRST SENTENCE OF THIS SECTION 6.1, LITERAL LABS' TOTAL LIABILITY FOR ANY LOSSES, COSTS, CLAIMS, EXPENSES, OR DAMAGES RESULTING FROM ANY CLAIM ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING BUT NOT LIMITED TO LIABILITY IN CONTRACT, TORT (INCLUDING NEGLIGENCE), BREACH OF STATUTORY DUTY, MISREPRESENTATION, RESTITUTION, OR OTHERWISE, WILL NOT IN THE AGGREGATE EXCEED £1,000 GBP.
+
+**6.2. DISCLAIMER.** UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, THE MODELS, DERIVATIVES, INTERMEDIATE VALUES, AND OUTPUTS ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, ACCURACY, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. LITERAL LABS DOES NOT REPRESENT OR WARRANT THAT THE MODELS AND DERIVATIVES WILL BE ERROR-FREE, MEET YOUR OR ANY THIRD PARTY’S REQUIREMENTS, BE SECURE, OR ALLOW YOU OR ANY THIRD PARTY TO ACHIEVE ANY KIND OF RESULT OR GENERATE ANY KIND OF CONTENT. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR DISTRIBUTING THE MODELS AND DERIVATIVES OR USING OR SHARING OUTPUTS AND INTERMEDIATE VALUES AND ASSUME ANY RISKS ASSOCIATED WITH YOUR EXERCISE OF RIGHTS UNDER THIS AGREEMENT.
+
+**6.3. INDEMNIFICATION.** TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAWS, YOU AGREE ON FIRST DEMAND TO FULLY INDEMNIFY AND HOLD HARMLESS LITERAL LABS AND KEEP LITERAL LABS FULLY INDEMNIFIED FROM AND AGAINST ANY CLAIMS, DAMAGES, LOSSES, COSTS, EXPENSES, OR LIABILITIES ARISING DIRECTLY OR INDIRECTLY OUT OF OR RELATED TO (i) YOUR USE OR DISTRIBUTION OF THE MODELS AND DERIVATIVES, YOUR USE OR SHARING OF OUTPUTS OR INTERMEDIATE VALUES, OR ANY BREACH BY YOU OF SECTIONS 3 OR 4; OR (ii) ANY THIRD-PARTY CLAIM THAT ANY USER DATA VIOLATES OR INFRINGES ANYONE'S RIGHTS, INCLUDING WITHOUT LIMITATION ANY INTELLECTUAL PROPERTY RIGHTS.
+
+## 7. Trade sanctions and export control compliance
+
+7.1. **Compliance**. You must comply with all applicable laws, rules, and regulations in connection with the Models and Derivatives (or any part of them) and Your activities under this Agreement. The Models, Derivatives, and Your activities under this Agreement are subject to applicable import, export, re-export, transfer, use, and economic or trade sanctions laws, regulations, restrictions, and embargoes. You must comply with all such requirements of any jurisdiction applicable to You, Literal Labs, or the relevant transaction. You are responsible, at Your own expense, for obtaining and maintaining all licences, consents, and authorisations required for Your activities before undertaking them. You must not directly or indirectly export, re-export, transfer, Distribute, make available, access, or use any Model or Derivative (or any part of them), or permit anyone else to do so, in breach of those requirements, including for any prohibited destination, recipient, or end use.
+
+**7.2. Eligibility.** You represent and warrant, on accepting this Agreement and throughout its duration, that You are not prohibited or restricted under applicable export-control or sanctions requirement
+```
+
+### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/literal-labs/whittle-9b/blob/main/NOTICE
+
+### Model card: License section (verbatim)
+
+```text
+Model weights: the [Literal Labs Non-Production Licence (version 1.0)](LICENSE.md); the latest version is always at [literal-labs.ai/about/non-production-licence.html](https://www.literal-labs.ai/about/non-production-licence.html). For any other use, contact [service@literal-labs.ai](mailto:service@literal-labs.ai). [NOTICE](NOTICE) carries the licence's attribution line and Qwen3.5-9B's Apache-2.0 notice.
+
+whittle-engine is released under the Literal Labs Non-Production Licence (version 1.0); parts derived from llama.cpp are under its MIT licence. Whittle 9B is built from [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B), released under Apache-2.0.
+```
+
+## Family `mehdi-hf/chatterbox-farsi`
+
+- Representative repo: https://huggingface.co/mehdi-hf/chatterbox-farsi (0 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: yes
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/mehdi-hf/chatterbox-farsi/blob/main/LICENSE
+
+```text
+OncillaAI Chatterbox Farsi Non-Commercial License
+Version 1.0
+
+Licensor: OncillaAI (contact: mehdi@oncillaai.com)
+
+By downloading, accessing or using the Model, you agree to this License. If you do not agree, do not
+download, access or use the Model.
+
+1. Definitions
+
+"Model" means the model weights, voice prompts, sample audio, code and documentation in this repository,
+and any copy or part of them.
+
+"Outputs" means audio or any other content generated with the Model.
+
+"Derivative" means any modification of the Model, including a fine-tuned, merged, quantised, pruned or
+converted version of the weights.
+
+"Non-Commercial" means not primarily intended for or directed toward commercial advantage or monetary
+compensation. Research, education, evaluation and personal projects are Non-Commercial. Use in or for a
+product or service that is sold, licensed, advertised against or otherwise monetised, paid content, and
+internal use by a business for its operations are commercial.
+
+2. Licence grant
+
+Subject to this License, the Licensor grants you a worldwide, royalty-free, non-exclusive,
+non-transferable licence to:
+  (a) use the Model, and create Derivatives for your own use, for Non-Commercial purposes; and
+  (b) generate Outputs and use, publish and share them for Non-Commercial purposes.
+
+3. Restrictions
+
+You may not, and may not allow or help anyone else to:
+  (a) use the Model, any Derivative or any Outputs for a commercial purpose without a separate written
+      commercial licence from the Licensor;
+  (b) use the Model, any Derivative or any Outputs, in whole or in part, to train, distil, fine-tune or
+      otherwise develop or improve any other machine-learning model, including by using Outputs as
+      training data or the Model as a teacher;
+  (c) distribute, sublicense, sell, rent or make available the Model or any Derivative (including through
+      a hosted service or API that gives third parties access to the Model), except as the Licensor
+      permits in writing;
+  (d) remove, disable or circumvent the audio watermark applied to Outputs, or any notice in the Model;
+  (e) use the Model or Outputs to impersonate any person, to clone a person's voice without their consent,
+      to deceive, defraud, harass or threaten anyone, to make speech appear to come from a person who did
+      not say it, or for any purpose that is unlawful where you are; or
+  (f) present Outputs as real recordings of a person where a listener could be misled.
+
+4. Attribution
+
+Any public use of the Model or its Outputs (a demo, an app, a publication, a video or other published
+work) must show, in a reasonably visible place:
+
+    Powered by OncillaAI Chatterbox Farsi
+
+together with a link to https://huggingface.co/mehdi-hf/chatterbox-farsi.
+
+5. Commercial licences
+
+Commercial use, distribution and other uses not permitted above are available under a separate licence.
+Contact mehdi@oncillaai.com.
+
+6. Third-party components
+
+The Model is a fine-tune of Chatterbox by Resemble AI, which is licensed under the MIT License; its notice
+is reproduced in the NOTICE file. Components of Chatterbox that the Model uses unchanged and that are
+obtained from Resemble AI remain under the MIT License. This License applies to the fine-tuned weights
+and the other contents of this repository.
+
+7. Termination
+
+This License ends automatically if you breach it. On termination you must stop using the Model and any
+Derivatives and delete your copies. Sections 3, 7, 8 and 9 survive termination.
+
+8. No warranty
+
+THE MODEL AND OUTPUTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT. YOU ARE
+RESPONSIBLE FOR HOW YOU USE THE MODEL AND ITS OUTPUTS.
+
+9. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+ARISING FROM OR IN CONNECTION WITH THE MODEL, ITS OUTPUTS OR THEIR USE.
+
+10. General
+
+The Licensor may publish new versions of this License; a new version applies to copies obtained after it is
+published. If any part of this License is unenforceable, the rest remains in effect.
+
+```
+
+### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/mehdi-hf/chatterbox-farsi/blob/main/NOTICE
+

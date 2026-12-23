@@ -1,21 +1,21 @@
-# License batch 33 (2026-12-22)
+# License batch 33 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `gronlp/gpt2-small-dutch`
+## Family `fdtn-ai/foundation-sec`
 
-- Representative repo: https://huggingface.co/GroNLP/gpt2-small-dutch (12,525 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Representative repo: https://huggingface.co/fdtn-ai/Foundation-Sec-8B (8,294 downloads)
+- Other repos: fdtn-ai/Foundation-Sec-8B-Instruct
+- HF license tags in family: apache-2.0, other
+- Current atlas tier (pre-audit): B, E
+- Card license_link: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lykon/absolutereality`
 
-- Representative repo: https://huggingface.co/Lykon/AbsoluteReality (12,471 downloads)
+- Representative repo: https://huggingface.co/Lykon/AbsoluteReality (12,749 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `naver-hyperclovax/hyperclovax-seed-think`
 
-- Representative repo: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B (12,466 downloads)
+- Representative repo: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B (12,713 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -167,53 +167,9 @@ Reporting policy violations or unauthorized use: dl_037xs@navercorp.com
 The model is licensed under [HyperCLOVA X SEED 32B Think Model License Agreement](./LICENSE)
 ```
 
-## Family `facebook/mask2former-swin-large-cityscapes-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-semantic (12,402 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `digiplay/dreamshaper-8`
-
-- Representative repo: https://huggingface.co/digiplay/DreamShaper_8 (12,355 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `unfilteredai/nsfw-gen-v2`
-
-- Representative repo: https://huggingface.co/UnfilteredAI/NSFW-gen-v2 (12,185 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `naufalihsan/indonesian-sbert-large`
-
-- Representative repo: https://huggingface.co/naufalihsan/indonesian-sbert-large (12,154 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `baselabs/bison-1`
 
-- Representative repo: https://huggingface.co/baselabs/bison-1 (12,104 downloads)
+- Representative repo: https://huggingface.co/baselabs/bison-1 (12,666 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -277,9 +233,53 @@ LLC; this model is not affiliated with or endorsed by Google.
 bison-1 is fine-tuned by Baseten from [Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it), which is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Baseten's modifications are released under the MIT License. Use of the model is subject to both licenses; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 ```
 
+## Family `gronlp/gpt2-small-dutch`
+
+- Representative repo: https://huggingface.co/GroNLP/gpt2-small-dutch (12,478 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `digiplay/dreamshaper-8`
+
+- Representative repo: https://huggingface.co/digiplay/DreamShaper_8 (12,335 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-cityscapes-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-semantic (12,333 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `naufalihsan/indonesian-sbert-large`
+
+- Representative repo: https://huggingface.co/naufalihsan/indonesian-sbert-large (11,867 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `desert-ant-labs/clear`
 
-- Representative repo: https://huggingface.co/desert-ant-labs/clear (11,901 downloads)
+- Representative repo: https://huggingface.co/desert-ant-labs/clear (11,862 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -298,13 +298,13 @@ Licensing: <licensing@desertant.com>.
 Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/clear/blob/main/THIRD_PARTY_NOTICES.md).
 ```
 
-## Family `minimaxai/minimax-m2.1`
+## Family `vikhyatk/moondream1`
 
-- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M2.1 (11,880 downloads)
+- Representative repo: https://huggingface.co/vikhyatk/moondream1 (11,820 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/MiniMax-AI/MiniMax-M2.1/blob/main/LICENSE
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

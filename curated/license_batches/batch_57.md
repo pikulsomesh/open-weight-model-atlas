@@ -1,10 +1,32 @@
-# License batch 57 (2026-12-22)
+# License batch 57 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `inflatebot/mn`
+## Family `linkanjarad/mobilenet-v2-1.0-224-plant-disease-identification`
 
-- Representative repo: https://huggingface.co/inflatebot/MN-12B-Mag-Mell-R1 (1,532 downloads)
+- Representative repo: https://huggingface.co/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification (1,567 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/deepseek-vl2`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2 (1,565 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `yhavinga/gpt-neo`
+
+- Representative repo: https://huggingface.co/yhavinga/gpt-neo-125M-dutch (1,565 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -15,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `dealignai/kimi-k3.1-pro-cyber-jangt`
 
-- Representative repo: https://huggingface.co/dealignai/Kimi-K3.1-Pro-CYBER-JANGT (1,530 downloads)
+- Representative repo: https://huggingface.co/dealignai/Kimi-K3.1-Pro-CYBER-JANGT (1,557 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -216,26 +238,45 @@ For any questions regarding this license, please contact <license@moonshot.ai>.
 Released under the **DealignAI Community License v0.3** (`LICENSE`), inheriting upstream terms from the [Kimi K3.1-Pro License](LICENSE.upstream).
 ```
 
-## Family `bigcode/starcoderbase`
+## Family `internlm/internlm2-math-plus`
 
-- Representative repo: https://huggingface.co/bigcode/starcoderbase-1b (1,517 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm2-math-plus-7b (1,554 downloads)
 - Other repos: none
-- HF license tags in family: bigcode-openrail-m
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: yes
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mitsua/mitsua-diffusion-one`
+
+- Representative repo: https://huggingface.co/Mitsua/mitsua-diffusion-one (1,552 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
+- Mitsua Open RAIL-M License (More restrictive variant of CreativeML Open RAIL-M)
+
+This model is open access and available to all, with a Mitsua Open RAIL-M license further specifying rights and usage. The Mitsua Open RAIL-M License specifies:
+
+1. You can't use the model to deliberately produce nor share illegal or harmful outputs or content
+2. The authors claims no rights on the outputs you generate, you are free to use them and are accountable for their use which must not go against the provisions set in the license
+3. You can't use the model to infringe any rights of other by feeding image sources or model weights to the model (e.g. using another person's copyrighted image for fine-tuning without permission, using another person's copyrighted image as a source for image2image without permission). 
+4. You can't misrepresent that a generated image as not AI-generated.
+5. You may re-distribute the weights and use the model commercially and/or as a service. If you do, please be aware you have to include the same use restrictions as the ones in the license and share a copy of the Mitsua Open RAIL-M to all your users (please read the license entirely and carefully) [Please read the full license here](https://huggingface.co/Mitsua/mitsua-diffusion-one/blob/main/MODEL-LICENSE)
 ```
 
-## Family `shrijanagain/speed-2`
+## Family `trmteb/turkish-embedding-model`
 
-- Representative repo: https://huggingface.co/Shrijanagain/Speed-2-Base (1,500 downloads)
+- Representative repo: https://huggingface.co/trmteb/turkish-embedding-model (1,538 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -246,7 +287,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/chatglm`
 
-- Representative repo: https://huggingface.co/zai-org/chatglm-6b (1,486 downloads)
+- Representative repo: https://huggingface.co/zai-org/chatglm-6b (1,494 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -460,64 +501,31 @@ Source: https://huggingface.co/zai-org/chatglm-6b/blob/main/LICENSE
    limitations under the License.
 ```
 
-## Family `inclusionai/zwz2`
+## Family `bigcode/starcoderbase`
 
-- Representative repo: https://huggingface.co/inclusionAI/ZwZ2-9B (1,481 downloads)
+- Representative repo: https://huggingface.co/bigcode/starcoderbase-1b (1,488 downloads)
 - Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepfloyd/if-i-m-v1.0`
-
-- Representative repo: https://huggingface.co/DeepFloyd/IF-I-M-v1.0 (1,480 downloads)
-- Other repos: none
-- HF license tags in family: deepfloyd-if-license
+- HF license tags in family: bigcode-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `gronlp/gpt2-small-italian`
-
-- Representative repo: https://huggingface.co/GroNLP/gpt2-small-italian (1,474 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `supralabs/supra-router`
-
-- Representative repo: https://huggingface.co/SupraLabs/Supra-Router-51M (1,457 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/real-time-re-use`
-
-- Representative repo: https://huggingface.co/nvidia/Real-time_RE-USE (1,409 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ### Model card: License section (verbatim)
 
 ```text
-This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
+The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
 ```
+
+## Family `shrijanagain/speed-2`
+
+- Representative repo: https://huggingface.co/Shrijanagain/Speed-2-Base (1,472 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
