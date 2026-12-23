@@ -9,7 +9,7 @@ GitHub-hosted runners (secret: `HF_TOKEN`; no other service is involved).
 | What is re-pulled | only the newly admitted models (Hub detail call, quantized variants, model-card scores) | the whole Hub catalog and every leaderboard |
 | What changes | the sub-areas of the new models (their frontier, normalized scores and cells) | everything |
 | Measured | speed and quality of the new models (same harnesses, same caps) | speed and quality of every new, unmeasured model |
-| Lands on main | merged by the workflow if the scope check passes, then the site is redeployed | reviewed PR; the first one of a month is also the month's snapshot |
+| Lands on main | merged by the workflow if the scope check passes, then the site is redeployed | merged by the workflow if the weekly check passes, otherwise a reviewed PR; the first one of a month is also the month's snapshot |
 | Record | `docs/changelog/live/<date>.md` + a merged PR | `docs/changelog/<date>.md` + a PR |
 
 ## Why a daily poll and not Hub webhooks
@@ -69,9 +69,9 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
    since merges made with the workflow token trigger no workflows). A non-local update waits
    as a PR. Setting the repository variable `LIVE_AUTOMERGE=false` makes every live update
    wait for review.
-   While a live PR waits for review, scheduled live runs skip the watch (the raw snapshot on
-   main has not advanced, so they would re-admit the same models); merge or close the PR to
-   resume. A manual run with `force_ids` still runs.
+   While a data PR waits for review, scheduled live runs pause for at most 2 days, then go on
+   from main without it. Once newer data has landed, the older automated PR is closed, because it no
+   longer applies. A manual run with `force_ids` always runs.
 
 The scope check ignores build-date stamps: `accessed`, `as_of` and `retrieved_at`. Since the
 2026-12.2 fixes, a score with no known evaluation date keeps an empty `as_of`. Many leaderboard
@@ -94,18 +94,25 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
 - Live and full runs queue separately, so a waiting full rebuild is never cancelled by a live run.
 - A full rebuild waits for live runs that already started, so it starts from every model they added.
   Live runs do not start while a full rebuild is running, or (scheduled ones) while a `data-live/` or
-  `data-refresh/` PR is open. The models wait for the next run.
+  `data-refresh/` PR opened less than 2 days ago waits. The models wait for the next run.
 - Scheduled live runs also pause from 16 hours before the weekly rebuild until it has started, because a
   live run can wait hours for runners. The rebuild picks up the same models.
 - If main gets other data while a live run is building, that run is dropped and the next one picks
   its models again.
 - The weekly PR lists every published model that is missing from the rebuild, with the reason. It also
   counts the scores that would be lost per task: many in one task means a score source stopped answering.
+- **Weekly check** (`holds()` in `tools/weekly_losses.py`): the weekly PR is merged by the workflow if every
+  missing model is explained (renamed and there under its new name, or gone from the Hub, 25 at most; the
+  changelog lists each one) and no task loses more than
+  2 scores or 10% of its scores, whichever is more. Otherwise it waits for a person for 2 days; the next
+  rebuild tries again. The rebuild of 2026-12-26 always waits. The repository variable
+  `WEEKLY_AUTOMERGE=false` makes every weekly PR wait.
 - A failed run, or data waiting for review, opens an issue assigned to the repository owner ("Daily
   atlas update needs attention" or "Weekly atlas rebuild needs attention"). The next good run closes it.
 - `.github/workflows/atlas-watchdog.yml` runs four times a day. It starts the weekly rebuild if none
   has started 5 hours after its slot, starts a live run if none ran for 30 hours, and opens an issue
-  if no update has reached main for more than 3 days.
+  if no update has reached main for more than 3 days, or if `HF_TOKEN` or `TRAFFIC_TOKEN` is refused or
+  expires within 14 days.
 - `.github/workflows/atlas-extras.yml` runs after an update has reached main. It reads the extra data
   of the new models (files for bigger machines, extra tasks, languages) and commits only those files,
   so a source that fails or is slow never holds up the update.

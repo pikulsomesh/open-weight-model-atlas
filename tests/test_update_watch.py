@@ -27,7 +27,7 @@ def test_workflow_matches_the_constants():
 
 
 def test_gate_live():
-    pr = {"number": 7, "head": {"ref": "data-refresh/2026-12-26-1"}}
+    pr = {"number": 7, "head": {"ref": "data-refresh/2026-12-26-1"}, "created_at": "2026-12-21T06:00:00Z"}
     assert uw.gate_live([run(1, uw.LIVE_NAME, "in_progress")], [], "1", False, TUE) is None
     for st in ("queued", "in_progress", "pending"):
         assert "full rebuild" in uw.gate_live([run(2, uw.FULL_NAME, st)], [], "1", True, TUE)
@@ -129,3 +129,28 @@ def test_not_added_ledger():
     assert got["a/again"] == {"first_tried": "2026-12-01", "last_tried": "2026-12-22", "tries": 2, "reason": "unknown size",
                               "had_override": False}
     assert "no details" in got["a/gone"]["reason"]
+
+
+def test_a_held_pr_pauses_daily_runs_for_two_days_only():
+    pr = {"number": 7, "head": {"ref": "data-live/2026-12-20-1"}, "created_at": "2026-12-20T12:01:00Z"}
+    assert "#7" in uw.gate_live([], [pr], "1", False, TUE)
+    assert uw.gate_live([], [pr | {"created_at": "2026-12-20T11:59:00Z"}], "1", False, TUE) is None
+
+
+def test_outdated_prs_are_only_automated_ones_of_other_runs():
+    pr = lambda n, ref, who="github-actions[bot]": {"number": n, "head": {"ref": ref}, "user": {"login": who}}  # noqa: E731
+    prs = [pr(1, "data-live/2026-12-20-11"), pr(2, "data-refresh/2026-12-26-12"), pr(3, "data-live/2026-12-28-13"),
+           pr(4, "claude/x"), pr(5, "data-refresh/2026-12-22-9", "someone")]
+    assert uw.outdated(prs, "13") == [1, 2]
+
+
+def test_token_problem():
+    f = lambda status, exp=None: uw.token_problem("T", status, exp, TUE)  # noqa: E731
+    assert f(200) is None and f(0) is None and f(200, "2027-06-01 00:00:00 UTC") is None
+    assert "no longer accepted" in f(401)
+    assert "expires on 2027-01-03" in f(200, "2027-01-03 00:00:00 UTC")
+
+
+def test_review_alert_names_the_reason():
+    why = uw.problem("full", {"publish": "success"}, "review", "text.chat loses 40 of 300 scores")
+    assert "text.chat loses 40" in why and "2 days" in why
