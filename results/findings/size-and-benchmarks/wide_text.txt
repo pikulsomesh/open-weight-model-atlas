@@ -1,0 +1,47 @@
+{'n': 443, 'n_large': 153, 'series': 221, 'lines': 58, 'n_moe': 32, 'n_large_active': 147, 'families_spanning_10B': 40, 'median_size_ratio_of_pairs': 4.3, 'distinct': ['IFEval', 'BBH', 'MATH', 'GPQA', 'MUSR', 'MMLU-Pro'], 'distinct_kept': ['IFEval', 'BBH', 'MATH', 'GPQA', 'MMLU-Pro'], 'joint_equal_ratios_top3': {'distinct (first version of repeats)': {'k': 6, 'F': np.float64(12.4), 'p': 5.5417272841521456e-08}, 'not ceiling-suspect': {'k': 5, 'F': np.float64(11.6), 'p': 7.480403360913723e-07}}, 'ratio_spread': {'low': 'MMLU-Pro', 'high': 'MUSR', 'diff': 20.5, 'ci': [13.17, 26.47]}, 'agreement_with_gap': {'sd_slope': 0.6, 'sd_slope_ci': [-0.03, 0.83], 'points_slope': 0.48571428571428577, 'within_slope': 0.6, 'sibling_gap': 0.5428571428571429, 'clear_of_guessing': {'n': 31, 'n_large': 30, 'sd': 0.7142857142857143, 'points': 0.8857142857142858}}}
+benchmark  ratio        ratio_ci   top3        top3_ci  equal_n  equal_n_range  equal_n_top3  one_per_family_top3 one_per_family_range
+ MMLU-Pro 75.505  [73.14, 82.36] 76.335 [73.33, 81.03]   75.505  [70.09, 75.5]        74.455               72.388       [69.26, 76.14]
+     GPQA 86.756  [79.27, 95.36] 87.625 [81.14, 93.71]   86.756 [79.27, 86.76]        85.083               82.684       [78.19, 86.76]
+     MATH 88.689  [52.45, 92.87] 88.705 [49.52, 92.14]   88.689 [69.98, 88.69]        81.905               63.317       [42.18, 88.68]
+      BBH 94.642  [80.72, 94.64] 89.100 [79.84, 91.36]   94.642 [78.55, 94.64]        85.149               85.471       [77.29, 89.44]
+   IFEval 91.877  [84.61, 98.41] 91.273 [86.18, 96.14]   91.877 [84.61, 91.88]        88.819               87.849       [84.88, 91.39]
+     MUSR 94.198 [87.72, 100.57] 96.820 [90.72, 99.84]   94.198  [90.56, 94.2]        95.211               96.793       [91.88, 98.94] 
+
+benchmark  best_small                  best_small_model  best_large                         best_large_model  ratio  ratio_active  ratio_no_moe   top3  top3_active  top3_no_moe  slope  slope_active
+ MMLU-Pro      45.063 microsoft/Phi-3-small-8k-instruct      59.683                         Qwen/Qwen2.5-72B 75.505        78.039        75.505 76.335       78.007       76.335  1.025         1.043
+     GPQA      37.920                   01-ai/Yi-1.5-9B      43.708    mistralai/Mistral-Large-Instruct-2411 86.756        86.756        86.756 87.625       87.893       87.625  0.881         0.887
+     MATH      63.369        nvidia/AceMath-7B-Instruct      71.450              nvidia/AceMath-72B-Instruct 88.689        88.689        88.689 88.705       88.705       88.705  0.578         0.616
+      BBH      70.732      internlm/internlm2_5-7b-chat      74.736            internlm/internlm2_5-20b-chat 94.642        94.642        94.642 89.100       90.039       89.100  1.025         1.045
+   IFEval      82.667       allenai/Llama-3.1-Tulu-3-8B      89.976        meta-llama/Llama-3.3-70B-Instruct 91.877        91.877        91.877 91.273       91.273       91.273  0.571         0.570
+     MUSR      50.549           Intel/neural-chat-7b-v3      53.662 deepseek-ai/DeepSeek-R1-Distill-Qwen-14B 94.198        94.198        94.198 96.820       96.820       96.820  0.741         0.776 
+
+benchmark  slope     slope_ci  within_slope    within_ci  within_slope_dated  sibling_ratio      sibling_ci  sibling_large_wins
+ MMLU-Pro  1.025 [0.86, 1.23]         1.116 [0.71, 1.39]               1.111         74.149  [70.37, 85.06]               0.925
+     GPQA  0.881  [0.7, 1.07]         1.028 [0.61, 1.26]               1.024         91.310  [86.67, 96.39]               0.800
+     MATH  0.578  [0.4, 0.76]         0.806 [0.41, 1.03]               0.796         68.842  [58.31, 84.56]               0.825
+      BBH  1.025 [0.86, 1.22]         1.135 [0.74, 1.38]               1.124         83.584   [75.9, 89.61]               0.925
+   IFEval  0.571 [0.41, 0.71]         0.624 [0.38, 0.78]               0.591         83.687  [79.01, 92.15]               0.875
+     MUSR  0.741 [0.53, 0.96]         0.798 [0.27, 1.08]               0.788         94.836 [91.43, 100.78]               0.675 
+
+benchmark  near_top  top3_both_near  near_guess  suspect  slope  logodds  points      points_ci  clear_n  clear_slope  clear_points
+ MMLU-Pro     0.023           False       0.327    False  1.025    1.252  13.210 [10.64, 15.29]      298        1.542        14.618
+     GPQA     0.025           False       0.905    False  0.881    0.856   3.407    [2.48, 4.2]       42        0.508         0.894
+     MATH     0.002           False       0.655    False  0.578    0.935   8.062  [4.76, 11.21]      153        0.802        11.181
+      BBH     0.011           False       0.172    False  1.025    0.785  11.839  [9.75, 13.61]      367        1.356        14.018
+   IFEval     0.007           False       0.018    False  0.571    0.555  11.414  [8.01, 14.38]      435        0.565        11.121
+     MUSR     0.034            True       0.761     True  0.741    0.598   3.036   [2.09, 4.05]      106        0.272         0.627 
+
+SD units | all {'k': 6, 'families': 58, 'mean': 0.8, 'sd_slopes': 0.206, 'sd_if_equal': [0.055, 0.096], 'sd_beyond_noise': 0.198, 'sd_ci': [0.16, 0.28], 'F': np.float64(12.0), 'p_wald': 8.92443782544571e-08, 'p_wild': 0.00024993751562109475}
+SD units | distinct {'k': 6, 'families': 58, 'mean': 0.8, 'sd_slopes': 0.206, 'sd_if_equal': [0.055, 0.096], 'sd_beyond_noise': 0.198, 'sd_ci': [0.16, 0.28], 'F': np.float64(12.0), 'p_wald': 8.92443782544513e-08, 'p_wild': 0.00024993751562109475}
+SD units | distinct, not ceiling-suspect {'k': 5, 'families': 58, 'mean': 0.82, 'sd_slopes': 0.228, 'sd_if_equal': [0.048, 0.096], 'sd_beyond_noise': 0.222, 'sd_ci': [0.17, 0.31], 'F': np.float64(12.8), 'p_wald': 2.159034718746858e-07, 'p_wild': 0.00024993751562109475}
+SD units | active parameters, distinct {'k': 6, 'families': 58, 'mean': 0.82, 'sd_slopes': 0.205, 'sd_if_equal': [0.058, 0.101], 'sd_beyond_noise': 0.195, 'sd_ci': [0.16, 0.27], 'F': np.float64(12.1), 'p_wald': 8.001467065616197e-08, 'p_wild': 0.00024993751562109475}
+ranks | all {'k': 6, 'families': 58, 'mean': 0.81, 'sd_slopes': 0.162, 'sd_if_equal': [0.054, 0.101], 'sd_beyond_noise': 0.151, 'sd_ci': [0.13, 0.23], 'F': np.float64(9.6), 'p_wald': 1.3947560616735826e-06, 'p_wild': 0.00024993751562109475}
+ranks | distinct {'k': 6, 'families': 58, 'mean': 0.81, 'sd_slopes': 0.162, 'sd_if_equal': [0.054, 0.101], 'sd_beyond_noise': 0.151, 'sd_ci': [0.13, 0.23], 'F': np.float64(9.6), 'p_wald': 1.39475606167359e-06, 'p_wild': 0.00024993751562109475}
+ranks | distinct, not ceiling-suspect {'k': 5, 'families': 58, 'mean': 0.83, 'sd_slopes': 0.178, 'sd_if_equal': [0.042, 0.087], 'sd_beyond_noise': 0.171, 'sd_ci': [0.13, 0.26], 'F': np.float64(9.4), 'p_wald': 8.075816094030815e-06, 'p_wild': 0.00024993751562109475}
+log-odds, SD units | all {'k': 6, 'families': 58, 'mean': 0.79, 'sd_slopes': 0.166, 'sd_if_equal': [0.059, 0.1], 'sd_beyond_noise': 0.153, 'sd_ci': [0.13, 0.23], 'F': np.float64(12.5), 'p_wald': 4.8437835429192816e-08, 'p_wild': 0.00024993751562109475}
+log-odds, SD units | distinct {'k': 6, 'families': 58, 'mean': 0.79, 'sd_slopes': 0.166, 'sd_if_equal': [0.059, 0.1], 'sd_beyond_noise': 0.153, 'sd_ci': [0.13, 0.23], 'F': np.float64(12.5), 'p_wald': 4.8437835429187694e-08, 'p_wild': 0.00024993751562109475}
+log-odds, SD units | distinct, not ceiling-suspect {'k': 5, 'families': 58, 'mean': 0.81, 'sd_slopes': 0.18, 'sd_if_equal': [0.048, 0.082], 'sd_beyond_noise': 0.173, 'sd_ci': [0.13, 0.25], 'F': np.float64(11.0), 'p_wald': 1.4188862985462921e-06, 'p_wild': 0.00024993751562109475}
+
+real	0m16.334s
+user	0m14.582s
+sys	0m0.234s

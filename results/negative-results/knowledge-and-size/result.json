@@ -1,0 +1,785 @@
+{
+ "main": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.108,
+  "contrast_ci": [
+   -0.194,
+   -0.004
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.444,
+    "ci": [
+     0.23,
+     0.758
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 0.831,
+    "ci": [
+     0.697,
+     1.052
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 0.955,
+    "ci": [
+     0.847,
+     1.129
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 0.862,
+    "ci": [
+     0.721,
+     1.078
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.747,
+    "ci": [
+     0.582,
+     0.976
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.418,
+    "ci": [
+     0.24,
+     0.673
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "1B and larger": {
+  "n": 95,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.076,
+  "contrast_ci": [
+   -0.189,
+   0.038
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.644,
+    "ci": [
+     0.396,
+     0.96
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 1.021,
+    "ci": [
+     0.869,
+     1.241
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 1.061,
+    "ci": [
+     0.923,
+     1.284
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 1.086,
+    "ci": [
+     0.907,
+     1.324
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.914,
+    "ci": [
+     0.702,
+     1.156
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.571,
+    "ci": [
+     0.383,
+     0.868
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "no family effects": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.068,
+  "contrast_ci": [
+   -0.125,
+   -0.017
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.845,
+    "ci": [
+     0.682,
+     1.04
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 1.09,
+    "ci": [
+     1.0,
+     1.235
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 1.159,
+    "ci": [
+     1.088,
+     1.289
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 1.134,
+    "ci": [
+     1.064,
+     1.276
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 1.106,
+    "ci": [
+     1.007,
+     1.268
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.744,
+    "ci": [
+     0.594,
+     0.924
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "HumanEval added": {
+  "n": 109,
+  "n_large": 30,
+  "families": 34,
+  "contrast": -0.08,
+  "contrast_ci": [
+   -0.152,
+   0.008
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.39,
+    "ci": [
+     0.193,
+     0.696
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 0.813,
+    "ci": [
+     0.688,
+     1.036
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 0.977,
+    "ci": [
+     0.874,
+     1.134
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8873730332603067,
+    "pct": 93.9,
+    "pct_above_chance": 91.5
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 0.859,
+    "ci": [
+     0.719,
+     1.086
+    ],
+    "best_small": 0.806,
+    "best_large": 0.873,
+    "pct": 92.3,
+    "pct_above_chance": 82.0
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.71,
+    "ci": [
+     0.562,
+     0.918
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8421425068357262,
+    "pct": 98.6,
+    "pct_above_chance": 96.5
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.389,
+    "ci": [
+     0.21,
+     0.665
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   },
+   "HumanEval": {
+    "label": "other",
+    "slope": 0.473,
+    "ci": [
+     0.277,
+     0.728
+    ],
+    "best_small": 0.4939024390243902,
+    "best_large": 0.6097560975609756,
+    "pct": 81.0,
+    "pct_above_chance": 81.0
+   }
+  }
+ },
+ "without MMLU": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": 0.085,
+  "contrast_ci": [
+   0.031,
+   0.15
+  ],
+  "benchmarks": {
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 0.831,
+    "ci": [
+     0.697,
+     1.052
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 0.955,
+    "ci": [
+     0.847,
+     1.129
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 0.862,
+    "ci": [
+     0.721,
+     1.078
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.747,
+    "ci": [
+     0.582,
+     0.976
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.418,
+    "ci": [
+     0.24,
+     0.673
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "without ARC-C": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.302,
+  "contrast_ci": [
+   -0.459,
+   -0.124
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.444,
+    "ci": [
+     0.23,
+     0.758
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 0.955,
+    "ci": [
+     0.847,
+     1.129
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 0.862,
+    "ci": [
+     0.721,
+     1.078
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.747,
+    "ci": [
+     0.582,
+     0.976
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.418,
+    "ci": [
+     0.24,
+     0.673
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "without HellaSwag": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.038,
+  "contrast_ci": [
+   -0.1,
+   0.034
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.444,
+    "ci": [
+     0.23,
+     0.758
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 0.831,
+    "ci": [
+     0.697,
+     1.052
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 0.862,
+    "ci": [
+     0.721,
+     1.078
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.747,
+    "ci": [
+     0.582,
+     0.976
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.418,
+    "ci": [
+     0.24,
+     0.673
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "without Winograd": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.07,
+  "contrast_ci": [
+   -0.163,
+   0.039
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.444,
+    "ci": [
+     0.23,
+     0.758
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 0.831,
+    "ci": [
+     0.697,
+     1.052
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 0.955,
+    "ci": [
+     0.847,
+     1.129
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.747,
+    "ci": [
+     0.582,
+     0.976
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.418,
+    "ci": [
+     0.24,
+     0.673
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "without XWinograd": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.108,
+  "contrast_ci": [
+   -0.196,
+   -0.003
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.444,
+    "ci": [
+     0.23,
+     0.758
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 0.831,
+    "ci": [
+     0.697,
+     1.052
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 0.955,
+    "ci": [
+     0.847,
+     1.129
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 0.862,
+    "ci": [
+     0.721,
+     1.078
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "GSM8K": {
+    "label": "other",
+    "slope": 0.418,
+    "ci": [
+     0.24,
+     0.673
+    ],
+    "best_small": 0.7445034116755117,
+    "best_large": 0.8521607278241091,
+    "pct": 87.4,
+    "pct_above_chance": 87.4
+   }
+  }
+ },
+ "without GSM8K": {
+  "n": 114,
+  "n_large": 32,
+  "families": 36,
+  "contrast": -0.218,
+  "contrast_ci": [
+   -0.341,
+   -0.073
+  ],
+  "benchmarks": {
+   "MMLU": {
+    "label": "knowledge",
+    "slope": 0.444,
+    "ci": [
+     0.23,
+     0.758
+    ],
+    "best_small": 0.7194919059961393,
+    "best_large": 0.8389158033921291,
+    "pct": 85.8,
+    "pct_above_chance": 79.7
+   },
+   "ARC-C": {
+    "label": "knowledge",
+    "slope": 0.831,
+    "ci": [
+     0.697,
+     1.052
+    ],
+    "best_small": 0.684,
+    "best_large": 0.714,
+    "pct": 95.8,
+    "pct_above_chance": 93.5
+   },
+   "HellaSwag": {
+    "label": "other",
+    "slope": 0.955,
+    "ci": [
+     0.847,
+     1.129
+    ],
+    "best_small": 0.8331009759012149,
+    "best_large": 0.8888667596096396,
+    "pct": 93.7,
+    "pct_above_chance": 91.3
+   },
+   "Winograd": {
+    "label": "other",
+    "slope": 0.862,
+    "ci": [
+     0.721,
+     1.078
+    ],
+    "best_small": 0.8382004735595896,
+    "best_large": 0.873,
+    "pct": 96.0,
+    "pct_above_chance": 90.7
+   },
+   "XWinograd": {
+    "label": "other",
+    "slope": 0.747,
+    "ci": [
+     0.582,
+     0.976
+    ],
+    "best_small": 0.8301511186747728,
+    "best_large": 0.8445533519060866,
+    "pct": 98.3,
+    "pct_above_chance": 95.8
+   }
+  }
+ },
+ "P1": false,
+ "P2": false,
+ "P2_above_chance": false
+}

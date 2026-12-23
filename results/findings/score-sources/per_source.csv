@@ -1,0 +1,16 @@
+source,small_listed,taken,taken_edge,missed,missed_edge,not_cataloged,uncat_qualify,uncat_popularity_known,uncat_below_bar,no_longer_on_hub,join_rate_cataloged,listed_2026,reasons,excluded
+Open LLM Leaderboard v2 (IFEval),1649,304,285,21,17,1324,1111,1324,1243,322,93.5,0,repository renamed or copied: 21,{'score of 0 (failed run)': 2}
+timm ImageNet results,1266,102,102,1,1,1163,1163,1144,1142,0,99.0,0,repository renamed or copied: 1,{}
+MTEB results (English v2),182,96,86,42,37,44,39,0,0,0,69.6,35,results split over model revisions: 41; repository renamed or copied: 1,"{'incomplete: some of the 41 tasks missing (cataloged)': 95, 'incomplete (not cataloged)': 108}"
+OpenVLM leaderboard,138,108,65,3,2,27,13,23,17,0,97.3,2,awaiting review: 2; repository renamed or copied: 1,{}
+"LMArena (text, image, edit)",52,36,29,13,9,3,2,3,2,0,73.5,5,display name not joined: 8; awaiting review: 5,{}
+BigCodeBench,57,48,43,7,7,2,2,2,0,0,87.3,0,repository renamed or copied: 7,{}
+"Epoch AI (GPQA, SWE-bench)",14,8,8,6,6,0,0,0,0,0,57.1,1,awaiting review: 5; display name not joined: 1,{}
+"VBench (T2V, I2V)",47,13,9,1,0,33,32,17,16,0,92.9,3,display name not joined: 1,{}
+Video-MME,26,7,1,2,0,17,14,5,4,0,77.8,0,display name not joined: 2,{}
+VoiceBench,22,6,2,3,2,13,10,8,5,0,66.7,1,withheld: size record wrong: 2; display name not joined: 1,{}
+MMAU v1.5,20,10,4,1,0,9,9,4,2,0,90.9,1,display name not joined: 1,{}
+RULER,15,11,10,3,2,1,1,1,0,0,78.6,0,repository renamed or copied: 2; display name not joined: 1,{'score of 0 (failed run)': 1}
+LongBench v2,4,4,3,0,0,0,0,0,0,0,100.0,0,,{}
+OmniBench,8,3,2,0,0,5,5,2,2,0,100.0,0,,{}
+LiveCodeBench,0,0,0,0,0,0,0,0,0,0,0.0,0,,{}

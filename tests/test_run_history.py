@@ -1,7 +1,11 @@
 """Unit tests for tools/run_history.py: what is read from a run's log."""
+import json
+import subprocess
+
 import pytest
 
-from tools.run_history import FIELDS, describe, markdown, output_lines
+from tools import run_history
+from tools.run_history import FIELDS, collect, describe, markdown, output_lines
 
 T = "2026-12-20T12:00:00.0000000Z "
 WATCH = T + "watch: listed 65679 repos; admitted 25 (+91 deferred); skipped {}"
@@ -47,3 +51,31 @@ def test_weekly_run_and_table():
     r = describe(run(title="monthly-refresh (full)"), [], {}, pr(True, ref="data-refresh/2026-12-26-5"))
     assert r["kind"] == "weekly" and set(r) == set(FIELDS)
     assert "1 published" in markdown([r]) and "| weekly | schedule |" in markdown([r])
+
+
+def fake_gh(log_error):
+    """Stands in for the gh command: one finished run whose only log read ends with log_error (or works)."""
+    def call(cmd, capture_output):
+        path = cmd[-1]
+        if path.endswith("/logs"):
+            if log_error and "--allow-escape-sequences" not in cmd:
+                return subprocess.CompletedProcess(cmd, 1, b"", log_error)
+            return subprocess.CompletedProcess(cmd, 0, (WATCH + "\n").encode(), b"")
+        body = ([] if "/pulls" in path else {"jobs": [{"id": 1, "name": "catalog", "conclusion": "success"}]} if "/jobs" in path
+                else {"workflow_runs": [run() | {"status": "completed"}]})
+        return subprocess.CompletedProcess(cmd, 0, json.dumps(body).encode(), b"")
+    return call
+
+
+def test_log_with_colours_is_read_with_newer_gh(monkeypatch, tmp_path):
+    monkeypatch.setattr(run_history.subprocess, "run", fake_gh(b"escape sequences; pass --allow-escape-sequences to output it"))
+    rows, unread = collect("o/r", tmp_path, {})
+    assert rows[0]["tried"] == "25" and not unread and (tmp_path / "run_logs/5/catalog.log.gz").exists()
+
+
+def test_unreadable_log_is_reported_and_tried_again(monkeypatch, tmp_path):
+    monkeypatch.setattr(run_history.subprocess, "run", fake_gh(b"HTTP 502"))
+    assert collect("o/r", tmp_path, {}) == ([], ["5"])
+    monkeypatch.setattr(run_history.subprocess, "run", fake_gh(None))
+    rows, unread = collect("o/r", tmp_path, {})
+    assert len(rows) == 1 and not unread

@@ -14,12 +14,12 @@ name: anon-sync
 #   vars.ANON_SITE_URL      anonymous site URL
 #   secrets.ANON_EXTRA_TERMS  private terms to redact, one per line (never committed)
 on:
-  push:
-    branches: [main]
-  # Merges made by other workflows with the Actions token (the daily live
-  # update) do not trigger push workflows, so also sync on a schedule.
-  schedule:
-    - cron: "7 */6 * * *"
+  # OFF since 2026-12-22: the anonymous copies were deleted, so nothing reads the branch.
+  # To turn the sync back on, uncomment the next four lines.
+  # push:
+  #   branches: [main]
+  # schedule:   # merges by other workflows do not trigger push workflows
+  #   - cron: "7 */6 * * *"
   workflow_dispatch:
 
 permissions:

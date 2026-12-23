@@ -1,0 +1,65 @@
+board,in_atlas,small_edge,no_outside_score,no_score_at_all,areas
+hub:hf-audio/open-asr-leaderboard,48,46,46,23,"{'multimodal': 2, 'speech': 41, 'audio': 3}"
+hub:TIGER-Lab/MMLU-Pro,106,48,33,33,{'text': 33}
+hub:llamaindex/ParseBench,37,31,30,30,"{'vision': 29, 'multimodal': 1}"
+OmniDocBench (GitHub),30,24,22,22,{'vision': 22}
+hub:llamaindex/ParseBench-2,20,19,19,19,"{'vision': 18, 'multimodal': 1}"
+hub:allenai/olmOCR-bench,18,18,18,18,{'vision': 18}
+hub:datalab-to/omni_parse_bench,18,18,18,18,{'vision': 18}
+Roboflow COCO (GitHub),17,17,17,17,{'vision': 17}
+hub:MBZUAI/longshot-bench,51,21,16,16,"{'vision': 11, 'multimodal': 2, 'audio': 1, 'video': 2}"
+hub:Delores-Lin/MDPBench,17,14,14,14,{'vision': 14}
+hub:PaddlePaddle/Real5-OmniDocBench,17,11,11,11,{'vision': 11}
+EvalPlus (GitHub),35,26,11,11,{'text': 11}
+hub:Idavidrein/gpqa,55,9,7,7,{'text': 7}
+hub:X-LANCE/SynthDCB,11,8,7,7,"{'text': 2, 'multimodal': 2, 'vision': 3}"
+hub:VCLab-PolyU/OmniCompass,23,7,6,6,"{'video': 2, 'vision': 4}"
+hub:openai/gsm8k,14,9,4,4,{'text': 4}
+hub:likaixin/ScreenSpot-Pro,14,7,4,4,{'vision': 4}
+hub:MathArena/aime_2026,25,4,4,4,{'text': 4}
+hub:MathArena/hmmt_feb_2026,17,4,4,4,{'text': 4}
+hub:LiquidAI/audio-fc,13,5,4,4,{'multimodal': 4}
+hub:harborframework/terminal-bench-2.1,22,3,3,3,"{'text': 2, 'vision': 1}"
+hub:SWE-bench/SWE-bench_Verified,45,3,3,3,{'text': 3}
+hub:ARTPARK-IISc/Vaani-Benchmark-V1.0,4,3,3,2,{'speech': 3}
+hub:ScaleAI/SWE-bench_Pro,35,2,2,2,{'text': 2}
+hub:SWE-bench/SWE-bench_Multilingual,25,2,2,2,{'text': 2}
+hub:claw-eval/Claw-Eval,15,2,2,2,{'text': 2}
+hub:llamaindex/ExtractBench,7,2,2,2,{'vision': 2}
+hub:hongzhuyi/VDEBench,14,2,2,1,"{'multimodal': 1, 'image_generation': 1}"
+hub:harness-hub/safeagents-judge-bench,3,2,2,2,{'vision': 2}
+Gruber 2026 rerankers (paper),5,2,2,0,{'retrieval': 2}
+hub:cais/hle,41,1,1,1,{'text': 1}
+hub:MMMU/MMMU_Pro,9,3,1,1,{'multimodal': 1}
+hub:allenai/IFBench_test,16,1,1,1,{'text': 1}
+hub:LiquidAI/ifstruct-v1.0,4,2,1,1,{'text': 1}
+hub:hkust-nlp/Toolathlon,6,1,1,1,{'text': 1}
+hub:google/physical-engineerings-last-exam,15,0,0,0,{}
+hub:collinear-ai/cwe-bench,7,0,0,0,{}
+hub:harborframework/terminal-bench,16,0,0,0,{}
+hub:harborframework/terminal-bench-science,9,0,0,0,{}
+hub:meituan-longcat/WBench,6,0,0,0,{}
+hub:datacurve/deep-swe,13,0,0,0,{}
+hub:mteb/arguana,1,1,0,0,{}
+hub:facebook/multiloko,4,0,0,0,{}
+hub:LEXam-Benchmark/LEXam,8,1,0,0,{}
+hub:mercor/APEX-v1-extended,2,0,0,0,{}
+hub:mercor/apex-agents,11,0,0,0,{}
+hub:FutureMa/EvasionBench,2,0,0,0,{}
+hub:harborframework/terminal-bench-2.0,26,0,0,0,{}
+hub:tiiuae/PBench,1,0,0,0,{}
+hub:collinear-ai/yc-bench,9,0,0,0,{}
+hub:internlm/WildClawBench,14,0,0,0,{}
+hub:InternScience/ResearchClawBench,6,0,0,0,{}
+hub:MME-Benchmarks/Video-MME-v2,3,0,0,0,{}
+hub:actava/chi-bench,2,0,0,0,{}
+hub:benchflow/skillsbench,7,0,0,0,{}
+hub:agents-last-exam/agents-last-exam,4,0,0,0,{}
+hub:facebook/mmi,8,0,0,0,{}
+hub:crosbylegal/RedlineBench,1,0,0,0,{}
+hub:IntelligenceLab/Long-Horizon-Terminal-Bench,6,0,0,0,{}
+hub:joelniklaus/LEXam-hard,4,0,0,0,{}
+hub:KeepaceAI/MoveBench,11,0,0,0,{}
+hub:vals-ai/finance_agent,10,0,0,0,{}
+hub:AllSpark-Research/GameAtlas,6,0,0,0,{}
+hub:vals-ai/vals_index,1,0,0,0,{}

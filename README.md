@@ -64,6 +64,8 @@ API keys are read from environment variables only. Never commit `.env`.
 | Path | What |
 |---|---|
 | [`docs/`](docs/README.md) | Definitions, test protocols and notes on how each part works |
+| [`results/`](results/README.md) | Findings, negative results, run records and limitations |
+| [`docs/handover.md`](docs/handover.md) | Start here to take over or join the project |
 | [`docs/results.md`](docs/results.md) | Where every result is, and the code that made it |
 | `config/` | Machine-readable versions of those definitions |
 | `curated/` | Hand-checked data: license audit, model overrides, quantization retention |

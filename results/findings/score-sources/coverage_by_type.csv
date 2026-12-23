@@ -1,0 +1,5 @@
+case,models,any_listed,evaluator,mixed,submitted,developer,evaluator_pct,not_developer,not_developer_pct,evaluator_only_same_org,evaluator_other_org_pct
+As published,3981,455,342,28,85,0,8.6,455,11.4,108,5.9
++ joins missed,3981,523,367,34,122,0,9.2,523,13.1,109,6.5
++ incomplete MTEB,3981,586,367,34,185,0,9.2,586,14.7,109,6.5
++ boards not read,3981,776,403,171,184,18,10.1,758,19.0,109,7.4

@@ -1,0 +1,3 @@
+base-model test 6 Spearman(slope, gap = 100 - best small as % of best large) = -0.43
+text 6 Spearman(slope, gap = 100 - best small as % of best large) = 0.26
+vlm 20 Spearman(slope, gap = 100 - best small as % of best large) = 0.64
