@@ -119,6 +119,8 @@ def markdown(rows: list[dict]) -> str:
 # ---------------------------------------------------------------- GitHub
 def gh(path: str) -> bytes:
     p = subprocess.run(["gh", "api", path], capture_output=True)
+    if p.returncode and b"--allow-escape-sequences" in p.stderr:   # newer gh refuses coloured logs without it
+        p = subprocess.run(["gh", "api", "--allow-escape-sequences", path], capture_output=True)
     if p.returncode:
         raise RuntimeError(f"gh api {path}: {p.stderr.decode()[:300]}")
     return p.stdout
@@ -135,7 +137,9 @@ def pages(path: str, key: str | None = None) -> list[dict]:
         page += 1
 
 
-def collect(repo: str, out: Path, notes: dict) -> list[dict]:
+def collect(repo: str, out: Path, notes: dict) -> tuple[list[dict], list[str]]:
+    """All rows, and the runs left out this time because a log could not be read (tried again next time)."""
+    unread = []
     p = out / "update_runs.csv"
     rows = {}
     if p.exists():
@@ -147,14 +151,14 @@ def collect(repo: str, out: Path, notes: dict) -> list[dict]:
         rid = str(run["id"])
         if run["event"] not in ("schedule", "workflow_dispatch") or run["status"] != "completed":
             continue
-        if rid in rows and rows[rid]["outcome"] not in NOT_FINAL:
-            continue
         d = out / "run_logs" / rid
+        if rid in rows and rows[rid]["outcome"] not in NOT_FINAL and any(d.glob("*.log.gz")):
+            continue
         d.mkdir(parents=True, exist_ok=True)
         jobs = pages(f"repos/{repo}/actions/runs/{rid}/jobs", "jobs")
         (d / "jobs.json").write_text(json.dumps(
             [{k: j.get(k) for k in ("id", "name", "conclusion", "started_at", "completed_at")} for j in jobs], indent=1) + "\n")
-        logs = {}
+        logs, failed = {}, False
         for j in jobs:
             if j["name"] not in LOGGED or j.get("conclusion") == "skipped":
                 continue
@@ -162,10 +166,14 @@ def collect(repo: str, out: Path, notes: dict) -> list[dict]:
             if not f.exists():
                 try:
                     f.write_bytes(gzip.compress(gh(f"repos/{repo}/actions/jobs/{j['id']}/logs"), 9, mtime=0))
-                except RuntimeError as e:   # a cancelled job may have no log
+                except RuntimeError as e:
                     print(f"::warning::{e}")
+                    failed |= not re.search(r"HTTP (404|410)", str(e))   # a cancelled job may have no log
                     continue
             logs[j["name"]] = gzip.decompress(f.read_bytes()).decode("utf-8", "replace")
+        if failed:
+            unread.append(rid)
+            continue
         rows[rid] = describe(run, jobs, logs, prs.get(rid))
     for rid, r in rows.items():
         r["note"] = notes.get(rid, "")
@@ -176,7 +184,7 @@ def collect(repo: str, out: Path, notes: dict) -> list[dict]:
         w.writerows(res)
     if res:
         (out / "UPDATE_RUNS.md").write_text(markdown(res))
-    return res
+    return res, unread
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -187,9 +195,11 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     notes = json.loads(a.notes.read_text()) if a.notes.exists() else {}
-    rows = collect(a.repo, a.out, notes)
+    rows, unread = collect(a.repo, a.out, notes)
     print(f"run_history: {len(rows)} runs; {dict(Counter(r['outcome'] for r in rows))}")
-    return 0
+    if unread:
+        print(f"::error::Logs of {len(unread)} runs could not be read: {', '.join(unread)}")
+    return 1 if unread else 0
 
 
 if __name__ == "__main__":
