@@ -3,7 +3,8 @@
 # workflows with `secrets: inherit`. Two modes (docs/live_updates.md):
 #
 #   full (weekly, 05:17 UTC every Saturday): re-pull the whole Hub catalog and every leaderboard;
-#        the result is a reviewed PR. The first weekly refresh of a month (day 1-7) is also the
+#        the result is a PR, merged by itself if tools/weekly_losses.py finds nothing to hold it for (repo
+#        variable WEEKLY_AUTOMERGE=false turns that off), else reviewed. The first weekly refresh of a month (day 1-7) is also the
 #        month's snapshot (YYYY-MM; corrections YYYY-MM.1, .2). The file keeps its old name so
 #        links, dispatch calls and tools/growth_stats.py still find it.
 #   live (daily, 06:41 and 18:41 UTC): tools/watch_releases.py polls the Hub for new releases that cross
@@ -21,8 +22,8 @@
 #   3. quality  - quality-eval.yml on those models only (auto-expansion rules, auto=only).
 #   4. publish  - add the new result CSVs, rebuild atlas.json and the site data, validate,
 #                 write docs/changelog/<date>.md (live: docs/changelog/live/<date>.md) and open a
-#                 PR from data-refresh/<date>-<run> (live: data-live/<date>-<run>). Full: merging
-#                 the PR redeploys the site. Live: merged by the workflow if LOCAL, then pages.yml
+#                 PR from data-refresh/<date>-<run> (live: data-live/<date>-<run>). A person's
+#                 merge redeploys the site. Merged by the workflow if the checks pass, then pages.yml
 #                 is dispatched (merges made with GITHUB_TOKEN do not trigger workflows).
 #
 # Triggers: weekly (full) and daily (live) schedules, manual dispatch, and pushes to claude/** branches whose head
@@ -276,6 +277,7 @@ jobs:
     timeout-minutes: 300
     outputs:
       landed: ${{ steps.current.outputs.superseded == 'true' && 'superseded' || steps.land.outputs.landed }}
+      why: ${{ steps.losses.outputs.why }}
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GH_TOKEN: ${{ github.token }}
@@ -366,6 +368,10 @@ jobs:
           python tools/build_site_meta.py
           python tools/annotate_demo_models.py
           python tools/build_kits.py
+      # refresh-raw plus this run's measurements: exactly what atlas.json was built from (freeze-snapshot.yml)
+      - uses: actions/upload-artifact@v4
+        if: needs.catalog.outputs.mode == 'full'
+        with: {name: snapshot-raw, path: raw/, retention-days: 90}
       - name: Expert sizes of new mixture-of-experts models
         # docs/moe_partial_memory.md; feeds only the finder's separate box, so it never blocks the update
         env:
@@ -383,6 +389,7 @@ jobs:
             --out refresh/locality.json --md refresh/locality.md
           python tools/live_not_added.py --ids refresh/watch/admitted.txt --atlas site/data/atlas.json --raw raw
       - name: Models and scores that would disappear (full)
+        id: losses
         if: needs.catalog.outputs.mode == 'full'
         run: python tools/weekly_losses.py --old refresh/main_atlas.json --new site/data/atlas.json --raw raw --md refresh/lost.md
       - name: Changelog
@@ -418,6 +425,8 @@ jobs:
           MODE: ${{ needs.catalog.outputs.mode }}
           LOCAL: ${{ steps.scope.outputs.local }}
           AUTOMERGE: ${{ vars.LIVE_AUTOMERGE != 'false' }}
+          SAFE: ${{ steps.losses.outputs.safe }}
+          WEEKLY_AUTOMERGE: ${{ vars.WEEKLY_AUTOMERGE != 'false' }}
         run: |
           D="${{ steps.add.outputs.date }}"; LOG="${{ steps.log.outputs.file }}"
           R="${{ github.repository }}"; RUN_URL="${{ github.server_url }}/$R/actions/runs/${{ github.run_id }}"
@@ -459,6 +468,7 @@ jobs:
           PR=$(gh api "repos/$R/pulls" --input pr.json --jq .number || true)
           UNATTENDED=false
           [ "$MODE" = live ] && [ "$LOCAL" = true ] && [ "$AUTOMERGE" = true ] && [ "$BASE" = main ] && UNATTENDED=true
+          [ "$MODE" = full ] && [ "$SAFE" = true ] && [ "$WEEKLY_AUTOMERGE" = true ] && [ "$BASE" = main ] && UNATTENDED=true
           if [ -n "$PR" ]; then
             echo "PR #$PR"
             LANDED=review
@@ -479,7 +489,7 @@ jobs:
             exit 0
           fi
           if [ "$UNATTENDED" = true ]; then
-            # Actions may not open PRs in this repo: a LOCAL live update goes straight onto main instead.
+            # Actions may not open PRs in this repo: an update that passed its checks goes straight onto main instead.
             for i in 1 2 3; do
               git pull --rebase -q origin main && git push -q origin "HEAD:main" && \
                 { echo "landed=merged" >> "$GITHUB_OUTPUT"; gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main; exit 0; }
@@ -500,6 +510,7 @@ jobs:
     permissions:
       contents: read
       issues: write
+      pull-requests: write   # closes data PRs that newer data has replaced
     steps:
       - uses: actions/checkout@v4
         with: {ref: '${{ github.ref_name }}'}
@@ -507,9 +518,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ (github.event.schedule == '17 5 * * 6' || inputs.mode == 'full') && 'full' || 'live' }}
+          WHY: ${{ needs.publish.outputs.why }}
           LANDED: ${{ needs.publish.outputs.landed || (needs.catalog.result == 'success' && needs.catalog.outputs.proceed != 'true' && 'nochange') || '' }}
         run: |
           # single speed and quality jobs may fail (a model that does not load); the update goes on without them
-          python3 tools/update_watch.py alert --mode "$MODE" --landed "$LANDED" \
+          python3 tools/update_watch.py alert --mode "$MODE" --landed "$LANDED" --why "$WHY" \
             --results "gate=${{ needs.gate.result }},catalog=${{ needs.catalog.result }},publish=${{ needs.publish.result }}" \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
