@@ -3,6 +3,7 @@ import copy
 import gzip
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -192,3 +193,28 @@ def test_every_model_column_has_a_sharing_decision():
 
     decided = build_release.RAW_KEEP["models.parquet"] | build_release.RAW_DROP["models.parquet"]
     assert set(detail_row(Hub(), "a/b", [])) <= decided, "add the column to RAW_KEEP or RAW_DROP in tools/build_release.py"
+
+
+def test_package_has_every_repository_file_the_rebuild_reads():
+    """A file missing from the package changes the rebuild without an error, because the pipeline then goes on without it."""
+    not_inputs = ("raw", "cache", "docs", "site", "bench/catalog.json")
+    rx = re.compile(r'\b(?:ROOT|CURATED\.parent)((?:\s*/\s*"[^"]+")+)')
+    todo, code = ["match_models", "classify", "estimate_speed", "normalize", "build"], {}
+    while todo:                                    # the build steps and every pipeline module they import
+        name = todo.pop()
+        if name not in code and (ROOT / "pipeline" / f"{name}.py").exists():
+            code[name] = (ROOT / "pipeline" / f"{name}.py").read_text()
+            todo += re.findall(r"from pipeline\.(\w+) import", code[name])
+            todo += re.findall(r"from pipeline import (\w+)", code[name])
+    used = {"/".join(re.findall(r'"([^"]+)"', m)) for text in code.values() for m in rx.findall(text)}
+    used = {u for u in used if not u.startswith(not_inputs)}
+    assert "data/license_scan/scan.jsonl.gz" in used
+    for u in used:
+        assert any(u == p or u.startswith(p + "/") for p in build_release.CODE_PATHS), f"add {u} to CODE_PATHS"
+        assert not build_release.CODE_EXCLUDE.search(u), u
+
+
+def test_license_scan_goes_out_without_quoted_texts():
+    out = build_release.scan_fields((ROOT / build_release.LICENSE_SCAN).read_bytes())
+    rows = [json.loads(x) for x in gzip.decompress(out).splitlines()]
+    assert len(rows) > 5000 and set().union(*rows) == {"model_id", "license", "license_name", "base_model"}

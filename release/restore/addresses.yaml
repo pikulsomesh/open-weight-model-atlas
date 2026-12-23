@@ -14,4 +14,5 @@ videomme: {github: video-mme/video-mme.github.io, path: home_page.html}
 mmau: {github: Sakshi113/mmau_homepage, path: leaderboard_data_v15_parsed.json}
 omnibench: {github: multimodal-art-projection/OmniBench, branch: gh-pages, path: leaderboard_data.json}
 voicebench: {github: MatthewCYM/VoiceBench, path: docs/index.html}
+open_asr: {url: "https://hf-audio-open-asr-leaderboard.hf.space/config"}
 hf_model_index: {model_cards: true}
