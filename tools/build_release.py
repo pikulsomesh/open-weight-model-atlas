@@ -45,7 +45,7 @@ RAW_KEEP = {
         "license_link", "gated", "downloads", "likes", "created_at", "last_modified", "params_total",
         "params_by_dtype", "weights_bytes_files", "weights_bytes_components", "weights_bytes_dtype",
         "base_model_card", "base_models", "conversational", "kv", "has_license_file", "license_files", "sha",
-        "accessed"},
+        "weight_files", "accessed"},
     "variants.parquet": {
         "model_id", "variant_repo_id", "quant_method", "variant_license", "quant_type", "quant_bits", "format",
         "variant_file", "bytes", "downloads", "accessed"},

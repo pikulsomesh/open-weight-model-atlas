@@ -180,3 +180,15 @@ def test_committed_reports_hold_no_score_of_an_uncleared_source():
     for name, columns in (("unmatched_scored", ["value", "extra"]), ("recall_sweep", ["scores"])):
         d = pd.read_csv(ROOT / "docs" / "reports" / f"{name}.tsv", sep="\t", dtype=str, keep_default_na=False)
         assert (d.loc[~d["source"].isin(clear), columns] == "").all().all(), name
+
+
+def test_every_model_column_has_a_sharing_decision():
+    """A new column in raw/models.parquet stops the package, so decide on it when it is added, not at the release."""
+    from pipeline.ingest_hf import detail_row
+
+    class Hub:
+        def get_json(self, *_, **__):
+            return {"id": "a/b", "siblings": []}
+
+    decided = build_release.RAW_KEEP["models.parquet"] | build_release.RAW_DROP["models.parquet"]
+    assert set(detail_row(Hub(), "a/b", [])) <= decided, "add the column to RAW_KEEP or RAW_DROP in tools/build_release.py"
