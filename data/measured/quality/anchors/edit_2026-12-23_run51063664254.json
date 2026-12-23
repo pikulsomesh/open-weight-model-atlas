@@ -1,0 +1,14 @@
+[
+ {
+  "name": "copy_source",
+  "metric": "magicbrush_dino",
+  "value": 0.9098687395453453,
+  "ci95": [
+   0.8663221225142479,
+   0.9490146320313215
+  ],
+  "n": 32,
+  "settings": "magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target",
+  "run_url": "https://github.com/pikulsomesh/open-weight-model-atlas/actions/runs/51063664254"
+ }
+]
