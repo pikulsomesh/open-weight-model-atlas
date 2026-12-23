@@ -45,6 +45,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = push ]; then
             read -r S C R < <(sed -n 's/.*\[freeze \([0-9.-]*\) \([0-9a-f]*\) \([0-9]*\)\].*/\1 \2 \3/p' <<< "$MSG")
+            git fetch -q origin "$C"
             printf 'snapshot=%s\ncommit=%s\nrun=%s\n' "$S" "$C" "$R" >> "$GITHUB_OUTPUT"
           else python tools/freeze_snapshot.py due; fi
       - run: pip install -q -e ".[dev]"
