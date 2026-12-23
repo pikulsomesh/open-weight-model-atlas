@@ -2,6 +2,7 @@
 
     python tools/freeze_snapshot.py due                              # which snapshot is missing, if any
     python tools/freeze_snapshot.py freeze --snapshot 2027-01 --commit SHA --run ID --raw raw
+    python tools/freeze_snapshot.py packages                         # start a missing citable package
 
 .github/workflows/freeze-snapshot.yml runs both once a day and after every update, so a rebuild that was held and
 merged late is still found. A snapshot folder that exists is never touched. Rules: docs/live_updates.md.
@@ -16,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +31,7 @@ def due(builds: list[dict], have: set[str]) -> dict | None:
     for b in builds:
         month = b["date"][:7]
         if b["mode"] == "full" and month >= FIRST and month not in have:
-            return {"snapshot": month, "commit": b["commit"], "run": str(b["run_id"])}
+            return {"snapshot": month, "commit": b["commit"], "run": str(b["run_id"]), "date": b["date"]}
     return None
 
 
@@ -40,6 +42,52 @@ def git(*args: str) -> bytes:
 def builds() -> list[dict]:
     shas = git("log", "--first-parent", "--reverse", "--format=%H", "--", SOURCE).decode().split()
     return [{"commit": s, **json.loads(git("show", f"{s}:{SOURCE}"))} for s in shas]
+
+
+def gh(path: str, *args: str):
+    p = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", *args],
+                       check=True, capture_output=True, text=True)
+    return json.loads(p.stdout) if p.stdout.strip() else None
+
+
+def built_commit(merged: str, date: str, run: str) -> str:
+    """The commit the rebuild was made from: the head of its pull request, which holds the code, settings and
+    measurements the build used. Main may have moved on before the merge. Falls back to the merged commit."""
+    owner = os.environ["GITHUB_REPOSITORY"].split("/")[0]
+    prs = gh(f"pulls?state=all&head={owner}:data-refresh/{date}-{run}")
+    if not prs:
+        return merged
+    head = prs[0]["head"]["sha"]
+    git("fetch", "-q", "origin", head)
+    if atlas_at(head) != atlas_at(merged):
+        raise SystemExit(f"the atlas of {merged[:10]} is not the one its rebuild {head[:10]} made")
+    return head
+
+
+def unpackaged(specs: list[str], releases: set[str]) -> list[str]:
+    """Snapshots from FIRST on that have neither a draft nor a published release."""
+    return sorted(s for s in map(str, specs) if s >= FIRST and f"atlas-{s}" not in releases)
+
+
+def packages() -> str:
+    """Start the package build of a snapshot that has none. Returns a warning if one stays missing."""
+    import yaml
+
+    specs = yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text())
+    missing = unpackaged(list(specs), {r["tag_name"] for r in gh("releases?per_page=100")})   # drafts included
+    runs = gh("actions/workflows/release-snapshot.yml/runs?branch=main&per_page=20")["workflow_runs"]
+    print(f"without a package: {missing or 'none'}")
+    if not missing:
+        return ""
+    if all(r["status"] == "completed" for r in runs):   # a second start would cancel the first
+        gh("actions/workflows/release-snapshot.yml/dispatches", "-X", "POST", "-f", "ref=main",
+           "-f", f"inputs[snapshot]={missing[0]}", "-f", "inputs[github_draft]=true")
+        print(f"started the package of {missing[0]}")
+    frozen = int(git("log", "-1", "--format=%ct", "--", f"snapshots/{missing[0]}") or time.time())
+    if time.time() - frozen > 2 * 86400:
+        return (f"Snapshot {missing[0]} is frozen, but its citable package is still missing after two days. "
+                "See the runs of release-snapshot.yml.")
+    return ""
 
 
 def existing(folder: Path) -> set[str]:
@@ -121,6 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("due")
+    sub.add_parser("packages")
     f = sub.add_parser("freeze")
     for name in ("snapshot", "commit", "run"):
         f.add_argument(f"--{name}", required=True)
@@ -129,7 +178,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "freeze":
         print(f"frozen: {freeze(a.snapshot, a.commit, a.run, a.raw)}")
         return 0
+    if a.cmd == "packages":
+        why = packages()
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+                fh.write(f"why={why}\n")
+        return 0
     d = due(builds(), existing(ROOT / "snapshots")) or {"snapshot": "", "commit": "", "run": ""}
+    if d["snapshot"]:
+        d["commit"] = built_commit(d["commit"], d.pop("date"), d["run"])
     print(f"due: {d['snapshot'] or 'nothing'}")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:

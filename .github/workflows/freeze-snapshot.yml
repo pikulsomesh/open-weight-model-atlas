@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-          fetch-depth: 0
+          fetch-depth: 0   # finds the month's first rebuild in the history
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - name: Is a monthly snapshot missing?
@@ -47,8 +47,7 @@ jobs:
             read -r S C R < <(sed -n 's/.*\[freeze \([0-9.-]*\) \([0-9a-f]*\) \([0-9]*\)\].*/\1 \2 \3/p' <<< "$MSG")
             printf 'snapshot=%s\ncommit=%s\nrun=%s\n' "$S" "$C" "$R" >> "$GITHUB_OUTPUT"
           else python tools/freeze_snapshot.py due; fi
-      - if: steps.due.outputs.snapshot != ''
-        run: pip install -q -e ".[dev]"
+      - run: pip install -q -e ".[dev]"
       - if: steps.due.outputs.snapshot != ''
         uses: actions/download-artifact@v4
         with:
@@ -85,7 +84,7 @@ jobs:
         env:
           SNAP: ${{ steps.due.outputs.snapshot }}
         run: python tools/build_release.py --snapshot "$SNAP" --raw raw_snapshot --out "/tmp/package/atlas-$SNAP"
-      - name: Commit it and prepare the draft release
+      - name: Commit it
         if: steps.due.outputs.snapshot != '' && github.event_name != 'push'
         env:
           SNAP: ${{ steps.due.outputs.snapshot }}
@@ -102,10 +101,25 @@ jobs:
             sleep $((i * 10))
           done
           [ "${ok:-}" = 1 ]
-          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/release-snapshot.yml/dispatches" \
-            -f ref=main -f "inputs[snapshot]=$SNAP" -F "inputs[github_draft]=true"
+      - name: Rebuild the snapshot from its package alone (test)
+        if: steps.due.outputs.snapshot != '' && github.event_name == 'push'
+        env:
+          SNAP: ${{ steps.due.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq faketime > /dev/null
+          pkg="/tmp/package/atlas-$SNAP"; date=$(python -c "import yaml,sys; print(yaml.safe_load(open('release/snapshots.yaml'))[sys.argv[1]]['build_date'])" "$SNAP")
+          mkdir /tmp/rebuild; cd /tmp/rebuild
+          tar -xzf "$pkg/pipeline-$SNAP.tar.gz"; tar -xzf "$pkg/raw-inputs-$SNAP.tar.gz"
+          python -m venv /tmp/venv && /tmp/venv/bin/pip install -q -e .
+          /tmp/venv/bin/python tools/check_release_rebuild.py --atlas "$pkg/atlas-$SNAP.json" --date "$date"
+      - name: Start the draft release of a snapshot that has none
+        # also picks up a package that failed or never started on an earlier day
+        id: packages
+        if: github.event_name != 'push'
+        run: python tools/freeze_snapshot.py packages
       - uses: actions/upload-artifact@v4
-        if: always() && steps.due.outputs.snapshot != '' && (github.event_name == 'push' || steps.pin.outcome == 'failure')
+        if: always() && steps.due.outputs.snapshot != '' && (github.event_name == 'push' || steps.pin.outcome == 'failure' || failure())
         with:
           name: frozen-${{ steps.due.outputs.snapshot }}
           path: |
@@ -118,12 +132,15 @@ jobs:
           DUE: ${{ steps.due.outputs.snapshot }}
           PIN: ${{ steps.pin.outcome }}
           JOB: ${{ job.status }}
+          PACKAGE: ${{ steps.packages.outputs.why }}
         run: |
           WHY=""
           if [ "$JOB" != success ]; then
             WHY="The monthly snapshot could not be frozen. It is tried again every day; its raw data is kept 90 days."
           elif [ "$PIN" = failure ]; then
             WHY="Snapshot $DUE is frozen, but some left-out scores could not be recorded (release/restore). Run restore-scores.yml with pin=$DUE soon, because some sources overwrite their files."
+          elif [ -n "$PACKAGE" ]; then
+            WHY="$PACKAGE"
           elif [ -z "$DUE" ] && [ -n "$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '.[]|select(.title=="Monthly atlas snapshot needs attention")|.body' | grep "is frozen, but")" ]; then
             exit 0   # nothing was due today, so the open report about the scores still holds
           fi
