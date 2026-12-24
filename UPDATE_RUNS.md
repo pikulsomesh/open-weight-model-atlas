@@ -1,11 +1,12 @@
 # Every update run of the atlas
 
-33 finished runs on main from 2026-12-10 to 2026-12-23: 18 published, 13 not published, 2 not started. Data was published on 12 days.
+34 finished runs on main from 2026-12-10 to 2026-12-24: 19 published, 13 not published, 2 not started. Data was published on 13 days.
 
 Daily runs add new models; weekly runs rebuild everything. Changes merged by hand are in atlas_builds.csv, not here. Full logs: run_logs/. Written by tools/run_history.py.
 
 | Started (UTC) | Kind | Trigger | Tried | New in its build | Still waiting | Outcome | Why | Run | Pull request |
 |---|---|---|---:|---:|---:|---|---|---|---|
+| 2026-12-24 14:17 | daily | schedule | 20 | 20 | 0 | published |  | 51602951429 | #208 |
 | 2026-12-23 23:30 | daily | schedule | 28 | 26 | 0 | published |  | 51464034478 | #206 |
 | 2026-12-23 14:15 | daily | schedule |  |  |  | not started | a full rebuild is running (run 51350929704) | 51353414162 |  |
 | 2026-12-23 14:03 | weekly | by hand or watchdog |  |  |  | published | Held for review as planned (first rebuild with the new rules). Reviewed and merged as PR 204. | 51350929704 | #204 |

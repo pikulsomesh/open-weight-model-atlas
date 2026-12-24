@@ -1,0 +1,135 @@
+[
+ {
+  "id": 159495975295,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-24T14:25:08Z",
+  "completed_at": "2026-12-24T14:25:22Z"
+ },
+ {
+  "id": 159500350477,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-24T15:05:49Z",
+  "completed_at": "2026-12-24T15:11:50Z"
+ },
+ {
+  "id": 159526480985,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-24T15:41:48Z",
+  "completed_at": "2026-12-24T15:42:11Z"
+ },
+ {
+  "id": 159526481015,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-24T16:36:53Z",
+  "completed_at": "2026-12-24T16:37:06Z"
+ },
+ {
+  "id": 159543797874,
+  "name": "quality / data ${{ matrix.kind }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T15:42:11Z",
+  "completed_at": "2026-12-24T15:42:11Z"
+ },
+ {
+  "id": 159543798459,
+  "name": "quality / ${{ matrix.task }} ${{ matrix.name }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T15:42:11Z",
+  "completed_at": "2026-12-24T15:42:11Z"
+ },
+ {
+  "id": 159543801134,
+  "name": "quality / collect",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T15:42:12Z",
+  "completed_at": "2026-12-24T15:42:11Z"
+ },
+ {
+  "id": 159574366687,
+  "name": "speed / cat0 llm 2 models from ytu-ce-cosmos/CulTURLU-Gemma3-4B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-24T17:23:17Z",
+  "completed_at": "2026-12-24T17:31:11Z"
+ },
+ {
+  "id": 159574366775,
+  "name": "speed / cat2 vlm 1 models from nvidia/Halos-Safety-Reasoner (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-24T17:19:50Z",
+  "completed_at": "2026-12-24T17:42:48Z"
+ },
+ {
+  "id": 159574366850,
+  "name": "speed / cat1 rerank 1 models from srpone/zoowork-instinct-reranker-4b (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-24T17:22:51Z",
+  "completed_at": "2026-12-24T17:24:02Z"
+ },
+ {
+  "id": 159574369600,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T16:37:06Z",
+  "completed_at": "2026-12-24T16:37:06Z"
+ },
+ {
+  "id": 159574369892,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T16:37:06Z",
+  "completed_at": "2026-12-24T16:37:06Z"
+ },
+ {
+  "id": 159574370238,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T16:37:06Z",
+  "completed_at": "2026-12-24T16:37:06Z"
+ },
+ {
+  "id": 159574370602,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T16:37:06Z",
+  "completed_at": "2026-12-24T16:37:06Z"
+ },
+ {
+  "id": 159574370754,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T16:37:06Z",
+  "completed_at": "2026-12-24T16:37:06Z"
+ },
+ {
+  "id": 159574371272,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-24T16:37:06Z",
+  "completed_at": "2026-12-24T16:37:06Z"
+ },
+ {
+  "id": 159609471876,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-24T17:48:43Z",
+  "completed_at": "2026-12-24T17:48:56Z"
+ },
+ {
+  "id": 159612627062,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-24T17:49:43Z",
+  "completed_at": "2026-12-24T17:52:16Z"
+ },
+ {
+  "id": 159614346987,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-24T17:52:57Z",
+  "completed_at": "2026-12-24T17:53:08Z"
+ }
+]

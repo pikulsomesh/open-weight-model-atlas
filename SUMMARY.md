@@ -1,6 +1,6 @@
 # Atlas growth record
 
-Generated 2026-12-24 11:46 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
+Generated 2026-12-24 21:34 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
 
 ## Catalog at milestones
 
@@ -9,11 +9,11 @@ Generated 2026-12-24 11:46 UTC by `tools/growth_stats.py` (workflow `growth-stat
 | site live | 2026-12-01 | 4,633 | 3,708 | 925 | 13,661 | 11 | 36 |
 | first monthly snapshot (2026-12) | 2026-12-11 | 5,225 | 4,077 | 1,148 | 16,965 | 1,847 | 160 |
 | public announcement | 2026-12-14 | 5,314 | 4,119 | 1,195 | 17,125 | 1,849 | 160 |
-| now | 2026-12-24 | 6,151 | 4,402 | 1,749 | 19,018 | 1,866 | 160 |
+| now | 2026-12-24 | 6,171 | 4,415 | 1,756 | 19,075 | 1,936 | 160 |
 
 ## Daily live updates
 
-33 scheduled or manual refresh runs on main; 17 merged an update, 11 were superseded by the next run (it starts from the same base and redoes the same models), 4 found nothing new.
+34 scheduled or manual refresh runs on main; 18 merged an update, 11 were superseded by the next run (it starts from the same base and redoes the same models), 4 found nothing new.
 
 | merged (UTC) | PR | records admitted | edge added | edge before → after | reference before → after | speed rows measured |
 |---|---:|---:|---:|---|---|---:|
@@ -34,8 +34,9 @@ Generated 2026-12-24 11:46 UTC by `tools/growth_stats.py` (workflow `growth-stat
 | 2026-12-22 03:56 | #165 | 25 | 8 | 4,204 → 4,212 | 1,303 → 1,308 | 2 |
 | 2026-12-23 03:31 | #198 | 116 | 70 | 4,303 → 4,373 | 1,707 → 1,729 | 41 |
 | 2026-12-24 00:12 | #206 | 28 | 14 | 4,388 → 4,402 | 1,737 → 1,749 | 1 |
+| 2026-12-24 17:52 | #208 | 20 | 13 | 4,402 → 4,415 | 1,749 → 1,756 | 12 |
 
-Live updates added 213 edge and 176 reference models in total.
+Live updates added 226 edge and 183 reference models in total.
 
 ## Engagement
 
