@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T18:47:05Z",
+ "generated_at": "2026-12-24T00:11:58Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -2554,6 +2554,41 @@
    "status": "no 4-bit GGUF found"
   },
   {
+   "model_id": "ScarletKc/ScarletKc-3.0-Flash",
+   "status": "ok",
+   "repo": "ScarletKc/ScarletKc-3.0-Flash-GGUF",
+   "revision": "f4cda126d054737261e4013f8cd35963c6573933",
+   "files": [
+    "ScarletKc-3.0-Flash-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 35521102592,
+   "expert_bytes": 19503513600,
+   "other_bytes": 16017588992,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     14080315392
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
    "model_id": "ServiceNow-AI/Apriel-Agent-26B-A4B-Preview",
    "status": "ok",
    "repo": "Xylolabs/Apriel-Agent-26B-A4B-Preview-GGUF",
@@ -2725,6 +2760,41 @@
     [
      "blk.7.ffn_gate_inp.weight",
      2097152
+    ]
+   ]
+  },
+  {
+   "model_id": "Zyphra/ZONOS3-Small",
+   "status": "ok",
+   "repo": "Zyphra/ZONOS3-Small",
+   "revision": "39209811e793187767dc8cd633aee2314c5b44ae",
+   "files": [
+    "gguf/backbone-q4_0.gguf"
+   ],
+   "quant": "Q4_0",
+   "arch": "zonos3_small",
+   "file_bytes": 35588743744,
+   "expert_bytes": 33266073600,
+   "other_bytes": 2322670144,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "text_embd.weight",
+     210375680
+    ],
+    [
+     "output_text.weight",
+     111759360
+    ],
+    [
+     "output.weight",
+     111465600
+    ],
+    [
+     "blk.9.gdn_in.weight",
+     25198080
     ]
    ]
   },
@@ -4303,6 +4373,45 @@
     [
      "blk.7.ssm_in.weight",
      5571072
+    ]
+   ]
+  },
+  {
+   "model_id": "inclusionAI/Agent-Venus-125BA6B",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "inclusionAI/Agent-Venus-35BA3B",
+   "status": "ok",
+   "repo": "webmp3/Sakura-Agent-Venus-35BA3B-GGUF",
+   "revision": "143b37f791be0bd138eca3e6d48a6cb7d45e4c81",
+   "files": [
+    "Sakura-Agent-Venus-35BA3B-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 33610125472,
+   "expert_bytes": 19956498432,
+   "other_bytes": 13653627040,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 41,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "token_embd.weight",
+     286064640
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
     ]
    ]
   },

@@ -48,6 +48,13 @@
   "reason": "feature-extraction model without text-embedding signals",
   "had_override": false
  },
+ "Zyphra/ZAC-1": {
+  "first_tried": "2026-12-24",
+  "last_tried": "2026-12-24",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
  "ai-sage/GigaEdge-Enhance": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
@@ -139,6 +146,13 @@
   "reason": "unknown size: no parameter count, no weight files and no size in the name",
   "had_override": false
  },
+ "litert-community/MediaPipe-AudioClassifier-YAMNet": {
+  "first_tried": "2026-12-24",
+  "last_tried": "2026-12-24",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
  "lombalo/persian-lombalo": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
@@ -154,13 +168,6 @@
   "had_override": false
  },
  "nurikw3/stt_kk_ru_fastconformer_kazmedspeech": {
-  "first_tried": "2026-12-23",
-  "last_tried": "2026-12-23",
-  "tries": 1,
-  "reason": "unknown size: no parameter count, no weight files and no size in the name",
-  "had_override": false
- },
- "third-intelligence/Haas-ja-v1.5": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
   "tries": 1,
