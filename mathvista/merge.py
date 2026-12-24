@@ -6,6 +6,9 @@ VLMEvalKit first reads the answer by rule and asks a judge model (gpt-4o-mini by
 the final answer out of the replies the rule cannot read. Here a fixed open model does that copying for every
 model, so scores are our own runs and can differ from the leaderboard's by the judge. The items table keeps
 each extracted answer for checking.
+
+The judge needs hours for a full run on a CPU, so the workflow first runs "--judge-part k/n" in n jobs (each reads
+every n-th reply and writes prefix_judged<k>.jsonl); the final call takes those answers with --judged DIR.
 """
 from __future__ import annotations
 
@@ -55,15 +58,51 @@ class LocalJudge:
         return clean(r["choices"][0]["message"].get("content") or "")
 
 
+class LazyJudge:
+    """Starts the judge model at the first reply that needs it."""
+
+    def __init__(self, server_bin: str):
+        self.server_bin, self.server, self.judge = server_bin, None, None
+
+    def generate(self, prompt: str, temperature: float = 0) -> str:
+        if self.judge is None:
+            from huggingface_hub import hf_hub_download
+
+            self.server = Server(self.server_bin, ["-m", retry(lambda: hf_hub_download(*JUDGE)), "-c", "8192", "-np", "1",
+                                                   "--jinja", "--reasoning", "off"], Path("judge.log"))
+            self.judge = LocalJudge(self.server)
+        return self.judge.generate(prompt, temperature)
+
+    def close(self) -> None:
+        if self.server is not None:
+            self.server.close()
+
+
+def in_part(n: int, part: str) -> bool:
+    k, of = map(int, part.split("/"))
+    return n % of == k
+
+
+def read_judged(folder: str) -> dict:
+    """(model_id, file, index) -> (prediction, {"log", "res"}) from the judge jobs."""
+    out = {}
+    for path in sorted(Path(folder).rglob("*_judged*.jsonl")) if folder else []:
+        for line in open(path, encoding="utf-8"):
+            j = json.loads(line)
+            out[j["model_id"], j["file"], j["index"]] = (j["prediction"], {"log": j["log"], "res": j["res"]})
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("vlmevalkit")
     ap.add_argument("src")
     ap.add_argument("prefix")
     ap.add_argument("--server", required=True)
+    ap.add_argument("--judge-part", default="", help="k/n: only read every n-th reply and write the answers")
+    ap.add_argument("--judged", default="", help="folder with the answers of the --judge-part jobs")
     a = ap.parse_args()
     import pandas as pd
-    from huggingface_hub import hf_hub_download
 
     mv = harness(Path(a.vlmevalkit).resolve())
     data = {r["index"]: {k: v for k, v in r.items() if k != "image"}
@@ -79,16 +118,36 @@ def main() -> int:
                 preds[key][p["index"]] = p
     if not preds:
         raise SystemExit("no results")
-    server = Server(a.server, ["-m", retry(lambda: hf_hub_download(*JUDGE)), "-c", "8192", "-np", "1", "--jinja",
-                               "--reasoning", "off"], Path("judge.log"))
-    judge, table, items = LocalJudge(server), [], []
+    judge, table, items = LazyJudge(a.server), [], []
+    done = read_judged(a.judged)
+
+    def read_answer(row: dict) -> dict:
+        # an empty reply is a wrong answer; the judge must not invent one
+        return mv.MathVista_auxeval(judge, row) if row["prediction"] else {"log": "empty", "res": ""}
+
+    if a.judge_part:
+        out = Path(f"{a.prefix}_judged{a.judge_part.split('/')[0]}.jsonl")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        todo = [(key, i, ps[i]["prediction"]) for key, ps in sorted(preds.items()) for i in sorted(ps)]
+        try:
+            with open(out, "w", encoding="utf-8") as fh:
+                for n, (key, i, prediction) in enumerate(todo):
+                    if in_part(n, a.judge_part):
+                        ans = read_answer({**data[i], "prediction": prediction})
+                        fh.write(json.dumps({"model_id": key[0], "file": key[1], "index": i, "prediction": prediction,
+                                             "log": ans["log"], "res": ans["res"]}) + "\n")
+                        fh.flush()
+        finally:
+            judge.close()
+        return 0
+
     try:
         for g, (key, ps) in enumerate(preds.items()):
             rows = []
             for i, p in ps.items():
                 row = {**data[i], "prediction": p["prediction"]}
-                # an empty reply is a wrong answer; the judge must not invent one
-                row.update(mv.MathVista_auxeval(judge, row) if p["prediction"] else {"log": "empty", "res": ""})
+                prediction, ans = done.get((*key, i), (None, None))
+                row.update(ans if ans and prediction == p["prediction"] else read_answer(row))
                 row["correct"] = bool(mv.post_check(row, prefetch=False))
                 rows.append(row)
             path = f"mathvista_scored{g}.xlsx"
@@ -113,7 +172,7 @@ def main() -> int:
                        "gold": r["answer_option"] if r["question_type"] == "multi_choice" else r["answer"]}
                       for r in rows]
     finally:
-        server.close()
+        judge.close()
     Path(a.prefix).parent.mkdir(parents=True, exist_ok=True)
     for path, t in ((f"{a.prefix}.csv", table), (f"{a.prefix}_items.csv", items)):
         with open(path, "w", newline="", encoding="utf-8") as fh:

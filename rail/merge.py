@@ -6,7 +6,8 @@
 processing efficiency), their mean, and the mean's 95% interval (items resampled within each task). For a
 sample (--limit-per-task) RAIL's item-weighted capabilities use each task's share of the full benchmark.
 <prefix>_items.csv: per item, whether it was correct, so that two models can be compared on the same items.
-A model with fewer than all 5,306 items, or with items that ended in an error, is marked complete=False.
+A model with fewer than all 5,306 items, or with items that ended in an error, is marked complete=False. An
+item longer than the server's 16,384-token context ends in an error and counts as wrong (gsm-mm-0013 so far).
 """
 from __future__ import annotations
 

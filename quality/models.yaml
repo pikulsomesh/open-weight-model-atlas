@@ -16,7 +16,7 @@ defaults:
   # catalog auto-expansion per task (top by downloads); T2I is ~2-3 runner-hours per model on CPU
   auto_cap: {asr: 120, rerank: 80, seg: 40, tts: 20, clone: 0, music: 0, edit: 0, t2i: 8}
   max_parallel: 6                # per run, of the account's 20 concurrent jobs; leaves room for bench-cpu
-  timeout_minutes: {asr: 240, rerank: 240, tts: 300, clone: 300, music: 300, edit: 300, seg: 180, t2i: 345}
+  timeout_minutes: {asr: 345, rerank: 240, tts: 300, clone: 300, music: 300, edit: 300, seg: 180, t2i: 345}
 
 # pip packages per handler, on top of quality/requirements/base.txt (CPU torch wheels).
 handlers:
