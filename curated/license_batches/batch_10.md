@@ -1,10 +1,10 @@
-# License batch 10 (2026-12-22)
+# License batch 10 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `cross-encoder/mmarco-mminilmv2-l12-h384-v1`
 
-- Representative repo: https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (2,086,700 downloads)
+- Representative repo: https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (2,114,215 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -13,39 +13,9 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `zai-org/glm-ocr`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,044,382 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The GLM-OCR model is released under the MIT License.
-
-The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/PaddlePaddle/PP-DocLayoutV3) for document layout analysis, which is licensed under the Apache License 2.0. Users should comply with both licenses when using this project.
-```
-
-## Family `facebook/musicgen-medium`
-
-- Representative repo: https://huggingface.co/facebook/musicgen-medium (2,031,211 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-4.0
-- Current atlas tier (pre-audit): D
-- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sentence-transformers/paraphrase-minilm-l3-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (2,030,719 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (2,065,515 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -56,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-large-v3`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-large-v3 (2,012,624 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-large-v3 (2,045,682 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -65,20 +35,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `sentence-transformers/paraphrase-mpnet`
+## Family `facebook/musicgen-medium`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (1,989,880 downloads)
+- Representative repo: https://huggingface.co/facebook/musicgen-medium (2,030,178 downloads)
 - Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `prism-ml/ternary-bonsai-2.5`
 
-- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (1,987,024 downloads)
+- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (2,025,794 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -105,28 +75,9 @@ The MTP draft head (blk.64) starts from the Bonsai 2 27B MTP head, which was ini
 Released under [Apache 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) for upstream attribution and the provenance of the draft head included in the MTP variants.
 ```
 
-## Family `mistralai/voxtral-mini`
+## Family `sentence-transformers/paraphrase-mpnet`
 
-- Representative repo: https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602 (1,447,188 downloads)
-- Other repos: mistralai/Voxtral-Mini-3B-2507, mistralai/Voxtral-Mini-4B-Realtime-Arabic
-- HF license tags in family: (none), apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0.txt).
-
-*You must not use this model in a manner that infringes, misappropriates, or otherwise violates any third party’s rights, including intellectual property rights.*
-```
-
-## Family `cross-encoder/ms-marco-minilm-l4-v2`
-
-- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L4-v2 (1,947,018 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (2,000,614 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -137,7 +88,48 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `alibaba-nlp/gte-multilingual-reranker`
 
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-reranker-base (1,905,193 downloads)
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-reranker-base (1,991,991 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `zai-org/glm-ocr`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-OCR (1,975,288 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The GLM-OCR model is released under the MIT License.
+
+The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/PaddlePaddle/PP-DocLayoutV3) for document layout analysis, which is licensed under the Apache License 2.0. Users should comply with both licenses when using this project.
+```
+
+## Family `google/gemma-3`
+
+- Representative repo: https://huggingface.co/google/gemma-3-4b-it (743,442 downloads)
+- Other repos: google/gemma-3-12b-pt, google/gemma-3-27b-it, google/gemma-3-12b-it, google/gemma-3-1b-it, google/gemma-3-4b-pt, google/gemma-3-270m, google/gemma-3-270m-it, google/gemma-3-1b-pt, google/gemma-3-27b-pt, google/gemma-3-1b-it-qat-q4_0-unquantized
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): B
+- Card license_link: https://ai.google.dev/gemma/terms
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `cross-encoder/ms-marco-minilm-l4-v2`
+
+- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L4-v2 (1,931,829 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

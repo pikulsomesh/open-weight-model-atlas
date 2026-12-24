@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install pyyaml requests
+      - name: Unpack the atlas
+        run: python3 -m pipeline.atlas_file unpack
       - name: Read the models
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

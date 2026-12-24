@@ -6,12 +6,15 @@ here. Run after editing config/taxonomy.yaml or config/compute_tiers.yaml:
 """
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from pipeline.atlas_file import present  # noqa: E402
 
 
 def mixed_tests(records: list[dict]) -> list[str]:
@@ -36,7 +39,7 @@ def main() -> None:
     tax = yaml.safe_load((ROOT / "config/taxonomy.yaml").read_text())
     ct = yaml.safe_load((ROOT / "config/compute_tiers.yaml").read_text())
     atlas = ROOT / "site/data/atlas.json"
-    mixed = mixed_tests(json.loads(atlas.read_text())["records"]) if atlas.exists() else []
+    mixed = mixed_tests(json.loads(atlas.read_text())["records"]) if present(atlas) else []
     areas = []
     for a in tax["areas"]:
         subs = []

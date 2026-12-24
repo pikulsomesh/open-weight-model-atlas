@@ -1,10 +1,10 @@
-# License batch 06 (2026-12-22)
+# License batch 06 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `resembleai/chatterbox`
 
-- Representative repo: https://huggingface.co/ResembleAI/chatterbox (4,362,876 downloads)
+- Representative repo: https://huggingface.co/ResembleAI/chatterbox (4,390,854 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (4,257,718 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (4,328,526 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -26,19 +26,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `alibaba-nlp/gte-large-en-v1.5`
 
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (4,133,120 downloads)
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (4,202,212 downloads)
 - Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/vit`
-
-- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (3,829,547 downloads)
-- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -48,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,751,583 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,842,081 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -57,9 +46,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `google/vit`
+
+- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (3,612,510 downloads)
+- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lightricks/ltx-video`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video (3,715,587 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): D
+- Card license_link: https://huggingface.co/Lightricks/LTX-Video-0.9.1/blob/main/ltx-video-2b-v0.9.1.license.txt
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen2.5-coder`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct (1,139,848 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct (1,127,548 downloads)
 - Other repos: Qwen/Qwen2.5-Coder-7B-Instruct, Qwen/Qwen2.5-Coder-32B-Instruct, Qwen/Qwen2.5-Coder-7B, Qwen/Qwen2.5-Coder-3B-Instruct, Qwen/Qwen2.5-Coder-1.5B, Qwen/Qwen2.5-Coder-1.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B, Qwen/Qwen2.5-Coder-3B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -276,7 +287,7 @@ Source: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/blob/main/LICENSE
 
 ## Family `google/gemma-4-e4b`
 
-- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,247,217 downloads)
+- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,235,541 downloads)
 - Other repos: google/gemma-4-E4B, google/gemma-4-E4B-it-qat-q4_0-unquantized
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -287,8 +298,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mistralai/mistral`
 
-- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3 (1,449,813 downloads)
-- Other repos: mistralai/Mistral-7B-v0.3, mistralai/Mistral-7B-Instruct-v0.2, mistralai/Mistral-7B-Instruct-v0.1, mistralai/Mistral-7B-v0.1
+- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3 (1,448,194 downloads)
+- Other repos: mistralai/Mistral-7B-v0.3, mistralai/Mistral-7B-Instruct-v0.2, mistralai/Mistral-7B-v0.1, mistralai/Mistral-7B-Instruct-v0.1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -296,20 +307,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lightricks/ltx-video`
-
-- Representative repo: https://huggingface.co/Lightricks/LTX-Video (3,584,257 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): D
-- Card license_link: https://huggingface.co/Lightricks/LTX-Video-0.9.1/blob/main/ltx-video-2b-v0.9.1.license.txt
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `lightricks/ltx-2.5`
 
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.5 (3,497,587 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.5 (3,546,168 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): B

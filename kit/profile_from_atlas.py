@@ -21,10 +21,14 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from pipeline.atlas_file import load  # noqa: E402
+
 SUB_AREAS = ["text.chat", "text.reasoning", "text.coding", "text.summarization", "text.long_context",
              "vision.vqa", "vision.ocr_document", "speech.asr", "speech.tts", "imagegen.t2i",
              "imagegen.editing", "video.i2v", "video.t2v", "retrieval.embeddings", "retrieval.reranking",
@@ -198,7 +202,7 @@ def main() -> None:
     ap.add_argument("--top", type=int, default=3)
     ap.add_argument("-o", "--out", default=str(ROOT / "kit/profiles/auto.yaml"))
     a = ap.parse_args()
-    prof = for_kit(json.loads(Path(a.atlas).read_text()), a.tier, a.license, a.top)
+    prof = for_kit(load(Path(a.atlas)), a.tier, a.license, a.top)
     Path(a.out).write_text(to_yaml(prof))
     n = sum(len(v) for v in prof["routes"].values())
     print(f"wrote {a.out}: {len(prof['routes'])} tasks, {n} candidate models for {a.tier} ({a.license} licenses)")

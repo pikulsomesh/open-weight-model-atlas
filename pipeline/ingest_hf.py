@@ -26,6 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
+from pipeline.atlas_file import present
 from pipeline.classify import hub_params, settle_params
 from pipeline.duplicates import KnownWeights, weight_files
 from pipeline.helper_repos import helper_kind, refused
@@ -347,7 +348,7 @@ def previous_atlas() -> dict:
     """Model ids and GGUF repos of the published atlas (site/data/atlas.json in the checkout)."""
     path = ROOT / "site" / "data" / "atlas.json"
     out = {"models": set(), "gguf_repo": {}}
-    if not path.exists():
+    if not present(path):
         return out
     for r in json.loads(path.read_text()).get("records", []):
         out["models"].add(r["model_id"])
@@ -673,10 +674,13 @@ def main() -> int:
     # ---- 2. details
     models = []
     moved: dict[str, str] = {}   # id we asked for -> why it is not in this ingest under that id
+    renamed: set[str] = set()     # new ids of cataloged models
     for i, (mid, p) in enumerate(sorted(picked.items())):
         row = detail_row(http, mid, p["tags_from"])
         if row:
             models.append(row)
+            if mid in prev["models"] and row["model_id"] != mid:
+                renamed.add(row["model_id"])
         why = moved_reason(mid, row)
         if why:
             moved[mid] = why
@@ -684,12 +688,13 @@ def main() -> int:
             log(f"ingest_hf: details {i}/{len(picked)} (calls {http.calls}, cache {http.cache_hits})")
 
     # exact copies: a repo that is new to the atlas and whose weight files are, byte for byte, those of an
-    # older cataloged model is left out. Models the atlas already lists are never removed here.
+    # older cataloged model is left out. Models the atlas already lists are never removed here, also not
+    # when they were renamed: the new id then has the same files as the old one.
     weights = KnownWeights(ROOT / "data" / "lineage" / "hub.jsonl", prev["models"])
     unique = []
     for row in models:
         mid = row["model_id"]
-        twin = None if mid in prev["models"] or mid in allow \
+        twin = None if mid in prev["models"] or mid in allow or mid in renamed \
             or re.search("measured_by_atlas|evaluated_by_leaderboard", row["listed_under"]) else weights.twin(mid, row["created_at"], json.loads(row["weight_files"]))
         if twin:
             log(f"ingest_hf: {mid} left out: same weight files as {twin}")
@@ -705,6 +710,8 @@ def main() -> int:
                                        allow=allow, prev_gguf=prev["gguf_repo"]))
 
     RAW.mkdir(parents=True, exist_ok=True)
+    moved |= {m: "on the list of helper repositories (curated/helper_repos.yaml)" for m in sorted(in_catalog)
+              if m not in moved and m not in allow and refused(m, True)}
     write_json(RAW / "moved_models.json", moved)   # tools/weekly_losses.py names the reason
     mdf.to_parquet(RAW / "models.parquet", index=False)
     vdf.to_parquet(RAW / "variants.parquet", index=False)

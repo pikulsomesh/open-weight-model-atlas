@@ -10,5 +10,7 @@
  "50488740903": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
  "50543227648": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
  "50627150999": "Cause found later: old records carried dates that moved with the build day, so they looked changed. Fixed in PR 119.",
- "51047425859": "Cancelled on purpose: the corrected data of PR 183 had reached main, so its result would have been dropped."
+ "51047425859": "Cancelled on purpose: the corrected data of PR 183 had reached main, so its result would have been dropped.",
+ "51255988904": "Held for review: a model renamed on the Hub would have been lost. Fixed in PR 202 and replaced by run 51350929704.",
+ "51350929704": "Held for review as planned (first rebuild with the new rules). Reviewed and merged as PR 204."
 }

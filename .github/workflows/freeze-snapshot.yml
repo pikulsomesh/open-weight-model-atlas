@@ -1,0 +1,148 @@
+# Freezes the monthly snapshot without a person: the first full rebuild of a month that reached main is copied
+# to snapshots/YYYY-MM/ (tools/freeze_snapshot.py) and its citable package is built as a DRAFT release, which
+# also keeps the shareable raw inputs after GitHub deletes the 90-day artifacts. Publishing the draft and
+# getting a DOI stay with the author. Checks daily and after every update; most checks find nothing to do.
+#
+# Test: a push to claude/** whose head commit message contains "[freeze SNAPSHOT COMMIT RUN]" freezes that build
+# in the runner and keeps the result as an artifact. Nothing is committed.
+name: freeze-snapshot
+on:
+  schedule:
+    - cron: "47 12 * * *"
+  workflow_run:
+    workflows: [monthly-refresh]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [tools/freeze_snapshot.py, .github/workflows/freeze-snapshot.yml]
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency:
+  group: freeze-snapshot-${{ github.ref }}
+jobs:
+  freeze:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[freeze ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0   # finds the month's first rebuild in the history
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: Is a monthly snapshot missing?
+        id: due
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ "${{ github.event_name }}" = push ]; then
+            read -r S C R < <(sed -n 's/.*\[freeze \([0-9.-]*\) \([0-9a-f]*\) \([0-9]*\)\].*/\1 \2 \3/p' <<< "$MSG")
+            git fetch -q origin "$C"
+            printf 'snapshot=%s\ncommit=%s\nrun=%s\n' "$S" "$C" "$R" >> "$GITHUB_OUTPUT"
+          else python tools/freeze_snapshot.py due; fi
+      - run: pip install -q -e ".[dev]"
+      - if: steps.due.outputs.snapshot != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: snapshot-raw
+          path: raw_snapshot
+          run-id: ${{ steps.due.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Freeze it
+        if: steps.due.outputs.snapshot != ''
+        env:
+          SNAP: ${{ steps.due.outputs.snapshot }}
+          COMMIT: ${{ steps.due.outputs.commit }}
+          RUN: ${{ steps.due.outputs.run }}
+        run: |
+          set -euo pipefail
+          python tools/freeze_snapshot.py freeze --snapshot "$SNAP" --commit "$COMMIT" --run "$RUN" --raw raw_snapshot
+          (cd "snapshots/$SNAP" && sha256sum -c "atlas-$SNAP.json.gz.sha256" && ls -la . frozen)
+          head -30 "snapshots/$SNAP/CHANGELOG.md"; cat "snapshots/$SNAP/rules_after.txt"
+      - name: Record where the scores that the package leaves out can be read again
+        # must happen now: some sources overwrite their files. A source that is down never stops the freeze.
+        id: pin
+        if: steps.due.outputs.snapshot != ''
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SNAP: ${{ steps.due.outputs.snapshot }}
+        run: |
+          python tools/restore_scores.py pin --snapshot "$SNAP" --raw raw_snapshot
+          echo "  restore: release/restore/$SNAP.json" >> release/snapshots.yaml
+      - name: Can the citable package be built from it?
+        if: steps.due.outputs.snapshot != ''
+        env:
+          SNAP: ${{ steps.due.outputs.snapshot }}
+        run: python tools/build_release.py --snapshot "$SNAP" --raw raw_snapshot --out "/tmp/package/atlas-$SNAP"
+      - name: Commit it
+        if: steps.due.outputs.snapshot != '' && github.event_name != 'push'
+        env:
+          SNAP: ${{ steps.due.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "snapshots/$SNAP" snapshots/README.md release/snapshots.yaml
+          # an incomplete record stays out of main (the monthly check would fail on it); it is kept as an artifact
+          [ "${{ steps.pin.outcome }}" = success ] && git add "release/restore/$SNAP.json"
+          git commit -q -m "snapshot $SNAP: monthly copy of the full rebuild (run ${{ github.run_id }})"
+          for i in 1 2 3 4; do
+            if git pull --rebase -q origin main && git push -q origin HEAD:main; then ok=1; break; fi
+            sleep $((i * 10))
+          done
+          [ "${ok:-}" = 1 ]
+      - name: Rebuild the snapshot from its package alone (test)
+        if: steps.due.outputs.snapshot != '' && github.event_name == 'push'
+        env:
+          SNAP: ${{ steps.due.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq faketime > /dev/null
+          pkg="/tmp/package/atlas-$SNAP"; date=$(python -c "import yaml,sys; print(yaml.safe_load(open('release/snapshots.yaml'))[sys.argv[1]]['build_date'])" "$SNAP")
+          mkdir /tmp/rebuild; cd /tmp/rebuild
+          tar -xzf "$pkg/pipeline-$SNAP.tar.gz"; tar -xzf "$pkg/raw-inputs-$SNAP.tar.gz"
+          python -m venv /tmp/venv && /tmp/venv/bin/pip install -q -e .
+          /tmp/venv/bin/python tools/check_release_rebuild.py --atlas "$pkg/atlas-$SNAP.json" --date "$date"
+      - name: Start the draft release of a snapshot that has none
+        # also picks up a package that failed or never started on an earlier day
+        id: packages
+        if: github.event_name != 'push'
+        run: python tools/freeze_snapshot.py packages
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.due.outputs.snapshot != '' && (github.event_name == 'push' || steps.pin.outcome == 'failure' || failure())
+        with:
+          name: frozen-${{ steps.due.outputs.snapshot }}
+          path: |
+            snapshots/${{ steps.due.outputs.snapshot }}
+            release/restore/${{ steps.due.outputs.snapshot }}.json
+          retention-days: 90
+      - name: Report a failure, or close an earlier report
+        if: always() && github.event_name != 'push'
+        env:
+          DUE: ${{ steps.due.outputs.snapshot }}
+          PIN: ${{ steps.pin.outcome }}
+          JOB: ${{ job.status }}
+          PACKAGE: ${{ steps.packages.outputs.why }}
+        run: |
+          WHY=""
+          if [ "$JOB" != success ]; then
+            WHY="The monthly snapshot could not be frozen. It is tried again every day; its raw data is kept 90 days."
+          elif [ "$PIN" = failure ]; then
+            WHY="Snapshot $DUE is frozen, but some left-out scores could not be recorded (release/restore). Run restore-scores.yml with pin=$DUE soon, because some sources overwrite their files."
+          elif [ -n "$PACKAGE" ]; then
+            WHY="$PACKAGE"
+          elif [ -z "$DUE" ] && [ -n "$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '.[]|select(.title=="Monthly atlas snapshot needs attention")|.body' | grep "is frozen, but")" ]; then
+            exit 0   # nothing was due today, so the open report about the scores still holds
+          fi
+          python3 tools/update_watch.py report --kind snapshot --run-url "$RUN_URL" --reason "$WHY"

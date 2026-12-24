@@ -9,7 +9,7 @@ GitHub-hosted runners (secret: `HF_TOKEN`; no other service is involved).
 | What is re-pulled | only the newly admitted models (Hub detail call, quantized variants, model-card scores) | the whole Hub catalog and every leaderboard |
 | What changes | the sub-areas of the new models (their frontier, normalized scores and cells) | everything |
 | Measured | speed and quality of the new models (same harnesses, same caps) | speed and quality of every new, unmeasured model |
-| Lands on main | merged by the workflow if the scope check passes, then the site is redeployed | reviewed PR; the first one of a month is also the month's snapshot |
+| Lands on main | merged by the workflow if the scope check passes, then the site is redeployed | merged by the workflow if the weekly check passes, otherwise a reviewed PR; the first one of a month is also the month's snapshot |
 | Record | `docs/changelog/live/<date>.md` + a merged PR | `docs/changelog/<date>.md` + a PR |
 
 ## Why a daily poll and not Hub webhooks
@@ -69,9 +69,9 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
    since merges made with the workflow token trigger no workflows). A non-local update waits
    as a PR. Setting the repository variable `LIVE_AUTOMERGE=false` makes every live update
    wait for review.
-   While a live PR waits for review, scheduled live runs skip the watch (the raw snapshot on
-   main has not advanced, so they would re-admit the same models); merge or close the PR to
-   resume. A manual run with `force_ids` still runs.
+   While a data PR waits for review, scheduled live runs pause for at most 2 days, then go on
+   from main without it. Once newer data has landed, the older automated PR is closed, because it no
+   longer applies. A manual run with `force_ids` always runs.
 
 The scope check ignores build-date stamps: `accessed`, `as_of` and `retrieved_at`. Since the
 2026-12.2 fixes, a score with no known evaluation date keeps an empty `as_of`. Many leaderboard
@@ -94,18 +94,27 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
 - Live and full runs queue separately, so a waiting full rebuild is never cancelled by a live run.
 - A full rebuild waits for live runs that already started, so it starts from every model they added.
   Live runs do not start while a full rebuild is running, or (scheduled ones) while a `data-live/` or
-  `data-refresh/` PR is open. The models wait for the next run.
+  `data-refresh/` PR opened less than 2 days ago waits. The models wait for the next run.
+- A live run that was queued while `monthly-refresh.yml` changed on main stops at once, because its old steps
+  would run main's new scripts. The next run carries on.
 - Scheduled live runs also pause from 16 hours before the weekly rebuild until it has started, because a
   live run can wait hours for runners. The rebuild picks up the same models.
 - If main gets other data while a live run is building, that run is dropped and the next one picks
   its models again.
 - The weekly PR lists every published model that is missing from the rebuild, with the reason. It also
   counts the scores that would be lost per task: many in one task means a score source stopped answering.
+- **Weekly check** (`holds()` in `tools/weekly_losses.py`): the weekly PR is merged by the workflow if every
+  missing model is explained (renamed and there under its new name, or gone from the Hub, 25 at most; the
+  changelog lists each one) and no task loses more than
+  2 scores or 10% of its scores, whichever is more. Otherwise it waits for a person for 2 days; the next
+  rebuild tries again. Rebuilds before 2026-12-26 always wait. The repository variable
+  `WEEKLY_AUTOMERGE=false` makes every weekly PR wait.
 - A failed run, or data waiting for review, opens an issue assigned to the repository owner ("Daily
   atlas update needs attention" or "Weekly atlas rebuild needs attention"). The next good run closes it.
 - `.github/workflows/atlas-watchdog.yml` runs four times a day. It starts the weekly rebuild if none
   has started 5 hours after its slot, starts a live run if none ran for 30 hours, and opens an issue
-  if no update has reached main for more than 3 days.
+  if no update has reached main for more than 3 days, or if `HF_TOKEN` or `TRAFFIC_TOKEN` is refused or
+  expires within 14 days.
 - `.github/workflows/atlas-extras.yml` runs after an update has reached main. It reads the extra data
   of the new models (files for bigger machines, extra tasks, languages) and commits only those files,
   so a source that fails or is slow never holds up the update.
@@ -147,9 +156,10 @@ one ingest (about 2 hours) plus the measurements of the week's new models.
 Weekly refreshes are not new snapshots. The citable, versioned unit stays monthly:
 
 - The first full refresh of a month (Saturday on day 1 to 7; its PR title ends in
-  `(monthly snapshot YYYY-MM)`) is frozen as snapshot `YYYY-MM` under `snapshots/YYYY-MM/`, with
-  `release-snapshot.yml` for the archive. The 2027-01 snapshot is the refresh of Saturday
-  2027-01-02.
+  `(monthly snapshot YYYY-MM)`) is frozen as snapshot `YYYY-MM` under `snapshots/YYYY-MM/`. From 2027-01 on,
+  `freeze-snapshot.yml` does this by itself: it takes the first full rebuild of the month that reached main,
+  also if that was held and merged later, commits the frozen folder, and has `release-snapshot.yml` prepare
+  the citable package as a draft release. Publishing the draft, and a DOI, stay with the author.
 - Corrections of a frozen snapshot are `YYYY-MM.1`, `YYYY-MM.2` (as for 2026-12.1 and 2026-12.2).
 - Every other weekly refresh is identified by its date and run (`docs/changelog/<date>.md`,
   branch `data-refresh/<date>-<run>`) and can be rebuilt from its `refresh-raw` artifact.

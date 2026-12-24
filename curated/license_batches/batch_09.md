@@ -1,10 +1,10 @@
-# License batch 09 (2026-12-22)
+# License batch 09 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `systran/faster-whisper-small.en`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,625,226 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,703,091 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3-asr`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-ASR-1.7B (1,964,873 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-ASR-1.7B (1,936,506 downloads)
 - Other repos: Qwen/Qwen3-ASR-1.7B-hf, Qwen/Qwen3-ASR-0.6B, Qwen/Qwen3-ASR-0.6B-hf
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3-coder`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct (1,524,754 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct (1,515,315 downloads)
 - Other repos: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8, Qwen/Qwen3-Coder-480B-A35B-Instruct, Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -35,20 +35,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE
 
-## Family `google/gemma-4-e2b`
-
-- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,393,226 downloads)
-- Other repos: google/gemma-4-E2B, google/gemma-4-E2B-it-qat-q4_0-unquantized
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `black-forest-labs/flux.2-klein`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (822,244 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (834,202 downloads)
 - Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -238,9 +227,20 @@ END OF TERMS AND CONDITIONS
 
 ```
 
+## Family `google/gemma-4-e2b`
+
+- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,371,207 downloads)
+- Other repos: google/gemma-4-E2B, google/gemma-4-E2B-it-qat-q4_0-unquantized
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `hindsight-ai/hs-rerank-1`
 
-- Representative repo: https://huggingface.co/hindsight-ai/hs-rerank-1 (2,402,046 downloads)
+- Representative repo: https://huggingface.co/hindsight-ai/hs-rerank-1 (2,429,448 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -257,7 +257,7 @@ MIT
 
 ## Family `deepseek-ai/deepseek-r1`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (2,283,397 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (2,325,523 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -268,7 +268,7 @@ MIT
 
 ## Family `mahmoudashraf/mms`
 
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,240,110 downloads)
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,262,162 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -277,20 +277,9 @@ MIT
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `deepseek-ai/deepseek-ocr`
-
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (2,145,530 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/main/LICENSE
-
 ## Family `systran/faster-whisper-tiny`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,143,963 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,171,477 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -298,4 +287,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/deepseek-ocr`
+
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (2,145,873 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/main/LICENSE
 

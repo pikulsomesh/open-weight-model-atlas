@@ -1,10 +1,54 @@
-# License batch 41 (2026-12-22)
+# License batch 41 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `nanonets/nanonets-ocr2`
+
+- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR2-3B (5,830 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `internlm/sage-med`
+
+- Representative repo: https://huggingface.co/internlm/Sage-Med-Preview (5,800 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `alibaba-damo/mgp-str`
+
+- Representative repo: https://huggingface.co/alibaba-damo/mgp-str-base (5,646 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `kblueleaf/dantaggen-beta`
+
+- Representative repo: https://huggingface.co/KBlueLeaf/DanTagGen-beta (5,359 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `lgai-exaone/k-exaone`
 
-- Representative repo: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B (5,384 downloads)
+- Representative repo: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B (5,305 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -187,88 +231,79 @@ be bound by them.
 The model is licensed under [K-EXAONE AI Model License Agreement](./LICENSE)
 ```
 
-## Family `minimaxai/minimax-vl-01`
+## Family `qualcomm-ai-research/mobilewan`
 
-- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-VL-01 (5,358 downloads)
+- Representative repo: https://huggingface.co/Qualcomm-AI-Research/mobilewan (5,280 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: bsd-3-clause-clear
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://www.qualcomm.com/site/responsible-ai-license
 - Gated: no
 
-### `LICENSE-CODE` (verbatim)
-Source: https://huggingface.co/MiniMaxAI/MiniMax-VL-01/blob/main/LICENSE-CODE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-
-MIT License
-
-Copyright 2025 MiniMax AI
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated 
-documentation files (the “Software”), to deal in the Software without restriction, including without limitation 
-the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, 
-and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-The above copyright notice and this permission notice shall be included in all copies or substantial portions 
-of the Software.
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED 
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL 
-THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF 
-CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS 
-IN THE SOFTWARE.
+This model is released under the BSD 3-Clause Clear license and the Qualcomm responsible AI license: https://www.qualcomm.com/site/responsible-ai-license
 ```
 
-### `LICENSE-MODEL` (verbatim)
-Source: https://huggingface.co/MiniMaxAI/MiniMax-VL-01/blob/main/LICENSE-MODEL
+## Family `skywork/skyreels-v2-t2v`
+
+- Representative repo: https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P (5,138 downloads)
+- Other repos: Skywork/SkyReels-V2-T2V-14B-540P, Skywork/SkyReels-V2-T2V-14B-540P-Diffusers
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P/blob/main/LICENSE
 
 ```text
+---
+language:
+  - en
+  - zh
+license: other
+tasks:
+  - text-generation
 
-MINIMAX MODEL LICENSE
+---
 
-Model Release Date: 15 January 2025
+<!-- markdownlint-disable first-line-h1 -->
+<!-- markdownlint-disable html -->
 
-1. Definitions 
-"Agreement" means the terms and conditions for use, reproduction, distribution and modification of the Model Materials set forth herein.
-"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
-"Model" means the foundational large language models and software and algorithms, including machine-learning model code, trained model weights, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by MiniMax at https://huggingface.co/MiniMaxAI and https://github.com/MiniMax-AI.
-"Model Materials" means, collectively, the Model and any source code, scripts, specifications, manuals and documentation accompanying the Model (and any portion thereof) made available under this Agreement.
-"MiniMax" or "we" means MiniMax AI. 
+# <span id="Terms">声明与协议/Terms and Conditions</span>
 
-2. License Rights and Redistribution
-   a. Grant of Rights. You are granted a non-exclusive, worldwide and royalty-free limited license under MiniMax’s intellectual property or other rights owned by MiniMax embodied in the Model Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Model Materials. 
-   b. Redistribution and Use.  
-      i. If you distribute or make available the Model Materials (or any derivative works thereof), or a product or service that uses any of them, including another AI model, you shall provide a copy of this Agreement with any such the Model Materials or derivative works and cause any modified files to carry prominent notices stating that you changed the files. You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of your modifications, or for any such derivative works as a whole, provided your use, reproduction, and distribution of the work otherwise complies with the terms and conditions of this Agreement.
-      ii. You must retain in all copies of the Model Materials that you distribute the following attribution notice within a “Notice” text file distributed as a part of such copies: “MiniMax AI model is licensed under the MiniMax Model License, Copyright © MiniMax. All Rights Reserved.”
-      iii. Your use of the Model Materials must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Prohibited Uses Policy for the Model Materials, which is hereby incorporated by reference into this Agreement.  
+## 声明
 
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE MODEL MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND MINIMAX DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE MODEL MATERIALS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE MODEL MATERIALS AND ANY OUTPUT AND RESULTS.
+我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
 
-4. Limitation of Liability. IN NO EVENT WILL MINIMAX OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF MINIMAX OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
 
-5. Intellectual Property.
-a. No trademark license is granted to use the trade names, trademarks, service marks, or product names of MiniMax, except as required to fulfill notice requirements under this Agreement.   
-b. Subject to MiniMax’s ownership of the Model Materials and derivatives made by or for MiniMax, with respect to any derivative works and modifications of the Model Materials that are made by you, as between you and MiniMax, you are and will be the owner of such derivative works and modifications.
-c. If you institute litigation or other proceedings against MiniMax or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model Materials or outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless MiniMax from and against any claim by any third party arising out of or related to your use or distribution of the Model Materials.
+We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
 
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Model Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. MiniMax may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Model Materials. Sections 3, 4 and 7 shall survive the termination of this Agreement. 
- 
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of Singapore without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. Any dispute arising out of or in connection with this Agreement, including any question regarding its existence, validity or termination, shall be referred to and finally resolved by arbitration administered by the Singapore International Arbitration Centre (“SIAC”) in accordance with the Arbitration Rules of the Singapore International Arbitration Centre (“SIAC Rules”) for the time being in force, which rules are deemed to be incorporated by reference in this clause.
+We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
 
-Prohibited Uses Policy
-You agree you will not use, or allow others to use, the Models or any derivatives of the Models to:
-1. Violate any applicable federal, state, local, or international law or regulation, or infringe upon the lawful rights or interests of any third party.
-2. Assist with, engage in or otherwise support any military purpose.
-3. Exploit, harm, or attempt to exploit or harm minors in any way.
-4. Generate or disseminate false or misleading information with the intent to cause harm.
-5. Generate or disseminate content prohibited by applicable laws or regulations.
-6. Generate or disseminate personally identifiable information without proper authorization or for unlawful or unreasonable purposes.
-7. Defame, disparage, harass, or cause harm to any individual or entity. 
-8. Conduct fully automated decision-making that adversely affects an individual’s legal rights or creates or modifies a binding, enforceable obligation.
-9. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
+## 协议
+
+社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
+
+
+The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
+
+  
+
+[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
+
+
+[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
 ```
 
 ## Family `zai-org/codegeex4-all`
 
-- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (5,327 downloads)
+- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (5,267 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -358,62 +393,9 @@ copyright, please contact us at license@zhipuai.cn.
 The model weights are licensed under the following [License](./LICENSE).
 ```
 
-## Family `skywork/skyreels-v2-t2v`
-
-- Representative repo: https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P (5,174 downloads)
-- Other repos: Skywork/SkyReels-V2-T2V-14B-540P, Skywork/SkyReels-V2-T2V-14B-540P-Diffusers
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P/blob/main/LICENSE
-
-```text
----
-language:
-  - en
-  - zh
-license: other
-tasks:
-  - text-generation
-
----
-
-<!-- markdownlint-disable first-line-h1 -->
-<!-- markdownlint-disable html -->
-
-# <span id="Terms">声明与协议/Terms and Conditions</span>
-
-## 声明
-
-我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
-
-我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
-
-We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
-
-We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
-
-## 协议
-
-社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
-
-
-The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
-
-  
-
-[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
-
-
-[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
-```
-
 ## Family `bigscience/bigscience-small-testing`
 
-- Representative repo: https://huggingface.co/bigscience/bigscience-small-testing (5,303 downloads)
+- Representative repo: https://huggingface.co/bigscience/bigscience-small-testing (5,260 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -422,172 +404,9 @@ The community usage of Skywork model requires [Skywork Community License](https:
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `stabilityai/stable-virtual-camera`
-
-- Representative repo: https://huggingface.co/stabilityai/stable-virtual-camera (5,294 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/stabilityai/stable-virtual-camera/blob/main/LICENSE
-- Gated: yes
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/stabilityai/stable-virtual-camera/blob/main/LICENSE
-
-```text
-Stability AI Non-Commercial License Agreement
-Last Updated: February 20, 2025
-
-I. INTRODUCTION
-
-This Stability AI Non-Commercial License Agreement (the “Agreement”) applies to any individual person or entity
-(“You”, “Your” or “Licensee”) that uses or distributes any portion or element of the Stability AI Materials or
-Derivative Works thereof for any Research & Non-Commercial use. Capitalized terms not otherwise defined herein
-are defined in Section IV below.
-
-This Agreement is intended to allow research and non-commercial uses of the Model free of charge.
-
-By clicking “I Accept” or by using or distributing or using any portion or element of the Stability Materials
-or Derivative Works, You agree that You have read, understood and are bound by the terms of this Agreement.
-
-If You are acting on behalf of a company, organization, or other entity, then “You” includes you and that entity,
-and You agree that You:
-(i) are an authorized representative of such entity with the authority to bind such entity to this Agreement, and
-(ii) You agree to the terms of this Agreement on that entity’s behalf.
-
----
-
-II. RESEARCH & NON-COMMERCIAL USE LICENSE
-
-Subject to the terms of this Agreement, Stability AI grants You a non-exclusive, worldwide, non-transferable,
-non-sublicensable, revocable, and royalty-free limited license under Stability AI’s intellectual property or other
-rights owned by Stability AI embodied in the Stability AI Materials to use, reproduce, distribute, and create
-Derivative Works of, and make modifications to, the Stability AI Materials for any Research or Non-Commercial Purpose.
-
-- **“Research Purpose”** means academic or scientific advancement, and in each case, is not primarily intended
-  for commercial advantage or monetary compensation to You or others.
-- **“Non-Commercial Purpose”** means any purpose other than a Research Purpose that is not primarily intended
-  for commercial advantage or monetary compensation to You or others, such as personal use (i.e., hobbyist)
-  or evaluation and testing.
-
----
-
-III. GENERAL TERMS
-
-Your Research or Non-Commercial license under this Agreement is subject to the following terms.
-
-### a. Distribution & Attribution
-If You distribute or make available the Stability AI Materials or a Derivative Work to a third party, or a product
-or service that uses any portion of them, You shall:
-1. Provide a copy of this Agreement to that third party.
-2. Retain the following attribution notice within a **"Notice"** text file distributed as a part of such copies:
-
-   **"This Stability AI Model is licensed under the Stability AI Non-Commercial License,
-   Copyright © Stability AI Ltd. All Rights Reserved."**
-
-3. Prominently display **“Powered by Stability AI”** on a related website, user interface, blog post,
-   about page, or product documentation.
-4. If You create a Derivative Work, You may add your own attribution notice(s) to the **"Notice"** text file
-   included with that Derivative Work, provided that You clearly indicate which attributions apply to the
-   Stability AI Materials and state in the **"Notice"** text file that You changed the Stability AI Materials
-   and how it was modified.
-
-### b. Use Restrictions
-Your use of the Stability AI Materials and Derivative Works, including any output or results of the Stability
-AI Materials or Derivative Works, must comply with applicable laws and regulations (including Trade Control
-Laws and equivalent regulations) and adhere to the Documentation and Stability AI’s AUP, which is hereby
-incorporated by reference.
-
-Furthermore, You will not use the Stability AI Materials or Derivative Works, or any output or results of the
-Stability AI Materials or Derivative Works, to create or improve any foundational generative AI model
-(excluding the Model or Derivative Works).
-
-### c. Intellectual Property
-
-#### (i) Trademark License
-No trademark licenses are granted under this Agreement, and in connection with the Stability AI Materials
-or Derivative Works, You may not use any name or mark owned by or associated with Stability AI or any of
-its Affiliates, except as required under Section IV(a) herein.
-
-#### (ii) Ownership of Derivative Works
-As between You and Stability AI, You are the owner of Derivative Works You create, subject to Stability AI’s
-ownership of the Stability AI Materials and any Derivative Works made by or for Stability AI.
-
-#### (iii) Ownership of Outputs
-As between You and Stability AI, You own any outputs generated from the Model or Derivative Works to the extent
-permitted by applicable law.
-
-#### (iv) Disputes
-If You or Your Affiliate(s) institute litigation or other proceedings against Stability AI (including a
-cross-claim or counterclaim in a lawsuit) alleging that the Stability AI Materials, Derivative Works, or
-associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual
-property or other rights owned or licensable by You, then any licenses granted to You under this Agreement
-shall terminate as of the date such litigation or claim is filed or instituted.
-
-You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out
-of or related to Your use or distribution of the Stability AI Materials or Derivative Works in violation of
-this Agreement.
-
-#### (v) Feedback
-From time to time, You may provide Stability AI with verbal and/or written suggestions, comments, or other
-feedback related to Stability AI’s existing or prospective technology, products, or services (collectively,
-“Feedback”).
-
-You are not obligated to provide Stability AI with Feedback, but to the extent that You do, You hereby grant
-Stability AI a **perpetual, irrevocable, royalty-free, fully-paid, sub-licensable, transferable, non-exclusive,
-worldwide right and license** to exploit the Feedback in any manner without restriction.
-
-Your Feedback is provided **“AS IS”** and You make no warranties whatsoever about any Feedback.
-
----
-
-IV. DEFINITIONS
-
-- **“Affiliate(s)”** means any entity that directly or indirectly controls, is controlled by, or is under common
-  control with the subject entity. For purposes of this definition, “control” means direct or indirect ownership
-  or control of more than 50% of the voting interests of the subject entity.
-- **“AUP”** means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may
-  be updated from time to time.
-- **"Derivative Work(s)"** means:
-  (a) Any derivative work of the Stability AI Materials as recognized by U.S. copyright laws.
-  (b) Any modifications to a Model, and any other model created which is based on or derived from the Model or
-      the Model’s output, including **fine-tune** and **low-rank adaptation** models derived from a Model or
-      a Model’s output, but does not include the output of any Model.
-- **“Model”** means Stability AI’s Stable Virtual Camera model.
-- **"Stability AI" or "we"** means Stability AI Ltd. and its Affiliates.
-- **"Software"** means Stability AI’s proprietary software made available under this Agreement now or in the future.
-- **“Stability AI Materials”** means, collectively, Stability’s proprietary Model, Software, and Documentation
-  (and any portion or combination thereof) made available under this Agreement.
-- **“Trade Control Laws”** means any applicable U.S. and non-U.S. export control and trade sanctions laws and regulations.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-- **Non-Commercial License:** Free for research and non-commercial use by organizations and individuals. Please refer to Stability AI's Non-Commercial License, available [here](https://huggingface.co/stabilityai/stable-virtual-camera/blob/main/LICENSE), for more information.
-```
-
-## Family `qualcomm-ai-research/mobilewan`
-
-- Representative repo: https://huggingface.co/Qualcomm-AI-Research/mobilewan (5,275 downloads)
-- Other repos: none
-- HF license tags in family: bsd-3-clause-clear
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.qualcomm.com/site/responsible-ai-license
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is released under the BSD 3-Clause Clear license and the Qualcomm responsible AI license: https://www.qualcomm.com/site/responsible-ai-license
-```
-
 ## Family `berryber09/minimax-h3-ref2va-fl2va-hybrid-w4a8`
 
-- Representative repo: https://huggingface.co/berryber09/MiniMax-H3-ref2va-fl2va-hybrid-w4a8 (5,189 downloads)
+- Representative repo: https://huggingface.co/berryber09/MiniMax-H3-ref2va-fl2va-hybrid-w4a8 (5,171 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -595,32 +414,4 @@ This model is released under the BSD 3-Clause Clear license and the Qualcomm res
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `inclusionai/ui-venus-2`
-
-- Representative repo: https://huggingface.co/inclusionAI/UI-Venus-2-9B (4,873 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/music-flamingo-2601`
-
-- Representative repo: https://huggingface.co/nvidia/music-flamingo-2601-hf (4,847 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
-```
 

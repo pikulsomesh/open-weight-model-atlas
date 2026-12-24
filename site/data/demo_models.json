@@ -37,13 +37,13 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.chat",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
           "quant": "IQ4_XS",
           "norm_score": 91.9,
           "evidence": "PREDICTED",
-          "license_tier": "E",
+          "license_tier": "B",
           "min_mem_gb": 5.48
         },
         "in_atlas": true,
@@ -69,13 +69,13 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.chat",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
           "quant": "IQ4_XS",
           "norm_score": 91.9,
           "evidence": "PREDICTED",
-          "license_tier": "E",
+          "license_tier": "B",
           "min_mem_gb": 5.48
         },
         "in_atlas": true,
@@ -103,18 +103,18 @@
       "note": "About 1 GB at 4-bit; offered only with WebGPU because the WebAssembly backend is too slow for a chat reply.",
       "atlas": {
         "sub_area": "text.chat",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
           "quant": "IQ4_XS",
           "norm_score": 91.9,
           "evidence": "PREDICTED",
-          "license_tier": "E",
+          "license_tier": "B",
           "min_mem_gb": 5.48
         },
         "in_atlas": true,
         "license_tier": "B",
-        "norm_score": 40.1,
+        "norm_score": 39.8,
         "evidence": "PUBLISHED"
       }
     },
@@ -138,14 +138,14 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.reasoning",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
-          "model_id": "Qwen/Qwen3-4B",
-          "quant": "bf16",
-          "norm_score": 55.6,
-          "evidence": "PUBLISHED",
+          "model_id": "Qwen/Qwen3-8B",
+          "quant": "Q6_K",
+          "norm_score": 59.4,
+          "evidence": "PREDICTED",
           "license_tier": "A",
-          "min_mem_gb": 9.15
+          "min_mem_gb": 7.83
         },
         "in_atlas": true,
         "license_tier": "A",
@@ -170,14 +170,14 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.coding",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
-          "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
-          "quant": "bf16",
-          "norm_score": 81.7,
-          "evidence": "PUBLISHED",
-          "license_tier": "A",
-          "min_mem_gb": 15.97
+          "model_id": "infly/OpenCoder-8B-Instruct",
+          "quant": "IQ4_XS",
+          "norm_score": 82.5,
+          "evidence": "PREDICTED",
+          "license_tier": "B",
+          "min_mem_gb": 5.3
         },
         "in_atlas": true,
         "license_tier": "A",
@@ -203,13 +203,13 @@
       "ctx_tokens": 1024,
       "atlas": {
         "sub_area": "text.summarization",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
           "quant": "IQ4_XS",
           "norm_score": 91.9,
           "evidence": "PREDICTED",
-          "license_tier": "E",
+          "license_tier": "B",
           "min_mem_gb": 5.48
         },
         "in_atlas": true,
@@ -239,7 +239,7 @@
       ],
       "atlas": {
         "sub_area": "retrieval.embeddings",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "infgrad/Jasper-Token-Compression-600M",
           "quant": "bf16",
@@ -271,18 +271,18 @@
       "group": "speech",
       "atlas": {
         "sub_area": "speech.asr",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
-          "model_id": "Qwen/Qwen3-ASR-1.7B",
+          "model_id": "CohereLabs/cohere-transcribe-2.0",
           "quant": "bf16",
-          "norm_score": 100.0,
-          "evidence": "MEASURED",
+          "norm_score": 99.9,
+          "evidence": "PUBLISHED",
           "license_tier": "A",
-          "min_mem_gb": 5.0
+          "min_mem_gb": 4.59
         },
         "in_atlas": true,
         "license_tier": "A",
-        "norm_score": 26.2,
+        "norm_score": 25.4,
         "evidence": "MEASURED"
       }
     },
@@ -303,18 +303,18 @@
       "rank": 2,
       "atlas": {
         "sub_area": "speech.asr",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
-          "model_id": "Qwen/Qwen3-ASR-1.7B",
+          "model_id": "CohereLabs/cohere-transcribe-2.0",
           "quant": "bf16",
-          "norm_score": 100.0,
-          "evidence": "MEASURED",
+          "norm_score": 99.9,
+          "evidence": "PUBLISHED",
           "license_tier": "A",
-          "min_mem_gb": 5.0
+          "min_mem_gb": 4.59
         },
         "in_atlas": true,
         "license_tier": "A",
-        "norm_score": 30.4,
+        "norm_score": 29.4,
         "evidence": "MEASURED"
       }
     },
@@ -337,13 +337,13 @@
       "max_chars": 600,
       "atlas": {
         "sub_area": "speech.tts",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "KittenML/kitten-tts-2",
           "quant": "none",
           "norm_score": 100.0,
           "evidence": "MEASURED",
-          "license_tier": "E",
+          "license_tier": "B",
           "min_mem_gb": 5.23
         },
         "in_atlas": true,
@@ -369,7 +369,7 @@
       "group": "vision",
       "atlas": {
         "sub_area": "vision.classification_detection",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
           "quant": "f32",
@@ -402,18 +402,18 @@
       "rank": 1,
       "atlas": {
         "sub_area": "vision.vqa",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "YannQi/R-4B",
           "quant": "bf16",
-          "norm_score": 89.6,
+          "norm_score": 89.4,
           "evidence": "PUBLISHED",
           "license_tier": "A",
           "min_mem_gb": 11.04
         },
         "in_atlas": true,
         "license_tier": "A",
-        "norm_score": 40.0,
+        "norm_score": 39.9,
         "evidence": "PUBLISHED"
       }
     },
@@ -451,7 +451,7 @@
       "note": "Generates 384x384 images on the GPU; needs WebGPU with fp16 shaders. Too slow on WebAssembly to offer.",
       "atlas": {
         "sub_area": "imagegen.t2i",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-24",
         "best_edge": {
           "model_id": "SG161222/RealVisXL_V5.0",
           "quant": "f32",
@@ -496,7 +496,7 @@
           "sub_area": "video.i2v",
           "norm_score": 96.2,
           "evidence": "PUBLISHED",
-          "license_tier": "A",
+          "license_tier": "D",
           "min_mem_gb": 5.01
         },
         {
@@ -505,7 +505,7 @@
           "norm_score": 100.0,
           "evidence": "PUBLISHED",
           "license_tier": "A",
-          "min_mem_gb": 7.68
+          "min_mem_gb": 11.86
         }
       ]
     }

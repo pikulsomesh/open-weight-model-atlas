@@ -28,7 +28,7 @@ It is run at no cost: GitHub builds the data, runs the tests and hosts the [webs
 | Build and check | `pipeline/build.py`, `pipeline/validate.py` |
 | Publish | `tools/build_site.sh`, then `pages.yml` |
 
-The result is one file, `site/data/atlas.json`. Do not edit it by hand: change the inputs in `curated/` or `config/` and rebuild.
+The result is one file, `site/data/atlas.json`, committed compressed as `atlas.json.gz`. After a clone or pull, run `python -m pipeline.atlas_file unpack`. Never commit the plain file: GitHub refuses files over 100 MB. Do not edit it by hand: change the inputs in `curated/` or `config/` and rebuild.
 
 ## What runs by itself
 
@@ -65,13 +65,12 @@ Everything else starts by hand or with a pull request. The updates need one secr
 ## Open work, most useful first
 
 1. **Measure the withheld speeds again.** 115 records lost their speed because the precision was mislabelled. Lists: `bench/half_precision_runs.csv`, `bench/unlogged_precision_models.csv`.
-2. **Keep `atlas.json` under GitHub's limit.** It is above 90 MB and GitHub refuses files over 100 MB. A compressed file is the lasting fix.
-3. **Get outside scores where they are missing**, above all for models of 2026. The [gap analysis](../results/findings/evidence-gap-over-time/README.md) says where, and [coverage_audit.md](reports/coverage_audit.md) lists the tasks.
-4. **Test speech and retrieval in other languages.** Today both are tested in English.
-5. **Read the newer OpenVLM site.** Our copy stopped in September 2025.
-6. **Measure memory again** with the corrected test, instead of the calculated correction.
-7. **Speeds from real Macs, graphics cards and phones.** Our numbers there are predictions. Readers can send theirs with the [speed test](../speedtest/README.md).
-8. The remaining items in [NEXT_FIXES.md](../snapshots/NEXT_FIXES.md).
+2. **Get outside scores where they are missing**, above all for models of 2026. The [gap analysis](../results/findings/evidence-gap-over-time/README.md) says where, and [coverage_audit.md](reports/coverage_audit.md) lists the tasks.
+3. **Test speech and retrieval in other languages.** Today both are tested in English.
+4. **Read the newer OpenVLM site.** Our copy stopped in September 2025.
+5. **Measure memory again** with the corrected test, instead of the calculated correction.
+6. **Speeds from real Macs, graphics cards and phones.** Our numbers there are predictions. Readers can send theirs with the [speed test](../speedtest/README.md).
+7. The remaining items in [NEXT_FIXES.md](../snapshots/NEXT_FIXES.md).
 
 ## Working on it
 

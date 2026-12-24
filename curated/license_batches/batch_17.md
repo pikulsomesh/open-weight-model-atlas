@@ -1,10 +1,10 @@
-# License batch 17 (2026-12-22)
+# License batch 17 (2026-12-23)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `lykon/dreamshaper`
 
-- Representative repo: https://huggingface.co/Lykon/DreamShaper (374,903 downloads)
+- Representative repo: https://huggingface.co/Lykon/DreamShaper (384,425 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `joe32140/modernbert`
 
-- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (350,712 downloads)
+- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (342,976 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/mask2former-swin-large-ade-semantic`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (341,375 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (342,880 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mesolitica/llama2-embedding`
 
-- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (311,525 downloads)
+- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (311,590 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/multi-qa-minilm-l6-dot-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-dot-v1 (298,157 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-dot-v1 (297,710 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -59,7 +59,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `microsoft/trocr-small-handwritten`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (288,036 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (286,645 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -70,8 +70,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `opengvlab/internvl2-5`
 
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (244,952 downloads)
-- Other repos: OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-2B-MPO
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (244,731 downloads)
+- Other repos: OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-2B-MPO
 - HF license tags in family: mit, other
 - Current atlas tier (pre-audit): A, B, D, E
 - Card license_link: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE
@@ -87,7 +87,7 @@ This project is released under the MIT License. This project uses the pre-traine
 
 ## Family `llamaindex/ocria-1`
 
-- Representative repo: https://huggingface.co/llamaindex/OCRia-1 (266,971 downloads)
+- Representative repo: https://huggingface.co/llamaindex/OCRia-1 (267,083 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -197,7 +197,7 @@ see Attachment B of the license.
 
 ## Family `zai-org/chatglm2`
 
-- Representative repo: https://huggingface.co/zai-org/chatglm2-6b (240,206 downloads)
+- Representative repo: https://huggingface.co/zai-org/chatglm2-6b (238,963 downloads)
 - Other repos: zai-org/chatglm2-6b-32k
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -208,7 +208,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `theainerd/wav2vec2-large-xlsr-hindi`
 
-- Representative repo: https://huggingface.co/theainerd/Wav2Vec2-large-xlsr-hindi (222,534 downloads)
+- Representative repo: https://huggingface.co/theainerd/Wav2Vec2-large-xlsr-hindi (223,004 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

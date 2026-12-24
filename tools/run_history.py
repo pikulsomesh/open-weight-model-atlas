@@ -79,7 +79,8 @@ def describe(run: dict, jobs: list[dict], logs: dict[str, str], pr: dict | None)
         elif first(r"Could not merge PR", every):
             row["reason"] = "passed the safety check, but GitHub could not merge it into the newer main"
         elif full:
-            row["reason"] = "a weekly rebuild always waits for a person"
+            held_for = first(r"^Weekly check: held: (.+)", every)
+            row["reason"] = f"the weekly check asked for a person: {held_for[1]}" if held_for else "waited for a person"
     elif run["conclusion"] == "cancelled":
         row |= {"outcome": "not published", "reason": "the run was cancelled"}
     elif bad:

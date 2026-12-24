@@ -12,6 +12,8 @@ from pathlib import Path
 
 import yaml
 
+from pipeline.atlas_file import load, packed
+
 ROOT = Path(__file__).resolve().parent.parent
 TAXONOMY = ROOT / "config" / "taxonomy.yaml"
 CATALOG = Path(__file__).resolve().parent / "catalog.yaml"
@@ -72,7 +74,7 @@ def build_tree(atlas_path: Path | None = None, catalog: dict | None = None,
                scopes: tuple[str, ...] = ("v1",)) -> dict[str, Area]:
     tax = yaml.safe_load(TAXONOMY.read_text())
     catalog = catalog or load_catalog()
-    atlas = json.loads(atlas_path.read_text()) if atlas_path and atlas_path.exists() else {}
+    atlas = load(atlas_path) if atlas_path and (atlas_path.exists() or packed(atlas_path).exists()) else {}
     tree: dict[str, Area] = {}
     for a in tax["areas"]:
         if a.get("scope") not in scopes:
