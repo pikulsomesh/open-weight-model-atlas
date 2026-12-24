@@ -1,11 +1,12 @@
 # Every update run of the atlas
 
-32 finished runs on main from 2026-12-10 to 2026-12-23: 17 published, 13 not published, 2 not started. Data was published on 12 days.
+33 finished runs on main from 2026-12-10 to 2026-12-23: 18 published, 13 not published, 2 not started. Data was published on 12 days.
 
 Daily runs add new models; weekly runs rebuild everything. Changes merged by hand are in atlas_builds.csv, not here. Full logs: run_logs/. Written by tools/run_history.py.
 
 | Started (UTC) | Kind | Trigger | Tried | New in its build | Still waiting | Outcome | Why | Run | Pull request |
 |---|---|---|---:|---:|---:|---|---|---|---|
+| 2026-12-23 23:30 | daily | schedule | 28 | 26 | 0 | published |  | 51464034478 | #206 |
 | 2026-12-23 14:15 | daily | schedule |  |  |  | not started | a full rebuild is running (run 51350929704) | 51353414162 |  |
 | 2026-12-23 14:03 | weekly | by hand or watchdog |  |  |  | published | Held for review as planned (first rebuild with the new rules). Reviewed and merged as PR 204. | 51350929704 | #204 |
 | 2026-12-23 05:25 | weekly | by hand or watchdog |  |  |  | not published | the weekly check asked for a person: the first weekly rebuild is always reviewed; 5 published models are missing without a confirmed reason (LiquidAI/LFM3-1.7B-DFlash2, LiquidAI/LFM3-1.7B-DSpark, LiquidAI/LFM3-VL-2B-DFlash2); Held for review: a model renamed on the Hub would have been lost. Fixed in PR 202 and replaced by run 51350929704. | 51255988904 | #200 |
