@@ -25,6 +25,8 @@ All of these ran on GitHub's hosted computers. Each row in the result files name
 | Quality kept after compression | `curated/quant_retention_measured.csv` | `retention/` | [07](project-knowledge/07_quant_retention_protocol.md) |
 | Instruction following: published scores measured again | `docs/reports/ifeval_recheck_run*.csv` | `ifeval/` | in the code |
 | Audio understanding | `docs/reports/mmau_check_run*.csv` | `mmau/` | in the code |
+| Audio understanding, larger models: our own runs of quantized files on 20 questions per task (not RAIL leaderboard scores) | `docs/reports/rail_run*.csv` | `rail/` | in the code |
+| Visual math: our own runs of quantized files with a local judge model (not MathVista leaderboard scores) | `docs/reports/mathvista_run*.csv` | `mathvista/` | in the code |
 | Peak memory against our estimate | `docs/reports/memcheck_run48671868182.csv` | in the notes | [04](project-knowledge/04_compute_tiers.md) |
 | Mixture-of-experts models partly outside memory | `bench/moe/results/` | `bench/moe/` | [notes](moe_partial_memory.md) |
 
