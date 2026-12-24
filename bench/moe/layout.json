@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T00:11:58Z",
+ "generated_at": "2026-12-24T17:51:49Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -4378,7 +4378,41 @@
   },
   {
    "model_id": "inclusionAI/Agent-Venus-125BA6B",
-   "status": "no 4-bit GGUF found"
+   "status": "ok",
+   "repo": "bartowski/Agent-Venus-125BA6B-GGUF",
+   "revision": "454141ae19792783ccdeeb523892230b5ca51fc9",
+   "files": [
+    "Agent-Venus-125BA6B-Q4_K_M/Agent-Venus-125BA6B-Q4_K_M-00001-of-00004.gguf",
+    "Agent-Venus-125BA6B-Q4_K_M/Agent-Venus-125BA6B-Q4_K_M-00002-of-00004.gguf",
+    "Agent-Venus-125BA6B-Q4_K_M/Agent-Venus-125BA6B-Q4_K_M-00003-of-00004.gguf",
+    "Agent-Venus-125BA6B-Q4_K_M/Agent-Venus-125BA6B-Q4_K_M-00004-of-00004.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 123436377216,
+   "expert_bytes": 82785075200,
+   "other_bytes": 40651302016,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 49,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     35200168960
+    ],
+    [
+     "token_embd.weight",
+     675430400
+    ],
+    [
+     "output.weight",
+     675430400
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     44564480
+    ]
+   ]
   },
   {
    "model_id": "inclusionAI/Agent-Venus-35BA3B",

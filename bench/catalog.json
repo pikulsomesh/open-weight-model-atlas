@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T00:11:07Z",
+ "generated_at": "2026-12-24T17:51:07Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -25473,6 +25473,37 @@
    ]
   },
   {
+   "model_id": "srpone/zoowork-instinct-reranker-4b",
+   "sub_area": "retrieval.reranking",
+   "params_total": 4659865088.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 218,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "srpone/zoowork-instinct-reranker-4b::bf16",
+     "repo": "srpone/zoowork-instinct-reranker-4b",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 9.32,
+     "min_mem_gb": 9.62
+    },
+    {
+     "record_id": "srpone/zoowork-instinct-reranker-4b::torch-int8-dynamic",
+     "repo": "srpone/zoowork-instinct-reranker-4b",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 9.32,
+     "min_mem_gb": 4.96
+    }
+   ]
+  },
+  {
    "model_id": "MindscapeRAG/QRRanker",
    "sub_area": "retrieval.reranking",
    "params_total": 2912226560.0,
@@ -25531,37 +25562,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 0.436,
      "min_mem_gb": 0.41
-    }
-   ]
-  },
-  {
-   "model_id": "infgrad/Prism-Qwen3.5-Reranker-4B",
-   "sub_area": "retrieval.reranking",
-   "params_total": 4205751296.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "4-10b",
-   "hf_downloads": 154,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "infgrad/Prism-Qwen3.5-Reranker-4B::bf16",
-     "repo": "infgrad/Prism-Qwen3.5-Reranker-4B",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "bf16",
-     "quant_method": "none",
-     "disk_gb": 8.412,
-     "min_mem_gb": 8.71
-    },
-    {
-     "record_id": "infgrad/Prism-Qwen3.5-Reranker-4B::torch-int8-dynamic",
-     "repo": "infgrad/Prism-Qwen3.5-Reranker-4B",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 8.412,
-     "min_mem_gb": 4.51
     }
    ]
   },
@@ -113765,6 +113765,97 @@
    ]
   },
   {
+   "model_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B",
+   "sub_area": "text.chat",
+   "params_total": 4300079472.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 372,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::bf16",
+     "repo": "ytu-ce-cosmos/CulTURLU-Gemma3-4B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 8.6,
+     "min_mem_gb": 9.67
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::gguf-q8_0",
+     "repo": "mradermacher/CulTURLU-Gemma3-4B-GGUF",
+     "file": "CulTURLU-Gemma3-4B.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.13,
+     "min_mem_gb": 5.2
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::gguf-q6_k",
+     "repo": "mradermacher/CulTURLU-Gemma3-4B-GGUF",
+     "file": "CulTURLU-Gemma3-4B.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.191,
+     "min_mem_gb": 4.26
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::gguf-q5_k_m",
+     "repo": "mradermacher/CulTURLU-Gemma3-4B-GGUF",
+     "file": "CulTURLU-Gemma3-4B.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.83,
+     "min_mem_gb": 3.9
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::gguf-q4_k_m",
+     "repo": "mradermacher/CulTURLU-Gemma3-4B-GGUF",
+     "file": "CulTURLU-Gemma3-4B.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.49,
+     "min_mem_gb": 3.56
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::gguf-iq4_xs",
+     "repo": "mradermacher/CulTURLU-Gemma3-4B-GGUF",
+     "file": "CulTURLU-Gemma3-4B.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 2.28,
+     "min_mem_gb": 3.35
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::gguf-q3_k_m",
+     "repo": "mradermacher/CulTURLU-Gemma3-4B-GGUF",
+     "file": "CulTURLU-Gemma3-4B.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.098,
+     "min_mem_gb": 3.17
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma3-4B::gguf-q2_k",
+     "repo": "mradermacher/CulTURLU-Gemma3-4B-GGUF",
+     "file": "CulTURLU-Gemma3-4B.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.729,
+     "min_mem_gb": 2.8
+    }
+   ]
+  },
+  {
    "model_id": "sail/Sailor-0.5B-Chat",
    "sub_area": "text.chat",
    "params_total": 619570176.0,
@@ -114166,6 +114257,87 @@
      "quant_method": "gguf",
      "disk_gb": 0.374,
      "min_mem_gb": 1.55
+    }
+   ]
+  },
+  {
+   "model_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B",
+   "sub_area": "text.chat",
+   "params_total": 5104297539.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 338,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B::gguf-q8_0",
+     "repo": "mradermacher/CulTURLU-Gemma4-E2B-GGUF",
+     "file": "CulTURLU-Gemma4-E2B.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.947,
+     "min_mem_gb": 5.59
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B::gguf-q6_k",
+     "repo": "mradermacher/CulTURLU-Gemma4-E2B-GGUF",
+     "file": "CulTURLU-Gemma4-E2B.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.83,
+     "min_mem_gb": 4.48
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B::gguf-q5_k_m",
+     "repo": "mradermacher/CulTURLU-Gemma4-E2B-GGUF",
+     "file": "CulTURLU-Gemma4-E2B.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.617,
+     "min_mem_gb": 4.26
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B::gguf-q4_k_m",
+     "repo": "mradermacher/CulTURLU-Gemma4-E2B-GGUF",
+     "file": "CulTURLU-Gemma4-E2B.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.416,
+     "min_mem_gb": 4.06
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B::gguf-iq4_xs",
+     "repo": "mradermacher/CulTURLU-Gemma4-E2B-GGUF",
+     "file": "CulTURLU-Gemma4-E2B.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 3.298,
+     "min_mem_gb": 3.95
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B::gguf-q3_k_m",
+     "repo": "mradermacher/CulTURLU-Gemma4-E2B-GGUF",
+     "file": "CulTURLU-Gemma4-E2B.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.192,
+     "min_mem_gb": 3.84
+    },
+    {
+     "record_id": "ytu-ce-cosmos/CulTURLU-Gemma4-E2B::gguf-q2_k",
+     "repo": "mradermacher/CulTURLU-Gemma4-E2B-GGUF",
+     "file": "CulTURLU-Gemma4-E2B.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 2.981,
+     "min_mem_gb": 3.63
     }
    ]
   },
@@ -120855,6 +121027,27 @@
      "quant_method": "gguf",
      "disk_gb": 1.183,
      "min_mem_gb": 3.79
+    }
+   ]
+  },
+  {
+   "model_id": "Nessim/YoloMT",
+   "sub_area": "video.understanding",
+   "params_total": 449768448.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 100,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "Nessim/YoloMT::bf16",
+     "repo": "Nessim/YoloMT",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.9,
+     "min_mem_gb": null
     }
    ]
   },
@@ -156923,6 +157116,87 @@
    ]
   },
   {
+   "model_id": "nvidia/Halos-Safety-Reasoner",
+   "sub_area": "vision.vqa",
+   "params_total": 9409813744.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 3396,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "nvidia/Halos-Safety-Reasoner::gguf-q6_k",
+     "repo": "bartowski/Halos-Safety-Reasoner-GGUF",
+     "file": "Halos-Safety-Reasoner-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 7.79,
+     "min_mem_gb": 9.13
+    },
+    {
+     "record_id": "nvidia/Halos-Safety-Reasoner::gguf-q5_k_m",
+     "repo": "bartowski/Halos-Safety-Reasoner-GGUF",
+     "file": "Halos-Safety-Reasoner-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 6.886,
+     "min_mem_gb": 8.22
+    },
+    {
+     "record_id": "nvidia/Halos-Safety-Reasoner::gguf-q4_k_m",
+     "repo": "bartowski/Halos-Safety-Reasoner-GGUF",
+     "file": "Halos-Safety-Reasoner-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.8,
+     "min_mem_gb": 7.14
+    },
+    {
+     "record_id": "nvidia/Halos-Safety-Reasoner::gguf-iq4_xs",
+     "repo": "bartowski/Halos-Safety-Reasoner-GGUF",
+     "file": "Halos-Safety-Reasoner-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 5.228,
+     "min_mem_gb": 6.56
+    },
+    {
+     "record_id": "nvidia/Halos-Safety-Reasoner::gguf-q3_k_m",
+     "repo": "bartowski/Halos-Safety-Reasoner-GGUF",
+     "file": "Halos-Safety-Reasoner-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.459,
+     "min_mem_gb": 5.8
+    },
+    {
+     "record_id": "nvidia/Halos-Safety-Reasoner::gguf-iq2_m",
+     "repo": "bartowski/Halos-Safety-Reasoner-GGUF",
+     "file": "Halos-Safety-Reasoner-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.529,
+     "min_mem_gb": 4.87
+    },
+    {
+     "record_id": "nvidia/Halos-Safety-Reasoner::gguf-q2_k",
+     "repo": "bartowski/Halos-Safety-Reasoner-GGUF",
+     "file": "Halos-Safety-Reasoner-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.637,
+     "min_mem_gb": 4.97
+    }
+   ]
+  },
+  {
    "model_id": "LiquidAI/LFM2-VL-3B",
    "sub_area": "vision.vqa",
    "params_total": 2998975216.0,
@@ -168182,47 +168456,6 @@
      "quant_method": "gguf",
      "disk_gb": 2.064,
      "min_mem_gb": 3.4
-    }
-   ]
-  },
-  {
-   "model_id": "datalab-to/chandra",
-   "sub_area": "vision.vqa",
-   "params_total": 8767123696.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "4-10b",
-   "hf_downloads": 1261,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "datalab-to/chandra::gguf-q8_0",
-     "repo": "prithivMLmods/chandra-OCR-GGUF",
-     "file": "chandra-Q8_0.gguf",
-     "format": "gguf",
-     "quant_type": "Q8_0",
-     "quant_method": "gguf",
-     "disk_gb": 8.71,
-     "min_mem_gb": 10.11
-    },
-    {
-     "record_id": "datalab-to/chandra::gguf-q4_k_m",
-     "repo": "prithivMLmods/chandra-OCR-GGUF",
-     "file": "chandra-Q4_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q4_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 5.028,
-     "min_mem_gb": 6.43
-    },
-    {
-     "record_id": "datalab-to/chandra::gguf-q3_k_m",
-     "repo": "prithivMLmods/chandra-OCR-GGUF",
-     "file": "chandra-Q3_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q3_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 4.124,
-     "min_mem_gb": 5.53
     }
    ]
   }
