@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T17:51:07Z",
+ "generated_at": "2026-12-25T01:15:05Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -116040,6 +116040,27 @@
    ]
   },
   {
+   "model_id": "prcr98/ruslm-0.5b-moe-rag",
+   "sub_area": "text.chat",
+   "params_total": 451382272.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 179,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "prcr98/ruslm-0.5b-moe-rag::bf16",
+     "repo": "prcr98/ruslm-0.5b-moe-rag",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.903,
+     "min_mem_gb": 1.45
+    }
+   ]
+  },
+  {
    "model_id": "NTQAI/Nxcode-CQ-7B-orpo",
    "sub_area": "text.chat",
    "params_total": 7250284544.0,
@@ -116350,6 +116371,97 @@
      "quant_method": "gguf",
      "disk_gb": 1.1,
      "min_mem_gb": null
+    }
+   ]
+  },
+  {
+   "model_id": "Jahirrrr/Klyra-350M-NPC",
+   "sub_area": "text.chat",
+   "params_total": 354483968.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 149,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::bf16",
+     "repo": "Jahirrrr/Klyra-350M-NPC",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.709,
+     "min_mem_gb": 1.34
+    },
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::gguf-q8_0",
+     "repo": "mradermacher/Klyra-350M-NPC-GGUF",
+     "file": "Klyra-350M-NPC.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.379,
+     "min_mem_gb": 1.01
+    },
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::gguf-q6_k",
+     "repo": "mradermacher/Klyra-350M-NPC-GGUF",
+     "file": "Klyra-350M-NPC.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.293,
+     "min_mem_gb": 0.93
+    },
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::gguf-q5_k_m",
+     "repo": "mradermacher/Klyra-350M-NPC-GGUF",
+     "file": "Klyra-350M-NPC.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.26,
+     "min_mem_gb": 0.89
+    },
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::gguf-q4_k_m",
+     "repo": "mradermacher/Klyra-350M-NPC-GGUF",
+     "file": "Klyra-350M-NPC.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.229,
+     "min_mem_gb": 0.86
+    },
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::gguf-iq4_xs",
+     "repo": "mradermacher/Klyra-350M-NPC-GGUF",
+     "file": "Klyra-350M-NPC.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 0.212,
+     "min_mem_gb": 0.85
+    },
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::gguf-q3_k_m",
+     "repo": "mradermacher/Klyra-350M-NPC-GGUF",
+     "file": "Klyra-350M-NPC.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.193,
+     "min_mem_gb": 0.83
+    },
+    {
+     "record_id": "Jahirrrr/Klyra-350M-NPC::gguf-q2_k",
+     "repo": "mradermacher/Klyra-350M-NPC-GGUF",
+     "file": "Klyra-350M-NPC.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.161,
+     "min_mem_gb": 0.79
     }
    ]
   },
