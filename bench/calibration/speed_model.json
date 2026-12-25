@@ -8,7 +8,7 @@
     "jetson": "Based on 7 published speeds on 1 device of this kind.",
     "mobile": "Based on 4 published speeds on 1 device of this kind.",
     "sbc": "Based on 11 published speeds on 1 device of this kind.",
-    "precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit); re-check planned."
+    "precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit)."
   },
   "cpu": {
     "basis": "MEASURED: llama.cpp on GitHub x64 runners; efficiency relative to measured bandwidth",
@@ -27,22 +27,22 @@
         "n_points": 16
       },
       "4bit": {
-        "efficiency": 0.68,
-        "low": 0.544,
-        "high": 1.088,
-        "n_points": 627
+        "efficiency": 0.688,
+        "low": 0.55,
+        "high": 1.177,
+        "n_points": 697
       },
       "5_6bit": {
-        "efficiency": 0.552,
-        "low": 0.317,
-        "high": 1.001,
-        "n_points": 17
+        "efficiency": 0.516,
+        "low": 0.306,
+        "high": 1.0,
+        "n_points": 18
       },
       "8bit": {
-        "efficiency": 0.905,
-        "low": 0.724,
-        "high": 1.184,
-        "n_points": 229
+        "efficiency": 0.928,
+        "low": 0.742,
+        "high": 1.214,
+        "n_points": 258
       },
       "low_bit": {
         "efficiency": 0.26,
@@ -53,10 +53,10 @@
     },
     "held_out": {
       "by": "model lineage",
-      "n": 918,
-      "median_abs_pct_err": 17.2,
-      "p90_abs_pct_err": 42.6,
-      "range_coverage_pct": 80.8
+      "n": 1018,
+      "median_abs_pct_err": 18.6,
+      "p90_abs_pct_err": 44.8,
+      "range_coverage_pct": 79.8
     }
   },
   "devices": {
