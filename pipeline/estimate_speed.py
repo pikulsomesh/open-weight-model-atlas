@@ -246,7 +246,10 @@ def measured_entries(rows: list[dict]) -> dict:
         tier = r["tier_id"]
         prev = out[rid].get(tier)
         pref = PREFERRED_MACHINE.get(tier)
-        if prev and (prev["machine_id"] == pref or (r["machine_id"] != pref and prev["backend"] != "llama_cpp_cpu")):
+        # a later run that logged FP32 replaces one whose loaded precision nobody recorded
+        relogged = prev and prev.get("basis") == "precision_not_logged" and "loaded dtype" in (r.get("notes") or "") \
+            and r["machine_id"] == prev["machine_id"]
+        if prev and not relogged and (prev["machine_id"] == pref or (r["machine_id"] != pref and prev["backend"] != "llama_cpp_cpu")):
             continue
         basis = {}
         if r["backend"].startswith("pytorch_cpu") and r["quant"] == "FP32" and "loaded dtype" not in (r.get("notes") or "") \

@@ -77,3 +77,23 @@ def test_no_reason():
     assert no_reason([v(1.0, "no")], "phone_8g", 4.0) == "format"
     assert no_reason([v(9.0, "no")], "phone_8g", 4.0) == "memory"
     assert no_reason([v(9.0, "no"), v(2.0, "fits")], "phone_8g", 4.0) == "low_bit_only"
+
+
+def test_logged_rerun_replaces_a_speed_of_unknown_precision(tmp_path, monkeypatch):
+    from pipeline import estimate_speed as es
+    (tmp_path / "bench").mkdir()
+    (tmp_path / "bench" / "unlogged_precision_models.csv").write_text("model_id,task\na/b,asr\n")
+    monkeypatch.setattr(es, "ROOT", tmp_path)
+
+    def row(value, notes):
+        return {"model_id": "a/b", "task": "asr", "test": "rtfx_600s_en", "metric": "rtfx", "quant": "FP32", "status": "ok",
+                "tier_id": "cpu_4c_16g", "machine_id": "gh_ubuntu_x64_4c", "backend": "pytorch_cpu (transformers)",
+                "value_mean": value, "value_std": "0", "n_repeats": "3", "notes": notes, "measured_by": "project",
+                "context_depth": "", "cpu_model": "c", "cores_logical": "4", "ram_gb": "16", "date_utc": "2026-12-24",
+                "run_id": "1", "evidence_level": "MEASURED", "variant_file": "", "variant_repo": "a/b", "_file": "f.csv"}
+
+    old, new = row("9.0", ""), row("2.0", "loaded dtype float32 100%")
+    (entry,) = [t["cpu_4c_16g"] for t in es.measured_entries([old, new]).values()]
+    assert entry["value"] == 2.0 and "basis" not in entry
+    (entry,) = [t["cpu_4c_16g"] for t in es.measured_entries([old]).values()]
+    assert entry["value"] == 9.0 and entry["basis"] == "precision_not_logged"
