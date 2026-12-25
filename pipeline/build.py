@@ -51,7 +51,7 @@ class Sources:
 
 MIN_CELL_BITS = 3.5
 WITHHELD_NOTE = ("Speed withheld: the weights are stored in 16-bit and the earlier run, labelled 32-bit, most likely "
-                 "used them that way (it did not log the precision). It is being re-measured in 32-bit.")
+                 "used them that way (it did not log the precision). It has not been measured again in 32-bit.")
 TASK_AREA = {"asr": "speech", "embed": "retrieval", "rerank": "retrieval", "vision": "vision", "music": "audio"}
 
 

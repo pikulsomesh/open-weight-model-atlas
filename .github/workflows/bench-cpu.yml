@@ -261,7 +261,7 @@ jobs:
     if: needs.plan.outputs.has_cat0 == 'true'
     name: cat0 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: 300
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -297,7 +297,7 @@ jobs:
     if: needs.plan.outputs.has_cat1 == 'true'
     name: cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: 300
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -333,7 +333,7 @@ jobs:
     if: needs.plan.outputs.has_cat2 == 'true'
     name: cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: 300
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -369,7 +369,7 @@ jobs:
     if: needs.plan.outputs.has_cat3 == 'true'
     name: cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: 300
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       max-parallel: 3

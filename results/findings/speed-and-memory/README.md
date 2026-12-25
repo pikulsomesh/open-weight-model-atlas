@@ -9,7 +9,7 @@
 
 ## A labelling error we found and fixed
 
-Some models stored in 16 bits ran in 16 bits but were labelled 32-bit: at least 329 rows from 113 models. We timed seven of them both ways (`precision_check_run50954512762.csv`). The 16-bit run took between 0.19 and 3.7 times the 32-bit speed, depending on the processor, so the label mattered. These speeds are withheld from the atlas until they are measured again: `bench/half_precision_runs.csv`, `bench/unlogged_precision_models.csv`.
+Some models stored in 16 bits ran in 16 bits but were labelled 32-bit: at least 329 rows from 113 models. We timed seven of them both ways (`precision_check_run50954512762.csv`). The 16-bit run took between 0.19 and 3.7 times the 32-bit speed, depending on the processor, so the label mattered. These speeds are withheld from the atlas until they are measured again. In December 2026 we measured 106 of the 117 models in the list again in 32-bit, and 181 of the 238 models whose precision was not logged (median change: none). Lists: `bench/half_precision_runs.csv`, `bench/unlogged_precision_models.csv`.
 
 ## Files
 

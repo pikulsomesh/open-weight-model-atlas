@@ -64,7 +64,7 @@ Everything else starts by hand or with a pull request. The updates need one secr
 
 ## Open work, most useful first
 
-1. **Measure the withheld speeds again.** 115 records lost their speed because the precision was mislabelled. Lists: `bench/half_precision_runs.csv`, `bench/unlogged_precision_models.csv`.
+1. **Measure the last withheld speeds again.** 106 of 117 models whose precision was mislabelled were measured again in December 2026; 11 have no 32-bit speed yet, and 57 speeds still carry a note that their precision was not logged. Lists: `bench/half_precision_runs.csv`, `bench/unlogged_precision_models.csv`.
 2. **Get outside scores where they are missing**, above all for models of 2026. The [gap analysis](../results/findings/evidence-gap-over-time/README.md) says where, and [coverage_audit.md](reports/coverage_audit.md) lists the tasks.
 3. **Test speech and retrieval in other languages.** Today both are tested in English.
 4. **Read the newer OpenVLM site.** Our copy stopped in September 2025.

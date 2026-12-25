@@ -114,7 +114,7 @@ Limits:
 - NVIDIA bandwidths in the published file are nominal card figures; those not in the tier file are UNVERIFIED.
 - Prompt processing is limited by compute, not bandwidth, so it is never predicted. Speech and image speeds are MEASURED or PUBLISHED only.
 
-**Withheld speeds.** Some runs labelled FP32 most likely used the checkpoint's own 16-bit weights. This is inferred from how the checkpoint is stored, because those runs did not log the loaded precision. Those runs are listed in `bench/half_precision_runs.csv` and left out of the site and of every fit until they are re-measured. Models whose loaded precision was never recorded are listed in `bench/unlogged_precision_models.csv`; their speeds stay, with a `basis` note.
+**Withheld speeds.** Some runs labelled FP32 most likely used the checkpoint's own 16-bit weights. This is inferred from how the checkpoint is stored, because those runs did not log the loaded precision. Those runs are listed in `bench/half_precision_runs.csv` and left out of the site and of every fit until they are re-measured. Models whose loaded precision was never recorded are listed in `bench/unlogged_precision_models.csv`; their speeds stay, with a `basis` note, until a run that logs the precision replaces them. The December 2026 re-runs (51114811764 and 51574366930) covered 106 of the 117 mislabelled models and 181 of the 238 unlogged ones.
 
 ## Still open (numbers, not definitions)
 

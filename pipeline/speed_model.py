@@ -144,8 +144,7 @@ def basis_text(devices: dict) -> dict:
     for c, e in devices.items():
         out[c] = (f"Based on {e['n_points']} published speeds on {e['n_devices']} "
                   f"device{'s' if e['n_devices'] > 1 else ''} of this kind.")
-    return out | {"precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit); "
-                                          "re-check planned."}
+    return out | {"precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit)."}
 
 
 def fit(points: list[dict]) -> dict:

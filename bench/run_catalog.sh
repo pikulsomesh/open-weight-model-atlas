@@ -73,7 +73,12 @@ import yaml; from pathlib import Path; from prepare_audio import prepare_quality
 q = yaml.safe_load(open('models.yaml'))['asr_quality']
 print(prepare_quality_set(Path('$CACHE/asr_quality'), q['repo'], q['revision'], q['config'], q['split'], q['n']))
 " 2>/dev/null | tail -1 || true)
-    EXTRA+=(--audio "$CLIP"); [ -n "$QREFS" ] && EXTRA+=(--quality-refs "$QREFS")
+    EXTRA+=(--audio "$CLIP")
+    # A whisper-large model in FP32 needs up to 4 h for the timed runs alone, and the 200-clip word error
+    # rate then pushes the job past its limit. quality/ measures that rate anyway, so skip it here.
+    if [ -n "$QREFS" ] && python3 -c "import sys; sys.exit(0 if float('$PARAMS_B') < 1.4 else 1)"; then
+      EXTRA+=(--quality-refs "$QREFS")
+    fi
   fi
   VARIANTS="FP32,INT8-DYNAMIC"; { [ "$TASK" = image ] || [ "$TASK" = video ]; } && VARIANTS="FP32"
   VARIANTS=${HF_VARIANTS:-$VARIANTS}  # "[bench ... split_variants=1]": one variant per job
