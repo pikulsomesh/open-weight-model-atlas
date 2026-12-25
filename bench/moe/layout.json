@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T17:51:49Z",
+ "generated_at": "2026-12-25T01:16:00Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -2589,6 +2589,10 @@
    ]
   },
   {
+   "model_id": "SergiioB/Qwen4-35B-A3B-XeBit4.9",
+   "status": "no 4-bit GGUF found"
+  },
+  {
    "model_id": "ServiceNow-AI/Apriel-Agent-26B-A4B-Preview",
    "status": "ok",
    "repo": "Xylolabs/Apriel-Agent-26B-A4B-Preview-GGUF",
@@ -4021,6 +4025,10 @@
      24510464
     ]
    ]
+  },
+  {
+   "model_id": "gostar77/NemoChonk-Nano-95B-A7B-Preview-radiance",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "grant-ai/Inkling-2-Mini-EXL3",

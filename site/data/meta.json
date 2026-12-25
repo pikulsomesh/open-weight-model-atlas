@@ -796,7 +796,7 @@
   "jetson": "Based on 7 published speeds on 1 device of this kind.",
   "mobile": "Based on 4 published speeds on 1 device of this kind.",
   "sbc": "Based on 11 published speeds on 1 device of this kind.",
-  "precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit); re-check planned."
+  "precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit)."
  },
  "edge": {
   "max_params": 10000000000.0,
