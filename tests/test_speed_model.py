@@ -89,7 +89,7 @@ def test_logged_rerun_replaces_a_speed_of_unknown_precision(tmp_path, monkeypatc
         return {"model_id": "a/b", "task": "asr", "test": "rtfx_600s_en", "metric": "rtfx", "quant": "FP32", "status": "ok",
                 "tier_id": "cpu_4c_16g", "machine_id": "gh_ubuntu_x64_4c", "backend": "pytorch_cpu (transformers)",
                 "value_mean": value, "value_std": "0", "n_repeats": "3", "notes": notes, "measured_by": "project",
-                "context_depth": "", "cpu_model": "c", "cores_logical": "4", "ram_gb": "16", "date_utc": "2026-12-24",
+                "context_depth": "", "cpu_model": "c", "cores_logical": "4", "ram_gb": "16", "accelerator": "none", "date_utc": "2026-12-24",
                 "run_id": "1", "evidence_level": "MEASURED", "variant_file": "", "variant_repo": "a/b", "_file": "f.csv"}
 
     old, new = row("9.0", ""), row("2.0", "loaded dtype float32 100%")
