@@ -1,0 +1,114 @@
+[
+ {
+  "id": 159768126406,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-25T00:37:12Z",
+  "completed_at": "2026-12-25T00:37:27Z"
+ },
+ {
+  "id": 159803300334,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-25T00:52:27Z",
+  "completed_at": "2026-12-25T00:57:49Z"
+ },
+ {
+  "id": 159811987794,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-25T00:57:56Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159811990238,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:57:50Z",
+  "completed_at": "2026-12-25T00:57:49Z"
+ },
+ {
+  "id": 159812127724,
+  "name": "speed / cat0 llm 1 models from Jahirrrr/Klyra-350M-NPC (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-25T00:59:52Z",
+  "completed_at": "2026-12-25T01:03:20Z"
+ },
+ {
+  "id": 159812129406,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:10Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159812129554,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:10Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159812129575,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:10Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159812129720,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:10Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159812129741,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:10Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159812129962,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:10Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159812130166,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:10Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159812130568,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-25T00:58:11Z",
+  "completed_at": "2026-12-25T00:58:10Z"
+ },
+ {
+  "id": 159814302965,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-25T01:11:34Z",
+  "completed_at": "2026-12-25T01:11:48Z"
+ },
+ {
+  "id": 159817922222,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-25T01:13:14Z",
+  "completed_at": "2026-12-25T01:16:29Z"
+ },
+ {
+  "id": 159819945387,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-25T01:16:44Z",
+  "completed_at": "2026-12-25T01:16:56Z"
+ }
+]
