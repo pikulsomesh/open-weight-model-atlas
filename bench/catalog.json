@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T20:18:44Z",
+ "generated_at": "2026-12-26T22:41:58Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -13000,7 +13000,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 171091,
-   "license_tier": "E",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "jinaai/jina-embeddings-v4::bf16",
@@ -34676,6 +34676,37 @@
      "quant_method": "none",
      "disk_gb": 0.055,
      "min_mem_gb": 0.36
+    }
+   ]
+  },
+  {
+   "model_id": "AmphionLive/AmphionLive-1.0-0.6B",
+   "sub_area": "speech.s2s",
+   "params_total": 596049920.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 548,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "AmphionLive/AmphionLive-1.0-0.6B::bf16",
+     "repo": "AmphionLive/AmphionLive-1.0-0.6B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 1.532,
+     "min_mem_gb": 1.83
+    },
+    {
+     "record_id": "AmphionLive/AmphionLive-1.0-0.6B::torch-int8-dynamic",
+     "repo": "AmphionLive/AmphionLive-1.0-0.6B",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 1.532,
+     "min_mem_gb": 0.9
     }
    ]
   },
@@ -91348,7 +91379,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "4-10b",
    "hf_downloads": 1996,
-   "license_tier": "E",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "deepseek-ai/deepseek-math-7b-instruct::gguf-q8_0",
@@ -96615,7 +96646,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 1532,
-   "license_tier": "E",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "Tiiny/SmallThinker-3B-Preview::bf16",
@@ -114192,6 +114223,27 @@
    ]
   },
   {
+   "model_id": "SlayerLab/Wrobel-1.7B-Preview",
+   "sub_area": "text.chat",
+   "params_total": 1728801536.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 410,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "SlayerLab/Wrobel-1.7B-Preview::bf16",
+     "repo": "SlayerLab/Wrobel-1.7B-Preview",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 3.458,
+     "min_mem_gb": 4.16
+    }
+   ]
+  },
+  {
    "model_id": "manycore-research/SpatialLM-Qwen-0.5B",
    "sub_area": "text.chat",
    "params_total": 504983232.0,
@@ -114230,6 +114282,57 @@
      "quant_method": "none",
      "disk_gb": 0.579,
      "min_mem_gb": 1.34
+    }
+   ]
+  },
+  {
+   "model_id": "Ertugrul1611/AKIL-3-517M",
+   "sub_area": "text.chat",
+   "params_total": 517240544.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 399,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Ertugrul1611/AKIL-3-517M::bf16",
+     "repo": "Ertugrul1611/AKIL-3-517M",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 1.035,
+     "min_mem_gb": 1.62
+    },
+    {
+     "record_id": "Ertugrul1611/AKIL-3-517M::gguf-q8_0",
+     "repo": "Ertugrul1611/AKIL-3-517M-GGUF",
+     "file": "AKIL-3-517M-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.552,
+     "min_mem_gb": 1.14
+    },
+    {
+     "record_id": "Ertugrul1611/AKIL-3-517M::gguf-q5_k_m",
+     "repo": "Ertugrul1611/AKIL-3-517M-GGUF",
+     "file": "AKIL-3-517M-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.438,
+     "min_mem_gb": 1.02
+    },
+    {
+     "record_id": "Ertugrul1611/AKIL-3-517M::gguf-q4_k_m",
+     "repo": "Ertugrul1611/AKIL-3-517M-GGUF",
+     "file": "AKIL-3-517M-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.413,
+     "min_mem_gb": 1.0
     }
    ]
   },
@@ -114569,6 +114672,27 @@
    ]
   },
   {
+   "model_id": "DALabCommunity/Haidass-Chat-2.0-146M-zh",
+   "sub_area": "text.chat",
+   "params_total": 146420938.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 362,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "DALabCommunity/Haidass-Chat-2.0-146M-zh::bf16",
+     "repo": "DALabCommunity/Haidass-Chat-2.0-146M-zh",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.296,
+     "min_mem_gb": 1.06
+    }
+   ]
+  },
+  {
    "model_id": "Hooshaai/qwen-2.5-0.5b-block-transformer-hiba-wikitext2",
    "sub_area": "text.chat",
    "params_total": 535364224.0,
@@ -114667,6 +114791,37 @@
      "quant_method": "gguf",
      "disk_gb": 3.451,
      "min_mem_gb": 4.22
+    }
+   ]
+  },
+  {
+   "model_id": "offbeatport/merry-christmas-carols-0.6b",
+   "sub_area": "text.chat",
+   "params_total": 596049920.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 345,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "offbeatport/merry-christmas-carols-0.6b::bf16",
+     "repo": "offbeatport/merry-christmas-carols-0.6b",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 1.192,
+     "min_mem_gb": 2.16
+    },
+    {
+     "record_id": "offbeatport/merry-christmas-carols-0.6b::gguf-q8_0",
+     "repo": "offbeatport/merry-christmas-carols-0.6b",
+     "file": "merry-christmas-carols-0.6b-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.639,
+     "min_mem_gb": 1.61
     }
    ]
   },
@@ -115405,6 +115560,27 @@
    ]
   },
   {
+   "model_id": "q-project/N-Q-164M-Chat",
+   "sub_area": "text.chat",
+   "params_total": 225554163.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 273,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "q-project/N-Q-164M-Chat::f32",
+     "repo": "q-project/N-Q-164M-Chat",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.902,
+     "min_mem_gb": 1.44
+    }
+   ]
+  },
+  {
    "model_id": "facebook/MobileLLM-R1-950M",
    "sub_area": "text.chat",
    "params_total": 949685760.0,
@@ -115710,6 +115886,27 @@
    ]
   },
   {
+   "model_id": "alibayram/magibu-melez-304m",
+   "sub_area": "text.chat",
+   "params_total": 304379316.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 242,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "alibayram/magibu-melez-304m::bf16",
+     "repo": "alibayram/magibu-melez-304m",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.609,
+     "min_mem_gb": 1.18
+    }
+   ]
+  },
+  {
    "model_id": "pfnet/plamo-3-0.8b-fin-instruct",
    "sub_area": "text.chat",
    "params_total": 890344960.0,
@@ -115868,6 +116065,27 @@
      "quant_method": "gguf",
      "disk_gb": 3.083,
      "min_mem_gb": 4.12
+    }
+   ]
+  },
+  {
+   "model_id": "DALabCommunity/Haidass-Chat-2.0-146M",
+   "sub_area": "text.chat",
+   "params_total": 146420938.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 226,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "DALabCommunity/Haidass-Chat-2.0-146M::bf16",
+     "repo": "DALabCommunity/Haidass-Chat-2.0-146M",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.296,
+     "min_mem_gb": 1.06
     }
    ]
   },
@@ -116588,6 +116806,47 @@
      "quant_method": "gguf",
      "disk_gb": 2.02,
      "min_mem_gb": 3.06
+    }
+   ]
+  },
+  {
+   "model_id": "plasmova/Superintelligence-1",
+   "sub_area": "text.chat",
+   "params_total": 72903680.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 176,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "plasmova/Superintelligence-1::f32",
+     "repo": "plasmova/Superintelligence-1",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.292,
+     "min_mem_gb": 0.83
+    },
+    {
+     "record_id": "plasmova/Superintelligence-1::gguf-q8_0",
+     "repo": "plasmova/Superintelligence-1-GGUF",
+     "file": "Superintelligence-1-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.078,
+     "min_mem_gb": 0.62
+    },
+    {
+     "record_id": "plasmova/Superintelligence-1::gguf-q4_k_m",
+     "repo": "plasmova/Superintelligence-1-GGUF",
+     "file": "Superintelligence-1-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.051,
+     "min_mem_gb": 0.59
     }
    ]
   },
@@ -119050,7 +119309,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "4-10b",
    "hf_downloads": 325,
-   "license_tier": "E",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "alibaba-pai/CogVideoX-Fun-2b-InP::original",
@@ -134572,6 +134831,27 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 1.9,
      "min_mem_gb": 1.75
+    }
+   ]
+  },
+  {
+   "model_id": "greasebird/myna-ocr",
+   "sub_area": "vision.ocr_document",
+   "params_total": 8488681.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 1328,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "greasebird/myna-ocr::original",
+     "repo": "greasebird/myna-ocr",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.017,
+     "min_mem_gb": 0.82
     }
    ]
   },
@@ -162569,7 +162849,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 2177,
-   "license_tier": "E",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "nvidia/DAM-3B::original",

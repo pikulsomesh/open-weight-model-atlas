@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T20:27:08Z",
+ "generated_at": "2026-12-26T22:42:47Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -407,6 +407,10 @@
      8912896
     ]
    ]
+  },
+  {
+   "model_id": "CreeJee/Swift-Qwen4-35B-A3B-Heretic-Cyber-Multilingual-Fix-Basalt",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "CreeJee/Swift-Qwen4-35B-A3B-Heretic-Multilingual-Fix-Basalt",
@@ -1407,6 +1411,46 @@
     [
      "blk.8.attn_output.weight",
      11534336
+    ]
+   ]
+  },
+  {
+   "model_id": "OBLITERATUS/NemoChonk-Flash-422B-A24B-OBLITERATED",
+   "status": "ok",
+   "repo": "OBLITERATUS/NemoChonk-Flash-422B-A24B-OBLITERATED-GGUF",
+   "revision": "c6d17ad5429a9aa29b7e0e7808e4c2673e24c2e6",
+   "files": [
+    "NemoChonk-Flash-422B-A24B-OBLITERATED-MXFP4-00001-of-00006.gguf",
+    "NemoChonk-Flash-422B-A24B-OBLITERATED-MXFP4-00002-of-00006.gguf",
+    "NemoChonk-Flash-422B-A24B-OBLITERATED-MXFP4-00003-of-00006.gguf",
+    "NemoChonk-Flash-422B-A24B-OBLITERATED-MXFP4-00004-of-00006.gguf",
+    "NemoChonk-Flash-422B-A24B-OBLITERATED-MXFP4-00005-of-00006.gguf",
+    "NemoChonk-Flash-422B-A24B-OBLITERATED-MXFP4-00006-of-00006.gguf"
+   ],
+   "quant": "MXFP4",
+   "arch": "nemochonk",
+   "file_bytes": 248580531456,
+   "expert_bytes": 215620780032,
+   "other_bytes": 32959751424,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 52,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     2952790016
+    ],
+    [
+     "output.weight",
+     2952790016
+    ],
+    [
+     "blk.51.ffn_up.weight",
+     253755392
+    ],
+    [
+     "blk.51.ffn_down.weight",
+     253755392
     ]
    ]
   },
@@ -4074,6 +4118,10 @@
    ]
   },
   {
+   "model_id": "heterodoxin/qwen4-35b-a3b-uncensored",
+   "status": "no 4-bit GGUF found"
+  },
+  {
    "model_id": "huihui-ai/Huihui-Qwen3-Coder-Next-abliterated",
    "status": "ok",
    "repo": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
@@ -5685,6 +5733,41 @@
     [
      "blk.38.attn_qkv.weight",
      13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "nokeepai/MiniCPM5-15B-A2.5B-Unbound",
+   "status": "ok",
+   "repo": "nokeepai/MiniCPM5-15B-A2.5B-Unbound-GGUF",
+   "revision": "f791cc69f7d4dfc3225ae6366e29db26e017e76a",
+   "files": [
+    "MiniCPM5-15B-A2.5B-Unbound-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "minicpm5_moe",
+   "file_bytes": 9115880608,
+   "expert_bytes": 8206417920,
+   "other_bytes": 909462688,
+   "expert_count": 160,
+   "expert_used": 16,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     219340800
+    ],
+    [
+     "token_embd.weight",
+     150405120
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     13762560
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     9437184
     ]
    ]
   },
