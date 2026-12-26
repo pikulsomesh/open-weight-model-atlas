@@ -1,10 +1,10 @@
-# License batch 22 (2026-12-23)
+# License batch 22 (2026-12-26)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `classla/wav2vec2-xls-r-parlaspeech-hr`
+## Family `bm-k/kosimcse-roberta`
 
-- Representative repo: https://huggingface.co/classla/wav2vec2-xls-r-parlaspeech-hr (75,897 downloads)
+- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta (73,365 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,9 +13,26 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `bigcode/tiny-starcoder-py`
+
+- Representative repo: https://huggingface.co/bigcode/tiny_starcoder_py (69,594 downloads)
+- Other repos: none
+- HF license tags in family: bigcode-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
+```
+
 ## Family `huggyllama/llama`
 
-- Representative repo: https://huggingface.co/huggyllama/llama-7b (74,877 downloads)
+- Representative repo: https://huggingface.co/huggyllama/llama-7b (67,614 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -105,9 +122,9 @@ If any provision or part of a provision of this License is unlawful, void or une
 
 ```
 
-## Family `kblueleaf/tipo-v2.1`
+## Family `stern5497/sbert-legal-xlm-roberta`
 
-- Representative repo: https://huggingface.co/KBlueLeaf/TIPO-v2.1-1B-A200M (73,058 downloads)
+- Representative repo: https://huggingface.co/Stern5497/sbert-legal-xlm-roberta-base (66,916 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -116,17 +133,11 @@ If any provision or part of a provision of this License is unlawful, void or une
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `timm/mobilevit-s.cvnets-in1k`
 
-```text
-Released under **Kohaku License 1.0**.
-```
-
-## Family `stern5497/sbert-legal-xlm-roberta`
-
-- Representative repo: https://huggingface.co/Stern5497/sbert-legal-xlm-roberta-base (72,949 downloads)
+- Representative repo: https://huggingface.co/timm/mobilevit_s.cvnets_in1k (66,346 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -135,7 +146,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen-7B-Chat (42,132 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen-7B-Chat (35,809 downloads)
 - Other repos: Qwen/Qwen-7B, Qwen/Qwen-14B-Chat, Qwen/Qwen-14B, Qwen/Qwen-72B
 - HF license tags in family: (none), other
 - Current atlas tier (pre-audit): B, E
@@ -488,59 +499,9 @@ SOFTWARE.
 
 ```
 
-## Family `bigcode/tiny-starcoder-py`
-
-- Representative repo: https://huggingface.co/bigcode/tiny_starcoder_py (72,022 downloads)
-- Other repos: none
-- HF license tags in family: bigcode-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
-```
-
-## Family `timm/mobilevit-s.cvnets-in1k`
-
-- Representative repo: https://huggingface.co/timm/mobilevit_s.cvnets_in1k (67,443 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `jhgan/ko-sbert-sts`
-
-- Representative repo: https://huggingface.co/jhgan/ko-sbert-sts (66,762 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `rizvandwiki/gender-classification-2`
-
-- Representative repo: https://huggingface.co/rizvandwiki/gender-classification-2 (65,839 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `minimaxai/minimax-m3.1-flash`
 
-- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash (63,302 downloads)
+- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash (63,358 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -568,5 +529,62 @@ You agree you will not use, or allow others to use, the Software or any derivati
 3. Exploit, harm, or attempt to exploit or harm minors.
 4. Generate or disseminate false or misleading information with the intent to cause harm.
 5. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
+```
+
+## Family `rizvandwiki/gender-classification-2`
+
+- Representative repo: https://huggingface.co/rizvandwiki/gender-classification-2 (60,337 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `xenova/llama2.c-stories15m`
+
+- Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (59,392 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ncbi/medcpt-query-encoder`
+
+- Representative repo: https://huggingface.co/ncbi/MedCPT-Query-Encoder (57,922 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/ncbi/MedCPT-Query-Encoder/blob/main/LICENSE
+
+```text
+                          PUBLIC DOMAIN NOTICE
+              National Center for Biotechnology Information
+
+This software/database is a "United States Government Work" under the terms of
+the United States Copyright Act.  It was written as part of the author's
+official duties as a United States Government employee and thus cannot be
+copyrighted.  This software/database is freely available to the public for use.
+The National Library of Medicine and the U.S. Government have not placed any
+restriction on its use or reproduction.
+
+Although all reasonable efforts have been taken to ensure the accuracy and
+reliability of the software and data, the NLM and the U.S. Government do not and
+cannot warrant the performance or results that may be obtained by using this
+software or data. The NLM and the U.S. Government disclaim all warranties,
+express or implied, including warranties of performance, merchantability or
+fitness for any particular purpose.
+
+Please cite the author in any work or product based on this material:
+Qiao Jin, Won Kim, Qingyu Chen, Donald C Comeau, Lana Yeganova, John Wilbur, Zhiyong Lu.
+MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval
 ```
 

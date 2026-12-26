@@ -1,21 +1,10 @@
-# License batch 37 (2026-12-23)
+# License batch 37 (2026-12-26)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `keremberke/yolov5m-license-plate`
-
-- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,958 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `meta-models/muse-spark-open`
 
-- Representative repo: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B (8,941 downloads)
+- Representative repo: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B (8,952 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -97,9 +86,9 @@ You should not use, or allow others to use, Muse Spark Open to:
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/USE_POLICY.md
 
-## Family `unfilteredai/nsfw-flash`
+## Family `keremberke/yolov5m-license-plate`
 
-- Representative repo: https://huggingface.co/UnfilteredAI/NSFW-flash (8,823 downloads)
+- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,895 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -108,13 +97,24 @@ Link: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/USE
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `winnougan/ideogram-instant-nsfw`
+## Family `unfilteredai/nsfw-flash`
 
-- Representative repo: https://huggingface.co/Winnougan/Ideogram_Instant_NSFW (8,817 downloads)
+- Representative repo: https://huggingface.co/UnfilteredAI/NSFW-flash (8,724 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `moondream/moondream3.1`
+
+- Representative repo: https://huggingface.co/moondream/moondream3.1-9B-A2B (8,662 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md
+- Card license_link: https://moondream.ai/licenses/model/1.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -122,18 +122,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-As a derivative of Ideogram 4, this model inherits the **Ideogram 4 Non-Commercial Model
-Agreement**. The complete inherited license is included in [`LICENSE.md`](https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md)
-and governs use and redistribution of this model. By downloading or using these weights, you
-acknowledge and agree to the terms of that license, including its **non-commercial use
-restriction**.
+Moondream 3.1 is released under the [Moondream Model License](https://moondream.ai/licenses/model/1.0).
 ```
 
-## Family `biodatlab/thonburiantts`
+## Family `facebook/sapiens2-matting`
 
-- Representative repo: https://huggingface.co/biodatlab/ThonburianTTS (8,727 downloads)
+- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (8,429 downloads)
 - Other repos: none
-- HF license tags in family: cc
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
+```
+
+## Family `facebook/mask2former-swin-tiny-cityscapes-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-semantic (8,420 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -142,7 +155,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cartesia/azzurra-voice`
 
-- Representative repo: https://huggingface.co/cartesia/azzurra-voice (8,665 downloads)
+- Representative repo: https://huggingface.co/cartesia/azzurra-voice (8,396 downloads)
 - Other repos: none
 - HF license tags in family: cc
 - Current atlas tier (pre-audit): E
@@ -169,9 +182,9 @@ This means:
 For the full license text, please visit: [https://creativecommons.org/licenses/by-nc-sa/4.0/](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 ```
 
-## Family `languagebind/video-llava`
+## Family `nanonets/nanonets-ocr-s`
 
-- Representative repo: https://huggingface.co/LanguageBind/Video-LLaVA-7B-hf (8,462 downloads)
+- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR-s (8,395 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -180,63 +193,46 @@ For the full license text, please visit: [https://creativecommons.org/licenses/b
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `opengpt-x/teuken`
+## Family `gostar77/nemochonk-nano`
 
-- Representative repo: https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4 (4,979 downloads)
-- Other repos: openGPT-X/Teuken-7B-instruct-research-v0.4
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `skywork/skyreels-v3-a2v`
-
-- Representative repo: https://huggingface.co/Skywork/SkyReels-V3-A2V-19B (8,395 downloads)
+- Representative repo: https://huggingface.co/gostar77/NemoChonk-Nano-95B-A7B-Preview-radiance (8,349 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Card license_link: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/Skywork/SkyReels-V3-A2V-19B/blob/main/LICENSE
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/gostar77/NemoChonk-Nano-95B-A7B-Preview-radiance/blob/main/LICENSE.md
 
 ```text
----
-language:
-  - en
-  - zh
-license: other
-tasks:
-  - video-generation
+# Mistral 5 Ecosystem Open-Weight License
 
----
+This license is a modified version of the MIT license.
 
-<!-- markdownlint-disable first-line-h1 -->
-<!-- markdownlint-disable html -->
-# <span id="Terms">声明与协议/Terms and Conditions</span>
-## 声明
-我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
-我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
-We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
-We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
-## 协议
-社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
-The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
-  
-[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
-[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
+**Attribution notice:** 2026 - Mistral
 
+Permission is hereby granted, free of charge, to any person (the “Licensee”) obtaining a copy of this model and associated documentation files - including the model weights, parameters, configuration files, and associated documentation (the “Model”), to deal in the Model without restriction, including without limitation the rights to (a) use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Model; (b) run, deploy, further train or otherwise modify the Model and create derivative works from it; and (c) permit persons to whom the Model is furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Model.
+
+2. If (i) the Licensee or any of its affiliates operates a Model as a Service business, or (ii) the aggregate revenue of the Licensee and its affiliates exceeds 1 billion US dollars (or the equivalent in other currencies) in total over any consecutive 12 months, then the Licensee must enter into a separate commercial license with Mistral before using the Model or its derivative works for any purpose. The Licensee may contact Mistral, using this form: <https://mistral.ai/contact/>, to request a commercial license, or use the Model on Mistral’s hosted services available at <https://mistral.ai> under their own terms.
+
+   "Model as a Service" means giving a third party access to the Model or its derivative works for inference or post-training by any means (for instance via API or hosted endpoints), in a manner that allows such third party to exercise meaningful control over the inputs, parameters, or training data. This does not include (a) end-user products with model capabilities solely embedded within specific features or harnesses, or (b) mere relaying of requests to models hosted by others.
+
+3. The requirements set forth in Section 2 do not apply to: (a) internal use of the Model or its derivative works by the Licensee and its affiliates on a temporary basis and solely to test, evaluate or benchmark the Model or its derivative works, provided that such use does not make the Model or its derivative works available to third parties; or (b) any use of the Model accessed through Mistral’s official products.
+
+THE MODEL AND ANY OUTPUT THEREFROM ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL MISTRAL BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL OR THE USE OR OTHER DEALINGS IN THE MODEL.
+
+For any questions regarding this license, please contact us using the form here: <https://mistral.ai/contact/>
 ```
 
-## Family `nanonets/nanonets-ocr-s`
+## Family `opengpt-x/teuken`
 
-- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR-s (8,373 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
+- Representative repo: https://huggingface.co/openGPT-X/Teuken-7B-instruct-commercial-v0.4 (4,936 downloads)
+- Other repos: openGPT-X/Teuken-7B-instruct-research-v0.4
+- HF license tags in family: apache-2.0, other
+- Current atlas tier (pre-audit): A, E
 - Card license_link: none
 - Gated: no
 

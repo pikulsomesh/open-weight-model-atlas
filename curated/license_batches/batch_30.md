@@ -1,10 +1,10 @@
-# License batch 30 (2026-12-23)
+# License batch 30 (2026-12-26)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `breezeblue/breeze-tts-2`
 
-- Representative repo: https://huggingface.co/BreezeBlue/Breeze-TTS-2 (18,631 downloads)
+- Representative repo: https://huggingface.co/BreezeBlue/Breeze-TTS-2 (18,802 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -454,56 +454,12 @@ You are responsible for complying with applicable laws and obtaining all necessa
 The code and Model Materials are provided "AS IS," without warranties or liability to the maximum extent permitted by law. Third-party components remain subject to their respective licenses.
 ```
 
-## Family `monadical-labs/minecraft-skin-generator-sdxl`
+## Family `dphn/dolphin-2.9.1-llama-3`
 
-- Representative repo: https://huggingface.co/monadical-labs/minecraft-skin-generator-sdxl (18,230 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `seallms/seallm`
-
-- Representative repo: https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5 (9,211 downloads)
-- Other repos: SeaLLMs/SeaLLM-7B-v2
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/SeaLLMs/SeaLLM-13B-Chat/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `akhooli/arabic-sbert`
-
-- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (18,120 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mlabonne/chimerallama-3`
-
-- Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v2 (9,052 downloads)
-- Other repos: mlabonne/ChimeraLlama-3-8B-v3
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `upstage/solar-0`
-
-- Representative repo: https://huggingface.co/upstage/SOLAR-0-70b-16bit (18,007 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
+- Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-llama-3-8b (9,244 downloads)
+- Other repos: dphn/dolphin-2.9.1-llama-3-70b
+- HF license tags in family: llama3, other
+- Current atlas tier (pre-audit): B, E
 - Card license_link: none
 - Gated: no
 
@@ -511,7 +467,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mistralai/mistral-medium-3.5`
 
-- Representative repo: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B (17,826 downloads)
+- Representative repo: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B (18,391 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -542,9 +498,191 @@ This model is licensed under a [Modified MIT License](https://huggingface.co/mis
 *You must not use this model in a manner that infringes, misappropriates, or otherwise violates any third party’s rights, including intellectual property rights.*
 ```
 
+## Family `oliviarossi/minimax-h3-hybrid-dmad-pdmd`
+
+- Representative repo: https://huggingface.co/OliviaRossi/Minimax-H3-Hybrid-DMAD-PDMD (18,195 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tochka-ai/ruropebert-e5`
+
+- Representative repo: https://huggingface.co/Tochka-AI/ruRoPEBert-e5-base-2k (18,104 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `seallms/seallm`
+
+- Representative repo: https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5 (9,145 downloads)
+- Other repos: SeaLLMs/SeaLLM-7B-v2
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/SeaLLMs/SeaLLM-13B-Chat/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mlabonne/chimerallama-3`
+
+- Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v2 (8,987 downloads)
+- Other repos: mlabonne/ChimeraLlama-3-8B-v3
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `retro-diffusion/rd-flow-64`
+
+- Representative repo: https://huggingface.co/Retro-Diffusion/rd-flow-64 (17,926 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/Retro-Diffusion/rd-flow-64/blob/main/LICENSE.md
+
+```text
+# RD Flow 64 Model License
+
+Version 1.0, November 25, 2026
+Copyright (c) 2026 Astropulse, LLC (Retro Diffusion)
+
+This license covers the RD Flow 64 model. In short: the model is free for non-commercial use, and the images you make
+with it are yours, to use however you like, commercially included. The model itself, access to it, and anything made
+from it may not be sold or used commercially, and the images may not be used to train other models. For commercial
+use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+By downloading, using, copying, modifying or distributing the Model, you agree to this license.
+
+## 1. Definitions
+
+- **"Model"** means the RD Flow 64 model weights, configuration and any other files Astropulse publishes with them
+  (including on Hugging Face at Retro-Diffusion/rd-flow-64), except the prompt reader described in section 8.
+- **"Derivative"** means any model or set of weights created from, based on or including any part of the Model:
+  fine-tunes, merges, adapters and LoRAs trained on or for it, quantized or converted copies, and models distilled
+  from it.
+- **"Outputs"** means the images you generate with the Model or a Derivative.
+- **"Commercial Use"** means any use intended for, or directed toward, commercial advantage or monetary compensation,
+  directly or indirectly, including the uses listed in section 3.
+- **"You"** means the person or organization exercising rights under this license.
+
+## 2. What you may do
+
+Astropulse grants you a worldwide, royalty-free, non-exclusive, non-transferable, non-sublicensable license to use,
+copy, modify, create Derivatives of, and distribute the Model and Derivatives, for non-commercial purposes only, under
+the terms of this license. Personal projects, hobby use, education and research are non-commercial uses.
+
+## 3. What you may not do with the Model, access to it, or Derivatives
+
+You may not, without a separate written license from Astropulse:
+
+1. Sell, rent, lease, license, sublicense, trade or otherwise transfer the Model or a Derivative for any payment or
+   other consideration.
+2. Provide access to the Model or a Derivative to others in exchange for payment, a subscription, advertising revenue
+   or any other consideration, for example through a website, an app, a bot or an API.
+3. Include, embed or bundle the Model or a Derivative in any commercial product or service, or have a commercial
+   product or service call the Model or a Derivative, for example a game that ships the Model or generates images with
+   it while it runs.
+4. Use the Model or a Derivative to provide services to others for payment, for example a paid image-generation or
+   commission service, or an advertising or marketing service that produces material for clients.
+5. Use the Model or a Derivative in any other Commercial Use.
+
+These limits apply to the Model and Derivatives. They do not limit what you do with your Outputs, except as stated in
+section 4.
+
+## 4. No training on Outputs
+
+You may not use Outputs, in whole or in part, to train, fine-tune, distill or otherwise create or improve any machine
+learning model, including a Derivative, and you may not allow or help anyone else to do so.
+
+## 5. Your Outputs are yours
+
+As between you and Astropulse, you own the Outputs you generate. Astropulse claims no ownership of, and no rights in,
+your Outputs. Subject only to section 4 and applicable law, you may use your Outputs for any purpose, commercial uses
+included. For example, you may:
+
+- generate images in advance and include them in a game, app or other product as assets;
+- use them on your website, in your publications and in advertising for your own products and services;
+- sell them directly, or sell products that include them.
+
+You are responsible for your Outputs and for how you use them. Whether an Output can be protected by copyright depends
+on the law where you are, and Astropulse makes no promise about it.
+
+## 6. Redistribution and attribution
+
+If you distribute the Model or a Derivative, you must:
+
+1. include a copy of this license, and distribute the Model or Derivative under this same license only;
+2. keep the copyright notice above, and state any changes you made;
+3. credit the Model as "RD Flow 64 by Retro Diffusion" with a link to https://retrodiffusion.ai.
+
+## 7. Acceptable use
+
+You may not use the Model, a Derivative or Outputs to break any law, or to create sexual content involving minors,
+content that harasses or threatens real people, or content that infringes the rights of others.
+
+## 8. The prompt reader
+
+The prompt reader in the `text_encoder/` folder is part of Qwen3-VL-4B-Instruct by the Qwen team. It is licensed by
+its authors under the Apache License 2.0 (see `text_encoder/LICENSE` and `text_encoder/NOTICE`), and this license does
+not change its terms.
+
+## 9. Termination
+
+Your rights under this license end automatically if you break any of its terms. When they end, you must stop using
+and distributing the Model and all Derivatives. Sections 4, 5, 10 and 11 continue to apply.
+
+## 10. No warranty
+
+THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT OUTPUTS WILL BE FREE OF THIRD
+PARTY RIGHTS.
+
+## 11. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ASTROPULSE, LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL, DERIVATIVES OR OUTPUTS,
+OR THEIR USE.
+
+## 12. Commercial licensing
+
+For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+The RD Flow 64 weights are licensed under the [RD Flow 64 Model License](LICENSE.md). In short:
+
+- **The model is non-commercial.** The model, access to it and anything made from it (fine-tunes, merges, LoRAs,
+  distillations) may not be sold, traded or used commercially: no games that ship it or call it, no paid or
+  ad-supported sites, apps or APIs offering it, no paid services built on it.
+- **Your images are yours.** You own the images you make and can use them for anything, commercially included:
+  assets in a game, images on your website or in your ads, or selling them directly.
+- **No training on outputs.** Images made with RD Flow 64 may not be used to train or improve any AI model.
+
+The prompt reader in `text_encoder/` is part of Qwen3-VL-4B-Instruct by the Qwen team and stays under the Apache 2.0
+license. For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai). The inference code on GitHub
+is MIT licensed.
+```
+
 ## Family `dfloat11/wan2.2-i2v`
 
-- Representative repo: https://huggingface.co/DFloat11/Wan2.2-I2V-A14B-DF11 (12,929 downloads)
+- Representative repo: https://huggingface.co/DFloat11/Wan2.2-I2V-A14B-DF11 (13,000 downloads)
 - Other repos: DFloat11/Wan2.2-I2V-A14B-2-DF11
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -553,24 +691,13 @@ This model is licensed under a [Modified MIT License](https://huggingface.co/mis
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `fancyfeast/big-asp-v2`
+## Family `akhooli/arabic-sbert`
 
-- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (17,654 downloads)
+- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (17,598 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `1aurent/vit-small-patch8-224.lunit-dino`
-
-- Representative repo: https://huggingface.co/1aurent/vit_small_patch8_224.lunit_dino (17,579 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/lunit-io/benchmark-ssl-pathology/blob/main/LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
