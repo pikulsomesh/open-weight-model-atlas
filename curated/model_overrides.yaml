@@ -462,3 +462,55 @@ overrides:
     set: {sub_area: vision.vqa}
     reason: "No task tag on the Hub, so the build left it out. Technical report: open vision-language model for image and video understanding (2026-12-26)"
     source: https://arxiv.org/abs/2509.14033
+  - model_id: BAAI/Emu3-Chat
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/BAAI/Emu3-Chat
+  - model_id: HaochenWang/ross-qwen2-7b
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/HaochenWang/ross-qwen2-7b
+  - model_id: TIGER-Lab/Mantis-8B-Fuyu
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/TIGER-Lab/Mantis-8B-Fuyu
+  - model_id: Zero-Vision/Llama-3-MixSenseV1_1
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/Zero-Vision/Llama-3-MixSenseV1_1
+  - model_id: bytedance-research/Valley-Eagle-7B
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/bytedance-research/Valley-Eagle-7B
+  - model_id: bytedance-research/Valley2-DPO
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/bytedance-research/Valley2-DPO
+  - model_id: bytedance-research/Valley2.5
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/bytedance-research/Valley2.5
+  - model_id: microsoft/Phi-3-vision-128k-instruct
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/microsoft/Phi-3-vision-128k-instruct
+  - model_id: nyu-visionx/cambrian-8b
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/nyu-visionx/cambrian-8b
+  - model_id: nyu-visionx/cambrian-13b
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/nyu-visionx/cambrian-13b
+  - model_id: nyu-visionx/cambrian-34b
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/nyu-visionx/cambrian-34b
+  - model_id: vikhyatk/moondream1
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/vikhyatk/moondream1
+  - model_id: zai-org/glm-4v-9b
+    set: {sub_area: vision.vqa}
+    reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
+    source: https://huggingface.co/zai-org/glm-4v-9b

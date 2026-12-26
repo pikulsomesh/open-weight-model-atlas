@@ -14,6 +14,7 @@ AIDC-AI/Ovis2.6-30B-A3B: ATH-MaaS/Ovis2.6-30B-A3B
 allenai/OLMo-1.7-7B-hf: allenai/OLMo-7B-0424-hf
 amazon/MegaBeam-Mistral-7B-300k: asp-prototyping/MegaBeam-Mistral-7B-300k
 aws-prototyping/MegaBeam-Mistral-7B-512k: asp-prototyping/MegaBeam-Mistral-7B-512k
+bytedance-research/Valley3: bytedance-research/Valley2.5
 CohereForAI/aya-23-8B: CohereLabs/aya-23-8B
 CohereForAI/aya-expanse-8b: CohereLabs/aya-expanse-8b
 CohereForAI/c4ai-command-r-v01: CohereLabs/c4ai-command-r-v01
