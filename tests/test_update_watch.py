@@ -62,6 +62,17 @@ def test_full_already_ran():
     assert uw.full_already_ran([run(1, uw.FULL_NAME, at="2026-12-25T06:00:00Z")], "2", now) is None
 
 
+def test_a_run_that_published_counts_although_one_job_was_cancelled():
+    # run 51942312593 (2026-12-26): one speed job hit its time limit, the data still reached main
+    runs = [run(12, uw.FULL_NAME, conclusion="cancelled"), run(1, uw.LIVE_NAME)]
+    log = "Build a -> b ([workflow run](https://github.com/o/r/actions/runs/12))."
+    assert uw.watchdog(uw.published(runs, ["/actions/runs/123"]), None, SAT)["dispatch"] == "full"
+    done = uw.published(runs, [log])
+    assert uw.watchdog(done, None, SAT)["dispatch"] is None
+    assert uw.full_already_ran(done, "2", SAT)["id"] == 12
+    assert uw.published([run(12, uw.FULL_NAME, "in_progress")], [log])[0]["conclusion"] is None
+
+
 def test_watchdog():
     live = run(1, uw.LIVE_NAME)
     assert uw.watchdog([live], "2026-12-25", SAT) == {"dispatch": "full", "stale": None}

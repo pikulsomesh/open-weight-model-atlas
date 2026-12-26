@@ -99,6 +99,9 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
   would run main's new scripts. The next run carries on.
 - Scheduled live runs also pause from 16 hours before the weekly rebuild until it has started, because a
   live run can wait hours for runners. The rebuild picks up the same models.
+- The `validate` and `demo` checks of an automatic pull request show as failed on the Actions page after a second.
+  They never ran: GitHub holds the checks of pull requests that its own bot opens. The update run did the same
+  tests and validation itself before it opened the pull request.
 - If main gets other data while a live run is building, that run is dropped and the next one picks
   its models again.
 - The weekly PR lists every published model that is missing from the rebuild, with the reason. It also

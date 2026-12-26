@@ -34,15 +34,17 @@ The result is one file, `site/data/atlas.json`, committed compressed as `atlas.j
 
 | Workflow | When (UTC) | What |
 |---|---|---|
-| `monthly-refresh.yml` | daily, and Saturday 05:17 | Adds new models daily; rebuilds everything weekly. The weekly result is a pull request that a person reviews |
+| `monthly-refresh.yml` | daily, and Saturday 05:17 | Adds new models daily; rebuilds everything weekly. Both publish themselves. A weekly result waits for a person, and an issue says so, if a model is missing without a confirmed reason, more than 25 are gone from Hugging Face, or a task loses many scores ([rules](live_updates.md)) |
 | `atlas-extras.yml` | after each update | Extra data for the site |
 | `atlas-watchdog.yml` | four times a day | Starts a missed update and opens an issue when something fails |
+| `freeze-snapshot.yml` | daily, and after each update | Freezes the first full rebuild of each month as that month's snapshot and prepares a draft release. A person publishes the release |
+| `license-scan.yml` | Friday | Reads the license text and model card of new models, so that Saturday's rebuild can use them |
 | `lineage.yml`, `model-features.yml` | Sunday | Copies and families; model features |
 | `catalog-recall.yml` | the 2nd of each month | Looks for models we miss |
 | `restore-scores.yml` | the 3rd of each month | Checks that withheld scores can still be fetched |
 | `growth-stats.yml` | daily | Keeps the record of all update runs |
 
-Everything else starts by hand or with a pull request. The updates need one secret, `HF_TOKEN`. The names of optional keys are in `.env.example`.
+Everything else starts by hand or with a pull request. Limits on use that only a model card states are still read by a person and go into `curated/license_lineage.yaml`. The updates need one secret, `HF_TOKEN`. The names of optional keys are in `.env.example`.
 
 ## Decisions already taken
 
@@ -50,7 +52,7 @@ Everything else starts by hand or with a pull request. The updates need one secr
 - **Size counts everything a model needs to run.** This moved 42 models out of the small group on 2026-12-22.
 - **Kinds of evidence are never mixed.** MEASURED (we ran it), PUBLISHED (someone else did), PREDICTED (calculated), USER-REPORTED (sent in by a reader).
 - **License tiers run from A to E.** In doubt, the stricter tier. A model is never looser than the model it was made from.
-- **Helper files are not models.** 173 draft heads and similar repositories were taken out on 2026-12-22.
+- **Helper files are not models.** 177 draft heads and similar repositories were taken out in December 2026.
 - **Scores are passed on only where their source allows it.** The flag is `redistributable` in `config/sources.yaml`.
 - **Snapshots never change.** Corrections go into the next one.
 - **Updates are a daily check**, not messages from Hugging Face ([why](live_updates.md)).

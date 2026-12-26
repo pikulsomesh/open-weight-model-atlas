@@ -6,7 +6,8 @@ pipeline/classify.py, only for a model with no Hub license tag, or with "other" 
 rules do not know. A file is matched when it is nearly word for word an audited text (three-word overlap of at
 least MIN_OVERLAP) and holds every clause the audit quotes from that text. With several license files the
 strictest one counts, and a file that is a permissive license only counts when there is no tag at all: a
-publisher who tags a repository "other" is saying that more than the permissive text applies.
+publisher who tags a repository "other" is saying that more than the permissive text applies. It does not count
+either when the card's own words on the license name another one: the file is then often the license of the code.
 
 NOT LEGAL ADVICE.  Usage: python tools/build_license_files.py [--check]
 """
@@ -55,6 +56,12 @@ def match_texts(texts: dict[str, str], licenses: dict[str, dict]) -> dict[str, s
     return out
 
 
+def card_agrees(lid: str, lines: list[str] | None) -> bool:
+    """False if the card talks about its license without naming this permissive one, or names a separate model license."""
+    text = " ".join(lines or []).lower()
+    return not text or (lid.split("-")[0].lower() in re.findall(r"[a-z]+", text) and not re.search(r"model[ _-]license|license-model", text))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="fail if the output is out of date")
@@ -69,6 +76,7 @@ def main() -> int:
     names = {str(n).lower() for ns in rules["license_names"].values() for n in ns}
     links = rules["license_links"]
     todo, linked = {}, {}
+    said = {r["model_id"]: r.get("license_lines") for r in rows}
     for r in rows:
         tag = r.get("license")
         tag = (tag[0] if isinstance(tag, list) and tag else tag) or None
@@ -90,7 +98,7 @@ def main() -> int:
         if any(t not in known for t in files.values()):
             continue
         name, lid = max(((n, known[t]) for n, t in files.items()), key=lambda x: ("ABCD".index(licenses[x[1]]["tier"]), x[0]))
-        if licenses[lid]["tier"] == "A" and tag is not None:
+        if licenses[lid]["tier"] == "A" and (tag is not None or not card_agrees(lid, said.get(mid))):
             continue
         out[mid] = {"license": lid, "file": name}
     body = yaml.safe_dump({"models": out}, sort_keys=True, allow_unicode=True, width=110)
