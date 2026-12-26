@@ -454,3 +454,11 @@ overrides:
     set: {sub_area: text.chat}
     reason: "Gated, untagged repo whose config.json could not be read, so no task was inferred and the build left it out. Model card: instruction-tuned LLM of 123B parameters (2026-12-23)"
     source: https://huggingface.co/mistralai/Mistral-Large-Instruct-2407
+  - model_id: BytedanceDouyinContent/SAIL-VL2-2B
+    set: {sub_area: vision.vqa}
+    reason: "No task tag on the Hub, so the build left it out. Technical report: open vision-language model for image and video understanding (2026-12-26)"
+    source: https://arxiv.org/abs/2509.14033
+  - model_id: BytedanceDouyinContent/SAIL-VL2-8B
+    set: {sub_area: vision.vqa}
+    reason: "No task tag on the Hub, so the build left it out. Technical report: open vision-language model for image and video understanding (2026-12-26)"
+    source: https://arxiv.org/abs/2509.14033
