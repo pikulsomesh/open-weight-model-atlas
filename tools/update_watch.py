@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -53,6 +54,13 @@ TOKEN_DAYS = 14        # warn this long before a token expires
 # ---------------------------------------------------------------- decisions (pure)
 def ts(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def published(runs: list[dict], changelogs: list[str]) -> list[dict]:
+    """The runs, with every run whose changelog is on main counted as a success. GitHub calls a whole run
+    "cancelled" when one measurement job hits its time limit, although the run then publishes its data."""
+    ids = {i for text in changelogs for i in re.findall(r"/actions/runs/(\d+)", text)}
+    return [{**r, "conclusion": "success"} if r["status"] == "completed" and str(r["id"]) in ids else r for r in runs]
 
 
 def active(runs: list[dict], name: str, me: str) -> list[dict]:
@@ -100,7 +108,7 @@ def watchdog(runs: list[dict], source_date: str | None, now: datetime) -> dict:
     """{'dispatch': 'full' | 'live' | None, 'stale': reason or None}"""
     out: dict = {"dispatch": None, "stale": None}
     slot = last_full_slot(now)
-    # cancelled runs do not count; failed ones do (the run's own alert reports them)
+    # cancelled runs that published nothing do not count; failed ones do (the run's own alert reports them)
     good = [r for r in runs if r.get("conclusion") != "cancelled"]
     fulls = [r for r in good if r["display_title"] == FULL_NAME and ts(r["created_at"]) >= slot]
     lives = [r for r in good if r["display_title"] == LIVE_NAME]
@@ -159,7 +167,8 @@ def gh(path: str, method: str = "GET", body: dict | None = None):
 
 
 def main_runs() -> list[dict]:
-    return gh(f"actions/workflows/{WORKFLOW}/runs?branch=main&per_page=60")["workflow_runs"]
+    logs = [p.read_text() for d in ("docs/changelog", "docs/changelog/live") for p in sorted(Path(d).glob("20*.md"))[-8:]]
+    return published(gh(f"actions/workflows/{WORKFLOW}/runs?branch=main&per_page=60")["workflow_runs"], logs)
 
 
 def output(**kv) -> None:

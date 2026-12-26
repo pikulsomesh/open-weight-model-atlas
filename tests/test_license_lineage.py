@@ -95,6 +95,17 @@ def test_license_file_map_is_current():
     assert r.returncode == 0, r.stdout
 
 
+def test_permissive_file_needs_the_cards_agreement():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from build_license_files import card_agrees
+    assert card_agrees("mit", None) and card_agrees("mit", ["This model is released under the MIT License."])
+    # DeepSeek-Prover-V2: its LICENSE file is MIT, for the code only
+    assert not card_agrees("mit", ["The use of these models is subject to [the Model License](LICENSE-MODEL)."])
+    assert not card_agrees("mit", ["MIT for the code, the Model License for the weights."])
+    assert not card_agrees("mit", ["We submit the weights under a research license."])
+
+
 def test_reviewed_file_is_complete():
     seen = set()
     for x in REVIEWED:

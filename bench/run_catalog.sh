@@ -3,6 +3,14 @@
 # Env (from the workflow matrix): TASK, BACKEND (gguf|hf), MODEL_ID, REPO, PARAMS_B, MACHINE_ID, RUNNER.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+# Stop before the job's own limit (345 min in bench-cpu.yml). GitHub calls a job that hits its limit cancelled, and
+# the whole update run with it. The rows measured so far are kept; a model that was cut off has no result.
+if [ -z "${CATALOG_TIMED:-}" ] && command -v timeout >/dev/null; then
+  export CATALOG_TIMED=1
+  rc=0; timeout -k 60 "${CATALOG_MINUTES:-325}m" bash "$0" "$@" || rc=$?
+  if [ $rc = 124 ] || [ $rc = 137 ]; then echo "::endgroup::"; echo "::warning::time limit reached: $TASK ${MODEL_ID:-}"; exit 0; fi
+  exit $rc
+fi
 # Batched job: ITEMS = "model_id,repo,params_b;..." (shared TASK/BACKEND/LADDER/DEPTHS come from the
 # matrix). Ladder per item: <=4B keeps LADDER, larger uses LADDER9 (breadth9 / large9). A failing model
 # never stops the rest of the batch.

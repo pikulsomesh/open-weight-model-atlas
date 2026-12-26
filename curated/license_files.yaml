@@ -268,12 +268,6 @@ models:
   datalab-to/indra-ocr:
     file: LICENSE
     license: LicenseRef-ai-pubs-openrail-m-modified
-  deepseek-ai/DeepSeek-Prover-V2-671B:
-    file: LICENSE
-    license: mit
-  deepseek-ai/DeepSeek-Prover-V2-7B:
-    file: LICENSE
-    license: mit
   deepseek-ai/DeepSeek-V2:
     file: LICENSE
     license: LicenseRef-deepseek-model-1.0

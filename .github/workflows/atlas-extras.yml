@@ -4,7 +4,8 @@
 # Each script reads what is missing or old and keeps the stored copy when a source can't be read.
 #
 # Starts when a monthly-refresh run on main ends (daily updates are merged by that run, and such a merge
-# starts no workflow) or when a push changes data/live/raw_source.json (someone merged a rebuild PR).
+# starts no workflow; the first step checks that its data landed, because one measurement job that hits its
+# time limit makes GitHub call the whole run cancelled) or when a push changes data/live/raw_source.json (someone merged a rebuild PR).
 # A push to a claude/** branch whose head commit message contains "[extras]" is a test: the result goes
 # back onto that branch.
 name: atlas-extras
@@ -31,7 +32,7 @@ jobs:
   extras:
     if: >-
       github.event_name == 'workflow_dispatch'
-      || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      || github.event_name == 'workflow_run'
       || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[extras]')))
     runs-on: ubuntu-latest
     timeout-minutes: 75
