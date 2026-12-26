@@ -36,3 +36,5 @@ run_id,started_at,event,conclusion,pr,outcome
 51684645901,2026-12-24T23:15:10Z,schedule,success,210,merged
 51798031157,2026-12-25T14:14:33Z,schedule,success,,no new models
 51862474400,2026-12-25T23:12:15Z,schedule,success,,no new models
+51942312593,2026-12-26T11:38:47Z,schedule,queued,,queued
+51955630070,2026-12-26T13:39:05Z,schedule,success,,no new models

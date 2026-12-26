@@ -1,0 +1,44 @@
+[
+ {
+  "id": 160637204582,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-26T13:45:11Z",
+  "completed_at": "2026-12-26T13:45:26Z"
+ },
+ {
+  "id": 160639408458,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-26T13:59:40Z",
+  "completed_at": "2026-12-26T13:59:50Z"
+ },
+ {
+  "id": 160639408624,
+  "name": "catalog",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T13:45:26Z",
+  "completed_at": "2026-12-26T13:45:26Z"
+ },
+ {
+  "id": 160639409311,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T13:45:26Z",
+  "completed_at": "2026-12-26T13:45:26Z"
+ },
+ {
+  "id": 160639409728,
+  "name": "publish",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T13:45:26Z",
+  "completed_at": "2026-12-26T13:45:26Z"
+ },
+ {
+  "id": 160639409827,
+  "name": "speed",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T13:45:26Z",
+  "completed_at": "2026-12-26T13:45:26Z"
+ }
+]
