@@ -836,7 +836,7 @@ hf_inventory:
     # small open models on OpenCompass's image-model table (2026-09-03) that the atlas did not have
     - BytedanceDouyinContent/SAIL-VL2-2B
     - BytedanceDouyinContent/SAIL-VL2-8B
-    - bytedance-research/Valley3
+    - RBDash-Team/RBDash-v2.0
   denylist:
     - sandpies/ComfyUI-Hand-Tie-Clips   # a ComfyUI node pack; the repository holds no model weights
   # Models evaluated by id-keyed leaderboards are added even below the download
