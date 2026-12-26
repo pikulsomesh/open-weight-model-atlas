@@ -1,6 +1,6 @@
 """Read what every cataloged model says about its license and its parents (GitHub Actions; needs the Hub).
 
-    python tools/license_scan.py                 # read models that are not in the store yet
+    python tools/license_scan.py                 # read models that are not in the store yet, or could not be read
     python tools/license_scan.py --full          # read every model again
     python tools/license_scan.py --limit 50
 
@@ -211,7 +211,8 @@ def main() -> int:
         # parents too, so that a parent outside the catalog can be checked as well
         if r.get("base_model") and "/" in r["base_model"]:
             want.setdefault(r["base_model"], True)
-    todo = [m for m, _ in sorted(want.items(), key=lambda kv: (kv[1], kv[0])) if a.full or m not in rows]
+    todo = [m for m, _ in sorted(want.items(), key=lambda kv: (kv[1], kv[0]))
+            if a.full or rows.get(m, {}).get("status") != 200]   # a repo that refused last time is asked again
     todo = todo[: a.limit] if a.limit else todo
     hub, end, failed = Hub(os.environ.get("HF_TOKEN") or None), time.monotonic() + 60 * a.max_minutes, []
     print(f"{len(want)} models, {len(todo)} to read", flush=True)
@@ -227,7 +228,7 @@ def main() -> int:
             row = None
         if row is None:
             failed.append(mid)
-        else:
+        elif row["status"] == 200 or rows.get(mid, {}).get("status") != 200:   # never lose a card already read
             rows[mid] = row
 
     with ThreadPoolExecutor(12) as ex:

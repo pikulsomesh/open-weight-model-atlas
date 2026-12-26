@@ -2,8 +2,14 @@ name: license-scan
 
 # Reads the card, license files and config.json of every cataloged model (tools/license_scan.py), the evidence
 # for the license checks. Hub pages only; no weights are downloaded. New models are read, known ones are kept,
-# unless "full" is set. On a feature branch the result is committed to it; on main it is only uploaded.
+# unless "full" is set. tools/build_license_files.py then matches the license files that were read to the
+# audited texts. The result is committed to the branch that ran it.
+#
+# Schedule: Fridays, so that the Saturday full refresh uses the license evidence of the week's new models.
+# On main nothing is committed unless the license tests pass. The tiers change with the next data build.
 on:
+  schedule:
+    - cron: "23 7 * * 5"
   workflow_dispatch:
     inputs:
       full: {description: 'Read every model again', type: boolean, default: false}
@@ -26,8 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - run: pip install pyyaml requests
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install --quiet -e ".[dev]"
       - name: Unpack the atlas
         run: python3 -m pipeline.atlas_file unpack
       - name: Read the models
@@ -36,16 +42,19 @@ jobs:
         run: python tools/license_scan.py ${{ inputs.full && '--full' || '' }}
       - uses: actions/upload-artifact@v4
         with: {name: license-scan, path: data/license_scan, retention-days: 30}
-      - name: Commit to the feature branch
-        if: github.ref != 'refs/heads/main'
+      - name: Match the license files to the audited texts
+        run: |
+          python tools/build_license_files.py
+          python -m pytest -q tests/test_license_lineage.py
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/license_scan
+          git add data/license_scan curated/license_files.yaml
           git diff --cached --quiet && exit 0
           git commit -q -m "data: license evidence read from the Hub (run ${{ github.run_id }})"
           for i in 1 2 3; do
-            git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep $((i * 10))
           done
           exit 1
