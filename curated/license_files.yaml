@@ -46,7 +46,13 @@ models:
   LGAI-EXAONE/EXAONE-4.0-32B:
     file: LICENSE
     license: LicenseRef-exaone-1.2-nc
+  LGAI-EXAONE/EXAONE-4.5-33B:
+    file: LICENSE
+    license: LicenseRef-exaone-1.2-nc
   LGAI-EXAONE/EXAONE-Deep-2.4B:
+    file: LICENSE
+    license: LicenseRef-exaone-1.1-nc
+  LGAI-EXAONE/EXAONE-Deep-32B:
     file: LICENSE
     license: LicenseRef-exaone-1.1-nc
   Lightricks/LTX-Video:
@@ -103,6 +109,12 @@ models:
   MiniMaxAI/MiniMax-Text-01:
     file: LICENSE-MODEL
     license: LicenseRef-minimax-model
+  MiniMaxAI/MiniMax-VL-01:
+    file: LICENSE-MODEL
+    license: LicenseRef-minimax-model
+  Mitsua/mitsua-diffusion-one:
+    file: MODEL-LICENSE
+    license: creativeml-openrail-m
   NousResearch/Llama-2-13b-hf:
     file: LICENSE.txt
     license: LicenseRef-llama2
@@ -130,6 +142,9 @@ models:
   OpenIntelligenceNet/LFM3-Omni-2B-Uncensored:
     file: LICENSE
     license: LicenseRef-lfm-open-1.0
+  OpenUncensored/GLM-5.4-Uncensored:
+    file: LICENSE
+    license: LicenseRef-glm-5.3
   Owen777/Kontext-Style-Loras:
     file: LICENSE.md
     license: LicenseRef-flux1-dev-nc
@@ -139,12 +154,21 @@ models:
   PrunaAI/P-LTX-2.3-VAED:
     license: LicenseRef-ltx-2-community
     link: Lightricks/LTX-2/blob/main/LICENSE
+  Qwen/Qwen-14B:
+    file: LICENSE
+    license: LicenseRef-tongyi-qianwen
+  Qwen/Qwen-14B-Chat:
+    file: LICENSE
+    license: LicenseRef-tongyi-qianwen
   Qwen/Qwen-1_8B:
     file: LICENSE
     license: LicenseRef-tongyi-qianwen-research
   Qwen/Qwen3.8-Flash-Next:
     file: LICENSE
     license: LicenseRef-qwen-community-1.0
+  ResembleAI/Dramabox:
+    file: LICENSE
+    license: LicenseRef-ltx-2-community
   RiverRider/motherlode-code-small-en-v0.1:
     file: LICENSE
     license: LicenseRef-motherlode-busl
@@ -154,6 +178,9 @@ models:
   TheBloke/Llama-2-7B-Chat-fp16:
     file: LICENSE.txt
     license: LicenseRef-llama2
+  Tiiny/SmallThinker-3B-Preview:
+    file: LICENSE
+    license: LicenseRef-qwen-research
   Unrestricted/Sulphur-2-base:
     file: LICENSE.txt
     license: LicenseRef-ltx-2-community
@@ -172,6 +199,12 @@ models:
   ai-sage/GigaChat4-37B-A4B-bf16:
     file: LICENSE.txt
     license: LicenseRef-gigachat-nc-1.0
+  ai-sage/GigaChat4-37B-A4B-checkpoints:
+    file: LICENSE.txt
+    license: LicenseRef-gigachat-nc-1.0
+  alibaba-pai/CogVideoX-Fun-2b-InP:
+    file: LICENSE
+    license: LicenseRef-cogvideox
   alibaba-pai/CogVideoX-Fun-5b-InP:
     file: LICENSE
     license: LicenseRef-cogvideox
@@ -235,24 +268,57 @@ models:
   datalab-to/indra-ocr:
     file: LICENSE
     license: LicenseRef-ai-pubs-openrail-m-modified
+  deepseek-ai/DeepSeek-Prover-V2-671B:
+    file: LICENSE
+    license: mit
+  deepseek-ai/DeepSeek-Prover-V2-7B:
+    file: LICENSE
+    license: mit
+  deepseek-ai/DeepSeek-V2:
+    file: LICENSE
+    license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-V2-Chat:
+    file: LICENSE
+    license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-V2-Chat-0628:
+    file: LICENSE
+    license: LicenseRef-deepseek-model-1.0
   deepseek-ai/DeepSeek-V2-Lite:
     file: LICENSE
     license: LicenseRef-deepseek-model-1.0
   deepseek-ai/DeepSeek-V2-Lite-Chat:
     file: LICENSE
     license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-V2.5:
+    file: LICENSE
+    license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-V2.5-1210:
+    file: LICENSE
+    license: LicenseRef-deepseek-model-1.0
   deepseek-ai/DeepSeek-V3:
+    file: LICENSE-MODEL
+    license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-V3-Base:
     file: LICENSE-MODEL
     license: LicenseRef-deepseek-model-1.0
   deepseek-ai/DeepSeek-V4-Flash-Base:
     file: LICENSE
     license: mit
+  deepseek-ai/DeepSeek-V4-Pro-Base:
+    file: LICENSE
+    license: mit
   deepseek-ai/deepseek-coder-1.3b-instruct:
+    file: LICENSE
+    license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/deepseek-coder-33b-instruct:
     file: LICENSE
     license: LicenseRef-deepseek-model-1.0
   deepseek-ai/deepseek-coder-6.7b-instruct:
     file: LICENSE
     license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/deepseek-llm-67b-base:
+    license: LicenseRef-deepseek-model-1.0
+    link: deepseek-ai/deepseek-LLM/blob/main/LICENSE-MODEL
   deepseek-ai/deepseek-llm-67b-chat:
     license: LicenseRef-deepseek-model-1.0
     link: deepseek-ai/deepseek-LLM/blob/main/LICENSE-MODEL
@@ -263,6 +329,9 @@ models:
     license: LicenseRef-deepseek-model-1.0
     link: deepseek-ai/deepseek-LLM/blob/main/LICENSE-MODEL
   deepseek-ai/deepseek-math-7b-base:
+    file: LICENSE
+    license: LicenseRef-deepseek-model-1.0
+  deepseek-ai/deepseek-math-7b-instruct:
     file: LICENSE
     license: LicenseRef-deepseek-model-1.0
   deepseek-ai/deepseek-math-7b-rl:
@@ -278,6 +347,9 @@ models:
     license: LicenseRef-deepseek-model-1.0
     link: deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
   deepseek-ai/deepseek-vl-7b-chat:
+    license: LicenseRef-deepseek-model-1.0
+    link: deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
+  deepseek-ai/deepseek-vl2:
     license: LicenseRef-deepseek-model-1.0
     link: deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
   deepseek-ai/deepseek-vl2-small:
@@ -301,7 +373,19 @@ models:
   facebook/opt-125m:
     file: LICENSE.md
     license: LicenseRef-opt-175b
+  facebook/opt-13b:
+    file: LICENSE.md
+    license: LicenseRef-opt-175b
+  facebook/opt-30b:
+    file: LICENSE.md
+    license: LicenseRef-opt-175b
   facebook/opt-350m:
+    file: LICENSE.md
+    license: LicenseRef-opt-175b
+  facebook/opt-6.7b:
+    file: LICENSE.md
+    license: LicenseRef-opt-175b
+  facebook/opt-66b:
     file: LICENSE.md
     license: LicenseRef-opt-175b
   facebook/sam3:
@@ -328,6 +412,9 @@ models:
   fishaudio/s2-pro:
     file: LICENSE.md
     license: LicenseRef-fish-audio-research
+  inclusionAI/Agent-Venus-125BA6B:
+    file: LICENSE
+    license: LicenseRef-qwen-community-1.0
   ise-uiuc/Magicoder-S-DS-6.7B:
     file: LICENSE
     license: LicenseRef-deepseek-model-1.0
@@ -337,6 +424,9 @@ models:
   jetjodh/sam3:
     file: LICENSE
     license: LicenseRef-meta-sam
+  jinaai/jina-embeddings-v4:
+    file: LICENSE
+    license: LicenseRef-qwen-research
   jonathandinu/face-parsing:
     license: LicenseRef-nvidia-segformer
     link: github.com/NVlabs/SegFormer
@@ -346,7 +436,13 @@ models:
   mattmdjaga/segformer_b2_clothes:
     license: LicenseRef-nvidia-segformer
     link: github.com/NVlabs/SegFormer
+  moonshotai/Kimi-K2-Base:
+    file: LICENSE
+    license: LicenseRef-kimi-modified-mit
   moonshotai/Kimi-K2-Instruct:
+    file: LICENSE
+    license: LicenseRef-kimi-modified-mit
+  moonshotai/Kimi-K2-Instruct-0905:
     file: LICENSE
     license: LicenseRef-kimi-modified-mit
   moonshotai/Kimi-K2-Thinking:
@@ -361,11 +457,17 @@ models:
   moonshotai/Kimi-K2.7-Code:
     file: LICENSE
     license: LicenseRef-kimi-k2.7-code
+  nex-agi/Nex-IC-Flash:
+    file: LICENSE
+    license: LicenseRef-qwen-community-1.0
   nvidia/AnyFlow-FAR-Wan2.1-1.3B-Diffusers:
     file: LICENSE.md
     license: LicenseRef-nvidia-noncommercial
   nvidia/AnyFlow-Wan2.1-T2V-1.3B-Diffusers:
     file: LICENSE.md
+    license: LicenseRef-nvidia-noncommercial
+  nvidia/DAM-3B:
+    file: LICENSE
     license: LicenseRef-nvidia-noncommercial
   nvidia/LocateAnything-3B:
     file: LICENSE
@@ -475,6 +577,9 @@ models:
   stabilityai/stable-diffusion-3.5-large:
     file: LICENSE.md
     license: LicenseRef-stability-community
+  stabilityai/stable-diffusion-3.5-large-turbo:
+    file: LICENSE.md
+    license: LicenseRef-stability-community
   stabilityai/stable-diffusion-3.5-medium:
     file: LICENSE.md
     license: LicenseRef-stability-community
@@ -499,6 +604,9 @@ models:
   stabilityai/stablelm-zephyr-3b:
     file: LICENSE.md
     license: LicenseRef-stability-community
+  symanto/sn-xlm-roberta-base-snli-mnli-anli-xnli:
+    file: LICENSE
+    license: cc-by-nc-3.0
   tencent/Hunyuan-0.5B-Instruct:
     file: LICENSE.txt
     license: LicenseRef-tencent-hunyuan-ocr-community
@@ -562,6 +670,12 @@ models:
   tencent/Hy4-flash-base:
     file: LICENSE
     license: LicenseRef-tencent-hy-1.0
+  tencent/Hy4.1-flash:
+    file: LICENSE
+    license: LicenseRef-tencent-hy-1.0
+  tensorart/stable-diffusion-3.5-large-TurboX:
+    file: LICENSE
+    license: LicenseRef-stability-community
   tonera/FLUX.2-klein-9B-Nunchaku:
     file: LICENSE.md
     license: LicenseRef-flux-nc-2.1
@@ -593,6 +707,9 @@ models:
     file: LICENSE
     license: LicenseRef-glm-4
   zai-org/glm-4-9b-chat-hf:
+    file: LICENSE
+    license: LicenseRef-glm-4
+  zai-org/glm-4-voice-9b:
     file: LICENSE
     license: LicenseRef-glm-4
   zai-org/glm-4v-9b:
