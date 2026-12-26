@@ -27,6 +27,13 @@
   "reason": "feature-extraction model without text-embedding signals",
   "had_override": false
  },
+ "OBLITERATUS/Kimi-K3-OBLITERATED-MXFP4-v1": {
+  "first_tried": "2026-12-26",
+  "last_tried": "2026-12-26",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
  "OrangeJuicy/mind-eeg": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
@@ -37,6 +44,13 @@
  "Remtir/AksonOCR-Lite": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "StillDeadcode/mistral-5-nano-uncensored-iq8r-rtn": {
+  "first_tried": "2026-12-26",
+  "last_tried": "2026-12-26",
   "tries": 1,
   "reason": "unknown size: no parameter count, no weight files and no size in the name",
   "had_override": false
@@ -60,6 +74,13 @@
   "last_tried": "2026-12-23",
   "tries": 1,
   "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "baai-brain/braintoken-1221-human": {
+  "first_tried": "2026-12-26",
+  "last_tried": "2026-12-26",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
   "had_override": false
  },
  "bigai/GS1-0.8B": {
@@ -172,6 +193,13 @@
   "last_tried": "2026-12-23",
   "tries": 1,
   "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "summerAIO/minidora": {
+  "first_tried": "2026-12-26",
+  "last_tried": "2026-12-26",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
   "had_override": false
  }
 }
