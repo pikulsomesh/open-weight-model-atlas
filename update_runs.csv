@@ -35,3 +35,4 @@ run_id,kind,trigger,started_at,finished_at,code_commit,result,outcome,reason,not
 51602951429,daily,schedule,2026-12-24T14:17:39Z,2026-12-24T17:53:08Z,1d38417975,success,published,,,66267,20,0,20,208,2026-12-24T17:52:11Z,651faf1ea5
 51684645901,daily,schedule,2026-12-24T23:15:10Z,2026-12-25T01:16:57Z,fbaa4bfe85,success,published,,,66249,7,0,7,210,2026-12-25T01:16:25Z,da45e69e28
 51798031157,daily,schedule,2026-12-25T14:14:33Z,2026-12-25T14:22:15Z,83aac4251b,success,not started,the weekly rebuild is due and will pick up the same models,,,,,,,,
+51862474400,daily,schedule,2026-12-25T23:12:15Z,2026-12-25T23:22:16Z,83aac4251b,success,not started,the weekly rebuild is due and will pick up the same models,,,,,,,,
