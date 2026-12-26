@@ -1,32 +1,10 @@
-# License batch 38 (2026-12-23)
+# License batch 38 (2026-12-26)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `aari1995/german-semantic-sts-v2`
-
-- Representative repo: https://huggingface.co/aari1995/German_Semantic_STS_V2 (8,329 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `microsoft/trocr-small-stage1`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (7,998 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sarvamai/sarvam-1`
 
-- Representative repo: https://huggingface.co/sarvamai/sarvam-1 (7,820 downloads)
+- Representative repo: https://huggingface.co/sarvamai/sarvam-1 (8,292 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -129,222 +107,9 @@ Any terms and conditions You impose on any third-party recipients relating to De
 Sarvam non-commercial license: See the [LICENSE](LICENSE.md) file
 ```
 
-## Family `facebook/sapiens2-matting`
-
-- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (7,814 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
-```
-
-## Family `ai-sage/gigachat4`
-
-- Representative repo: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16 (3,104 downloads)
-- Other repos: ai-sage/GigaChat4-37B-A4B-base, ai-sage/GigaChat4-708B-A41B-bf16, ai-sage/GigaChat4-708B-A41B-base, ai-sage/GigaChat4-37B-A4B-checkpoints
-- HF license tags in family: mit, other
-- Current atlas tier (pre-audit): A, D, E
-- Card license_link: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-base/blob/main/LICENSE.txt
-- Gated: no
-
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
-
-```text
-# Noncommercial License 1.0
-
-Copyright (c) 2026 Giga
-
-## Acceptance
-
-In order to get any license under these terms, you must agree
-to them as both strict obligations and conditions to all
-your licenses.
-
-## Copyright License
-
-The licensor grants you a copyright license to use, reproduce,
-modify, and distribute the software, in whole or in part, and
-to create, use, reproduce, modify, and distribute changes and
-new works based on the software, solely for permitted purposes
-and subject to these terms.
-
-## Modifications and Distribution
-
-For purposes of these terms, "model" means any machine learning
-model provided by the licensor as part of the software, including
-its weights and checkpoints. "Derivatives" means modified versions
-of the model, adapters and other model components derived from it,
-and models trained to reproduce or transfer its capabilities using
-it as a teacher or its outputs as training data. In the definition
-of Derivatives, references to the model also include its Derivatives.
-Outputs are not Derivatives merely because the model or a Derivative
-generated them.
-
-The permissions above apply to the model and Derivatives.
-You agree to use the software, changes and new works based on
-the software, and all Derivatives solely for noncommercial
-purposes. Using the model or Derivatives to generate outputs
-for commercial purposes is prohibited.
-
-When distributing any part of the software, any changes or
-new works based on it, or any Derivatives, you must include
-a copy of these terms and retain existing copyright and
-license notices. Each recipient receives an offer directly
-from the licensor to exercise the rights granted under these
-terms. You must make the same offer under these terms for
-the copyright you hold in your contributions to distributed
-changes, new works, and Derivatives, and must not grant
-permissions for those materials that conflict with these
-terms. All other terms remain applicable.
-
-## Patent License
-
-Subject to these terms, the licensor also licenses you, for
-permitted purposes, under any patent claims it is authorized
-to license, now or in the future, that would be infringed by
-your use of the software. This patent license is subject to
-the Patent Defense section below.
-
-## Noncommercial Purposes
-
-A noncommercial purpose is one that is not primarily intended
-for or directed toward commercial advantage or monetary
-compensation. Any noncommercial purpose is a permitted purpose.
-
-Whether a use is noncommercial depends on its purpose, not
-solely on whether access is free or on the legal form of the
-user. Individuals and organizations may exercise the rights
-granted under these terms only for noncommercial purposes.
-Research, experimentation, and testing must also satisfy this
-definition.
-
-## Personal Uses
-
-Personal use for research, experiment, and testing for
-the benefit of public knowledge, personal study, private
-entertainment, hobby projects, amateur pursuits, or religious
-observance, without any anticipated commercial application,
-is use for a permitted purpose.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the
-law. These terms do not limit them.
-
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of
-your licenses to anyone else, or prevent the licensor from
-granting licenses to anyone else. These terms do not imply
-any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or
-contributes to infringement of any patent, your patent license
-for the software granted under these terms ends immediately. If
-your company makes such a claim, your patent license ends
-immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have
-violated any of these terms, or done anything with the software
-not covered by your licenses, your licenses can nonetheless
-continue if you come into full compliance with these terms,
-and take practical steps to correct past violations, within
-10 days of receiving notice.  Otherwise, all your licenses
-end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without
-any warranty or condition, and the licensor will not be liable
-to you for any damages arising out of these terms or the use
-or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these
-terms.
-
-The **software** means the materials the licensor makes
-available under these terms, including the model, weights,
-checkpoints, source code, tokenizers, configuration files,
-chat templates, and accompanying documentation. Materials
-expressly identified as governed by separate license terms
-remain subject to those separate terms.
-
-**You** refers to the individual or legal entity agreeing to
-these terms.
-
-**Your company** means any legal entity, sole proprietorship,
-or other organization on whose behalf you exercise rights
-under these terms, including you if you are an entity, and
-any organization that controls, is controlled by, or is under
-common control with it. **Control** means the direct or indirect
-power to direct an organization's management or policies,
-through ownership, voting rights, contract, or otherwise.
-
-**Your licenses** are all the licenses granted to you for the
-software under these terms.
-
-**Use** means anything you do with the software requiring one
-of your licenses.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-GigaChat 4 37B-A4B is released under the [Noncommercial License 1.0](LICENSE.txt).
-```
-
-## Family `ai-forever/rugpt3large-based-on-gpt2`
-
-- Representative repo: https://huggingface.co/ai-forever/rugpt3large_based_on_gpt2 (7,626 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cornlogic/10eros-int8`
-
-- Representative repo: https://huggingface.co/CornLogic/10EROS-INT8 (7,482 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `annawegmann/style-embedding`
-
-- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (7,467 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `audarai/audar-tts-v1-flash`
 
-- Representative repo: https://huggingface.co/audarai/Audar-TTS-V1-Flash (7,377 downloads)
+- Representative repo: https://huggingface.co/audarai/Audar-TTS-V1-Flash (8,236 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -729,13 +494,238 @@ Last updated: 2026-07-01
 
 ```
 
-## Family `bigcode/santacoder`
+## Family `ai-sage/gigachat4`
 
-- Representative repo: https://huggingface.co/bigcode/santacoder (7,262 downloads)
+- Representative repo: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16 (3,203 downloads)
+- Other repos: ai-sage/GigaChat4-37B-A4B-base, ai-sage/GigaChat4-708B-A41B-bf16, ai-sage/GigaChat4-708B-A41B-base, ai-sage/GigaChat4-37B-A4B-checkpoints
+- HF license tags in family: mit, other
+- Current atlas tier (pre-audit): A, D, E
+- Card license_link: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-base/blob/main/LICENSE.txt
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
+
+```text
+# Noncommercial License 1.0
+
+Copyright (c) 2026 Giga
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license to use, reproduce,
+modify, and distribute the software, in whole or in part, and
+to create, use, reproduce, modify, and distribute changes and
+new works based on the software, solely for permitted purposes
+and subject to these terms.
+
+## Modifications and Distribution
+
+For purposes of these terms, "model" means any machine learning
+model provided by the licensor as part of the software, including
+its weights and checkpoints. "Derivatives" means modified versions
+of the model, adapters and other model components derived from it,
+and models trained to reproduce or transfer its capabilities using
+it as a teacher or its outputs as training data. In the definition
+of Derivatives, references to the model also include its Derivatives.
+Outputs are not Derivatives merely because the model or a Derivative
+generated them.
+
+The permissions above apply to the model and Derivatives.
+You agree to use the software, changes and new works based on
+the software, and all Derivatives solely for noncommercial
+purposes. Using the model or Derivatives to generate outputs
+for commercial purposes is prohibited.
+
+When distributing any part of the software, any changes or
+new works based on it, or any Derivatives, you must include
+a copy of these terms and retain existing copyright and
+license notices. Each recipient receives an offer directly
+from the licensor to exercise the rights granted under these
+terms. You must make the same offer under these terms for
+the copyright you hold in your contributions to distributed
+changes, new works, and Derivatives, and must not grant
+permissions for those materials that conflict with these
+terms. All other terms remain applicable.
+
+## Patent License
+
+Subject to these terms, the licensor also licenses you, for
+permitted purposes, under any patent claims it is authorized
+to license, now or in the future, that would be infringed by
+your use of the software. This patent license is subject to
+the Patent Defense section below.
+
+## Noncommercial Purposes
+
+A noncommercial purpose is one that is not primarily intended
+for or directed toward commercial advantage or monetary
+compensation. Any noncommercial purpose is a permitted purpose.
+
+Whether a use is noncommercial depends on its purpose, not
+solely on whether access is free or on the legal form of the
+user. Individuals and organizations may exercise the rights
+granted under these terms only for noncommercial purposes.
+Research, experimentation, and testing must also satisfy this
+definition.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else. These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+10 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these
+terms.
+
+The **software** means the materials the licensor makes
+available under these terms, including the model, weights,
+checkpoints, source code, tokenizers, configuration files,
+chat templates, and accompanying documentation. Materials
+expressly identified as governed by separate license terms
+remain subject to those separate terms.
+
+**You** refers to the individual or legal entity agreeing to
+these terms.
+
+**Your company** means any legal entity, sole proprietorship,
+or other organization on whose behalf you exercise rights
+under these terms, including you if you are an entity, and
+any organization that controls, is controlled by, or is under
+common control with it. **Control** means the direct or indirect
+power to direct an organization's management or policies,
+through ownership, voting rights, contract, or otherwise.
+
+**Your licenses** are all the licenses granted to you for the
+software under these terms.
+
+**Use** means anything you do with the software requiring one
+of your licenses.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+GigaChat 4 37B-A4B is released under the [Noncommercial License 1.0](LICENSE.txt).
+```
+
+## Family `skywork/skyreels-v3-a2v`
+
+- Representative repo: https://huggingface.co/Skywork/SkyReels-V3-A2V-19B (7,916 downloads)
 - Other repos: none
-- HF license tags in family: bigcode-openrail-m
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/Skywork/SkyReels-V3-A2V-19B/blob/main/LICENSE
+
+```text
+---
+language:
+  - en
+  - zh
+license: other
+tasks:
+  - video-generation
+
+---
+
+<!-- markdownlint-disable first-line-h1 -->
+<!-- markdownlint-disable html -->
+# <span id="Terms">声明与协议/Terms and Conditions</span>
+## 声明
+我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
+我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
+We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
+We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
+## 协议
+社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
+The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
+  
+[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
+[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
+
+```
+
+## Family `languagebind/video-llava`
+
+- Representative repo: https://huggingface.co/LanguageBind/Video-LLaVA-7B-hf (7,798 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `biodatlab/thonburiantts`
+
+- Representative repo: https://huggingface.co/biodatlab/ThonburianTTS (7,795 downloads)
+- Other repos: none
+- HF license tags in family: cc
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `winnougan/ideogram-instant-nsfw`
+
+- Representative repo: https://huggingface.co/Winnougan/Ideogram_Instant_NSFW (7,788 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -743,6 +733,43 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
+As a derivative of Ideogram 4, this model inherits the **Ideogram 4 Non-Commercial Model
+Agreement**. The complete inherited license is included in [`LICENSE.md`](https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md)
+and governs use and redistribution of this model. By downloading or using these weights, you
+acknowledge and agree to the terms of that license, including its **non-commercial use
+restriction**.
 ```
+
+## Family `ai-forever/rugpt3large-based-on-gpt2`
+
+- Representative repo: https://huggingface.co/ai-forever/rugpt3large_based_on_gpt2 (7,595 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `bodhan-ai/indic-transcribe-flex`
+
+- Representative repo: https://huggingface.co/bodhan-ai/indic-transcribe-flex (7,537 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `bakanayatsu/pony-diffusion-v6-xl-for-anime`
+
+- Representative repo: https://huggingface.co/Bakanayatsu/Pony-Diffusion-V6-XL-for-Anime (7,357 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
