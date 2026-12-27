@@ -27,6 +27,13 @@
   "reason": "feature-extraction model without text-embedding signals",
   "had_override": false
  },
+ "KlangAI/pianissimo-sv": {
+  "first_tried": "2026-12-27",
+  "last_tried": "2026-12-27",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
  "OBLITERATUS/Kimi-K3-OBLITERATED-MXFP4-v1": {
   "first_tried": "2026-12-26",
   "last_tried": "2026-12-26",
@@ -44,6 +51,13 @@
  "Remtir/AksonOCR-Lite": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "Reza2kn/Shenava-Koochik-v1.0": {
+  "first_tried": "2026-12-27",
+  "last_tried": "2026-12-27",
   "tries": 1,
   "reason": "unknown size: no parameter count, no weight files and no size in the name",
   "had_override": false
@@ -72,6 +86,20 @@
  "ai-sage/GigaEdge-Enhance": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large": {
+  "first_tried": "2026-12-27",
+  "last_tried": "2026-12-27",
+  "tries": 1,
+  "reason": "unknown size: no parameter count, no weight files and no size in the name",
+  "had_override": false
+ },
+ "ai4bharat/indicconformer_stt_te_hybrid_ctc_rnnt_large": {
+  "first_tried": "2026-12-27",
+  "last_tried": "2026-12-27",
   "tries": 1,
   "reason": "unknown size: no parameter count, no weight files and no size in the name",
   "had_override": false
