@@ -514,3 +514,107 @@ overrides:
     set: {sub_area: vision.vqa}
     reason: "Reads images (scored on OpenCompass's image-model board), but was listed as a chat model, where its image scores do not count (2026-12-26)"
     source: https://huggingface.co/zai-org/glm-4v-9b
+  - model_id: cl-nagoya/ruri-large
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/cl-nagoya/ruri-large
+  - model_id: infgrad/stella-base-zh-v3-1792d
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/infgrad/stella-base-zh-v3-1792d
+  - model_id: lightonai/Agent-ModernColBERT
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/lightonai/Agent-ModernColBERT
+  - model_id: togethercomputer/m2-bert-80M-8k-retrieval
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/togethercomputer/m2-bert-80M-8k-retrieval
+  - model_id: DeepMount00/Ita-Search
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/DeepMount00/Ita-Search
+  - model_id: DeepPavlov/rubert-base-cased-sentence
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag feature-extraction); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/DeepPavlov/rubert-base-cased-sentence
+  - model_id: facebook/MEXMA
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/facebook/MEXMA
+  - model_id: princeton-nlp/sup-simcse-roberta-large
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag feature-extraction); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/princeton-nlp/sup-simcse-roberta-large
+  - model_id: VoVanPhuc/sup-SimCSE-VietNamese-phobert-base
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/VoVanPhuc/sup-SimCSE-VietNamese-phobert-base
+  - model_id: lokeshch19/ModernPubMedBERT
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/lokeshch19/ModernPubMedBERT
+  - model_id: princeton-nlp/sup-simcse-bert-base-uncased
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag feature-extraction); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/princeton-nlp/sup-simcse-bert-base-uncased
+  - model_id: sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag feature-extraction); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco
+  - model_id: rasa/LaBSE
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag feature-extraction); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/rasa/LaBSE
+  - model_id: answerdotai/JaColBERTv2.5
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/answerdotai/JaColBERTv2.5
+  - model_id: upskyy/kf-deberta-multitask
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/upskyy/kf-deberta-multitask
+  - model_id: bclavie/JaColBERTv2
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/bclavie/JaColBERTv2
+  - model_id: togethercomputer/m2-bert-80M-2k-retrieval
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/togethercomputer/m2-bert-80M-2k-retrieval
+  - model_id: sdadas/stella-pl-retrieval
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/sdadas/stella-pl-retrieval
+  - model_id: setu4993/smaller-LaBSE
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/setu4993/smaller-LaBSE
+  - model_id: naver/splade-code-8B
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag feature-extraction); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/naver/splade-code-8B
+  - model_id: cl-nagoya/ruri-base
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/cl-nagoya/ruri-base
+  - model_id: cl-nagoya/ruri-v3-30m
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/cl-nagoya/ruri-v3-30m
+  - model_id: cointegrated/SONAR_200_text_encoder
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/cointegrated/SONAR_200_text_encoder
+  - model_id: PartAI/Tooka-SBERT-V2-Large
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/PartAI/Tooka-SBERT-V2-Large
+  - model_id: princeton-nlp/sup-simcse-roberta-base
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag feature-extraction); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/princeton-nlp/sup-simcse-roberta-base
+  - model_id: Mike0307/text2vec-base-chinese-rag
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
+    source: https://huggingface.co/Mike0307/text2vec-base-chinese-rag
