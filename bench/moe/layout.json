@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T22:42:47Z",
+ "generated_at": "2026-12-27T17:47:46Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -3030,6 +3030,14 @@
    ]
   },
   {
+   "model_id": "allenai/Emo_1b14b_1T",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "allenai/FlexOlmo-7x7B-1T",
+   "status": "no 4-bit GGUF found"
+  },
+  {
    "model_id": "allenai/OLMoE-1B-7B-0125",
    "status": "ok",
    "repo": "allenai/OLMoE-1B-7B-0125-GGUF",
@@ -3418,6 +3426,10 @@
      17694720
     ]
    ]
+  },
+  {
+   "model_id": "baidu/ERNIE-4.5-VL-28B-A3B-Base-PT",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "baidu/ERNIE-4.5-VL-28B-A3B-PT",
@@ -4821,6 +4833,42 @@
    ]
   },
   {
+   "model_id": "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+   "status": "ok",
+   "repo": "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+   "revision": "4b7be7d3232236fc74177df93c1250bb34fa6d34",
+   "files": [
+    "gguf/Uni-Merge-Qwen4-35B-A3B-General-10in1-Q4_K_M-00001-of-00002.gguf",
+    "gguf/Uni-Merge-Qwen4-35B-A3B-General-10in1-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 44133542176,
+   "expert_bytes": 19503513600,
+   "other_bytes": 24630028576,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     21760487424
+    ],
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.4.attn_qkv_gate.weight",
+     20643840
+    ]
+   ]
+  },
+  {
    "model_id": "internlm/Intern-S2-Preview",
    "status": "no 4-bit GGUF found"
   },
@@ -5770,6 +5818,10 @@
      9437184
     ]
    ]
+  },
+  {
+   "model_id": "nokeepai/Mistral-5-Nano-95B-A7B-Unbound",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "nokeepai/Qwen4-35B-A3B-Unbound",
