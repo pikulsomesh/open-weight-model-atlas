@@ -39,3 +39,4 @@ run_id,kind,trigger,started_at,finished_at,code_commit,result,outcome,reason,not
 51942312593,weekly,schedule,2026-12-26T11:38:47Z,2026-12-26T20:28:33Z,83aac4251b,cancelled,published,,Published by itself as PR 212. GitHub marks the run as cancelled because one of its speed jobs reached its time limit.,,,,,212,2026-12-26T20:27:25Z,8f2d0734bb
 51955630070,daily,schedule,2026-12-26T13:39:05Z,2026-12-26T13:59:50Z,83aac4251b,success,not started,a full rebuild is running (run 51942312593),,,,,,,,
 52017979333,daily,schedule,2026-12-26T22:26:34Z,2026-12-26T22:43:30Z,8f2d0734bb,success,published,,,66242,45,0,41,214,2026-12-26T22:43:10Z,b85bf9e5ff
+52118597895,daily,schedule,2026-12-27T13:53:30Z,2026-12-27T17:48:38Z,03d6b84b8b,success,published,,,66252,118,0,114,216,2026-12-27T17:48:17Z,a41dbe2e4a

@@ -1,0 +1,142 @@
+[
+ {
+  "id": 161157960243,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-27T13:53:45Z",
+  "completed_at": "2026-12-27T13:54:02Z"
+ },
+ {
+  "id": 161158151911,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-27T13:54:07Z",
+  "completed_at": "2026-12-27T14:00:59Z"
+ },
+ {
+  "id": 161160765870,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:01Z",
+  "completed_at": "2026-12-27T14:01:18Z"
+ },
+ {
+  "id": 161160766002,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:02Z",
+  "completed_at": "2026-12-27T14:01:19Z"
+ },
+ {
+  "id": 161160896722,
+  "name": "speed / cat3 vision 2 models from Solenvo/sparrow (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:20Z",
+  "completed_at": "2026-12-27T14:02:32Z"
+ },
+ {
+  "id": 161160896725,
+  "name": "speed / cat1 image 2 models from RunDiffusion/Juggernaut-XL (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:21Z",
+  "completed_at": "2026-12-27T14:06:28Z"
+ },
+ {
+  "id": 161160896739,
+  "name": "speed / cat0 embed 6 models from VoVanPhuc/sup-SimCSE-VietNamese-phobert-base (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:21Z",
+  "completed_at": "2026-12-27T14:37:03Z"
+ },
+ {
+  "id": 161160896763,
+  "name": "speed / cat2 video 2 models from Skywork/SkyReels-V2-I2V-1.3B-540P (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:21Z",
+  "completed_at": "2026-12-27T14:04:12Z"
+ },
+ {
+  "id": 161160898478,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T14:01:19Z",
+  "completed_at": "2026-12-27T14:01:18Z"
+ },
+ {
+  "id": 161160898660,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T14:01:19Z",
+  "completed_at": "2026-12-27T14:01:18Z"
+ },
+ {
+  "id": 161160899002,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T14:01:19Z",
+  "completed_at": "2026-12-27T14:01:18Z"
+ },
+ {
+  "id": 161160899290,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T14:01:19Z",
+  "completed_at": "2026-12-27T14:01:18Z"
+ },
+ {
+  "id": 161160899362,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T14:01:19Z",
+  "completed_at": "2026-12-27T14:01:18Z"
+ },
+ {
+  "id": 161160899500,
+  "name": "quality / data t2i",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:21Z",
+  "completed_at": "2026-12-27T14:01:28Z"
+ },
+ {
+  "id": 161160963494,
+  "name": "quality / t2i digiplay-absolutereality-v1-8-1",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:30Z",
+  "completed_at": "2026-12-27T17:44:12Z"
+ },
+ {
+  "id": 161160963566,
+  "name": "quality / t2i rundiffusion-juggernaut-xl",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:01:30Z",
+  "completed_at": "2026-12-27T17:22:33Z"
+ },
+ {
+  "id": 161174851121,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-27T14:37:05Z",
+  "completed_at": "2026-12-27T14:37:21Z"
+ },
+ {
+  "id": 161249065696,
+  "name": "quality / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-27T17:44:15Z",
+  "completed_at": "2026-12-27T17:44:36Z"
+ },
+ {
+  "id": 161249212186,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-27T17:44:43Z",
+  "completed_at": "2026-12-27T17:48:20Z"
+ },
+ {
+  "id": 161250650682,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-27T17:48:27Z",
+  "completed_at": "2026-12-27T17:48:38Z"
+ }
+]
