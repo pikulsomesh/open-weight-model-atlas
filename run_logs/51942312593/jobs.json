@@ -1,0 +1,212 @@
+[
+ {
+  "id": 160595404781,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-26T12:27:50Z",
+  "completed_at": "2026-12-26T12:28:08Z"
+ },
+ {
+  "id": 160612311062,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-26T12:40:39Z",
+  "completed_at": "2026-12-26T14:16:29Z"
+ },
+ {
+  "id": 160650410222,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:20:43Z",
+  "completed_at": "2026-12-26T14:21:05Z"
+ },
+ {
+  "id": 160650410244,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:16:57Z",
+  "completed_at": "2026-12-26T14:17:12Z"
+ },
+ {
+  "id": 160650673618,
+  "name": "speed / cat0 embed 6 models from tencent/WeMM-Embedding-Omni-3B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:23:59Z",
+  "completed_at": "2026-12-26T16:05:07Z"
+ },
+ {
+  "id": 160650673675,
+  "name": "speed / cat1 tts 5 models from gradium/phonon-40m-pl (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:39:02Z",
+  "completed_at": "2026-12-26T14:40:38Z"
+ },
+ {
+  "id": 160650673695,
+  "name": "speed / cat1 llm 7 models from nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:21:06Z",
+  "completed_at": "2026-12-26T14:37:53Z"
+ },
+ {
+  "id": 160650673708,
+  "name": "speed / cat0 asr 8 models from formospeech/whisper-large-v2-taiwanese-hakka-v1 (linux-x64)",
+  "conclusion": "cancelled",
+  "started_at": "2026-12-26T14:24:01Z",
+  "completed_at": "2026-12-26T20:09:17Z"
+ },
+ {
+  "id": 160650673732,
+  "name": "speed / cat2 vlm 4 models from TeskesLab/MisterMal-Qwen3.5-9B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T15:15:05Z",
+  "completed_at": "2026-12-26T16:00:43Z"
+ },
+ {
+  "id": 160650673733,
+  "name": "speed / cat2 vision 8 models from prithivMLmods/Realistic-Gender-Classification (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T15:30:07Z",
+  "completed_at": "2026-12-26T15:33:03Z"
+ },
+ {
+  "id": 160650673767,
+  "name": "speed / cat2 vision 1 models from dronefreak/visdrone-yolov8m (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:44:01Z",
+  "completed_at": "2026-12-26T14:44:49Z"
+ },
+ {
+  "id": 160650673769,
+  "name": "speed / cat0 image 4 models from John6666/lustify-sdxl-nsfwsfw-v2-sdxl (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T16:04:38Z",
+  "completed_at": "2026-12-26T16:06:02Z"
+ },
+ {
+  "id": 160650673784,
+  "name": "speed / cat1 rerank 1 models from sensenova/SenseNova-Decision-4B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:37:55Z",
+  "completed_at": "2026-12-26T14:39:00Z"
+ },
+ {
+  "id": 160650675498,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T14:17:13Z",
+  "completed_at": "2026-12-26T14:17:12Z"
+ },
+ {
+  "id": 160650675797,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T14:17:13Z",
+  "completed_at": "2026-12-26T14:17:12Z"
+ },
+ {
+  "id": 160650675998,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T14:17:13Z",
+  "completed_at": "2026-12-26T14:17:12Z"
+ },
+ {
+  "id": 160650676027,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T14:17:13Z",
+  "completed_at": "2026-12-26T14:17:12Z"
+ },
+ {
+  "id": 160650676144,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T14:17:13Z",
+  "completed_at": "2026-12-26T14:17:12Z"
+ },
+ {
+  "id": 160650676755,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-26T14:17:13Z",
+  "completed_at": "2026-12-26T14:17:12Z"
+ },
+ {
+  "id": 160652097205,
+  "name": "quality / data t2i",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:22:47Z",
+  "completed_at": "2026-12-26T14:23:00Z"
+ },
+ {
+  "id": 160652097218,
+  "name": "quality / data asr",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:40:40Z",
+  "completed_at": "2026-12-26T14:43:59Z"
+ },
+ {
+  "id": 160660381282,
+  "name": "quality / t2i john6666-lustify-sdxl-nsfwsfw-v2-sdxl",
+  "conclusion": "success",
+  "started_at": "2026-12-26T14:44:51Z",
+  "completed_at": "2026-12-26T19:26:39Z"
+ },
+ {
+  "id": 160660381304,
+  "name": "quality / t2i diffusers-sdxl-instructpix2pix-768",
+  "conclusion": "success",
+  "started_at": "2026-12-26T16:06:04Z",
+  "completed_at": "2026-12-26T16:10:06Z"
+ },
+ {
+  "id": 160660381348,
+  "name": "quality / asr laion-bud-e-whisper-v1-2",
+  "conclusion": "success",
+  "started_at": "2026-12-26T16:05:09Z",
+  "completed_at": "2026-12-26T18:44:11Z"
+ },
+ {
+  "id": 160660381362,
+  "name": "quality / t2i unfilteredai-nsfw-gen",
+  "conclusion": "success",
+  "started_at": "2026-12-26T15:33:05Z",
+  "completed_at": "2026-12-26T15:39:53Z"
+ },
+ {
+  "id": 160660381371,
+  "name": "quality / t2i rundiffusion-juggernaut-xi-lightning",
+  "conclusion": "success",
+  "started_at": "2026-12-26T16:11:44Z",
+  "completed_at": "2026-12-26T16:54:40Z"
+ },
+ {
+  "id": 160767858567,
+  "name": "quality / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-26T20:13:54Z",
+  "completed_at": "2026-12-26T20:14:17Z"
+ },
+ {
+  "id": 160784044973,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-26T20:15:24Z",
+  "completed_at": "2026-12-26T20:15:39Z"
+ },
+ {
+  "id": 160786523763,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-26T20:17:36Z",
+  "completed_at": "2026-12-26T20:27:31Z"
+ },
+ {
+  "id": 160791059953,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-26T20:28:23Z",
+  "completed_at": "2026-12-26T20:28:33Z"
+ }
+]
