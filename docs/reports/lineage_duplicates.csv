@@ -10,6 +10,7 @@ ByteDance-Seed/Seed-Coder-8B-Reasoning-bf16,ByteDance-Seed/Seed-Coder-8B-Reasoni
 CMSManhattan/JiRackUltra_1b,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,reupload,sampled,yes,7000
 CohereLabs/cohere-transcribe-2.0-nano-vllm,CohereLabs/cohere-transcribe-2.0-nano,CohereLabs/cohere-transcribe-2.0-nano,reupload,hash,yes,1886
 CohereLabs/cohere-transcribe-2.0-vllm,CohereLabs/cohere-transcribe-2.0,CohereLabs/cohere-transcribe-2.0,reupload,hash,yes,5756
+CrowdGPT/Crowd-v1,,Vxtzq/Crowd-v1,reupload,hash,yes,10006
 DFloat11/Wan2.2-I2V-A14B-DF11,Wan-AI/Wan2.2-I2V-A14B,Wan-AI/Wan2.2-I2V-A14B,copy,declared,no,12934
 DFloat11/Wan2.2-T2V-A14B-DF11,Wan-AI/Wan2.2-T2V-A14B,Wan-AI/Wan2.2-T2V-A14B,copy,declared,no,20089
 Dibachain/Diba-Embed,Qwen/Qwen3-Embedding-0.6B,Qwen/Qwen3-Embedding-0.6B,reupload,hash,yes,1447
@@ -18,6 +19,7 @@ FluidInference/parakeet-tdt-0.6b-v2-coreml,nvidia/parakeet-tdt-0.6b-v2,nvidia/pa
 FluidInference/parakeet-ultra-coreml,moondream/parakeet-ultra,moondream/parakeet-ultra,copy,declared,yes,37201
 FluidInference/pocket-tts-coreml,kyutai/pocket-tts,kyutai/pocket-tts,copy,declared,yes,2764
 Hippotes/Qwen-Image-2512-quants,Qwen/Qwen-Image-2512,Qwen/Qwen-Image-2512,copy,declared,no,8897
+Honkware/Muse-Glimmer-1.5-30B-exl3-3.5bpw,meta-models/Muse-Glimmer-1.5-30B,meta-models/Muse-Glimmer-1.5-30B,copy,declared,no,635
 ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF,Qwen/Qwen3.8-27B,Qwen/Qwen3.8-27B,copy,declared,no,1305043
 ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF,Qwen/Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,copy,declared,no,6395718
 Infomaniak-AI/vllm-translategemma-4b-it,google/translategemma-4b-it,google/translategemma-4b-it,reupload,hash,yes,967063
@@ -40,11 +42,11 @@ Mia-AiLab/GLM-5.3-Flash-DERISKED-Cyber-EXL3-2.33bpw,,Blackfrost-AI/GLM-5.3-Flash
 Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw,zai-org/GLM-5.3-Flash,zai-org/GLM-5.3-Flash-BF16,copy,declared,no,2170
 Mia-AiLab/Inkling-2-Small-DERISKED-Cyber-2.55bpw,,Blackfrost-Research/Inkling-2-Small-Derisked,copy,declared,no,1138
 Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-1.75bpw,mistralai/NemoChonk-Flash-422B-A24B-Preview,mistralai/NemoChonk-Flash-422B-A24B-Preview,copy,declared,no,312
-Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw,mistralai/NemoChonk-Flash-422B-A24B-Preview,mistralai/NemoChonk-Flash-422B-A24B-Preview,copy,declared,no,877
 Mia-AiLab/Qwen4-35B-A3B-EXL3-16GB,Qwen/Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,copy,declared,no,2508
 Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-12GB,Qwen/Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,copy,declared,no,867
 Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-16GB,Qwen/Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,copy,declared,no,2096
 Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-24GB,Qwen/Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,copy,declared,no,1306
+Mia-AiLab/Qwen4-35B-A3B-EXL3-v3-12GB,Qwen/Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,copy,declared,no,497
 Mia-AiLab/Qwen4-35B-A3B-EXL3-v3-16GB,Qwen/Qwen4-35B-A3B,Qwen/Qwen4-35B-A3B,copy,declared,no,537
 MiniMaxAI/MiniMax-M3-MXFP8,MiniMaxAI/MiniMax-M3,MiniMaxAI/MiniMax-M3,copy,declared,no,75752
 MohamedRashad/Voxtral-Mini-3B-2507-transformers,mistralai/Voxtral-Mini-3B-2507,mistralai/Voxtral-Mini-3B-2507,reupload,hash,yes,230
@@ -158,6 +160,7 @@ realrebelai/Ideogram-4.6-Dev_GGUFs,ideogram-ai/Ideogram-4.6-dev,ideogram-ai/Ideo
 realrebelai/Ming-Image-Design-0.2_GGUFs,inclusionAI/Ming-Image-0.2-Design,inclusionAI/Ming-Image-0.2-Design,copy,declared,no,5881
 robbyant/lingbot-world-fast-diffusers,robbyant/lingbot-world-fast,robbyant/lingbot-world-fast,reupload,hash,no,6007
 roskosmos19/Rhea-4B-Coding-max,,Aquiles-ai/Athenea-4B-Coding,reupload,hash,yes,1247
+sensenova/MT-Forcing,houyuanchen/MT-Forcing,houyuanchen/MT-Forcing,reupload,hash,no,1053
 sentence-transformers/distilbert-multilingual-nli-stsb-quora-ranking,sentence-transformers/quora-distilbert-multilingual,sentence-transformers/quora-distilbert-multilingual,reupload,hash,yes,3191
 sentence-transformers/distiluse-base-multilingual-cased,sentence-transformers/distiluse-base-multilingual-cased-v2,sentence-transformers/distiluse-base-multilingual-cased-v2,reupload,hash,yes,51063
 sentence-transformers/msmarco-MiniLM-L12-v3,sentence-transformers/msmarco-MiniLM-L12-cos-v5,sentence-transformers/msmarco-MiniLM-L12-cos-v5,reupload,hash,yes,1776
@@ -176,6 +179,7 @@ thinkingmachines/Inkling-2-Small-MXFP8,thinkingmachines/Inkling-2-Small,thinking
 tiiuae/Falcon3-1B-Instruct-1.58bit,tiiuae/Falcon3-1B-Instruct,tiiuae/Falcon3-1B-Instruct,copy,declared,yes,817
 tonera/FLUX.2-klein-9B-Nunchaku,black-forest-labs/FLUX.2-klein-9B,black-forest-labs/FLUX.2-klein-9B,reupload,hash,no,4392
 tsqn/Z-Image-Turbo_fp32-fp16-bf16_full_and_ema-only,Tongyi-MAI/Z-Image-Turbo,Tongyi-MAI/Z-Image-Turbo,copy,sampled,no,6504
+turboderp/Qwen4-35B-A3B-abliterated-exl3-3.65bpw,orcarouter/Qwen4-35B-A3B-abliterated,orcarouter/Qwen4-35B-A3B-abliterated,copy,declared,no,667
 ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF,ukisai/Swift-Qwen4-35B-A3B,ukisai/Swift-Qwen4-35B-A3B,copy,declared,no,590029
 uncensored123/Wan2.2-I2V-A14B-Diffusers,Wan-AI/Wan2.2-I2V-A14B-Diffusers,Wan-AI/Wan2.2-I2V-A14B-Diffusers,reupload,hash,no,247
 unsloth/Krea-2-Turbo-FP8,krea/Krea-2-Turbo,krea/Krea-2-Turbo,copy,declared,no,53462
@@ -220,3 +224,4 @@ willcb/Qwen3-0.6B,Qwen/Qwen3-0.6B,Qwen/Qwen3-0.6B,reupload,hash,yes,229
 zai-org/GLM-5.2-FP8,zai-org/GLM-5.2,zai-org/GLM-5.2,copy,name,no,37269
 zai-org/GLM-5.3-BF16,zai-org/GLM-5.3,zai-org/GLM-5.3,copy,name,no,11156
 zai-org/GLM-5.3-Flash-BF16,zai-org/GLM-5.3-Flash,zai-org/GLM-5.3-Flash,copy,name,no,68138
+zai-org/GLM-5.4-BF16,zai-org/GLM-5.4,zai-org/GLM-5.4,copy,name,no,18256
