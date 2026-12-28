@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T17:46:31Z",
+ "generated_at": "2026-12-28T03:16:13Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -6447,6 +6447,27 @@
    ]
   },
   {
+   "model_id": "kandinsky-community/kandinsky-2-1",
+   "sub_area": "imagegen.t2i",
+   "params_total": 1857218287.5,
+   "params_evidence": "PREDICTED",
+   "size_band": "1-2b",
+   "hf_downloads": 3097,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "kandinsky-community/kandinsky-2-1::f32",
+     "repo": "kandinsky-community/kandinsky-2-1",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 7.429,
+     "min_mem_gb": 8.93
+    }
+   ]
+  },
+  {
    "model_id": "SG161222/Realistic_Vision_V1.4",
    "sub_area": "imagegen.t2i",
    "params_total": 1066300000.0,
@@ -6485,6 +6506,27 @@
      "quant_method": "none",
      "disk_gb": 5.481,
      "min_mem_gb": 6.98
+    }
+   ]
+  },
+  {
+   "model_id": "digiplay/GhostMix",
+   "sub_area": "imagegen.t2i",
+   "params_total": 1066362652.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "1-2b",
+   "hf_downloads": 2678,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "digiplay/GhostMix::f32",
+     "repo": "digiplay/GhostMix",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 2.741,
+     "min_mem_gb": 4.24
     }
    ]
   },
@@ -6881,48 +6923,6 @@
      "file": null,
      "format": "safetensors",
      "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 2.741,
-     "min_mem_gb": 4.24
-    }
-   ]
-  },
-  {
-   "model_id": "EK12317/Ekmix-Diffusion",
-   "sub_area": "imagegen.t2i",
-   "params_total": 3191581066.5,
-   "params_evidence": "PREDICTED",
-   "size_band": "2-4b",
-   "hf_downloads": 1959,
-   "license_tier": "B",
-   "variants": [
-    {
-     "record_id": "EK12317/Ekmix-Diffusion::original",
-     "repo": "EK12317/Ekmix-Diffusion",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 9.732,
-     "min_mem_gb": 11.23
-    }
-   ]
-  },
-  {
-   "model_id": "0xJustin/Dungeons-and-Diffusion",
-   "sub_area": "imagegen.t2i",
-   "params_total": 1066362635.5,
-   "params_evidence": "PREDICTED",
-   "size_band": "1-2b",
-   "hf_downloads": 1944,
-   "license_tier": "B",
-   "variants": [
-    {
-     "record_id": "0xJustin/Dungeons-and-Diffusion::f16",
-     "repo": "0xJustin/Dungeons-and-Diffusion",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f16",
      "quant_method": "none",
      "disk_gb": 2.741,
      "min_mem_gb": 4.24
@@ -40069,6 +40069,37 @@
    ]
   },
   {
+   "model_id": "g-group-ai-lab/g-omnivoice",
+   "sub_area": "speech.tts",
+   "params_total": 612577288.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 2114,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "g-group-ai-lab/g-omnivoice::f32",
+     "repo": "g-group-ai-lab/g-omnivoice",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 3.256,
+     "min_mem_gb": 3.56
+    },
+    {
+     "record_id": "g-group-ai-lab/g-omnivoice::torch-int8-dynamic",
+     "repo": "g-group-ai-lab/g-omnivoice",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 3.256,
+     "min_mem_gb": 0.91
+    }
+   ]
+  },
+  {
    "model_id": "nimaaaAI/MOSS-TTS-Nano-Persian",
    "sub_area": "speech.tts",
    "params_total": 284984693.5,
@@ -40121,17 +40152,17 @@
    ]
   },
   {
-   "model_id": "facebook/mms-tts-fon",
+   "model_id": "facebook/mms-tts-mya",
    "sub_area": "speech.tts",
-   "params_total": 36286128.0,
+   "params_total": 36288240.0,
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
-   "hf_downloads": 2027,
+   "hf_downloads": 2047,
    "license_tier": "D",
    "variants": [
     {
-     "record_id": "facebook/mms-tts-fon::f32",
-     "repo": "facebook/mms-tts-fon",
+     "record_id": "facebook/mms-tts-mya::f32",
+     "repo": "facebook/mms-tts-mya",
      "file": null,
      "format": "safetensors",
      "quant_type": "f32",
@@ -40140,35 +40171,14 @@
      "min_mem_gb": 0.45
     },
     {
-     "record_id": "facebook/mms-tts-fon::torch-int8-dynamic",
-     "repo": "facebook/mms-tts-fon",
+     "record_id": "facebook/mms-tts-mya::torch-int8-dynamic",
+     "repo": "facebook/mms-tts-mya",
      "file": null,
      "format": "torch_dynamic",
      "quant_type": "INT8",
      "quant_method": "torch_dynamic",
      "disk_gb": 0.145,
      "min_mem_gb": 0.34
-    }
-   ]
-  },
-  {
-   "model_id": "espnet/fastspeech2_conformer",
-   "sub_area": "speech.tts",
-   "params_total": 140607620.5,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 1996,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "espnet/fastspeech2_conformer::original",
-     "repo": "espnet/fastspeech2_conformer",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.281,
-     "min_mem_gb": 0.58
     }
    ]
   },
@@ -92598,6 +92608,117 @@
    ]
   },
   {
+   "model_id": "microsoft/NextCoder-7B",
+   "sub_area": "text.chat",
+   "params_total": 7615616512.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 1896,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-q6_k",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 6.254,
+     "min_mem_gb": 6.99
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-q5_k_m",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.445,
+     "min_mem_gb": 6.18
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-q4_k_m",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.683,
+     "min_mem_gb": 5.42
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-iq4_xs",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 4.218,
+     "min_mem_gb": 4.95
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-q3_k_m",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.808,
+     "min_mem_gb": 4.54
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-iq2_m",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.78,
+     "min_mem_gb": 3.52
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-q2_k",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.016,
+     "min_mem_gb": 3.75
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-iq2_xxs",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-IQ2_XXS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_XXS",
+     "quant_method": "gguf",
+     "disk_gb": 2.273,
+     "min_mem_gb": 3.01
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-iq1_m",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-IQ1_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.042,
+     "min_mem_gb": 2.78
+    },
+    {
+     "record_id": "microsoft/NextCoder-7B::gguf-iq1_s",
+     "repo": "mradermacher/NextCoder-7B-i1-GGUF",
+     "file": "NextCoder-7B.i1-IQ1_S.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_S",
+     "quant_method": "gguf",
+     "disk_gb": 1.904,
+     "min_mem_gb": 2.64
+    }
+   ]
+  },
+  {
    "model_id": "AvitoTech/avibe",
    "sub_area": "text.chat",
    "params_total": 7899575296.0,
@@ -95743,6 +95864,87 @@
      "quant_method": "gguf",
      "disk_gb": 1.158,
      "min_mem_gb": 1.73
+    }
+   ]
+  },
+  {
+   "model_id": "ibm-granite/granite-8b-code-instruct-128k",
+   "sub_area": "text.chat",
+   "params_total": 8054910976.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 1643,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "ibm-granite/granite-8b-code-instruct-128k::gguf-q8_0",
+     "repo": "mradermacher/granite-8b-code-instruct-128k-GGUF",
+     "file": "granite-8b-code-instruct-128k.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 8.566,
+     "min_mem_gb": 9.67
+    },
+    {
+     "record_id": "ibm-granite/granite-8b-code-instruct-128k::gguf-q6_k",
+     "repo": "mradermacher/granite-8b-code-instruct-128k-GGUF",
+     "file": "granite-8b-code-instruct-128k.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 6.615,
+     "min_mem_gb": 7.72
+    },
+    {
+     "record_id": "ibm-granite/granite-8b-code-instruct-128k::gguf-q5_k_m",
+     "repo": "mradermacher/granite-8b-code-instruct-128k-GGUF",
+     "file": "granite-8b-code-instruct-128k.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.723,
+     "min_mem_gb": 6.83
+    },
+    {
+     "record_id": "ibm-granite/granite-8b-code-instruct-128k::gguf-q4_k_m",
+     "repo": "mradermacher/granite-8b-code-instruct-128k-GGUF",
+     "file": "granite-8b-code-instruct-128k.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.883,
+     "min_mem_gb": 5.99
+    },
+    {
+     "record_id": "ibm-granite/granite-8b-code-instruct-128k::gguf-iq4_xs",
+     "repo": "mradermacher/granite-8b-code-instruct-128k-GGUF",
+     "file": "granite-8b-code-instruct-128k.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 4.406,
+     "min_mem_gb": 5.51
+    },
+    {
+     "record_id": "ibm-granite/granite-8b-code-instruct-128k::gguf-q3_k_m",
+     "repo": "mradermacher/granite-8b-code-instruct-128k-GGUF",
+     "file": "granite-8b-code-instruct-128k.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.945,
+     "min_mem_gb": 5.05
+    },
+    {
+     "record_id": "ibm-granite/granite-8b-code-instruct-128k::gguf-q2_k",
+     "repo": "mradermacher/granite-8b-code-instruct-128k-GGUF",
+     "file": "granite-8b-code-instruct-128k.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.062,
+     "min_mem_gb": 4.17
     }
    ]
   },
@@ -99685,6 +99887,47 @@
      "quant_method": "gguf",
      "disk_gb": 1.669,
      "min_mem_gb": 2.77
+    }
+   ]
+  },
+  {
+   "model_id": "openbmb/MiniCPM-2B-128k",
+   "sub_area": "text.chat",
+   "params_total": 3007795717.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "2-4b",
+   "hf_downloads": 1289,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "openbmb/MiniCPM-2B-128k::original",
+     "repo": "openbmb/MiniCPM-2B-128k",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 6.016,
+     "min_mem_gb": 8.03
+    },
+    {
+     "record_id": "openbmb/MiniCPM-2B-128k::gguf-q3_k_m",
+     "repo": "tensorblock/MiniCPM-2B-128k-GGUF",
+     "file": "MiniCPM-2B-128k-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.603,
+     "min_mem_gb": 3.61
+    },
+    {
+     "record_id": "openbmb/MiniCPM-2B-128k::gguf-q2_k",
+     "repo": "tensorblock/MiniCPM-2B-128k-GGUF",
+     "file": "MiniCPM-2B-128k-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.297,
+     "min_mem_gb": 3.31
     }
    ]
   },
@@ -132170,6 +132413,37 @@
    ]
   },
   {
+   "model_id": "imfarzanansari/skintelligent-acne",
+   "sub_area": "vision.classification_detection",
+   "params_total": 85802501.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 657,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "imfarzanansari/skintelligent-acne::f32",
+     "repo": "imfarzanansari/skintelligent-acne",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.343,
+     "min_mem_gb": 1.14
+    },
+    {
+     "record_id": "imfarzanansari/skintelligent-acne::torch-int8-dynamic",
+     "repo": "imfarzanansari/skintelligent-acne",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.343,
+     "min_mem_gb": 0.89
+    }
+   ]
+  },
+  {
    "model_id": "RoyRud1902/yolo11n-text",
    "sub_area": "vision.classification_detection",
    "params_total": 2726445.0,
@@ -132187,6 +132461,27 @@
      "quant_method": "none",
      "disk_gb": 0.005,
      "min_mem_gb": 0.81
+    }
+   ]
+  },
+  {
+   "model_id": "microsoft/swin-large-patch4-window12-384-in22k",
+   "sub_area": "vision.classification_detection",
+   "params_total": 459616671.5,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 651,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "microsoft/swin-large-patch4-window12-384-in22k::original",
+     "repo": "microsoft/swin-large-patch4-window12-384-in22k",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.919,
+     "min_mem_gb": 1.72
     }
    ]
   },
@@ -132710,6 +133005,37 @@
    ]
   },
   {
+   "model_id": "legekka/AI-Anime-Image-Detector-ViT",
+   "sub_area": "vision.classification_detection",
+   "params_total": 87615746.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 585,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "legekka/AI-Anime-Image-Detector-ViT::f32",
+     "repo": "legekka/AI-Anime-Image-Detector-ViT",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.35,
+     "min_mem_gb": 1.15
+    },
+    {
+     "record_id": "legekka/AI-Anime-Image-Detector-ViT::torch-int8-dynamic",
+     "repo": "legekka/AI-Anime-Image-Detector-ViT",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.35,
+     "min_mem_gb": 0.89
+    }
+   ]
+  },
+  {
    "model_id": "yasirfaizahmed/license-plate-object-detection",
    "sub_area": "vision.classification_detection",
    "params_total": 3119089.5,
@@ -132758,6 +133084,27 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 0.067,
      "min_mem_gb": 0.82
+    }
+   ]
+  },
+  {
+   "model_id": "julien-c/hotdog-not-hotdog",
+   "sub_area": "vision.classification_detection",
+   "params_total": 171638520.5,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 576,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "julien-c/hotdog-not-hotdog::original",
+     "repo": "julien-c/hotdog-not-hotdog",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.343,
+     "min_mem_gb": 1.14
     }
    ]
   },
@@ -132821,6 +133168,48 @@
      "quant_method": "none",
      "disk_gb": 0.344,
      "min_mem_gb": 1.14
+    }
+   ]
+  },
+  {
+   "model_id": "facebook/convnext-large-224",
+   "sub_area": "vision.classification_detection",
+   "params_total": 395598152.5,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 558,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "facebook/convnext-large-224::original",
+     "repo": "facebook/convnext-large-224",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.791,
+     "min_mem_gb": 1.59
+    }
+   ]
+  },
+  {
+   "model_id": "microsoft/dit-large-finetuned-rvlcdip",
+   "sub_area": "vision.classification_detection",
+   "params_total": 606766112.5,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 551,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "microsoft/dit-large-finetuned-rvlcdip::original",
+     "repo": "microsoft/dit-large-finetuned-rvlcdip",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 1.214,
+     "min_mem_gb": 2.01
     }
    ]
   },
@@ -132998,182 +133387,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 1.217,
      "min_mem_gb": 1.1
-    }
-   ]
-  },
-  {
-   "model_id": "timm/tf_efficientnet_l2.ns_jft_in1k",
-   "sub_area": "vision.classification_detection",
-   "params_total": 481399996.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 513,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "timm/tf_efficientnet_l2.ns_jft_in1k::f32",
-     "repo": "timm/tf_efficientnet_l2.ns_jft_in1k",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 1.926,
-     "min_mem_gb": 2.73
-    },
-    {
-     "record_id": "timm/tf_efficientnet_l2.ns_jft_in1k::torch-int8-dynamic",
-     "repo": "timm/tf_efficientnet_l2.ns_jft_in1k",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 1.926,
-     "min_mem_gb": 1.28
-    }
-   ]
-  },
-  {
-   "model_id": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
-   "sub_area": "vision.classification_detection",
-   "params_total": 85800963.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 512,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "NYUAD-ComNets/NYUAD_AI-generated_images_detector::f32",
-     "repo": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 0.343,
-     "min_mem_gb": 1.14
-    },
-    {
-     "record_id": "NYUAD-ComNets/NYUAD_AI-generated_images_detector::torch-int8-dynamic",
-     "repo": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.343,
-     "min_mem_gb": 0.89
-    }
-   ]
-  },
-  {
-   "model_id": "keremberke/yolov8m-protective-equipment-detection",
-   "sub_area": "vision.classification_detection",
-   "params_total": 25999312.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 507,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "keremberke/yolov8m-protective-equipment-detection::original",
-     "repo": "keremberke/yolov8m-protective-equipment-detection",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.052,
-     "min_mem_gb": 0.85
-    }
-   ]
-  },
-  {
-   "model_id": "dima806/attractive_faces_celebs_detection",
-   "sub_area": "vision.classification_detection",
-   "params_total": 85800194.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 505,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "dima806/attractive_faces_celebs_detection::f32",
-     "repo": "dima806/attractive_faces_celebs_detection",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 0.343,
-     "min_mem_gb": 1.14
-    },
-    {
-     "record_id": "dima806/attractive_faces_celebs_detection::torch-int8-dynamic",
-     "repo": "dima806/attractive_faces_celebs_detection",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.343,
-     "min_mem_gb": 0.89
-    }
-   ]
-  },
-  {
-   "model_id": "timm/vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k",
-   "sub_area": "vision.classification_detection",
-   "params_total": 632047080.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 487,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "timm/vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k::f32",
-     "repo": "timm/vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 2.528,
-     "min_mem_gb": 3.33
-    },
-    {
-     "record_id": "timm/vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k::torch-int8-dynamic",
-     "repo": "timm/vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 2.528,
-     "min_mem_gb": 1.43
-    }
-   ]
-  },
-  {
-   "model_id": "jozhang97/deta-swin-large",
-   "sub_area": "vision.classification_detection",
-   "params_total": 219273037.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 486,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "jozhang97/deta-swin-large::f32",
-     "repo": "jozhang97/deta-swin-large",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 0.879,
-     "min_mem_gb": 1.68
-    },
-    {
-     "record_id": "jozhang97/deta-swin-large::torch-int8-dynamic",
-     "repo": "jozhang97/deta-swin-large",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.879,
-     "min_mem_gb": 1.02
     }
    ]
   },
