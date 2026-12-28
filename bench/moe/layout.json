@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T17:47:46Z",
+ "generated_at": "2026-12-28T03:17:24Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -3877,6 +3877,45 @@
    ]
   },
   {
+   "model_id": "dphn/dolphin-2.9.1-mixtral-1x22b",
+   "status": "ok",
+   "repo": "legraphista/dolphin-2.9.1-mixtral-1x22b-IMat-GGUF",
+   "revision": "b0681c997f59d8fd1262208970a9264e6c99d49c",
+   "files": [
+    "dolphin-2.9.1-mixtral-1x22b.Q4_K_S.gguf"
+   ],
+   "quant": "Q4_K_S",
+   "arch": "llama",
+   "file_bytes": 12655234816,
+   "expert_bytes": 9600761856,
+   "other_bytes": 3054472960,
+   "expert_count": 1,
+   "expert_used": 1,
+   "layers": 56,
+   "largest_other": [
+    [
+     "output.weight",
+     161290080
+    ],
+    [
+     "token_embd.weight",
+     110598912
+    ],
+    [
+     "blk.9.attn_q.weight",
+     21233664
+    ],
+    [
+     "blk.9.attn_output.weight",
+     21233664
+    ]
+   ]
+  },
+  {
+   "model_id": "dphn/dolphin-2.9.2-mixtral-8x22b",
+   "status": "no 4-bit GGUF found"
+  },
+  {
    "model_id": "empero-ai/Qwen3.8-35B-A3B-Distill",
    "status": "ok",
    "repo": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
@@ -4947,6 +4986,45 @@
    ]
   },
   {
+   "model_id": "kakaocorp/kanana-1.5-15.7b-a3b-instruct",
+   "status": "ok",
+   "repo": "mradermacher/kanana-1.5-15.7b-a3b-instruct-i1-GGUF",
+   "revision": "3f245406837e77b0a890fccbacf0dbe7b27e5f78",
+   "files": [
+    "kanana-1.5-15.7b-a3b-instruct.i1-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "llama",
+   "file_bytes": 10438208448,
+   "expert_bytes": 9663676416,
+   "other_bytes": 774532032,
+   "expert_count": 64,
+   "expert_used": 8,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     215475136
+    ],
+    [
+     "token_embd.weight",
+     147754368
+    ],
+    [
+     "blk.9.attn_q.weight",
+     4718592
+    ],
+    [
+     "blk.9.attn_output.weight",
+     4718592
+    ]
+   ]
+  },
+  {
+   "model_id": "kakaocorp/kanana-2-30b-a3b-instruct",
+   "status": "no 4-bit GGUF found"
+  },
+  {
    "model_id": "kakaocorp/kanana-2-30b-a3b-instruct-2601",
    "status": "ok",
    "repo": "deul/Kanana-2-30b-a3b-instruct-2601-GGUF",
@@ -5052,6 +5130,76 @@
     [
      "blk.4.attn_qkv_gate.weight",
      20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "llm-jp/llm-jp-4-32b-a3b-thinking",
+   "status": "ok",
+   "repo": "hiratagoh/llm-jp-4-32b-a3b-thinking-GGUF",
+   "revision": "03ccb122fa5322d9bc9cb85255679aeb48ffd119",
+   "files": [
+    "llm-jp-4-32b-a3b-thinking-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 21400590272,
+   "expert_bytes": 20132659200,
+   "other_bytes": 1267931072,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     412876800
+    ],
+    [
+     "token_embd.weight",
+     283115520
+    ],
+    [
+     "blk.9.attn_q.weight",
+     7372800
+    ],
+    [
+     "blk.9.attn_output.weight",
+     7372800
+    ]
+   ]
+  },
+  {
+   "model_id": "llm-jp/llm-jp-4.1-32b-a3b-thinking",
+   "status": "ok",
+   "repo": "OS-Software/llm-jp-4.1-32b-a3b-thinking-uncensored-heretic-GGUF",
+   "revision": "1baa61612355b80fa30dbfaf5c390d3759e883fe",
+   "files": [
+    "llm-jp-4.1-32b-a3b-thinking-heretic-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen3moe",
+   "file_bytes": 21522488224,
+   "expert_bytes": 20132659200,
+   "other_bytes": 1389829024,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 32,
+   "largest_other": [
+    [
+     "output.weight",
+     534773760
+    ],
+    [
+     "token_embd.weight",
+     283115520
+    ],
+    [
+     "blk.9.attn_q.weight",
+     7372800
+    ],
+    [
+     "blk.9.attn_output.weight",
+     7372800
     ]
    ]
   },
