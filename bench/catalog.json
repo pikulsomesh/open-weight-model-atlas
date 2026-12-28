@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T03:16:13Z",
+ "generated_at": "2026-12-28T17:25:11Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -3239,6 +3239,27 @@
    ]
   },
   {
+   "model_id": "lab260/AASIST4",
+   "sub_area": "audio.understanding",
+   "params_total": 581424177.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 500,
+   "license_tier": "D",
+   "variants": [
+    {
+     "record_id": "lab260/AASIST4::f32",
+     "repo": "lab260/AASIST4",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 2.326,
+     "min_mem_gb": 2.83
+    }
+   ]
+  },
+  {
    "model_id": "xmj2002/hubert-base-ch-speech-emotion-recognition",
    "sub_area": "audio.understanding",
    "params_total": 189969737.5,
@@ -3566,6 +3587,27 @@
      "quant_method": "gguf",
      "disk_gb": 1.918,
      "min_mem_gb": 2.65
+    }
+   ]
+  },
+  {
+   "model_id": "babybirdprd/Qwen4-35B-A3B-Streaming-Ear",
+   "sub_area": "audio.understanding",
+   "params_total": 3881218410.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "2-4b",
+   "hf_downloads": 105,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "babybirdprd/Qwen4-35B-A3B-Streaming-Ear::original",
+     "repo": "babybirdprd/Qwen4-35B-A3B-Streaming-Ear",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 7.762,
+     "min_mem_gb": null
     }
    ]
   },
@@ -37880,6 +37922,37 @@
    ]
   },
   {
+   "model_id": "gradium/phonon-40m-sv",
+   "sub_area": "speech.tts",
+   "params_total": 50539363.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 5585,
+   "license_tier": "D",
+   "variants": [
+    {
+     "record_id": "gradium/phonon-40m-sv::bf16",
+     "repo": "gradium/phonon-40m-sv",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.122,
+     "min_mem_gb": 0.42
+    },
+    {
+     "record_id": "gradium/phonon-40m-sv::torch-int8-dynamic",
+     "repo": "gradium/phonon-40m-sv",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.122,
+     "min_mem_gb": 0.35
+    }
+   ]
+  },
+  {
    "model_id": "facebook/mms-tts-bam",
    "sub_area": "speech.tts",
    "params_total": 36284208.0,
@@ -40142,37 +40215,6 @@
     {
      "record_id": "facebook/mms-tts-tur::torch-int8-dynamic",
      "repo": "facebook/mms-tts-tur",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.145,
-     "min_mem_gb": 0.34
-    }
-   ]
-  },
-  {
-   "model_id": "facebook/mms-tts-mya",
-   "sub_area": "speech.tts",
-   "params_total": 36288240.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 2047,
-   "license_tier": "D",
-   "variants": [
-    {
-     "record_id": "facebook/mms-tts-mya::f32",
-     "repo": "facebook/mms-tts-mya",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 0.145,
-     "min_mem_gb": 0.45
-    },
-    {
-     "record_id": "facebook/mms-tts-mya::torch-int8-dynamic",
-     "repo": "facebook/mms-tts-mya",
      "file": null,
      "format": "torch_dynamic",
      "quant_type": "INT8",
@@ -113072,6 +113114,47 @@
    ]
   },
   {
+   "model_id": "XJTU-Intelligent-Manufacturing1/S-Series-399M",
+   "sub_area": "text.chat",
+   "params_total": 399176640.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 613,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "XJTU-Intelligent-Manufacturing1/S-Series-399M::bf16",
+     "repo": "XJTU-Intelligent-Manufacturing1/S-Series-399M",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 1.198,
+     "min_mem_gb": 1.87
+    },
+    {
+     "record_id": "XJTU-Intelligent-Manufacturing1/S-Series-399M::gguf-q8_0",
+     "repo": "XJTU-Intelligent-Manufacturing1/S-Series-399M",
+     "file": "gguf/S-Series-399M-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.426,
+     "min_mem_gb": 1.09
+    },
+    {
+     "record_id": "XJTU-Intelligent-Manufacturing1/S-Series-399M::gguf-q4_k_m",
+     "repo": "XJTU-Intelligent-Manufacturing1/S-Series-399M",
+     "file": "gguf/S-Series-399M-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.307,
+     "min_mem_gb": 0.97
+    }
+   ]
+  },
+  {
    "model_id": "inference-optimization/GLM-5.3-0.6B-A0.4B",
    "sub_area": "text.chat",
    "params_total": 621752224.0,
@@ -116902,6 +116985,37 @@
    ]
   },
   {
+   "model_id": "plvictor/Aureon-519M-PTBR-Base",
+   "sub_area": "text.chat",
+   "params_total": 519128960.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 192,
+   "license_tier": "D",
+   "variants": [
+    {
+     "record_id": "plvictor/Aureon-519M-PTBR-Base::bf16",
+     "repo": "plvictor/Aureon-519M-PTBR-Base",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 1.038,
+     "min_mem_gb": 1.75
+    },
+    {
+     "record_id": "plvictor/Aureon-519M-PTBR-Base::gguf-q8_0",
+     "repo": "plvictor/Aureon-519M-PTBR-Base",
+     "file": "Aureon-519M-PTBR-Base-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.553,
+     "min_mem_gb": 1.27
+    }
+   ]
+  },
+  {
    "model_id": "arcee-ai/Llama-Spark",
    "sub_area": "text.chat",
    "params_total": 8030261248.0,
@@ -117920,6 +118034,57 @@
      "quant_method": "gguf",
      "disk_gb": 3.179,
      "min_mem_gb": 4.22
+    }
+   ]
+  },
+  {
+   "model_id": "Mincofficial/Minico-M1.1",
+   "sub_area": "text.chat",
+   "params_total": 354483968.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 125,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "Mincofficial/Minico-M1.1::bf16",
+     "repo": "Mincofficial/Minico-M1.1",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.709,
+     "min_mem_gb": 1.34
+    },
+    {
+     "record_id": "Mincofficial/Minico-M1.1::gguf-q8_0",
+     "repo": "Mincofficial/Minico-M1.1-GGUF",
+     "file": "Minico-M1.1-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.379,
+     "min_mem_gb": 1.01
+    },
+    {
+     "record_id": "Mincofficial/Minico-M1.1::gguf-q6_k",
+     "repo": "Mincofficial/Minico-M1.1-GGUF",
+     "file": "Minico-M1.1-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.293,
+     "min_mem_gb": 0.93
+    },
+    {
+     "record_id": "Mincofficial/Minico-M1.1::gguf-q4_k_m",
+     "repo": "Mincofficial/Minico-M1.1-GGUF",
+     "file": "Minico-M1.1-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.229,
+     "min_mem_gb": 0.86
     }
    ]
   },
@@ -119523,6 +119688,27 @@
      "quant_method": "none",
      "disk_gb": 4.361,
      "min_mem_gb": 6.36
+    }
+   ]
+  },
+  {
+   "model_id": "TenStrip/LTX2.5-10Eros",
+   "sub_area": "video.i2v",
+   "params_total": 736919836.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 505,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "TenStrip/LTX2.5-10Eros::original",
+     "repo": "TenStrip/LTX2.5-10Eros",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 1.474,
+     "min_mem_gb": 3.47
     }
    ]
   },
