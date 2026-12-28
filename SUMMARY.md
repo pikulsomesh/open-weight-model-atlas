@@ -1,6 +1,6 @@
 # Atlas growth record
 
-Generated 2026-12-27 20:50 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
+Generated 2026-12-28 13:18 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
 
 ## Catalog at milestones
 
@@ -9,11 +9,11 @@ Generated 2026-12-27 20:50 UTC by `tools/growth_stats.py` (workflow `growth-stat
 | site live | 2026-12-01 | 4,633 | 3,708 | 925 | 13,661 | 11 | 36 |
 | first monthly snapshot (2026-12) | 2026-12-11 | 5,225 | 4,077 | 1,148 | 16,965 | 1,847 | 160 |
 | public announcement | 2026-12-14 | 5,314 | 4,119 | 1,195 | 17,125 | 1,849 | 160 |
-| now | 2026-12-27 | 6,391 | 4,589 | 1,802 | 19,485 | 1,968 | 165 |
+| now | 2026-12-28 | 6,486 | 4,665 | 1,821 | 19,669 | 1,980 | 166 |
 
 ## Daily live updates
 
-41 scheduled or manual refresh runs on main; 21 merged an update, 11 were superseded by the next run (it starts from the same base and redoes the same models), 7 found nothing new.
+42 scheduled or manual refresh runs on main; 22 merged an update, 11 were superseded by the next run (it starts from the same base and redoes the same models), 7 found nothing new.
 
 | merged (UTC) | PR | records admitted | edge added | edge before → after | reference before → after | speed rows measured |
 |---|---:|---:|---:|---|---|---:|
@@ -38,16 +38,17 @@ Generated 2026-12-27 20:50 UTC by `tools/growth_stats.py` (workflow `growth-stat
 | 2026-12-25 01:16 | #210 | 7 | 3 | 4,415 → 4,418 | 1,756 → 1,760 | 4 |
 | 2026-12-26 22:43 | #214 | 45 | 32 | 4,460 → 4,492 | 1,771 → 1,780 | 8 |
 | 2026-12-27 17:48 | #216 | 118 | 97 | 4,492 → 4,589 | 1,780 → 1,802 | 33 |
+| 2026-12-28 03:17 | #217 | 104 | 76 | 4,589 → 4,665 | 1,802 → 1,821 | 14 |
 
-Live updates added 358 edge and 218 reference models in total.
+Live updates added 434 edge and 237 reference models in total.
 
 ## Engagement
 
-- Repository page views, 2026-12-02 to 2026-12-26: 63 (sum of daily counts).
-- Git clones, 2026-12-02 to 2026-12-26: 18,690 (sum of daily counts).
-- Site visits (GoatCounter), 2026-12-13 to 2026-12-27: 62.
-- Stars 1, forks 0, watchers 0 on 2026-12-27.
+- Repository page views, 2026-12-02 to 2026-12-27: 63 (sum of daily counts).
+- Git clones, 2026-12-02 to 2026-12-27: 18,813 (sum of daily counts).
+- Site visits (GoatCounter), 2026-12-13 to 2026-12-28: 63.
+- Stars 1, forks 0, watchers 0 on 2026-12-28.
 
 Clones include the project's own GitHub Actions checkouts (every workflow job clones the repository), so they measure activity, not people. Views count github.com pages only; site visits are counted separately by GoatCounter from its start date.
 
-Collection status: traffic ok; site visits skipped: GoatCounter /stats/total answered 404: b'{"error":"not found"}'.
+Collection status: traffic ok; site visits ok.

@@ -1,0 +1,142 @@
+[
+ {
+  "id": 161363228854,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:39:55Z",
+  "completed_at": "2026-12-27T22:40:11Z"
+ },
+ {
+  "id": 161363415598,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:40:18Z",
+  "completed_at": "2026-12-27T22:47:37Z"
+ },
+ {
+  "id": 161366182607,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:47:40Z",
+  "completed_at": "2026-12-27T22:48:01Z"
+ },
+ {
+  "id": 161366182693,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:47:40Z",
+  "completed_at": "2026-12-27T22:47:52Z"
+ },
+ {
+  "id": 161366271494,
+  "name": "speed / cat0 image 2 models from kandinsky-community/kandinsky-2-1 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:47:54Z",
+  "completed_at": "2026-12-27T23:03:56Z"
+ },
+ {
+  "id": 161366271557,
+  "name": "speed / cat1 llm 1 models from openbmb/MiniCPM-2B-128k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:47:55Z",
+  "completed_at": "2026-12-27T22:52:44Z"
+ },
+ {
+  "id": 161366271567,
+  "name": "speed / cat3 vision 3 models from microsoft/swin-large-patch4-window12-384-in22k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:47:54Z",
+  "completed_at": "2026-12-27T22:51:24Z"
+ },
+ {
+  "id": 161366271592,
+  "name": "speed / cat2 tts 2 models from g-group-ai-lab/g-omnivoice (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:47:54Z",
+  "completed_at": "2026-12-27T22:49:15Z"
+ },
+ {
+  "id": 161366272792,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T22:47:53Z",
+  "completed_at": "2026-12-27T22:47:52Z"
+ },
+ {
+  "id": 161366273171,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T22:47:53Z",
+  "completed_at": "2026-12-27T22:47:52Z"
+ },
+ {
+  "id": 161366273178,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T22:47:53Z",
+  "completed_at": "2026-12-27T22:47:52Z"
+ },
+ {
+  "id": 161366273192,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T22:47:53Z",
+  "completed_at": "2026-12-27T22:47:52Z"
+ },
+ {
+  "id": 161366273561,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-27T22:47:53Z",
+  "completed_at": "2026-12-27T22:47:52Z"
+ },
+ {
+  "id": 161366325222,
+  "name": "quality / data t2i",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:48:03Z",
+  "completed_at": "2026-12-27T22:48:15Z"
+ },
+ {
+  "id": 161366414018,
+  "name": "quality / t2i digiplay-ghostmix",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:48:18Z",
+  "completed_at": "2026-12-28T03:14:04Z"
+ },
+ {
+  "id": 161366414083,
+  "name": "quality / t2i kandinsky-community-kandinsky-2-1",
+  "conclusion": "success",
+  "started_at": "2026-12-27T22:48:17Z",
+  "completed_at": "2026-12-27T22:52:09Z"
+ },
+ {
+  "id": 161372211315,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-27T23:03:58Z",
+  "completed_at": "2026-12-27T23:04:15Z"
+ },
+ {
+  "id": 161468403288,
+  "name": "quality / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-28T03:14:06Z",
+  "completed_at": "2026-12-28T03:14:19Z"
+ },
+ {
+  "id": 161468509139,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-28T03:14:27Z",
+  "completed_at": "2026-12-28T03:17:53Z"
+ },
+ {
+  "id": 161469968018,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-28T03:17:59Z",
+  "completed_at": "2026-12-28T03:18:09Z"
+ }
+]
