@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T03:17:24Z",
+ "generated_at": "2026-12-28T17:26:23Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -415,6 +415,41 @@
   {
    "model_id": "CreeJee/Swift-Qwen4-35B-A3B-Heretic-Multilingual-Fix-Basalt",
    "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "DavidAU/Inkling-2-Mini-26B-Heretic-Uncensored-Turbo-Brilliance-v2.0-50X",
+   "status": "ok",
+   "repo": "DavidAU/Inkling-2-Mini-26B-Heretic-Uncensored-Turbo-Brilliance-V2.0-50X-NEO-GGUF",
+   "revision": "819b77f8c3c4108bcb33c5593a32b546b9e46a51",
+   "files": [
+    "Inkling-2-Mini-26B-Heretic-Uncensored-Turbo-Brilliance-50X-V2-AGI-NEO-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "inkling2_loop",
+   "file_bytes": 17478336736,
+   "expert_bytes": 16307453952,
+   "other_bytes": 1170882784,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     379935360
+    ],
+    [
+     "token_embd.weight",
+     260527104
+    ],
+    [
+     "blk.9.attn_q.weight",
+     3981312
+    ],
+    [
+     "blk.9.attn_output.weight",
+     3981312
+    ]
+   ]
   },
   {
    "model_id": "DavidAU/Inkling-2-Mini-26B-The-DECKARD-Heretic-Uncensored-Turbo-Brilliance-V2.0-50X",
@@ -7204,7 +7239,39 @@
   },
   {
    "model_id": "spellbreak/Qwen4-35B-A3B-uncensored",
-   "status": "no 4-bit GGUF found"
+   "status": "ok",
+   "repo": "RagingGirlAI/HexaDragon-32GB-Spellbreak-Qwen4-35B-A3B-uncensored-v2-Snapdragon",
+   "revision": "23cbf0198dac7599626cfc60b729ebce1f0eae30",
+   "files": [
+    "HexaDragon-Spellbreak-Qwen4-35B-A3B-uncensored-v2-RSI-80-Q4_K_M-00001-of-00002.gguf",
+    "HexaDragon-Spellbreak-Qwen4-35B-A3B-uncensored-v2-RSI-80-Q4_K_M-00002-of-00002.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 32038564896,
+   "expert_bytes": 18119393280,
+   "other_bytes": 13919171616,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "token_embd.weight",
+     540344320
+    ],
+    [
+     "output.weight",
+     540344320
+    ],
+    [
+     "blk.1.ple_key.weight",
+     17825792
+    ]
+   ]
   },
   {
    "model_id": "spiritbuun/Qwen4-35B-A3B-EXL3-KFC-3.25bpw",
@@ -7394,6 +7461,48 @@
     [
      "blk.8.attn_qkv.weight",
      17825792
+    ]
+   ]
+  },
+  {
+   "model_id": "tencent/Youtu-LLM-A7B-Base",
+   "status": "ok",
+   "repo": "gatilin/Youtu-LLM-A7B-Base-GGUF",
+   "revision": "c7d31cd7bd6058b7f03834755bd150fa7d0dc2c5",
+   "files": [
+    "youtu-moe-a7b-Q4_K_M.gguf-00001-of-00008.gguf",
+    "youtu-moe-a7b-Q4_K_M.gguf-00002-of-00008.gguf",
+    "youtu-moe-a7b-Q4_K_M.gguf-00003-of-00008.gguf",
+    "youtu-moe-a7b-Q4_K_M.gguf-00004-of-00008.gguf",
+    "youtu-moe-a7b-Q4_K_M.gguf-00005-of-00008.gguf",
+    "youtu-moe-a7b-Q4_K_M.gguf-00006-of-00008.gguf",
+    "youtu-moe-a7b-Q4_K_M.gguf-00007-of-00008.gguf",
+    "youtu-moe-a7b-Q4_K_M.gguf-00008-of-00008.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "youtu-moe",
+   "file_bytes": 71247099136,
+   "expert_bytes": 68646076416,
+   "other_bytes": 2601022720,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 48,
+   "largest_other": [
+    [
+     "output.weight",
+     325785600
+    ],
+    [
+     "token_embd.weight",
+     223395840
+    ],
+    [
+     "blk.0.ffn_down.weight",
+     30965760
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     21233664
     ]
    ]
   },
@@ -7831,6 +7940,10 @@
    ]
   },
   {
+   "model_id": "valendra/sherryomni-1.0",
+   "status": "no 4-bit GGUF found"
+  },
+  {
    "model_id": "webbrain-one/WebBrain-LingLoop-2-8B-A1.3B",
    "status": "no 4-bit GGUF found"
   },
@@ -8044,6 +8157,10 @@
      349175808
     ]
    ]
+  },
+  {
+   "model_id": "zai-org/GLM-4.5-Air-Base",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "zai-org/GLM-4.5V",
