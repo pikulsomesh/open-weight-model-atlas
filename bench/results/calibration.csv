@@ -1153,3 +1153,5 @@ Mincofficial/Minico-M1.1::gguf-q8_0,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,10
 XJTU-Intelligent-Manufacturing1/S-Series-399M::gguf-q4_k_m,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,109.495,0.104,3,133.71,50.0,0.307,0.8207
 XJTU-Intelligent-Manufacturing1/S-Series-399M::gguf-q8_0,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,91.811,0.986,3,96.307,50.0,0.426,0.8207
 plvictor/Aureon-519M-PTBR-Base::gguf-q8_0,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,71.828,0.462,3,73.11,49.3,0.553,0.8202
+Mincofficial/Minico-M2.1-1.7B::gguf-q4_k_m,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,19.832,0.096,3,26.834,36.0,1.1,0.8197
+Mincofficial/Minico-M2.1-1.7B::gguf-q8_0,cpu_4c_16g,gh_ubuntu_x64_4c,llama_cpp_cpu,16.832,0.089,3,15.983,36.0,1.846,0.8197
