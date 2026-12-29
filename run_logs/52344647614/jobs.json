@@ -1,0 +1,135 @@
+[
+ {
+  "id": 161896500920,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:11:28Z",
+  "completed_at": "2026-12-28T17:11:41Z"
+ },
+ {
+  "id": 161896714827,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:11:47Z",
+  "completed_at": "2026-12-28T17:18:05Z"
+ },
+ {
+  "id": 161900681525,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:18:08Z",
+  "completed_at": "2026-12-28T17:18:31Z"
+ },
+ {
+  "id": 161900681688,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:18:07Z",
+  "completed_at": "2026-12-28T17:18:24Z"
+ },
+ {
+  "id": 161900879498,
+  "name": "quality / data ${{ matrix.kind }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:24Z",
+  "completed_at": "2026-12-28T17:18:24Z"
+ },
+ {
+  "id": 161900881216,
+  "name": "quality / ${{ matrix.task }} ${{ matrix.name }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:24Z",
+  "completed_at": "2026-12-28T17:18:24Z"
+ },
+ {
+  "id": 161900881580,
+  "name": "quality / collect",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:24Z",
+  "completed_at": "2026-12-28T17:18:24Z"
+ },
+ {
+  "id": 161900944556,
+  "name": "speed / cat0 llm 3 models from XJTU-Intelligent-Manufacturing1/S-Series-399M (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:18:33Z",
+  "completed_at": "2026-12-28T17:23:07Z"
+ },
+ {
+  "id": 161900944601,
+  "name": "speed / cat1 tts 1 models from gradium/phonon-40m-sv (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:18:33Z",
+  "completed_at": "2026-12-28T17:19:36Z"
+ },
+ {
+  "id": 161900944700,
+  "name": "speed / cat2 video 1 models from TenStrip/LTX2.5-10Eros (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:18:33Z",
+  "completed_at": "2026-12-28T17:21:39Z"
+ },
+ {
+  "id": 161900948281,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:31Z",
+  "completed_at": "2026-12-28T17:18:31Z"
+ },
+ {
+  "id": 161900948310,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:31Z",
+  "completed_at": "2026-12-28T17:18:31Z"
+ },
+ {
+  "id": 161900948487,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:31Z",
+  "completed_at": "2026-12-28T17:18:31Z"
+ },
+ {
+  "id": 161900948513,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:31Z",
+  "completed_at": "2026-12-28T17:18:31Z"
+ },
+ {
+  "id": 161900948618,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:31Z",
+  "completed_at": "2026-12-28T17:18:31Z"
+ },
+ {
+  "id": 161900948962,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-28T17:18:31Z",
+  "completed_at": "2026-12-28T17:18:31Z"
+ },
+ {
+  "id": 161903763454,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:23:09Z",
+  "completed_at": "2026-12-28T17:23:24Z"
+ },
+ {
+  "id": 161903932189,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:23:30Z",
+  "completed_at": "2026-12-28T17:26:54Z"
+ },
+ {
+  "id": 161906070709,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-28T17:27:01Z",
+  "completed_at": "2026-12-28T17:27:12Z"
+ }
+]
