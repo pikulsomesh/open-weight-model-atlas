@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T17:26:23Z",
+ "generated_at": "2026-12-29T02:19:11Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -6001,6 +6001,10 @@
      9437184
     ]
    ]
+  },
+  {
+   "model_id": "nokeepai/Mistral-5-Flash-422B-A24B-Unbound",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "nokeepai/Mistral-5-Nano-95B-A7B-Unbound",
