@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:18:27Z",
+ "generated_at": "2026-12-29T15:37:10Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -38825,6 +38825,37 @@
    ]
   },
   {
+   "model_id": "Mikhailo/mova-tts",
+   "sub_area": "speech.tts",
+   "params_total": 747930496.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 3667,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Mikhailo/mova-tts::bf16",
+     "repo": "Mikhailo/mova-tts",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 1.496,
+     "min_mem_gb": 1.8
+    },
+    {
+     "record_id": "Mikhailo/mova-tts::torch-int8-dynamic",
+     "repo": "Mikhailo/mova-tts",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 1.496,
+     "min_mem_gb": 1.05
+    }
+   ]
+  },
+  {
    "model_id": "bodhan-ai/indic-speak",
    "sub_area": "speech.tts",
    "params_total": 3300928512.0,
@@ -40211,37 +40242,6 @@
      "quant_method": "none",
      "disk_gb": 0.57,
      "min_mem_gb": 0.87
-    }
-   ]
-  },
-  {
-   "model_id": "facebook/mms-tts-tur",
-   "sub_area": "speech.tts",
-   "params_total": 36285552.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 2080,
-   "license_tier": "D",
-   "variants": [
-    {
-     "record_id": "facebook/mms-tts-tur::f32",
-     "repo": "facebook/mms-tts-tur",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 0.145,
-     "min_mem_gb": 0.45
-    },
-    {
-     "record_id": "facebook/mms-tts-tur::torch-int8-dynamic",
-     "repo": "facebook/mms-tts-tur",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.145,
-     "min_mem_gb": 0.34
     }
    ]
   },
@@ -55647,6 +55647,27 @@
      "quant_method": "gguf",
      "disk_gb": 3.282,
      "min_mem_gb": 4.39
+    }
+   ]
+  },
+  {
+   "model_id": "CrowdGPT/Crowd-v1.7",
+   "sub_area": "text.chat",
+   "params_total": 1361048597.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "1-2b",
+   "hf_downloads": 19111,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "CrowdGPT/Crowd-v1.7::original",
+     "repo": "CrowdGPT/Crowd-v1.7",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 2.722,
+     "min_mem_gb": 3.4
     }
    ]
   },
@@ -118148,6 +118169,27 @@
      "quant_method": "gguf",
      "disk_gb": 0.229,
      "min_mem_gb": 0.86
+    }
+   ]
+  },
+  {
+   "model_id": "brunuu/Vibedistral",
+   "sub_area": "text.chat",
+   "params_total": 5197400.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 119,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "brunuu/Vibedistral::f32",
+     "repo": "brunuu/Vibedistral",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.021,
+     "min_mem_gb": null
     }
    ]
   },
