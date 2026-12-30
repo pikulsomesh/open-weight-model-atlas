@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T15:37:10Z",
+ "generated_at": "2026-12-30T00:03:26Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -115021,6 +115021,27 @@
    ]
   },
   {
+   "model_id": "pvlabs/Hlupak-2-13M-Instruct",
+   "sub_area": "text.chat",
+   "params_total": 13094720.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 356,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "pvlabs/Hlupak-2-13M-Instruct::bf16",
+     "repo": "pvlabs/Hlupak-2-13M-Instruct",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.026,
+     "min_mem_gb": 0.54
+    }
+   ]
+  },
+  {
    "model_id": "Hooshaai/qwen-2.5-0.5b-block-transformer-hiba-wikitext2",
    "sub_area": "text.chat",
    "params_total": 535364224.0,
@@ -115119,6 +115140,27 @@
      "quant_method": "gguf",
      "disk_gb": 3.451,
      "min_mem_gb": 4.22
+    }
+   ]
+  },
+  {
+   "model_id": "IvmeLabs/Ivme-Conversate-v3.1-Instruct",
+   "sub_area": "text.chat",
+   "params_total": 24956480.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 348,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "IvmeLabs/Ivme-Conversate-v3.1-Instruct::f32",
+     "repo": "IvmeLabs/Ivme-Conversate-v3.1-Instruct",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.1,
+     "min_mem_gb": null
     }
    ]
   },

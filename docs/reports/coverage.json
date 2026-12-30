@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-29T15:37:07Z",
- "records": 19783,
- "cells": 68990,
- "edge_models": 4717,
- "reference_models": 1842,
+ "generated_at": "2026-12-30T00:03:23Z",
+ "records": 19787,
+ "cells": 69030,
+ "edge_models": 4719,
+ "reference_models": 1844,
  "edge_models_by_evidence": {
-  "cataloged": 4717,
+  "cataloged": 4719,
   "quality_MEASURED": 166,
   "quality_PREDICTED": 192,
   "quality_PUBLISHED": 640,
@@ -16,7 +16,7 @@
  },
  "edge_sub_areas": 20,
  "models_by_area": {
-  "text": 1459,
+  "text": 1461,
   "image_generation": 211,
   "vision": 1153,
   "retrieval": 730,
@@ -26,8 +26,8 @@
   "video": 104
  },
  "reference_models_by_area": {
-  "text": 660,
-  "vision": 423,
+  "text": 661,
+  "vision": 424,
   "image_generation": 189,
   "audio": 73,
   "speech": 53,
@@ -36,7 +36,7 @@
   "multimodal": 88
  },
  "license_tiers": {
-  "A": 2895,
+  "A": 2897,
   "B": 711,
   "E": 504,
   "D": 481,
@@ -45,12 +45,12 @@
  "size_bands": {
   "4-10b": 907,
   "1-2b": 571,
-  "lt1b": 2574,
+  "lt1b": 2576,
   "2-4b": 665
  },
  "params_estimated": 1086,
  "quant_methods": {
-  "none": 4699,
+  "none": 4701,
   "gguf": 10689,
   "torch_dynamic": 1980,
   "ternary": 23,
@@ -106,7 +106,7 @@
    "scored": 7
   },
   "text.chat": {
-   "models": 1440,
+   "models": 1442,
    "scored": 187
   },
   "text.coding": {
@@ -122,7 +122,7 @@
    "scored": 13
   },
   "text.summarization": {
-   "models": 968,
+   "models": 970,
    "scored": 182
   },
   "video.i2v": {
@@ -160,11 +160,11 @@
  },
  "targets": {
   "edge_models": [
-   4717,
+   4719,
    2500
   ],
   "text_models": [
-   1459,
+   1461,
    1200
   ],
   "retrieval_models": [
