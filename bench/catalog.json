@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T00:03:26Z",
+ "generated_at": "2026-12-30T15:03:42Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -36656,6 +36656,27 @@
    ]
   },
   {
+   "model_id": "bgub/pokka",
+   "sub_area": "speech.tts",
+   "params_total": 1504256168.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "1-2b",
+   "hf_downloads": 15357,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "bgub/pokka::original",
+     "repo": "bgub/pokka",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 3.009,
+     "min_mem_gb": 3.31
+    }
+   ]
+  },
+  {
    "model_id": "myshell-ai/MeloTTS-French",
    "sub_area": "speech.tts",
    "params_total": 103930374.0,
@@ -40194,54 +40215,23 @@
    ]
   },
   {
-   "model_id": "g-group-ai-lab/g-omnivoice",
+   "model_id": "kevinzhow/mili-tts",
    "sub_area": "speech.tts",
-   "params_total": 612577288.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 2114,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "g-group-ai-lab/g-omnivoice::f32",
-     "repo": "g-group-ai-lab/g-omnivoice",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 3.256,
-     "min_mem_gb": 3.56
-    },
-    {
-     "record_id": "g-group-ai-lab/g-omnivoice::torch-int8-dynamic",
-     "repo": "g-group-ai-lab/g-omnivoice",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 3.256,
-     "min_mem_gb": 0.91
-    }
-   ]
-  },
-  {
-   "model_id": "nimaaaAI/MOSS-TTS-Nano-Persian",
-   "sub_area": "speech.tts",
-   "params_total": 284984693.5,
+   "params_total": 9208698.0,
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
-   "hf_downloads": 2096,
+   "hf_downloads": 2128,
    "license_tier": "A",
    "variants": [
     {
-     "record_id": "nimaaaAI/MOSS-TTS-Nano-Persian::original",
-     "repo": "nimaaaAI/MOSS-TTS-Nano-Persian",
+     "record_id": "kevinzhow/mili-tts::original",
+     "repo": "kevinzhow/mili-tts",
      "file": null,
      "format": "pytorch_bin",
      "quant_type": null,
      "quant_method": "none",
-     "disk_gb": 0.57,
-     "min_mem_gb": 0.87
+     "disk_gb": 0.018,
+     "min_mem_gb": 0.32
     }
    ]
   },
@@ -96033,6 +96023,117 @@
    ]
   },
   {
+   "model_id": "SimeronAI/Marlin-4B",
+   "sub_area": "text.chat",
+   "params_total": 4205751296.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 1639,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "SimeronAI/Marlin-4B::bf16",
+     "repo": "SimeronAI/Marlin-4B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 8.412,
+     "min_mem_gb": 9.45
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-q8_0",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.482,
+     "min_mem_gb": 5.52
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-q6_k",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.464,
+     "min_mem_gb": 4.5
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-q5_k_m",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.092,
+     "min_mem_gb": 4.13
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-q4_k_m",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.741,
+     "min_mem_gb": 3.78
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-iq4_xs",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 2.554,
+     "min_mem_gb": 3.59
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-q3_k_m",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.298,
+     "min_mem_gb": 3.33
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-iq2_m",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.803,
+     "min_mem_gb": 2.84
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-q2_k",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.974,
+     "min_mem_gb": 3.01
+    },
+    {
+     "record_id": "SimeronAI/Marlin-4B::gguf-iq2_xxs",
+     "repo": "prithivMLmods/Marlin-4B-GGUF",
+     "file": "Marlin-4B.IQ2_XXS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_XXS",
+     "quant_method": "gguf",
+     "disk_gb": 1.615,
+     "min_mem_gb": 2.65
+    }
+   ]
+  },
+  {
    "model_id": "vngrs/Kumru-2B",
    "sub_area": "text.chat",
    "params_total": 2375138304.0,
@@ -115308,6 +115409,27 @@
    ]
   },
   {
+   "model_id": "nitishpatil18/kannada-qwen3-1.7b",
+   "sub_area": "text.chat",
+   "params_total": 1752818688.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 329,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "nitishpatil18/kannada-qwen3-1.7b::bf16",
+     "repo": "nitishpatil18/kannada-qwen3-1.7b",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 3.506,
+     "min_mem_gb": 4.48
+    }
+   ]
+  },
+  {
    "model_id": "FreedomIntelligence/openPangu-Embedded-1B",
    "sub_area": "text.chat",
    "params_total": 1391497728.0,
@@ -116523,6 +116645,57 @@
    ]
   },
   {
+   "model_id": "AIQResearch/titan-aegis-v2",
+   "sub_area": "text.chat",
+   "params_total": 7241732096.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 219,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "AIQResearch/titan-aegis-v2::gguf-q8_0",
+     "repo": "AIQResearch/titan-aegis-v2-GGUF",
+     "file": "titan-aegis-v2-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 7.696,
+     "min_mem_gb": 8.73
+    },
+    {
+     "record_id": "AIQResearch/titan-aegis-v2::gguf-q6_k",
+     "repo": "AIQResearch/titan-aegis-v2-GGUF",
+     "file": "titan-aegis-v2-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 5.942,
+     "min_mem_gb": 6.98
+    },
+    {
+     "record_id": "AIQResearch/titan-aegis-v2::gguf-q4_k_m",
+     "repo": "AIQResearch/titan-aegis-v2-GGUF",
+     "file": "titan-aegis-v2-q4_k_m-imat.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.368,
+     "min_mem_gb": 5.41
+    },
+    {
+     "record_id": "AIQResearch/titan-aegis-v2::gguf-iq4_xs",
+     "repo": "AIQResearch/titan-aegis-v2-GGUF",
+     "file": "titan-aegis-v2-iq4_xs-imat.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 3.908,
+     "min_mem_gb": 4.94
+    }
+   ]
+  },
+  {
    "model_id": "XJTU-Intelligent-Manufacturing1/E2-R2-1B-MFG-M1-BF16",
    "sub_area": "text.chat",
    "params_total": 996368928.0,
@@ -117138,6 +117311,97 @@
      "quant_method": "gguf",
      "disk_gb": 0.553,
      "min_mem_gb": 1.27
+    }
+   ]
+  },
+  {
+   "model_id": "Lythri/Lythri-Wink-2B-Thinking",
+   "sub_area": "text.chat",
+   "params_total": 2522816159.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 184,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::bf16",
+     "repo": "Lythri/Lythri-Wink-2B-Thinking",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 5.046,
+     "min_mem_gb": 5.68
+    },
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::gguf-q8_0",
+     "repo": "mradermacher/Lythri-Wink-2B-Thinking-GGUF",
+     "file": "Lythri-Wink-2B-Thinking.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 2.958,
+     "min_mem_gb": 3.59
+    },
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::gguf-q6_k",
+     "repo": "mradermacher/Lythri-Wink-2B-Thinking-GGUF",
+     "file": "Lythri-Wink-2B-Thinking.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 2.667,
+     "min_mem_gb": 3.3
+    },
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::gguf-q5_k_m",
+     "repo": "mradermacher/Lythri-Wink-2B-Thinking-GGUF",
+     "file": "Lythri-Wink-2B-Thinking.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.56,
+     "min_mem_gb": 3.19
+    },
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::gguf-q4_k_m",
+     "repo": "mradermacher/Lythri-Wink-2B-Thinking-GGUF",
+     "file": "Lythri-Wink-2B-Thinking.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.461,
+     "min_mem_gb": 3.09
+    },
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::gguf-iq4_xs",
+     "repo": "mradermacher/Lythri-Wink-2B-Thinking-GGUF",
+     "file": "Lythri-Wink-2B-Thinking.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 2.435,
+     "min_mem_gb": 3.07
+    },
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::gguf-q3_k_m",
+     "repo": "mradermacher/Lythri-Wink-2B-Thinking-GGUF",
+     "file": "Lythri-Wink-2B-Thinking.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.37,
+     "min_mem_gb": 3.0
+    },
+    {
+     "record_id": "Lythri/Lythri-Wink-2B-Thinking::gguf-q2_k",
+     "repo": "mradermacher/Lythri-Wink-2B-Thinking-GGUF",
+     "file": "Lythri-Wink-2B-Thinking.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 2.286,
+     "min_mem_gb": 2.92
     }
    ]
   },
@@ -117978,6 +118242,77 @@
      "quant_method": "gguf",
      "disk_gb": 0.701,
      "min_mem_gb": 1.4
+    }
+   ]
+  },
+  {
+   "model_id": "vukien2301/Llama-3.1-8B-twinpath-14b8b-merge-tp_main",
+   "sub_area": "text.chat",
+   "params_total": 8030261248.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 141,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "vukien2301/Llama-3.1-8B-twinpath-14b8b-merge-tp_main::gguf-q8_0",
+     "repo": "liodon-ai/Llama-3.1-8B-twinpath-14b8b-merge-tp_main-imatrix-GGUF",
+     "file": "Llama-3.1-8B-twinpath-14b8b-merge-tp_main-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 8.541,
+     "min_mem_gb": 9.58
+    },
+    {
+     "record_id": "vukien2301/Llama-3.1-8B-twinpath-14b8b-merge-tp_main::gguf-q6_k",
+     "repo": "liodon-ai/Llama-3.1-8B-twinpath-14b8b-merge-tp_main-imatrix-GGUF",
+     "file": "Llama-3.1-8B-twinpath-14b8b-merge-tp_main-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 6.596,
+     "min_mem_gb": 7.63
+    },
+    {
+     "record_id": "vukien2301/Llama-3.1-8B-twinpath-14b8b-merge-tp_main::gguf-q5_k_m",
+     "repo": "liodon-ai/Llama-3.1-8B-twinpath-14b8b-merge-tp_main-imatrix-GGUF",
+     "file": "Llama-3.1-8B-twinpath-14b8b-merge-tp_main-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.733,
+     "min_mem_gb": 6.77
+    },
+    {
+     "record_id": "vukien2301/Llama-3.1-8B-twinpath-14b8b-merge-tp_main::gguf-q4_k_m",
+     "repo": "liodon-ai/Llama-3.1-8B-twinpath-14b8b-merge-tp_main-imatrix-GGUF",
+     "file": "Llama-3.1-8B-twinpath-14b8b-merge-tp_main-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.921,
+     "min_mem_gb": 5.96
+    },
+    {
+     "record_id": "vukien2301/Llama-3.1-8B-twinpath-14b8b-merge-tp_main::gguf-iq4_xs",
+     "repo": "liodon-ai/Llama-3.1-8B-twinpath-14b8b-merge-tp_main-imatrix-GGUF",
+     "file": "Llama-3.1-8B-twinpath-14b8b-merge-tp_main-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 4.448,
+     "min_mem_gb": 5.48
+    },
+    {
+     "record_id": "vukien2301/Llama-3.1-8B-twinpath-14b8b-merge-tp_main::gguf-iq2_m",
+     "repo": "liodon-ai/Llama-3.1-8B-twinpath-14b8b-merge-tp_main-imatrix-GGUF",
+     "file": "Llama-3.1-8B-twinpath-14b8b-merge-tp_main-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.948,
+     "min_mem_gb": 3.99
     }
    ]
   },
@@ -133138,6 +133473,27 @@
    ]
   },
   {
+   "model_id": "zhuzhu-studio/maplestory-classic-vision-model",
+   "sub_area": "vision.classification_detection",
+   "params_total": 23068839.5,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 631,
+   "license_tier": "C",
+   "variants": [
+    {
+     "record_id": "zhuzhu-studio/maplestory-classic-vision-model::original",
+     "repo": "zhuzhu-studio/maplestory-classic-vision-model",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.046,
+     "min_mem_gb": 0.85
+    }
+   ]
+  },
+  {
    "model_id": "dronefreak/visdrone-yolo26n",
    "sub_area": "vision.classification_detection",
    "params_total": 2527082.0,
@@ -133800,37 +134156,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 0.052,
      "min_mem_gb": 0.83
-    }
-   ]
-  },
-  {
-   "model_id": "timm/eva_large_patch14_196.in22k_ft_in1k",
-   "sub_area": "vision.classification_detection",
-   "params_total": 304142312.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 516,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "timm/eva_large_patch14_196.in22k_ft_in1k::f32",
-     "repo": "timm/eva_large_patch14_196.in22k_ft_in1k",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 1.217,
-     "min_mem_gb": 2.02
-    },
-    {
-     "record_id": "timm/eva_large_patch14_196.in22k_ft_in1k::torch-int8-dynamic",
-     "repo": "timm/eva_large_patch14_196.in22k_ft_in1k",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 1.217,
-     "min_mem_gb": 1.1
     }
    ]
   },

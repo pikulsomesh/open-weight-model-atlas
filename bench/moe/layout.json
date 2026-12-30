@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T00:04:22Z",
+ "generated_at": "2026-12-30T15:04:34Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -195,6 +195,41 @@
     [
      "blk.1.ple_key.weight",
      33554432
+    ]
+   ]
+  },
+  {
+   "model_id": "Blackfrost-AI/CYBER-FROST-3.8-122726",
+   "status": "ok",
+   "repo": "Zapdev-Labs/CYBER-FROST-3.8-122726-GGUF",
+   "revision": "4598de404df702e999d6cb681b5100c2a7cdf0bd",
+   "files": [
+    "Q4_K_M/CYBER-FROST-3.8-122726-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 85860701696,
+   "expert_bytes": 82051072000,
+   "other_bytes": 3809629696,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 49,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     675430400
+    ],
+    [
+     "output.weight",
+     675430400
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     23592960
+    ],
+    [
+     "blk.8.attn_qkv_gate.weight",
+     23592960
     ]
    ]
   },
@@ -4600,6 +4635,10 @@
    "status": "no 4-bit GGUF found"
   },
   {
+   "model_id": "inclusionAI/LLaDA3.0-Air-Preview",
+   "status": "no 4-bit GGUF found"
+  },
+  {
    "model_id": "inclusionAI/Ling-2.6-flash",
    "status": "ok",
    "repo": "ssweens/Ling-2.6-flash-GGUF-YMMV",
@@ -6591,7 +6630,38 @@
   },
   {
    "model_id": "openbmb/MiniCPM5-15B-A2.5B-SFT",
-   "status": "no 4-bit GGUF found"
+   "status": "ok",
+   "repo": "ggufvault/MiniCPM5-15B-A2.5B-SFT-i1-GGUF",
+   "revision": "0d0f58485c89dbf6e6eca3d282f05e098d386e6f",
+   "files": [
+    "MiniCPM5-15B-A2.5B-SFT.i1-IQ4_XS.gguf"
+   ],
+   "quant": "IQ4_XS",
+   "arch": "minicpm5_moe",
+   "file_bytes": 8292765632,
+   "expert_bytes": 7219445760,
+   "other_bytes": 1073319872,
+   "expert_count": 160,
+   "expert_used": 16,
+   "layers": 28,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     284098560
+    ],
+    [
+     "output.weight",
+     284098560
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     8912896
+    ],
+    [
+     "blk.0.ffn_gate.weight",
+     8912896
+    ]
+   ]
   },
   {
    "model_id": "orcarouter/Flint-v1.1-abliterated",
