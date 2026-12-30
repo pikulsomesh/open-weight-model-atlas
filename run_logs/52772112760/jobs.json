@@ -1,0 +1,135 @@
+[
+ {
+  "id": 163339280522,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-30T14:39:48Z",
+  "completed_at": "2026-12-30T14:40:00Z"
+ },
+ {
+  "id": 163339455265,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-30T14:40:07Z",
+  "completed_at": "2026-12-30T14:46:07Z"
+ },
+ {
+  "id": 163343170074,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-30T14:46:10Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343170092,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-30T14:46:09Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343412368,
+  "name": "speed / cat0 llm 4 models from SimeronAI/Marlin-4B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-30T14:46:33Z",
+  "completed_at": "2026-12-30T15:01:26Z"
+ },
+ {
+  "id": 163343412566,
+  "name": "speed / cat1 tts 2 models from bgub/pokka (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-30T14:46:33Z",
+  "completed_at": "2026-12-30T14:47:45Z"
+ },
+ {
+  "id": 163343412624,
+  "name": "speed / cat2 vision 1 models from zhuzhu-studio/maplestory-classic-vision-model (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-30T14:46:33Z",
+  "completed_at": "2026-12-30T14:47:38Z"
+ },
+ {
+  "id": 163343414904,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:31Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343415039,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:31Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343415374,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:31Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343415939,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:31Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343416240,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:31Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343416797,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:31Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343421114,
+  "name": "quality / data ${{ matrix.kind }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:32Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343421880,
+  "name": "quality / ${{ matrix.task }} ${{ matrix.name }}",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:32Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163343424643,
+  "name": "quality / collect",
+  "conclusion": "skipped",
+  "started_at": "2026-12-30T14:46:32Z",
+  "completed_at": "2026-12-30T14:46:31Z"
+ },
+ {
+  "id": 163352445446,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-30T15:01:29Z",
+  "completed_at": "2026-12-30T15:01:43Z"
+ },
+ {
+  "id": 163352651913,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-30T15:02:05Z",
+  "completed_at": "2026-12-30T15:05:02Z"
+ },
+ {
+  "id": 163354697174,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-30T15:05:11Z",
+  "completed_at": "2026-12-30T15:05:26Z"
+ }
+]
