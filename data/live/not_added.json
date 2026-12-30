@@ -146,6 +146,13 @@
   "reason": "feature-extraction model without text-embedding signals",
   "had_override": false
  },
+ "empero-ai/mesa-p1": {
+  "first_tried": "2026-12-30",
+  "last_tried": "2026-12-30",
+  "tries": 1,
+  "reason": "feature-extraction model without text-embedding signals",
+  "had_override": false
+ },
  "fishaudio/realtime1-mini-atd": {
   "first_tried": "2026-12-23",
   "last_tried": "2026-12-23",
