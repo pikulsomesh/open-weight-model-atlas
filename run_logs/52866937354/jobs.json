@@ -1,0 +1,114 @@
+[
+ {
+  "id": 163662442076,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2026-12-31T00:02:17Z",
+  "completed_at": "2026-12-31T00:02:30Z"
+ },
+ {
+  "id": 163662591485,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2026-12-31T00:02:39Z",
+  "completed_at": "2026-12-31T00:08:15Z"
+ },
+ {
+  "id": 163665349831,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2026-12-31T00:08:17Z",
+  "completed_at": "2026-12-31T00:08:33Z"
+ },
+ {
+  "id": 163665352111,
+  "name": "quality",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:15Z",
+  "completed_at": "2026-12-31T00:08:15Z"
+ },
+ {
+  "id": 163665496959,
+  "name": "speed / cat0 llm 1 models from ecogpt/humanizer-mini-9b (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2026-12-31T00:08:35Z",
+  "completed_at": "2026-12-31T00:17:49Z"
+ },
+ {
+  "id": 163665499098,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163665499450,
+  "name": "speed / cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163665499454,
+  "name": "speed / cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163665499661,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163665499672,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163665499978,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163665500045,
+  "name": "speed / cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ ((matrix.variants && format('[{0}] ', matrix.variants)) || '') }}(${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163665500112,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2026-12-31T00:08:34Z",
+  "completed_at": "2026-12-31T00:08:34Z"
+ },
+ {
+  "id": 163669874547,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2026-12-31T00:17:52Z",
+  "completed_at": "2026-12-31T00:18:04Z"
+ },
+ {
+  "id": 163669987789,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2026-12-31T00:18:10Z",
+  "completed_at": "2026-12-31T00:21:03Z"
+ },
+ {
+  "id": 163671407693,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2026-12-31T00:21:21Z",
+  "completed_at": "2026-12-31T00:21:33Z"
+ }
+]
