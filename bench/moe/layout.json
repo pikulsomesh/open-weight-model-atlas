@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:04:34Z",
+ "generated_at": "2026-12-31T00:20:35Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -300,6 +300,46 @@
     [
      "blk.4.attn_qkv_gate.weight",
      20643840
+    ]
+   ]
+  },
+  {
+   "model_id": "Blackfrost-Research/MiniCPM-o-5_5-DERISKED",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Blackfrost-Research/NemoChonk-Nano-95B-A7B-Preview-Derisked",
+   "status": "ok",
+   "repo": "Simplepotat/NemoChonk-Nano-95B-A7B-Preview-Derisked-GGUF",
+   "revision": "1187f1eb354e5d1e852b6ff2c922eed2fd9b29f1",
+   "files": [
+    "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-Derisked-UD-Q4_K_XL-00001-of-00002.gguf",
+    "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-Derisked-UD-Q4_K_XL-00002-of-00002.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "nemochonk",
+   "file_bytes": 53382845312,
+   "expert_bytes": 47915728896,
+   "other_bytes": 5467116416,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     855638016
+    ],
+    [
+     "output.weight",
+     855638016
+    ],
+    [
+     "blk.39.ffn_up.weight",
+     40108032
+    ],
+    [
+     "blk.39.ffn_down.weight",
+     40108032
     ]
    ]
   },
