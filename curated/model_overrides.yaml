@@ -618,3 +618,87 @@ overrides:
     set: {sub_area: retrieval.embeddings}
     reason: "Text or image-text embedding model (Hub tag sentence-similarity); set by hand because its name does not match the text-embedding hint check (2026-12-26)"
     source: https://huggingface.co/Mike0307/text2vec-base-chinese-rag
+  - model_id: nvidia/stt_en_conformer_ctc_large
+    set: {params_total: 120000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 120 million parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_en_conformer_ctc_large
+  - model_id: nvidia/stt_en_fastconformer_transducer_large
+    set: {params_total: 114000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 114M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_en_fastconformer_transducer_large
+  - model_id: nvidia/stt_en_fastconformer_transducer_xxlarge
+    set: {params_total: 1200000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 1.2B parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_en_fastconformer_transducer_xxlarge
+  - model_id: nvidia/stt_en_fastconformer_ctc_large
+    set: {params_total: 115000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 115M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_en_fastconformer_ctc_large
+  - model_id: nvidia/stt_en_fastconformer_hybrid_large_streaming_multi
+    set: {params_total: 114000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 114M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_en_fastconformer_hybrid_large_streaming_multi
+  - model_id: nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0
+    set: {params_total: 115000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 115M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0
+  - model_id: nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0
+    set: {params_total: 115000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 115M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0
+  - model_id: nvidia/stt_kk_ru_fastconformer_hybrid_large
+    set: {params_total: 115000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 115M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_kk_ru_fastconformer_hybrid_large
+  - model_id: nvidia/stt_ru_conformer_transducer_large
+    set: {params_total: 120000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 120 million parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_ru_conformer_transducer_large
+  - model_id: nvidia/stt_ru_fastconformer_hybrid_large_pc
+    set: {params_total: 115000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: around 115M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/stt_ru_fastconformer_hybrid_large_pc
+  - model_id: nvidia/tts_en_fastpitch
+    set: {params_total: 45000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 45M parameters (2026-12-31)"
+    source: https://huggingface.co/nvidia/tts_en_fastpitch
+  - model_id: reazon-research/reazonspeech-nemo-v2
+    set: {params_total: 619000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: total parameter count 619M (2026-12-31)"
+    source: https://huggingface.co/reazon-research/reazonspeech-nemo-v2
+  - model_id: typhoon-ai/typhoon-asr-realtime
+    set: {params_total: 114000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 114M parameters (2026-12-31)"
+    source: https://huggingface.co/typhoon-ai/typhoon-asr-realtime
+  - model_id: nectec/Pathumma-stt-th-fastconformer-rnnt-large
+    set: {params_total: 114000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 114M parameters (2026-12-31)"
+    source: https://huggingface.co/nectec/Pathumma-stt-th-fastconformer-rnnt-large
+  - model_id: KlangAI/pianissimo-sv
+    set: {params_total: 600000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 600-million-parameter fine-tune of Parakeet v3 (2026-12-31)"
+    source: https://huggingface.co/KlangAI/pianissimo-sv
+  - model_id: ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large
+    set: {params_total: 120000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 120M parameters (2026-12-31)"
+    source: https://huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large
+  - model_id: ai4bharat/indicconformer_stt_te_hybrid_ctc_rnnt_large
+    set: {params_total: 120000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 120M parameters (2026-12-31)"
+    source: https://huggingface.co/ai4bharat/indicconformer_stt_te_hybrid_ctc_rnnt_large
+  - model_id: primeline/parakeet-primeline
+    set: {params_total: 600000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 600 million parameters (2026-12-31)"
+    source: https://huggingface.co/primeline/parakeet-primeline
+  - model_id: Reza2kn/Shenava-Koochik-v1.0
+    set: {params_total: 114000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 114M parameters (2026-12-31)"
+    source: https://huggingface.co/Reza2kn/Shenava-Koochik-v1.0
+  - model_id: prathoshap/sushrota-sanskrit-asr
+    set: {params_total: 129000000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: about 129M parameters, given for the base model it fine-tunes (2026-12-31)"
+    source: https://huggingface.co/prathoshap/sushrota-sanskrit-asr
+  - model_id: mohammed/fastconformer-quran-ar
+    set: {params_total: 114600000}
+    reason: "No parameter count or readable weight files on the Hub, so the build left it out (unknown size). Model card: 114.6M parameters (2026-12-31)"
+    source: https://huggingface.co/mohammed/fastconformer-quran-ar
