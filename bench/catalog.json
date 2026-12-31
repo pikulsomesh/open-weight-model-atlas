@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T00:19:40Z",
+ "generated_at": "2026-12-31T15:08:06Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -118075,6 +118075,67 @@
    ]
   },
   {
+   "model_id": "AxiomModels/Axiom-1B-Search-8K",
+   "sub_area": "text.chat",
+   "params_total": 997545984.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 153,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "AxiomModels/Axiom-1B-Search-8K::f16",
+     "repo": "AxiomModels/Axiom-1B-Search-8K",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f16",
+     "quant_method": "none",
+     "disk_gb": 1.995,
+     "min_mem_gb": 2.67
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B-Search-8K::gguf-q8_0",
+     "repo": "AxiomModels/Axiom-1B-Search-8K",
+     "file": "axiom-1b-search-8k-q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 1.061,
+     "min_mem_gb": 1.74
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B-Search-8K::gguf-q6_k",
+     "repo": "AxiomModels/Axiom-1B-Search-8K",
+     "file": "axiom-1b-search-8k-q6_k.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.877,
+     "min_mem_gb": 1.55
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B-Search-8K::gguf-q5_k_m",
+     "repo": "AxiomModels/Axiom-1B-Search-8K",
+     "file": "axiom-1b-search-8k-q5_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.748,
+     "min_mem_gb": 1.42
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B-Search-8K::gguf-q4_k_m",
+     "repo": "AxiomModels/Axiom-1B-Search-8K",
+     "file": "axiom-1b-search-8k-q4_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.655,
+     "min_mem_gb": 1.33
+    }
+   ]
+  },
+  {
    "model_id": "ZeroXClem/Qwen2.5-7B-HomerCreative-Mix",
    "sub_area": "text.chat",
    "params_total": 7615616512.0,
@@ -118182,6 +118243,67 @@
      "quant_method": "gguf",
      "disk_gb": 1.904,
      "min_mem_gb": 2.64
+    }
+   ]
+  },
+  {
+   "model_id": "AxiomModels/Axiom-1B",
+   "sub_area": "text.chat",
+   "params_total": 997545984.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 150,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "AxiomModels/Axiom-1B::f16",
+     "repo": "AxiomModels/Axiom-1B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f16",
+     "quant_method": "none",
+     "disk_gb": 1.995,
+     "min_mem_gb": 2.67
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B::gguf-q8_0",
+     "repo": "AxiomModels/Axiom-1B",
+     "file": "axiom-1b-q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 1.061,
+     "min_mem_gb": 1.74
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B::gguf-q6_k",
+     "repo": "AxiomModels/Axiom-1B",
+     "file": "axiom-1b-q6_k.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.877,
+     "min_mem_gb": 1.55
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B::gguf-q5_k_m",
+     "repo": "AxiomModels/Axiom-1B",
+     "file": "axiom-1b-q5_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.748,
+     "min_mem_gb": 1.42
+    },
+    {
+     "record_id": "AxiomModels/Axiom-1B::gguf-q4_k_m",
+     "repo": "AxiomModels/Axiom-1B",
+     "file": "axiom-1b-q4_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.655,
+     "min_mem_gb": 1.33
     }
    ]
   },
@@ -118354,6 +118476,27 @@
      "quant_method": "gguf",
      "disk_gb": 2.948,
      "min_mem_gb": 3.99
+    }
+   ]
+  },
+  {
+   "model_id": "luka0x12/Lyra-2-453M-Instruct",
+   "sub_area": "text.chat",
+   "params_total": 452951808.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 137,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "luka0x12/Lyra-2-453M-Instruct::bf16",
+     "repo": "luka0x12/Lyra-2-453M-Instruct",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.906,
+     "min_mem_gb": null
     }
    ]
   },

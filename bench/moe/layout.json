@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T00:20:35Z",
+ "generated_at": "2026-12-31T15:09:05Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -305,6 +305,10 @@
   },
   {
    "model_id": "Blackfrost-Research/MiniCPM-o-5_5-DERISKED",
+   "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
    "status": "no 4-bit GGUF found"
   },
   {
@@ -918,6 +922,10 @@
      26738688
     ]
    ]
+  },
+  {
+   "model_id": "Honkware/Hy4.1-flash-exl3-3.0bpw",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "IFM/K2-Horizon-MoVA-36B-A4B",
