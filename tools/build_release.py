@@ -237,6 +237,14 @@ def release_schema(schema: dict) -> dict:
     return schema
 
 
+def without_earlier_counts(changelog: str) -> str:
+    """The changelog with its first table cut down to the counts of this version."""
+    head, sep, rest = changelog.partition("\n## ")
+    head = re.sub(r"^\| ([^|\n]+) \| [^|\n]+ \| ([^|\n]+) \| [^|\n]+ \|$", r"| \1 | \2 |", head, flags=re.M)
+    head = head.replace("| Count | After |\n|---|---:|---:|---:|", "| Count | This version |\n|---|---:|")
+    return head + sep + rest
+
+
 def citation_cff(snap: str, date: str, doi: str | None) -> str:
     return "\n".join([
         "cff-version: 1.2.0",
@@ -322,6 +330,8 @@ def build(snap: str, raw: Path | None, out: Path, release_date: str) -> dict:
             head, sep, tail = text.partition("## Reference changes")
             body, nxt, rest = tail.partition("\n## ")
             text = head + sep + re.sub(r" \(-?\d+(?:\.\d+)?(?:e-?\d+)?\)", "", body) + nxt + rest
+            if spec.get("counts_of_this_version_only"):
+                text = without_earlier_counts(text)
         (out / f).write_text(text)
     shutil.copy(ROOT / spec["raw_manifest"], out / "raw_manifest.tsv")
     extra_rows = ""
