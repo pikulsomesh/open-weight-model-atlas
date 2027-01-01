@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T15:09:05Z",
+ "generated_at": "2027-01-01T00:07:42Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -305,7 +305,38 @@
   },
   {
    "model_id": "Blackfrost-Research/MiniCPM-o-5_5-DERISKED",
-   "status": "no 4-bit GGUF found"
+   "status": "ok",
+   "repo": "mediaizy/MiniCPM-o-5_5-DERISKED-GGUF",
+   "revision": "b827cb25e4275592516c809a616d375e35d58d90",
+   "files": [
+    "MiniCPM-o-5_5-DERISKED-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166324096,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1662810496,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     416922240
+    ],
+    [
+     "token_embd.weight",
+     285889536
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
   },
   {
    "model_id": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
@@ -2792,6 +2823,10 @@
      24510464
     ]
    ]
+  },
+  {
+   "model_id": "StudioYebisu-ship-it/edama-petit-0.1-31b-a3b-novel-ja-abliterated",
+   "status": "no 4-bit GGUF found"
   },
   {
    "model_id": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -7466,6 +7501,42 @@
     [
      "blk.38.attn_qkv.weight",
      13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "synthetic0x/NemoChonk-Nano-95B-A7B-Heretic",
+   "status": "ok",
+   "repo": "cyphus309/NemoChonk-Nano-95B-A7B-Heretic-UD-Q4_K_XL-GGUF",
+   "revision": "56868059e5278c7f1f5c2398d05beb5f6ce712a2",
+   "files": [
+    "NemoChonk-Nano-95B-A7B-Heretic-UD-Q4_K_XL-00001-of-00002.gguf",
+    "NemoChonk-Nano-95B-A7B-Heretic-UD-Q4_K_XL-00002-of-00002.gguf"
+   ],
+   "quant": "UD-Q4_K_XL",
+   "arch": "nemochonk",
+   "file_bytes": 53382844864,
+   "expert_bytes": 47915728896,
+   "other_bytes": 5467115968,
+   "expert_count": 512,
+   "expert_used": 10,
+   "layers": 40,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     855638016
+    ],
+    [
+     "output.weight",
+     855638016
+    ],
+    [
+     "blk.39.ffn_up.weight",
+     40108032
+    ],
+    [
+     "blk.39.ffn_down.weight",
+     40108032
     ]
    ]
   },
