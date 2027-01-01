@@ -49,3 +49,4 @@ run_id,kind,trigger,started_at,finished_at,code_commit,result,outcome,reason,not
 52866937354,daily,schedule,2026-12-31T00:02:10Z,2026-12-31T00:21:34Z,bf20cdb1b2,success,published,,,66498,11,0,11,223,2026-12-31T00:21:00Z,e015a6d935
 52985208402,daily,schedule,2026-12-31T14:51:31Z,2026-12-31T15:09:54Z,e018d4f96c,success,published,,,64641,9,0,9,224,2026-12-31T15:09:31Z,66fb5ea356
 53058323847,daily,schedule,2026-12-31T23:53:57Z,2027-01-01T00:08:24Z,9c36c727c7,success,published,,,64523,34,0,32,227,2027-01-01T00:08:05Z,55817a3021
+53157687905,daily,schedule,2027-01-01T15:18:51Z,2027-01-01T15:19:18Z,a4bf8b2e77,success,not started,the weekly rebuild is due and will pick up the same models,,,,,,,,
