@@ -280,3 +280,12 @@ def test_zenodo_draft_is_reused_so_its_doi_stays(tmp_path):
 def test_zenodo_draft_stops_when_published_or_unclear(records):
     with pytest.raises(SystemExit):
         zenodo_draft.open_draft(FakeZenodo(records), "api", {"metadata": {"title": "Atlas s"}})
+
+
+@pytest.mark.parametrize("snap,spec", yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text()).items())
+def test_extra_tables_name_only_models_of_the_snapshot(snap, spec):
+    known = {r["model_id"] for r in build_release.load_snapshot(ROOT / spec["file"])["records"]}
+    for name, about in (spec.get("extras") or {}).items():
+        table = pd.read_csv((ROOT / spec["file"]).parent / name)
+        assert table["model_id"].is_unique and set(table["model_id"]) <= known, name
+        assert "\n" not in about, "the description is one row of a table in the README"

@@ -15,3 +15,7 @@
   patch: snapshots/fix-2026-12.2/pipeline.patch
   restore: release/restore/2026-12.2.json
   counts_of_this_version_only: true
+  extras:
+    safety_flags-2026-12.2.csv: >-
+      180 models flagged by name or hand list, not a safety evaluation. `rule`: R1 = refusals removed, R2 = made for
+      sexual content, R3 = hand-listed as uncensored or with adjustable safety; `scored`: 1 = has a PUBLISHED or MEASURED score
