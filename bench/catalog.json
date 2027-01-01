@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T15:08:06Z",
+ "generated_at": "2027-01-01T00:06:47Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -3587,6 +3587,27 @@
      "quant_method": "gguf",
      "disk_gb": 1.918,
      "min_mem_gb": 2.65
+    }
+   ]
+  },
+  {
+   "model_id": "nn-wang/Neo-Omni-v1-1226-2B",
+   "sub_area": "audio.understanding",
+   "params_total": 2914883456.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 130,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "nn-wang/Neo-Omni-v1-1226-2B::bf16",
+     "repo": "nn-wang/Neo-Omni-v1-1226-2B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 5.83,
+     "min_mem_gb": 7.0
     }
    ]
   },
@@ -31389,6 +31410,37 @@
    ]
   },
   {
+   "model_id": "mohammed/fastconformer-quran-ar",
+   "sub_area": "speech.asr",
+   "params_total": 114600000.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 7326,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "mohammed/fastconformer-quran-ar::original",
+     "repo": "mohammed/fastconformer-quran-ar",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": null,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "mohammed/fastconformer-quran-ar::torch-int8-dynamic",
+     "repo": "mohammed/fastconformer-quran-ar",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": null,
+     "min_mem_gb": 0.41
+    }
+   ]
+  },
+  {
    "model_id": "BuzzASR/persian",
    "sub_area": "speech.asr",
    "params_total": 1545548800.0,
@@ -32344,6 +32396,37 @@
    ]
   },
   {
+   "model_id": "nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0",
+   "sub_area": "speech.asr",
+   "params_total": 115000000.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 4320,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0::original",
+     "repo": "nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": null,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0::torch-int8-dynamic",
+     "repo": "nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": null,
+     "min_mem_gb": 0.41
+    }
+   ]
+  },
+  {
    "model_id": "alvanlii/whisper-small-cantonese",
    "sub_area": "speech.asr",
    "params_total": 241734912.0,
@@ -32890,6 +32973,37 @@
      "quant_method": "none",
      "disk_gb": 6.174,
      "min_mem_gb": 6.47
+    }
+   ]
+  },
+  {
+   "model_id": "nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0",
+   "sub_area": "speech.asr",
+   "params_total": 115000000.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 3350,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0::original",
+     "repo": "nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": null,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0::torch-int8-dynamic",
+     "repo": "nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": null,
+     "min_mem_gb": 0.41
     }
    ]
   },
@@ -33496,6 +33610,37 @@
    ]
   },
   {
+   "model_id": "nvidia/stt_kk_ru_fastconformer_hybrid_large",
+   "sub_area": "speech.asr",
+   "params_total": 115000000.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 2624,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "nvidia/stt_kk_ru_fastconformer_hybrid_large::original",
+     "repo": "nvidia/stt_kk_ru_fastconformer_hybrid_large",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": null,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "nvidia/stt_kk_ru_fastconformer_hybrid_large::torch-int8-dynamic",
+     "repo": "nvidia/stt_kk_ru_fastconformer_hybrid_large",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": null,
+     "min_mem_gb": 0.41
+    }
+   ]
+  },
+  {
    "model_id": "jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli",
    "sub_area": "speech.asr",
    "params_total": 631262296.5,
@@ -33762,120 +33907,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 3.056,
      "min_mem_gb": 1.06
-    }
-   ]
-  },
-  {
-   "model_id": "nyralabs/CrisperWhisper2.0_medium",
-   "sub_area": "speech.asr",
-   "params_total": 763890689.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 2391,
-   "license_tier": "D",
-   "variants": [
-    {
-     "record_id": "nyralabs/CrisperWhisper2.0_medium::bf16",
-     "repo": "nyralabs/CrisperWhisper2.0_medium",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "bf16",
-     "quant_method": "none",
-     "disk_gb": 1.528,
-     "min_mem_gb": 1.83
-    },
-    {
-     "record_id": "nyralabs/CrisperWhisper2.0_medium::torch-int8-dynamic",
-     "repo": "nyralabs/CrisperWhisper2.0_medium",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 1.528,
-     "min_mem_gb": 1.06
-    }
-   ]
-  },
-  {
-   "model_id": "FireRedTeam/FireRedASR2-AED",
-   "sub_area": "speech.asr",
-   "params_total": 2365779253.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "2-4b",
-   "hf_downloads": 2366,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "FireRedTeam/FireRedASR2-AED::original",
-     "repo": "FireRedTeam/FireRedASR2-AED",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 4.732,
-     "min_mem_gb": 5.03
-    }
-   ]
-  },
-  {
-   "model_id": "Trelis/tara",
-   "sub_area": "speech.asr",
-   "params_total": 1543539200.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "1-2b",
-   "hf_downloads": 2364,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "Trelis/tara::bf16",
-     "repo": "Trelis/tara",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "bf16",
-     "quant_method": "none",
-     "disk_gb": 3.087,
-     "min_mem_gb": 3.39
-    },
-    {
-     "record_id": "Trelis/tara::torch-int8-dynamic",
-     "repo": "Trelis/tara",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 3.087,
-     "min_mem_gb": 1.84
-    }
-   ]
-  },
-  {
-   "model_id": "nvidia/parakeet-rnnt-1.1b",
-   "sub_area": "speech.asr",
-   "params_total": 1070518785.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "1-2b",
-   "hf_downloads": 2335,
-   "license_tier": "B",
-   "variants": [
-    {
-     "record_id": "nvidia/parakeet-rnnt-1.1b::f32",
-     "repo": "nvidia/parakeet-rnnt-1.1b",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 4.282,
-     "min_mem_gb": 4.58
-    },
-    {
-     "record_id": "nvidia/parakeet-rnnt-1.1b::torch-int8-dynamic",
-     "repo": "nvidia/parakeet-rnnt-1.1b",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 4.282,
-     "min_mem_gb": 1.37
     }
    ]
   },
@@ -113532,6 +113563,27 @@
    ]
   },
   {
+   "model_id": "oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR",
+   "sub_area": "text.chat",
+   "params_total": 1913998464.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 585,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR::i32",
+     "repo": "oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "i32",
+     "quant_method": "none",
+     "disk_gb": 6.607,
+     "min_mem_gb": 7.32
+    }
+   ]
+  },
+  {
    "model_id": "ytu-ce-cosmos/turkish-gpt2-large-750m-instruct-v0.1",
    "sub_area": "text.chat",
    "params_total": 774031360.0,
@@ -115752,6 +115804,27 @@
      "quant_method": "none",
      "disk_gb": 1.193,
      "min_mem_gb": 2.16
+    }
+   ]
+  },
+  {
+   "model_id": "Quazim0t0/Oz-MoE-v1",
+   "sub_area": "text.chat",
+   "params_total": 134134913.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 303,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "Quazim0t0/Oz-MoE-v1::f32",
+     "repo": "Quazim0t0/Oz-MoE-v1",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.537,
+     "min_mem_gb": 1.1
     }
    ]
   },
@@ -120112,6 +120185,27 @@
    ]
   },
   {
+   "model_id": "SupraLabs/Supra2.7-Nano",
+   "sub_area": "text.chat",
+   "params_total": 498512.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 0,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "SupraLabs/Supra2.7-Nano::f32",
+     "repo": "SupraLabs/Supra2.7-Nano",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.002,
+     "min_mem_gb": null
+    }
+   ]
+  },
+  {
    "model_id": "stabilityai/stable-video-diffusion-img2vid-xt",
    "sub_area": "video.i2v",
    "params_total": 2254592509.0,
@@ -120465,6 +120559,27 @@
      "quant_method": "none",
      "disk_gb": 4.361,
      "min_mem_gb": 6.36
+    }
+   ]
+  },
+  {
+   "model_id": "t8star/Vidu-S3-Comfy",
+   "sub_area": "video.i2v",
+   "params_total": 401028344.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 893,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "t8star/Vidu-S3-Comfy::original",
+     "repo": "t8star/Vidu-S3-Comfy",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.802,
+     "min_mem_gb": 2.8
     }
    ]
   },
@@ -133574,6 +133689,27 @@
    ]
   },
   {
+   "model_id": "LibreYOLO/LibreYOLO26n",
+   "sub_area": "vision.classification_detection",
+   "params_total": 6912324.5,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 639,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "LibreYOLO/LibreYOLO26n::original",
+     "repo": "LibreYOLO/LibreYOLO26n",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.014,
+     "min_mem_gb": 0.81
+    }
+   ]
+  },
+  {
    "model_id": "animetimm/convnextv2_huge.dbv4-full",
    "sub_area": "vision.classification_detection",
    "params_total": 692617532.0,
@@ -134309,37 +134445,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 0.172,
      "min_mem_gb": 0.84
-    }
-   ]
-  },
-  {
-   "model_id": "dronefreak/visdrone-yolov8m",
-   "sub_area": "vision.classification_detection",
-   "params_total": 25895809.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 516,
-   "license_tier": "C",
-   "variants": [
-    {
-     "record_id": "dronefreak/visdrone-yolov8m::f16",
-     "repo": "dronefreak/visdrone-yolov8m",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f16",
-     "quant_method": "none",
-     "disk_gb": 0.052,
-     "min_mem_gb": 0.85
-    },
-    {
-     "record_id": "dronefreak/visdrone-yolov8m::torch-int8-dynamic",
-     "repo": "dronefreak/visdrone-yolov8m",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.052,
-     "min_mem_gb": 0.83
     }
    ]
   },
