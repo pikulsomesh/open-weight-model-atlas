@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from tools import build_release  # noqa: E402
+from tools import build_release, zenodo_draft  # noqa: E402
 from tools.redistribution import blank_report, leaks, load_sources, redact  # noqa: E402
 
 SOURCES = {"sources": [
@@ -218,3 +218,65 @@ def test_license_scan_goes_out_without_quoted_texts():
     out = build_release.scan_fields((ROOT / build_release.LICENSE_SCAN).read_bytes())
     rows = [json.loads(x) for x in gzip.decompress(out).splitlines()]
     assert len(rows) > 5000 and set().union(*rows) == {"model_id", "license", "license_name", "base_model"}
+
+
+def test_packaged_changelog_shows_only_this_versions_counts():
+    repo = (ROOT / "snapshots" / "2026-12.2" / "CHANGELOG.md").read_text()
+    out = build_release.without_earlier_counts(repo)
+    assert "| models | 5,127 |\n" in out and "| records (all files) | 16,691 |\n" in out
+    assert "5,225" not in out and "16,965" not in out and "| Before | After | Change |" not in out
+    assert out.split("\n## ")[1:] == repo.split("\n## ")[1:]
+    spec = yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text())["2026-12.2"]
+    assert spec["counts_of_this_version_only"] is True
+
+
+class FakeZenodo:
+    """Enough of the deposit API to run tools/zenodo_draft.py; any other call fails the test."""
+
+    def __init__(self, records):
+        self.records, self.posts, self.files = records, 0, {"old.txt": b"x", "a.txt": b"before"}
+
+    def _answer(self, body):
+        return type("R", (), {"json": lambda self: body, "raise_for_status": lambda self: None})()
+
+    def get(self, url, params=None, timeout=None):
+        if url.endswith("/files"):
+            return self._answer([{"id": n, "filename": n} for n in self.files])
+        return self._answer(self.records if params else next(r for r in self.records if url.endswith(f"/{r['id']}")))
+
+    def post(self, url, json, timeout=None):
+        assert url == "api"
+        self.posts += 1
+        self.records.append(deposit(len(self.records) + 1, json["metadata"]["title"]))
+        return self._answer(self.records[-1])
+
+    def delete(self, url, timeout=None):
+        del self.files[url.rsplit("/", 1)[1]]
+        return self._answer(None)
+
+    def put(self, url, data, timeout=None):
+        assert url.startswith("bucket/")
+        self.files[url.split("/")[1]] = data
+        return self._answer({"checksum": "md5:" + hashlib.md5(data).hexdigest()})
+
+
+def deposit(i, title, submitted=False):
+    return {"id": i, "title": title, "submitted": submitted, "links": {"bucket": "bucket"},
+            "metadata": {"title": title, "prereserve_doi": {"doi": f"10.5281/zenodo.{i}"}}}
+
+
+def test_zenodo_draft_is_reused_so_its_doi_stays(tmp_path):
+    meta = {"metadata": {"title": "Atlas s"}}
+    z = FakeZenodo([deposit(1, "Another paper", submitted=True)])
+    first = zenodo_draft.open_draft(z, "api", meta)
+    again = zenodo_draft.open_draft(z, "api", meta)
+    assert z.posts == 1 and first["metadata"]["prereserve_doi"] == again["metadata"]["prereserve_doi"]
+    (tmp_path / "a.txt").write_bytes(b"after")
+    zenodo_draft.fill_draft(z, "api", again, tmp_path)
+    assert z.files == {"a.txt": b"after"}
+
+
+@pytest.mark.parametrize("records", [[deposit(1, "Atlas s", submitted=True)], [deposit(1, "Atlas s"), deposit(2, "Atlas s")]])
+def test_zenodo_draft_stops_when_published_or_unclear(records):
+    with pytest.raises(SystemExit):
+        zenodo_draft.open_draft(FakeZenodo(records), "api", {"metadata": {"title": "Atlas s"}})
