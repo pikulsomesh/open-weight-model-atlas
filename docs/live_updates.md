@@ -114,6 +114,8 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
   `WEEKLY_AUTOMERGE=false` makes every weekly PR wait.
 - A failed run, or data waiting for review, opens an issue assigned to the repository owner ("Daily
   atlas update needs attention" or "Weekly atlas rebuild needs attention"). The next good run closes it.
+- A measurement job that fails or loses its machine does not fail the update: the run goes on without its rows,
+  the job stays red in the run, and the changelog counts the models that got a result.
 - `.github/workflows/atlas-watchdog.yml` runs four times a day. It starts the weekly rebuild if none
   has started 5 hours after its slot, starts a live run if none ran for 30 hours, and opens an issue
   if no update has reached main for more than 3 days, or if `HF_TOKEN` or `TRAFFIC_TOKEN` is refused or

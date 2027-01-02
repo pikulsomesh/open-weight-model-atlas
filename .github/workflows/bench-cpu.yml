@@ -262,6 +262,7 @@ jobs:
     name: cat0 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 345
+    continue-on-error: ${{ inputs.called == true }}   # in an atlas update, one lost machine must not fail the whole run
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -298,6 +299,7 @@ jobs:
     name: cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 345
+    continue-on-error: ${{ inputs.called == true }}   # in an atlas update, one lost machine must not fail the whole run
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -334,6 +336,7 @@ jobs:
     name: cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 345
+    continue-on-error: ${{ inputs.called == true }}   # in an atlas update, one lost machine must not fail the whole run
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -370,6 +373,7 @@ jobs:
     name: cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 345
+    continue-on-error: ${{ inputs.called == true }}   # in an atlas update, one lost machine must not fail the whole run
     strategy:
       fail-fast: false
       max-parallel: 3
