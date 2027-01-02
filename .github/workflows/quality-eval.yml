@@ -107,6 +107,7 @@ jobs:
     name: ${{ matrix.task }} ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ matrix.timeout }}
+    continue-on-error: ${{ inputs.called == true }}   # in an atlas update, one lost machine must not fail the whole run
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
