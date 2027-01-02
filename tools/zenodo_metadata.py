@@ -23,7 +23,8 @@ description = (
 print(json.dumps({"metadata": {
     "upload_type": "dataset",
     "title": f"Open-Weight Model Atlas, snapshot {a.snapshot}",
-    "creators": [{"name": "Mohapatra, Somesh", "affiliation": "Independent Researcher"}],
+    "creators": [{"name": "Mohapatra, Somesh", "affiliation": "Independent Researcher",
+                  "orcid": "0000-0001-9498-3834"}],
     "description": description,
     "access_right": "open",
     "license": "cc-by-4.0",
@@ -34,5 +35,6 @@ print(json.dumps({"metadata": {
         {"identifier": "https://pikulsomesh.github.io/open-weight-model-atlas/",
          "relation": "isDocumentedBy", "scheme": "url"}],
     "version": a.snapshot,
+    "language": "eng",
     "prereserve_doi": True,
 }}))

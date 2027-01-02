@@ -6,14 +6,16 @@ authors:
   - family-names: Mohapatra
     given-names: Somesh
     affiliation: Independent Researcher
+    orcid: "https://orcid.org/0000-0001-9498-3834"
 repository-code: "https://github.com/pikulsomesh/open-weight-model-atlas"
 url: "https://pikulsomesh.github.io/open-weight-model-atlas/"
 license: CC-BY-4.0
 version: "2026-12.2"
+date-released: 2027-01-02
 keywords:
   - open-weight models
   - edge AI
   - model catalog
   - licenses
   - benchmarks
-# The DOI is added here once a snapshot is published on Zenodo.
+doi: 10.5281/zenodo.25891124   # of the version above

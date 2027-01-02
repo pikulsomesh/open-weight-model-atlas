@@ -51,6 +51,10 @@ replace:
   - ['\| \[changelog/\]\(changelog/\) \|[^\n]*\n', '']
   # The citation file names the author, so it is not in the copy.
   - ['Use "Cite this repository" on GitHub \(from \[CITATION\.cff\]\(CITATION\.cff\)\) and give', 'Citation details are withheld during review. Give']
+  # The published record and the ORCID iD lead to the author.
+  - ['\nSnapshot [0-9.-]+ is archived with a permanent DOI:[^\n]*\n', '']
+  - ['(?:https?://)?(?:doi\.org/)?10\.5281/zenodo\.25891124', 'withheld-for-review']
+  - ['(?:https?://orcid\.org/)?0000-0001-9498-3834', 'withheld-for-review']
   - ['https?://pikulsomesh\.github\.io/open-weight-model-atlas/?', '{site}/']
   - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/actions/runs/(\d+)', '{repo}#ci-run-\1']
   - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/(?:tree|blob|raw)/[^/\s"'')]+/', '{repo}/']
@@ -79,6 +83,8 @@ forbid:
   - '(?i)open-weight-model-atlas'
   - '(?i)somesh'
   - '(?i)mohapatra'
+  - 'zenodo\.25891124'
+  - '0000-0001-9498-3834'
   - 'ownatlas'
   - 'claude/project-thread'
   - '(?i)claude\.ai/code/(?:session|project)'

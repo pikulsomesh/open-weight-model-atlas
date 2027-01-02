@@ -16,7 +16,7 @@
   patch: snapshots/fix-2026-12.2/pipeline.patch
   restore: release/restore/2026-12.2.json
   counts_of_this_version_only: true
-  doi: 10.5281/zenodo.25891124
+  doi: 10.5281/zenodo.25891124   # published 2027-01-02; the release workflow refuses to change it
   extras:
     safety_flags-2026-12.2.csv: >-
       180 models flagged by name or hand list, not a safety evaluation. `rule`: R1 = refusals removed, R2 = made for
