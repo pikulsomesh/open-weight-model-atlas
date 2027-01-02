@@ -17,8 +17,36 @@ from pathlib import Path
 
 import requests
 import yaml
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 TOOLS = Path(__file__).resolve().parent
+
+
+def say(r) -> str:
+    """Status and Zenodo's own message, without titles: the log of a public repository is public."""
+    try:
+        text = str(r.json().get("message", "")) if isinstance(r.json(), dict) else ""
+    except ValueError:
+        text = " ".join(r.text.split())[:200]
+    return f"HTTP {r.status_code} {text}".strip()
+
+
+def check_access(session, api: str, doi: str | None) -> int:
+    """Read only: can this token see its account, and the draft that holds the reserved DOI?"""
+    r = session.get(api, params={"size": 100, "page": 1}, timeout=60)
+    ok = r.status_code == 200
+    print("token can list its own records:", f"yes, {len(r.json())} of them" if ok else say(r))
+    if doi:
+        number = doi.rsplit(".", 1)[1]
+        if ok:
+            print("the reserved draft is in that list:", "yes" if number in {str(d["id"]) for d in r.json()} else "no")
+        r = session.get(f"{api}/{number}", timeout=60)
+        ok = ok and r.status_code == 200
+        print("token can open the reserved draft:", "yes" if r.status_code == 200 else say(r))
+    if not ok:
+        print("::error::The Zenodo token cannot reach the draft; see the lines above")
+    return 0 if ok else 1
 
 
 def find_draft(session, api: str, title: str) -> dict | None:
@@ -75,20 +103,30 @@ def fill_draft(session, api: str, draft: dict, package: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--snapshot", required=True)
-    ap.add_argument("--package", type=Path, required=True)
+    ap.add_argument("--package", type=Path)
+    ap.add_argument("--check-access", action="store_true", help="only test the token; changes nothing")
     ap.add_argument("--host", default="zenodo.org", choices=["zenodo.org", "sandbox.zenodo.org"])
     a = ap.parse_args()
+    if not a.package and not a.check_access:
+        ap.error("--package is needed")
     token = os.environ.get("ZENODO_TOKEN")
     if not token:
         print("::error::The Zenodo token secret is missing")
         return 1
     session = requests.Session()
+    # Zenodo refused one good request with 403 and took it minutes later. POST is never repeated: it makes a draft.
+    session.mount("https://", HTTPAdapter(max_retries=Retry(
+        total=5, backoff_factor=4, status_forcelist=[403, 429, 502, 503, 504], raise_on_status=False,
+        allowed_methods=["GET", "PUT", "DELETE"])))
     session.headers["Authorization"] = f"Bearer {token}"
     api = f"https://{a.host}/api/deposit/depositions"
+    spec = yaml.safe_load((TOOLS.parent / "release" / "snapshots.yaml").read_text())[a.snapshot]
+    reserved = spec.get("doi") if a.host == "zenodo.org" else None
+    if a.check_access:
+        return check_access(session, api, reserved)
     run = [sys.executable, TOOLS / "zenodo_metadata.py", "--package", a.package, "--snapshot", a.snapshot]
     meta = json.loads(subprocess.run(run, check=True, capture_output=True, text=True).stdout)
-    spec = yaml.safe_load((TOOLS.parent / "release" / "snapshots.yaml").read_text())[a.snapshot]
-    draft = open_draft(session, api, meta, spec.get("doi") if a.host == "zenodo.org" else None)
+    draft = open_draft(session, api, meta, reserved)
     doi = draft["metadata"]["prereserve_doi"]["doi"]
     subprocess.run([sys.executable, TOOLS / "build_release.py", "--snapshot", a.snapshot, "--out", a.package,
                     "--set-doi", doi], check=True)
