@@ -1,21 +1,10 @@
-# License batch 16 (2026-12-26)
+# License batch 16 (2027-01-02)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `sshleifer/tiny-gpt2`
-
-- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (873,190 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (872,941 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (874,205 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -26,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mistralai/mistral-large-4-1t`
 
-- Representative repo: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B (764,192 downloads)
+- Representative repo: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B (836,528 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -65,10 +54,10 @@ This model is licensed under the [Mistral Ecosystem Open-Weight License](https:/
 *You must not use this model in a manner that infringes, misappropriates, or otherwise violates any third party’s rights, including intellectual property rights.*
 ```
 
-## Family `roneneldan/tinystories`
+## Family `sshleifer/tiny-gpt2`
 
-- Representative repo: https://huggingface.co/roneneldan/TinyStories-33M (469,157 downloads)
-- Other repos: roneneldan/TinyStories-1M
+- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (738,829 downloads)
+- Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -78,7 +67,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ideogram-ai/ideogram-4.6-dev-comfy`
 
-- Representative repo: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy (599,057 downloads)
+- Representative repo: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy (684,507 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -93,10 +82,65 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The model weights are under the [Ideogram 4.6 Non-Commercial](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL) license, the same as [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev). It allows non-commercial use, and commercial use if your total annual revenue (including affiliates) is under US$1M. Offering the model to others as an API or hosting service is not covered and needs a separate agreement with Ideogram. For commercial use beyond these terms or API deals, contact [sales@ideogram.ai](mailto:sales@ideogram.ai). The license also covers what you may do with generated images, so read it before you build on the model.
 ```
 
+## Family `roneneldan/tinystories`
+
+- Representative repo: https://huggingface.co/roneneldan/TinyStories-33M (470,694 downloads)
+- Other repos: roneneldan/TinyStories-1M
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `microsoft/trocr`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (301,991 downloads)
+- Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
+- HF license tags in family: (none), mit
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers-testing/stsb-bert-tiny-safetensors`
+
+- Representative repo: https://huggingface.co/sentence-transformers-testing/stsb-bert-tiny-safetensors (426,700 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/dreamshaper`
+
+- Representative repo: https://huggingface.co/Lykon/DreamShaper (409,306 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mesolitica/llama2-embedding`
+
+- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (389,127 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `huggingfacetb/smolvlm`
 
-- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct (233,886 downloads)
-- Other repos: HuggingFaceTB/SmolVLM-500M-Instruct, HuggingFaceTB/SmolVLM-Instruct, HuggingFaceTB/SmolVLM-256M-Base, HuggingFaceTB/SmolVLM-500M-Base, HuggingFaceTB/SmolVLM-Base, HuggingFaceTB/SmolVLM-Instruct-DPO
+- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct (210,755 downloads)
+- Other repos: HuggingFaceTB/SmolVLM-500M-Instruct, HuggingFaceTB/SmolVLM-Instruct, HuggingFaceTB/SmolVLM-Base, HuggingFaceTB/SmolVLM-256M-Base, HuggingFaceTB/SmolVLM-500M-Base, HuggingFaceTB/SmolVLM-Instruct-DPO
 - HF license tags in family: (none), apache-2.0
 - Current atlas tier (pre-audit): A, E
 - Card license_link: none
@@ -111,55 +155,4 @@ SmolVLM is built upon [SigLIP](https://huggingface.co/google/siglip-base-patch16
 
 We release the SmolVLM checkpoints under the Apache 2.0 license.
 ```
-
-## Family `microsoft/trocr`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (285,997 downloads)
-- Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
-- HF license tags in family: (none), mit
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sentence-transformers/msmarco-bert`
-
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (413,074 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `fremycompany/biolord-2023`
-
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (412,632 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-My own contributions for this model are covered by the MIT license.
-However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
-```
-
-## Family `lykon/dreamshaper`
-
-- Representative repo: https://huggingface.co/Lykon/DreamShaper (392,875 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

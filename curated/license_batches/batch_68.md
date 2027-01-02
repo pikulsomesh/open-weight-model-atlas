@@ -1,10 +1,10 @@
-# License batch 68 (2026-12-26)
+# License batch 68 (2027-01-02)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `metric-ai/armenian-text-embeddings-1`
+## Family `gronlp/gpt2-medium-italian-embeddings`
 
-- Representative repo: https://huggingface.co/Metric-AI/armenian-text-embeddings-1 (638 downloads)
+- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-italian-embeddings (809 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,68 +13,316 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `webbrain-one/webbrain-lingloop-2`
+## Family `mia-ailab/inkling-2-small-derisked-cyber-2.55bpw`
 
-- Representative repo: https://huggingface.co/webbrain-one/WebBrain-LingLoop-2-8B-A1.3B (632 downloads)
+- Representative repo: https://huggingface.co/Mia-AiLab/Inkling-2-Small-DERISKED-Cyber-2.55bpw (803 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-`inclusionAI/Ling-3.0-tiny` and `inclusionAI/Ling-3.0-flash-VL` are MIT. `antdigital-ai/LingDT-Decision-Fast-1.0` publishes no license file, so this merged release is marked `license: other`. Questions and benchmark requests: [github.com/webbrain-one](https://github.com/webbrain-one) and [webbrain.one](https://webbrain.one/).
-
-ʼʼʼbibtex
-@misc{lingloop2_2026,
-      title        = {WebBrain-LingLoop-2-8B-A1.3B},
-      author       = {WebBrain Team},
-      year         = {2026},
-      publisher    = {Hugging Face},
-      howpublished = {\url{https://huggingface.co/webbrain-one/WebBrain-LingLoop-2-8B-A1.3B}}
-}
-ʼʼʼ
+The base model, Inkling-2-Small by Thinking Machines Lab, is released under the Apache 2.0 license. The Derisked
+release is distributed under its own terms (see
+[Blackfrost-Research/Inkling-2-Small-Derisked](https://huggingface.co/Blackfrost-Research/Inkling-2-Small-Derisked)).
+This quantization is distributed under the same terms; recipients are responsible for complying with the upstream
+terms of Thinking Machines Lab and of the Blackfrost-Research release.
 ```
 
-## Family `spotlab/yolov8detection`
+## Family `sakanaai/longtail-tts`
 
-- Representative repo: https://huggingface.co/SpotLab/YOLOv8Detection (629 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `rufimelo/bert-large-portuguese-cased-sts`
-
-- Representative repo: https://huggingface.co/rufimelo/bert-large-portuguese-cased-sts (628 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `prahaladha/hima-asr`
-
-- Representative repo: https://huggingface.co/Prahaladha/hima-asr (626 downloads)
+- Representative repo: https://huggingface.co/SakanaAI/longtail-tts (784 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/Prahaladha/hima-asr/blob/main/NOTICE
+- Card license_link: https://huggingface.co/SakanaAI/longtail-tts/blob/main/LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/Prahaladha/hima-asr/blob/main/LICENSE
+Source: https://huggingface.co/SakanaAI/longtail-tts/blob/main/LICENSE
 
 ```text
+Sakana AI LongTail-TTS Non-Commercial License
+Version 1.0 (2026)
+
+Copyright (c) 2026 Sakana AI K.K. All rights reserved.
+
+By downloading, accessing, copying, modifying, redistributing, or otherwise
+using the Model (as defined below), you agree to be bound by the terms and
+conditions of this Sakana AI LongTail-TTS Non-Commercial License ("License").
+If you do not agree to all terms of this License, do not download, access, or
+use the Model.
+
+1. Definitions
+
+1.1 "Licensor" means Sakana AI K.K. (Sakana AI株式会社).
+
+1.2 "Model" means the LongTail-TTS model weights, parameters, configuration and
+tokenizer files, built-in `ref_audio` speaker embeddings, and standalone
+`ref_audio` speaker x-vector files (`ref_audio_xvector.safetensors` and
+`ref_audio_xvector_0.6b.safetensors`) made available by Licensor.
+
+1.3 "Derivative Model" means any modified or adapted version of the Model,
+including fine-tuned models, LoRA or other parameter-efficient adapters, and
+quantized, pruned, merged, or format-converted models.
+
+1.4 "Output" means any speech, audio waveform, acoustic tokens, embeddings, or
+other output generated by or derived from the Model or a Derivative Model.
+
+1.5 "Commercial Use" means any use that is primarily intended for or directed
+toward commercial advantage, monetary compensation, or business operations,
+including without limitation:
+  (a) commercial proofs-of-concept (PoCs), prototyping for commercialization,
+      or product or service development;
+  (b) internal business or operational use within a company or organization,
+      including workflow automation, productivity tools, internal systems, or
+      internal communications and training materials;
+  (c) commercial use of Output, including advertising, marketing, sales,
+      commissioned or client work, commercial games, applications, broadcasts,
+      or paid content;
+  (d) monetized content on YouTube, streaming services, social media, or any
+      other platform, including advertising revenue, sponsorships or paid
+      promotions, tips, donations, Super Chats, memberships, paywalls, and any
+      retroactive or subsequent monetization of previously non-monetized
+      content (excluding platform-placed ads on non-monetized channels where
+      neither you nor anyone acting on your behalf receives revenue);
+  (e) offering, hosting, or operating inference functionality of the Model or a
+      Derivative Model as an API, SaaS, web service, or hosted endpoint for
+      third parties, whether paid or free of charge; and
+  (f) training or fine-tuning models for commercial purposes.
+
+1.6 "Non-Commercial Purpose" means strictly personal, educational, academic
+research, or non-commercial basic research and technical evaluation uses that
+do not constitute Commercial Use.
+
+2. Scope and Commercial Licensing
+
+2.1 This License governs the Model (including model weights and `ref_audio`
+speaker assets), Derivative Models, and Output as set forth herein.
+
+2.2 Separate inference and evaluation source code in the `SakanaAI/longtail-tts`
+repository is distributed under the MIT License. Nothing in the MIT License
+grants any commercial rights to the Model, `ref_audio` speaker assets,
+Derivative Models, or Output.
+
+2.3 Commercial Licensing. This License grants no rights for Commercial Use.
+To request a commercial license, contact Sakana AI K.K. with a description of
+your intended use. Licensor considers requests on a case-by-case basis.
+Before making any Commercial Use of the Model, any Derivative Model, or any
+Output, you must enter into a separate written agreement with Licensor.
+Commercial Use is permitted only to the extent expressly authorized by that
+agreement.
+
+3. Grant of License (Permitted Uses)
+
+Subject to your full compliance with all terms, conditions, and restrictions of
+this License, Licensor grants you a non-exclusive, worldwide, non-transferable,
+non-sublicensable, royalty-free license, revocable as provided in Section 9,
+solely for Non-Commercial Purposes to:
+
+3.1 Permitted Non-Commercial Use. Use the Model for:
+  (a) Personal use, such as hobby projects and personal learning;
+  (b) Non-commercial educational use at accredited or non-profit educational
+      institutions (excluding commercial courses, paid training services, or
+      corporate internal training);
+  (c) Academic research, including publishing papers, preprints, benchmarks,
+      and giving academic presentations;
+  (d) Corporate basic (fundamental) research strictly limited to non-commercial
+      research purposes; and
+  (e) Corporate technical evaluation and benchmarking (such as comparing audio
+      quality, inference speed, or pronunciation accuracy), strictly limited to
+      non-commercial evaluation and excluding commercial PoCs, product
+      development, or internal business use.
+
+3.2 Fine-Tuning, LoRA, Quantization, and Format Conversion. Modify the Model
+itself strictly for Non-Commercial Purposes. Permitted modifications include
+fine-tuning, training LoRA or other adapters for the Model, quantization,
+pruning, and format conversion.
+
+3.3 Non-Commercial Use of Output. Generate, use, and publish Output strictly
+for Non-Commercial Purposes (such as hobby videos, personal non-monetized
+content, and academic demonstrations), subject to Sections 4 and 5.
+
+3.4 Conditional Redistribution and Publication of Derivative Models.
+Redistribute the Model or distribute, share, or publicly release Derivative
+Models strictly for Non-Commercial Purposes, subject to Section 4 and provided
+that you satisfy all of the following conditions:
+  (a) You distribute the Model or Derivative Model under this exact same
+      License;
+  (b) You include a complete copy of this License and all applicable
+      third-party notices (`NOTICE` / `THIRD_PARTY_NOTICES.md`);
+  (c) You prominently document and disclose all modifications made to the
+      Model; and
+  (d) You provide clear attribution as required under Section 5.1.
+
+  Each recipient of the Model or a Derivative Model automatically receives a
+  license directly from Licensor under the terms of this License.
+
+4. Prohibited Uses
+
+Notwithstanding anything to the contrary in this License, you shall not,
+directly or indirectly:
+
+4.1 Commercial Use. Engage in any Commercial Use of the Model, any Derivative
+Model, or any Output, including any activity listed in Section 1.5, unless
+expressly authorized by a separate written agreement under Section 2.3.
+
+4.2 API, SaaS, and Hosted Inference. Provide, host, or make available inference
+capabilities of the Model or any Derivative Model to third parties via an API,
+SaaS, web application, or hosted service, whether paid or free of charge.
+
+4.3 Impersonation, Fraud, and Misuse. Use the Model, any Derivative Model, or
+any Output to:
+  (a) impersonate any real person without authorization, or falsely suggest
+      that a real person spoke, approved, or endorsed a message;
+  (b) engage in or facilitate fraud, deception, phishing, disinformation,
+      defamation, harassment, infringement of third-party rights, or illegal
+      activity; or
+  (c) generate or distribute unlawful, harmful, or abusive content (including
+      credible threats, incitement to hatred or violence, self-harm
+      encouragement, or non-consensual sexually explicit or exploitative
+      material) or otherwise create a reasonably foreseeable risk of serious
+      physical, financial, or unlawful harm.
+
+  This Section 4.3 applies to all uses, whether or not harm occurs. It does
+  not prohibit bona fide, controlled, non-public safety evaluation or
+  synthetic-speech detection research conducted lawfully and without public
+  release of prohibited content.
+
+4.4 Development or Improvement of Other Models. Use the Model, any Derivative
+Model, or any Output to develop or improve any other model, even for
+non-commercial research. This includes using them to train or fine-tune another
+model, to transfer knowledge to it through distillation, or to generate
+synthetic data for its development or improvement. This restriction does not
+prevent modifications to the Model itself as permitted under Section 3.2.
+
+5. Attribution, Disclosure, and Permission for Public Release
+
+5.1 Credit. Whenever you publish or share Output, redistribute the Model or a
+Derivative Model, or publish or present research results using the Model, you
+must clearly credit the model name "LongTail-TTS" (by Sakana AI) (for example:
+"Generated with LongTail-TTS by Sakana AI").
+
+5.2 AI-Generated Speech Disclosure. Whenever you publish, distribute, or
+otherwise make Output available to others, you must clearly and conspicuously
+disclose that the audio is AI-generated (synthetically generated) speech.
+
+5.3 Blind Evaluations and Peer Review. During controlled, non-public blind
+evaluations (such as MOS or ABX tests), you need not identify the Model or
+label individual samples if evaluators are informed that AI-generated speech is
+included and Section 5.1 credit is given in any resulting publication. In
+confidential double-blind peer review where anonymization rules prohibit naming
+the Model or Licensor, Section 5.1 credit may be deferred until publication,
+provided Section 5.2 disclosure is still made to reviewers.
+
+5.4 Permission for Public Release. You may publicly release speech generated
+to replicate a specific individual's voice only if you have lawfully obtained
+prior permission from that individual or someone legally authorized to grant
+it. The permission must expressly cover both the use of the individual's voice
+to generate the speech and the intended public release of that speech.
+
+6. Ownership of Output
+
+Subject to applicable law, Licensor claims no ownership rights over the Output
+you generate. Use, publication, and distribution of Output under this License
+remain subject to the non-commercial use restrictions in Section 3, the
+prohibitions in Section 4, and the requirements in Section 5. Commercial Use
+of Output requires a separate written agreement under Section 2.3.
+
+7. Third-Party Components and Notices
+
+The Model incorporates or builds upon third-party models, software, and assets
+(including Qwen3-TTS under the Apache License 2.0 and speaker embeddings
+derived from a JVS corpus recording used with the author's permission). All
+third-party components remain subject to their respective original licenses and
+terms, as set forth in `NOTICE` / `THIRD_PARTY_NOTICES.md`. Nothing in this
+License reduces your obligations under any applicable third-party license.
+
+8. Disclaimer of Warranties and Limitation of Liability
+
+8.1 THE MODEL, DERIVATIVE MODELS, AND OUTPUT ARE PROVIDED "AS IS" AND "AS
+AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY,
+INCLUDING WITHOUT LIMITATION ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, ACCURACY, TITLE, OR NON-INFRINGEMENT.
+
+8.2 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+LICENSOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+PUNITIVE, OR CONSEQUENTIAL DAMAGES (INCLUDING LOSS OF DATA, PROFITS, OR
+BUSINESS INTERRUPTION) ARISING OUT OF OR IN CONNECTION WITH THIS LICENSE OR THE
+USE OR INABILITY TO USE THE MODEL, DERIVATIVE MODELS, OR OUTPUT, HOWEVER CAUSED
+AND UNDER ANY THEORY OF LIABILITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGES.
+
+8.3 User Responsibility. You are solely responsible for your use of the Model,
+any Derivative Model, and any Output, including ensuring compliance with all
+applicable laws, regulations, and third-party rights.
+
+9. Term and Termination
+
+9.1 This License is effective upon your first download, access, or use of the
+Model.
+
+9.2 Termination and Revocation. Your rights terminate immediately and
+automatically upon any material breach (including unauthorized Commercial Use,
+hosted API/SaaS use, unauthorized redistribution under Section 3.4, violation of
+Section 4.3, or failure to provide Section 5.2 disclosure). For any other
+breach, your rights terminate automatically if uncured within thirty (30)
+days after you become aware of it or receive notice. Licensor may also suspend
+or revoke this License upon any material or uncured breach, or as reasonably
+required for legal compliance, third-party rights claims, or serious safety
+risks.
+
+9.3 Upon termination, you must immediately cease all use and distribution of
+the Model, Derivative Models, and non-compliant Output, and delete or destroy
+all copies in your possession or control. Sections 4, 5, 6, 7, 8, 9, and 10
+shall survive termination.
+
+10. Governing Law and Jurisdiction
+
+This License shall be governed by and construed in accordance with the laws of
+Japan, without regard to its conflict-of-laws provisions. Any dispute arising
+out of or relating to this License shall be subject to the exclusive
+jurisdiction of the Tokyo District Court (東京地方裁判所) as the court of first
+instance.
+
+```
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/SakanaAI/longtail-tts/blob/main/NOTICE
+
+```text
+LongTail-TTS
+Copyright (c) 2026 Sakana AI
+
+This model incorporates or builds upon the following third-party components,
+which remain subject to their respective original licenses and terms:
+
+1. Qwen3-TTS (Qwen/Qwen3-TTS-12Hz-1.7B-Base)
+   https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base
+   Licensed under the Apache License, Version 2.0
+   (https://www.apache.org/licenses/LICENSE-2.0).
+
+2. JVS corpus (Japanese Versatile Speech corpus)
+   https://sites.google.com/site/shinnosuketakamichi/research-topics/jvs_corpus
+   The built-in `ref_audio` speaker embedding was created from a JVS corpus
+   recording with the author's permission. The JVS corpus audio data is
+   subject to its original non-commercial research and personal use terms.
+
+Changes to Qwen3-TTS by Sakana AI
+--------------------------------
+Sakana AI fine-tuned the base model on Japanese speech, configured it for
+the built-in `ref_audio` speaker, and tied full-width digit embeddings to
+their ASCII equivalents.
+
+Third-party license for Qwen3-TTS
+---------------------------------
+The following license applies to the original Qwen3-TTS components. See
+LICENSE for the terms governing LongTail-TTS.
 
                                  Apache License
                            Version 2.0, January 2004
@@ -280,248 +528,17 @@ Source: https://huggingface.co/Prahaladha/hima-asr/blob/main/LICENSE
 
 ```
 
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/Prahaladha/hima-asr/blob/main/NOTICE
-
-```text
-Hima checkpoints
-
-Copyright 2026 the Hima authors.
-
-What is ours is under the Apache License, Version 2.0 (see the file LICENSE): the code, the bridge,
-the vote layer, and the changes that our training made to the weights.
-
-These checkpoints start from two other models. Their terms stay in force for their parts.
-
-1. The ears start from the audio part of Qwen3-ASR-1.7B, which is under the Apache License, Version 2.0.
-   The weights were changed by further training.
-
-2. The writer starts from Gemma 3 270M. The weights were changed by further training.
-   Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
-   The writer part of every checkpoint here is a Model Derivative under those terms. If you use or pass on a
-   checkpoint, the use restrictions in Section 3.2 of those terms apply to you
-   (the Gemma Prohibited Use Policy: ai.google.dev/gemma/prohibited_use_policy).
-
-```
-
 ### Model card: License section (verbatim)
 
 ```text
-- **Hima-ASR's own parts** (projector, training changes, inference code): Apache 2.0, see `LICENSE`.
-- **Audio encoder**: initialised from Qwen3-ASR-1.7B, Apache 2.0.
-- **Text decoder**: initialised from Gemma 3 270M. Gemma is provided under and subject to the Gemma Terms of Use found at
-  [ai.google.dev/gemma/terms](https://ai.google.dev/gemma/terms), including its use restrictions. Hima-ASR is a Model Derivative of Gemma,
-  so any use or redistribution of Hima-ASR must follow those terms. See `NOTICE`.
+The [Sakana AI LongTail-TTS Non-Commercial License (Version 1.0)](https://huggingface.co/SakanaAI/longtail-tts/blob/main/LICENSE) applies to the **LongTail-TTS** model weights.
+
+The separate inference and evaluation codebase in [`SakanaAI/longtail-tts`](https://github.com/SakanaAI/longtail-tts) is licensed under the MIT License (excluding the bundled `ref_audio` x-vector files, which are governed by this non-commercial license). Using the MIT-licensed codebase does **not** grant any commercial rights to the model weights, `ref_audio` speaker assets, derivative models, or generated audio.
 ```
 
-## Family `taichuai/zdtaichu5.0`
+## Family `mo-thecreator/vit-facial-expression-recognition`
 
-- Representative repo: https://huggingface.co/TaichuAI/ZDTaichu5.0-9B (623 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/TaichuAI/ZDTaichu5.0-9B/blob/main/LICENSE
-
-```text
-NVIDIA Open Model License Agreement
-
-This NVIDIA Open Model License Agreement (the “Agreement”) is a legal agreement
-between the Legal Entity You represent, or if no entity is identified, You and
-NVIDIA Corporation and its Affiliates (“NVIDIA”) and governs Your use of the
-Models that NVIDIA provides to You under this Agreement. NVIDIA and You are
-each a “party” and collectively the “parties.”
-
-NVIDIA models released under this Agreement are intended to be used
-permissively and enable the further development of AI technologies. Subject to
-the terms of this Agreement, NVIDIA confirms that:
-
-- Models are commercially useable.
-- You are free to create and distribute Derivative Models.
-- NVIDIA does not claim ownership to any outputs generated using the Models or
-  Model Derivatives.
-
-By using, reproducing, modifying, distributing, performing or displaying any
-portion or element of the Model or Derivative Model, or otherwise accepting
-the terms of this Agreement, you agree to be bound by this Agreement.
-
-1. Definitions. The following definitions apply to this Agreement:
-
-1.1. “Derivative Model” means all (a) modifications to the Model, (b) works
-based on the Model, and (c) any other derivative works of the Model. An output
-is not a Derivative Model.
-
-1.2. “Legal Entity” means the union of the acting entity and all other entities
-that control, are controlled by, or are under common control with that entity.
-For the purposes of this definition, “control” means (a) the power, direct or
-indirect, to cause the direction or management of such entity, whether by
-contract or otherwise, or (b) ownership of fifty percent (50%) or more of the
-outstanding shares, or (c) beneficial ownership of such entity.
-
-1.3. “Model” means the machine learning model, software, checkpoints, learnt
-weights, algorithms, parameters, configuration files and documentation shared
-under this Agreement.
-
-1.4. “You” or “Your” means an individual or Legal Entity exercising
-permissions granted by this Agreement.
-
-2. Conditions for Use, License Grant, AI Ethics and IP Ownership.
-
-2.1. Conditions for Use. The Model and any Derivative Model are subject to
-additional terms as described in Section 2 and Section 3 of this Agreement and
-govern Your use. If You institute copyright or patent litigation against any
-entity (including a cross-claim or counterclaim in a lawsuit) alleging that the
-Model or a Derivative Model constitutes direct or contributory copyright or
-patent infringement, then any licenses granted to You under this Agreement for
-that Model or Derivative Model will terminate as of the date such litigation is
-filed. NVIDIA may update this Agreement to comply with legal and regulatory
-requirements at any time and You agree to either comply with any updated
-license or cease Your copying, use, and distribution of the Model and any
-Derivative Model.
-
-2.2. License Grant. The rights granted herein are explicitly conditioned on
-Your full compliance with the terms of this Agreement. Subject to the terms and
-conditions of this Agreement, NVIDIA hereby grants to You a perpetual,
-worldwide, non-exclusive, no-charge, royalty-free, revocable (as stated in
-Section 2.1) license to publicly perform, publicly display, reproduce, use,
-create derivative works of, make, have made, sell, offer for sale, distribute
-(through multiple tiers of distribution) and import the Model.
-
-2.3. AI Ethics. NVIDIA is committed to safety, trust and transparency in AI
-development. NVIDIA encourages You to (a) ensure that the product or service
-You develop, use, offer as a service or distributes meets the legal and ethical
-requirements of the relevant industry or use case, (b) take reasonable
-measures to address unintended bias and to mitigate harm to others, including
-underrepresented or vulnerable groups, and (c) inform users of the nature and
-limitations of the product or service. NVIDIA expressly prohibits the use of
-its products or services for any purpose in violation of applicable law or
-regulation, including but not limited to (a) illegal surveillance, (b) illegal
-collection or processing of biometric information without the consent of the
-subject where required under applicable law, or (c) illegal harassment, abuse,
-threatening or bullying of individuals or groups of individuals or
-intentionally misleading or deceiving others.
-
-2.4. NVIDIA owns the Model and any Model Derivatives created by NVIDIA. Subject
-to NVIDIA’s underlying ownership rights in the Model or its Model Derivatives,
-You are and will be the owner of Your Model Derivatives. NVIDIA claims no
-ownership rights in outputs. You are responsible for outputs and their
-subsequent uses. Except as expressly granted in this Agreement, (a) NVIDIA
-reserves all rights, interests and remedies in connection with the Model and
-(b) no other license or right is granted to you by implication, estoppel or
-otherwise.
-
-3. Redistribution. You may reproduce and distribute copies of the Model or
-Derivative Models thereof in any medium, with or without modifications,
-provided that You meet the following conditions:
-
-3.1. If you distribute the Model, You must give any other recipients of the
-Model a copy of this Agreement and include the following attribution notice
-within a “Notice” text file with such copies: “Licensed by NVIDIA Corporation
-under the NVIDIA Open Model License”; and
-
-3.2. You may add Your own copyright statement to Your modifications and may
-provide additional or different license terms and conditions for use,
-reproduction, or distribution of Your modifications, or for any such Derivative
-Models as a whole, provided Your use, reproduction, and distribution of the
-Model otherwise complies with the conditions stated in this Agreement.
-
-4. Trademarks. This Agreement does not grant permission to use the trade names,
-trademarks, service marks, or product names of NVIDIA, except as required for
-reasonable and customary use in describing the origin of the Model and
-reproducing the content of the “Notice” text file.
-
-5. Disclaimer of Warranty. Unless required by applicable law or agreed to in
-writing, NVIDIA provides the Model on an “AS IS” BASIS, WITHOUT WARRANTIES OR
-CONDITIONS OF ANY KIND, either express or implied, including, without
-limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT,
-MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely
-responsible for determining the appropriateness of using or redistributing the
-Model, Derivative Models and outputs and assume any risks associated with Your
-exercise of permissions under this Agreement.
-
-6. Limitation of Liability. In no event and under no legal theory, whether in
-tort (including negligence), contract, or otherwise, unless required by
-applicable law (such as deliberate and grossly negligent acts) or agreed to in
-writing, will NVIDIA be liable to You for damages, including any direct,
-indirect, special, incidental, or consequential damages of any character
-arising as a result of this Agreement or out of the use or inability to use the
-Model, Derivative Models or outputs (including but not limited to damages for
-loss of goodwill, work stoppage, computer failure or malfunction, or any and
-all other commercial damages or losses), even if NVIDIA has been advised of the
-possibility of such damages.
-
-7. Indemnity. You will indemnify and hold harmless NVIDIA from and against any
-claim by any third party arising out of or related to your use or distribution
-of the Model, Model Derivatives or outputs.
-
-8. Feedback. NVIDIA appreciates your feedback, and You agree that NVIDIA may
-use it without restriction or compensation to You.
-
-9. Governing Law. This Agreement will be governed in all respects by the laws
-of the United States and the laws of the State of Delaware, without regard to
-conflict of laws principles or the United Nations Convention on Contracts for
-the International Sale of Goods. The state and federal courts residing in
-Santa Clara County, California will have exclusive jurisdiction over any
-dispute or claim arising out of or related to this Agreement, and the parties
-irrevocably consent to personal jurisdiction and venue in those courts; except
-that, either party may apply for injunctive remedies or an equivalent type of
-urgent legal relief in any jurisdiction.
-
-10. Trade and Compliance. You agree to comply with all applicable export,
-import, trade and economic sanctions laws and regulations, as amended,
-including without limitation U.S. Export Administration Regulations and Office
-of Foreign Assets Control regulations. These laws include restrictions on
-destinations, end-users and end-use.
-
-Version Release Date: June 14, 2024
-
-Authoritative PDF:
-https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
-
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/TaichuAI/ZDTaichu5.0-9B/blob/main/NOTICE
-
-```text
-ZDTaichu-5.0-9B
-Copyright 2026 ZDTaichu-5.0-9B contributors
-
-This distribution contains ZDTaichu-5.0-9B model weights, configuration,
-tokenizer artifacts, and Hugging Face inference code. Third-party licenses
-remain in force; see THIRD_PARTY_LICENSES.md and LICENSES/.
-
-This product includes C-RADIOv4-H components from NVIDIA Corporation.
-
-Licensed by NVIDIA Corporation under the NVIDIA Open Model License
-
-The C-RADIOv4-H upstream model was obtained from nvidia/C-RADIOv4-H at
-Hugging Face revision 0057b339059c0b9e1b4ba996f975410ebbfdfcc8. Original
-copyright and license notices have been retained.
-
-This product includes software derived from OpenGVLab/InternVL. Original
-OpenGVLab copyright notices have been retained. See
-LICENSES/MIT-OpenGVLab.txt.
-
-The Qwen3.5-9B language backbone and upstream artifacts are provided by the
-Qwen team under Apache License 2.0. See LICENSES/Apache-2.0.txt.
-
-No upstream artifact is relicensed by this Notice.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-The model weights in this repository are made available under the NVIDIA Open Model License Agreement, with the Qwen3.5 Apache-2.0 license and all other third-party notices retained. See `LICENSE`, `NOTICE`, and `THIRD_PARTY_LICENSES.md`.
-```
-
-## Family `ict-time-and-querit/ict-time-and-querit-embedding-v1`
-
-- Representative repo: https://huggingface.co/ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1 (621 downloads)
+- Representative repo: https://huggingface.co/mo-thecreator/vit-Facial-Expression-Recognition (784 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -530,9 +547,9 @@ The model weights in this repository are made available under the NVIDIA Open Mo
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nvidia/audio-flamingo-next-captioner`
+## Family `chistopat/sku110k-yolo11-object-detector`
 
-- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf (608 downloads)
+- Representative repo: https://huggingface.co/chistopat/sku110k-yolo11-object-detector (783 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -541,50 +558,95 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `internlm/internlm2-math-plus`
 
-```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
-```
-
-## Family `tencent/youtu-embedding`
-
-- Representative repo: https://huggingface.co/tencent/Youtu-Embedding (602 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm2-math-plus-7b (776 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/tencent/Youtu-Embedding/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-Tencent is pleased to support the open source community by making Youtu-Embedding available.
+## Family `obliteratus/glm-5.4-obliterated`
 
-Copyright (C) 2025 Tencent. All rights reserved. 
-
-Youtu-Embedding is licensed under the License Terms of Youtu-Embedding.
-
-For avoidance of doubts, Youtu-Embedding refers only to the inference code, training code, parameters and the weights made publicly available by Tencent in accordance with the License Terms of Youtu-Embedding.
-
-
-License Terms of Youtu-Embedding:
---------------------------------------------------------------------
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-1. Youtu-Embedding IS NOT INTENDED FOR USE WITHIN THE EUROPEAN UNION.
-
-2. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
-
-## Family `facebook/mask2former-swin-small-cityscapes-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-cityscapes-semantic (599 downloads)
+- Representative repo: https://huggingface.co/OBLITERATUS/GLM-5.4-OBLITERATED (766 downloads)
 - Other repos: none
 - HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/OBLITERATUS/GLM-5.4-OBLITERATED/blob/main/LICENSE
+
+```text
+GLM-5.4 License
+
+Copyright (c) 2026 Z.AI
+
+Permission is hereby granted, free of charge, to any person or entity (the "Licensee") obtaining a copy of this software — including the model weights, parameters, configuration files, inference and training code, and associated documentation (collectively, the "Software") — to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software; to run, deploy, fine-tune, or otherwise modify the Software and create derivative works from it; and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. The Licensee's use of the Software must comply with applicable laws and regulations.
+
+2. "Model as a Service" means giving a third party access to language model inference or fine-tuning (e.g., via API) in a manner that allows such third party to exercise meaningful control over the inputs, parameters, or training data. This does not include (a) end-user products with model capabilities solely embedded within specific features or harnesses, or (b) mere relaying of requests to models hosted by others.
+If the Licensee or any of its affiliates operates a Model as a Service business, and the aggregate revenue of the Licensee and its affiliates exceeds 1 billion US dollars (or the equivalent in other currencies) in total over any consecutive 12 months, the Licensee must pass Z.AI's security review before using the Software or its derivative works for any commercial purpose. The scope and method of the security review shall be reasonably determined by Z.AI.
+
+3. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL Z.AI OR ITS AFFILIATES OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For any questions regarding this license, please contact glmlicense@z.ai.
+
+-----
+
+版权所有 (c) 2026 Z.AI
+
+特此免费授予任何获得本软件副本的个人或实体（"被许可方"）——包括模型权重、参数、配置文件、推理和训练代码及相关文档（统称"软件"）——不受限制地处理本软件的权利，包括但不限于：使用、复制、修改、合并、发布、分发、再许可和/或销售软件副本；运行、部署、微调或以其他方式修改软件并创建衍生作品；以及允许获得软件的其他人行使上述权利，但须遵守以下条件：
+
+1. 上述版权声明和本许可声明应包含在软件的所有副本或实质性部分中。被许可方对软件的使用必须符合适用法律法规。
+
+2. "模型即服务"指以允许第三方对输入、参数或训练数据行使实质性控制的方式，向第三方提供语言模型推理或微调服务（如通过API）。不包括：(a) 模型能力仅嵌入特定功能或框架中的终端用户产品，或(b) 单纯转发请求至他人托管的模型。
+若被许可方或其关联方运营"模型即服务"业务，且被许可方及关联方在任意连续12个月内累计总收入超过10亿美元（或等值其他货币），则被许可方在使用软件或其衍生作品进行任何商业用途之前，须通过Z.AI的安全审查。安全审查的范围和方式由Z.AI合理确定。
+
+3. 软件及其任何输出和结果均按"现状"提供，不附带任何形式的保证，无论是明示还是暗示，包括但不限于适销性、特定用途适用性和不侵权的保证。在任何情况下，Z.AI或其关联方或版权持有人均不对任何索赔、损害或其他责任承担责任，无论该责任是基于合同、侵权或其他方式，因软件或使用软件而产生或与之相关。
+
+如对本许可有任何疑问，请联系 glmlicense@z.ai。
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Inherits the upstream `zai-org/GLM-5.4` license (see bundled `LICENSE`).
+```
+
+## Family `inclusionai/finerich`
+
+- Representative repo: https://huggingface.co/inclusionAI/finerich_4B (765 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `gronlp/gpt2-medium-dutch-embeddings`
+
+- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-dutch-embeddings (756 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `keremberke/yolov8m-building-segmentation`
+
+- Representative repo: https://huggingface.co/keremberke/yolov8m-building-segmentation (751 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

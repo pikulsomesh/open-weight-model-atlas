@@ -1,10 +1,10 @@
-# License batch 41 (2026-12-26)
+# License batch 41 (2027-01-02)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `ollieturnbull/p-iggen`
+## Family `alpindale/gemma`
 
-- Representative repo: https://huggingface.co/ollieturnbull/p-IgGen (5,749 downloads)
+- Representative repo: https://huggingface.co/alpindale/gemma-2b (5,455 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,9 +13,9 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `alibaba-damo/mgp-str`
+## Family `princeton-nlp/sup-simcse-roberta-large`
 
-- Representative repo: https://huggingface.co/alibaba-damo/mgp-str-base (5,723 downloads)
+- Representative repo: https://huggingface.co/princeton-nlp/sup-simcse-roberta-large (5,455 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -24,46 +24,13 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `javirandor/passgpt-10characters`
+## Family `huggingfacem4/idefics`
 
-- Representative repo: https://huggingface.co/javirandor/passgpt-10characters (5,537 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- Representative repo: https://huggingface.co/HuggingFaceM4/idefics-9b (2,354 downloads)
+- Other repos: HuggingFaceM4/idefics-80b-instruct, HuggingFaceM4/idefics-9b-instruct
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kblueleaf/dantaggen-beta`
-
-- Representative repo: https://huggingface.co/KBlueLeaf/DanTagGen-beta (5,450 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `taylorai/gte-tiny`
-
-- Representative repo: https://huggingface.co/TaylorAI/gte-tiny (5,416 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/riva-translate`
-
-- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,305 downloads)
-- Other repos: nvidia/Riva-Translate-4B-Instruct-v1.1, nvidia/Riva-Translate-4B-Instruct
-- HF license tags in family: (none), other
-- Current atlas tier (pre-audit): B, E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -71,12 +38,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
+
+The two pre-trained models are connected to each other with newly initialized parameters that we train. These are not based on any of the two base frozen models forming the composite model. We release the additional weights we trained under an MIT license.
 ```
 
-## Family `alpindale/gemma`
+## Family `bigscience/bigscience-small-testing`
 
-- Representative repo: https://huggingface.co/alpindale/gemma-2b (5,379 downloads)
+- Representative repo: https://huggingface.co/bigscience/bigscience-small-testing (5,351 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -85,9 +54,55 @@ GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License 
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `bigscience/bigscience-small-testing`
+## Family `amd/amd-llama`
 
-- Representative repo: https://huggingface.co/bigscience/bigscience-small-testing (5,311 downloads)
+- Representative repo: https://huggingface.co/amd/AMD-Llama-135m (5,342 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Copyright (c) 2018-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+## Family `togethercomputer/tev1`
+
+- Representative repo: https://huggingface.co/togethercomputer/Tev1-0.8B-experimental (3,335 downloads)
+- Other repos: togethercomputer/Tev1-4B-experimental
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The base Qwen3.5-0.8B model is Apache-2.0. The release license for these fine-tuned weights is being finalized. Dataset sources retain their respective terms; the training mixture does not have a single blanket dataset license.
+```
+
+## Family `internlm/sage-med`
+
+- Representative repo: https://huggingface.co/internlm/Sage-Med-Preview (5,323 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -98,7 +113,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `skywork/skyreels-v2-t2v`
 
-- Representative repo: https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P (5,134 downloads)
+- Representative repo: https://huggingface.co/Skywork/SkyReels-V2-T2V-14B-720P (5,194 downloads)
 - Other repos: Skywork/SkyReels-V2-T2V-14B-540P, Skywork/SkyReels-V2-T2V-14B-540P-Diffusers
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -149,9 +164,9 @@ The community usage of Skywork model requires [Skywork Community License](https:
 [skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
 ```
 
-## Family `lgai-exaone/k-exaone`
+## Family `baselabs/groundhog-1`
 
-- Representative repo: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B (5,212 downloads)
+- Representative repo: https://huggingface.co/baselabs/groundhog-1 (5,291 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -159,178 +174,70 @@ The community usage of Skywork model requires [Skywork Community License](https:
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B/blob/main/LICENSE
+Source: https://huggingface.co/baselabs/groundhog-1/blob/main/LICENSE
 
 ```text
-K-EXAONE AI Model License Agreement
+This repository contains a modified version of a third-party model.
+- Baseten's modifications are licensed under the MIT License below.
+- The underlying base model is licensed under the Apache License,
+  Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Your use of the
+  model is also subject to that license. See NOTICE for attribution.
 
-This License Agreement ("Agreement") is entered into between LG Management
-Development Institute Co., Ltd. ("Licensor") and you ("User") and governs the
-use of the K-EXAONE AI Model ("Model"). By downloading, installing, copying,
-or using the Model, you agree to comply with and be bound by the terms of
-this Agreement. If you do not agree to all terms, you must not download,
-install, copy, or use the Model. This Agreement constitutes a binding legal
-contract between User and Licensor.
+MIT License
 
-1. Definitions
-    1.1 “Model” means the artificial intelligence model provided by
-    Licensor, including all software, algorithms, machine learning models,
-    or related components provided by Licensor, together with all updates,
-    improvements, enhancements, bug fixes, patches, or other modifications
-    thereto implemented automatically or manually.
-    1.2 “Derivative Work” means any modification, alteration, improvement,
-    enhancement, adaptation, or derivative work of the Model created by User
-    or a third party, including any changes to the Model's architecture,
-    parameters, data processing methods, or any other aspect of the Model
-    that modifies its functionality or output.
-    1.3 “Output” means all data, results, content, predictions, analyses,
-    insights, or other materials generated by the Model or Derivatives
-    Work, whether in their original form or further processed or modified
-    by User. This includes, but is not limited to, text or numerical data
-    generated directly or indirectly through the use of the Model.
-    1.4 “Licensor” means the provider that lawfully offers the K-EXAONE
-    AI Model. Licensor retains all rights to the Model and has the right to
-    grant a license for its use under the terms specified in this Agreement.
-    1.5 “User” means an individual, organization, corporation, academic
-    institution, government agency, or other entity that uses or intends
-    to use the Model under the terms of this Agreement. User is responsible
-    for ensuring that all authorized users accessing or using the Model on
-    its behalf comply with this Agreement.
+Copyright (c) 2026 Baseten Labs, Inc.
 
-2. License Grant
-    2.1 License Grant: Subject to the terms and conditions set forth in this
-    Agreement and Section 2.2, Licensor grants to the User a non-exclusive,
-    non-transferable, worldwide, irrevocable license to access, download,
-    install, modify, use, distribute, and create derivative works of the
-    Model for commercial and non-commercial purposes. In the event the Model
-    or Derivative Work is distributed, this Agreement shall be distributed
-    alongside it to ensure the license terms are maintained, and the name
-    of the Model and Derivative Work shall begin with “K-EXAONE”.
-    2.2 Distribution, sublicensing, or making the Model and Derivative Work
-    available to third parties for commercial purposes requires separate
-    agreement with Licensor.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-3. Exceptions and Restrictions
-    3.1 Reverse Engineering: Except as expressly permitted by applicable law,
-    User shall not attempt to decompile, disassemble, reverse engineer, or
-    derive the source code, underlying ideas, algorithms, or structure of
-    the Model. Any attempts to circumvent or evade any technical protection
-    measures applied to the Model are strictly prohibited.
-    3.2 Illegal Use: User shall not use the Model or Derivative Work for any
-    illegal, fraudulent, or unauthorized activities, or for purposes that
-    violate applicable laws or regulations, including but not limited to,
-    the creation, distribution, or dissemination of malicious, deceptive,
-    or illegal content.
-    3.3 Ethical Use: User shall ensure that the Model or Derivative Work is
-    used ethically and responsibly in compliance with the following guidelines:
-        a. Model and Derivative Work must not be used to generate, disseminate,
-        or amplify false, misleading, or harmful information, including fake
-        news, misinformation, or inflammatory content.
-        b. Model and Derivative Work must not be used to create, distribute,
-        or promote content that is discriminatory, harassing, defamatory,
-        insulting, or otherwise offensive toward individuals or groups
-        based on race, gender, sexual orientation, religion, nationality,
-        or other protected characteristics.
-        c. Model and Derivative Work must not infringe upon the rights of
-        others, including intellectual property rights, privacy rights,
-        or other rights recognized by law. User must obtain all necessary
-        permissions and consents before using the Model and Derivative Work
-        in a manner that could affect the rights of third parties.
-        d. Model and Derivative Work must not be used in a manner that causes
-        physical, mental, emotional, or financial harm to any individual,
-        organization, or community. User must take all reasonable measures
-        to prevent the misuse or abuse of the Model and Derivative Work that
-        could result in harm or injury.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-4. Ownership
-    4.1 Intellectual Property Rights: User acknowledges that this Agreement
-    does not transfer to the User any ownership or patent rights related to
-    the Model or any trademarks, service marks, and logos.
-    4.2 Output: Licensor claims no ownership over any output generated by
-    the Model or Derivative Work, and the use of such output is solely the
-    responsibility of User.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-5. Warranty
-    5.1 Provided "As Is": The Model and Derivative Work are provided "as is,"
-    without any warranty or representation of any kind, whether express,
-    implied, or statutory. Licensor disclaims all warranties, including
-    but not limited to implied warranties of merchantability, fitness for
-    a particular purpose, accuracy, reliability, and non-infringement,
-    as well as any warranties arising from course of dealing or trade usage.
-    5.2 Performance and Reliability: Licensor does not warrant or guarantee
-    that the Model or Derivative Work will meet User's requirements, that
-    the operation of the Model or Derivative Work will be uninterrupted
-    or error-free, or that defects in the Model will be corrected. User
-    acknowledges that use of the Model or Derivative Work is at their own
-    risk and that the Model or Derivative Work may contain bugs, errors,
-    or other limitations.
-    5.3 Warranty Disclaimer: Licensor does not warrant, endorse, or certify
-    any results, conclusions, or recommendations arising from the use of the
-    Model. User bears sole responsibility for evaluating the Model's accuracy,
-    reliability, and suitability for its intended purpose.
+```
 
-6. Limitation of Liability
-    6.1 Indemnity for Damages: To the maximum extent permitted by applicable
-    law, Licensor shall not be liable for any special, incidental, indirect,
-    consequential, punitive, or exemplary damages, including the loss of
-    business profits, business interruption, loss of business information,
-    data loss, or any other pecuniary or non-pecuniary loss arising from
-    the use or inability to use the Model, Derivative Work, or Outputs,
-    even if Licensor has been advised of the possibility of such damages.
-    6.2 Indemnification: User agrees to indemnify, defend, and hold harmless
-    Licensor, its affiliates, officers, directors, employees, and agents from
-    and against any and all claims, liabilities, damages, losses, costs,
-    or expenses (including reasonable attorneys' fees) arising out of or
-    in connection with your use of the Model, Derivative Work, or Outputs,
-    including any breach of this Agreement or applicable law.
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/baselabs/groundhog-1/blob/main/NOTICE
 
-7. Termination
-    7.1 Termination by Licensor: Licensor reserves the right to terminate
-    this Agreement and revoke the User's right to use the Model at any time,
-    with or without cause and without prior notice, if User breaches any term
-    of this Agreement. Termination shall be effective immediately upon notice.
-    7.2 Effect of Termination: Upon termination of this Agreement, User shall
-    immediately cease all use of the Model and Derivative Work and destroy
-    all copies of the Model and Derivative Work in the User's possession
-    or control, including any backup or archival copies. User shall provide
-    written proof to Licensor that such destruction has been completed.
-    7.3 Survival: The provisions of this Agreement that by their nature
-    should survive termination (including, without limitation, Section 4
-    (Ownership), Section 5 (Warranty), Section 6 (Limitation of Liability),
-    and this Section 7 (Termination)) shall survive termination.
+```text
+groundhog-1
+Copyright (c) 2026 Baseten Labs, Inc.
 
-8. Governing Law
-    8.1 Governing Law: This Agreement shall be construed and governed by the
-    laws of the Republic of Korea, without giving effect to its conflict of
-    laws principles.
-    8.2 Dispute Resolution: All disputes, controversies, or claims arising out
-    of or in connection with this Agreement, including its existence, validity,
-    interpretation, performance, breach, or termination, shall be finally
-    settled by arbitration administered by the Korea Commercial Arbitration
-    Board (KCAB) in accordance with the KCAB International Arbitration Rules
-    in effect at the time of the commencement of the arbitration. The place
-    of arbitration shall be Seoul, Republic of Korea. The arbitral tribunal
-    shall consist of one (1) arbitrator. The language of the arbitration
-    shall be Korean.
-
-9. Miscellaneous
-    9.1 Entire Agreement: This Agreement constitutes the entire agreement
-    between User and Licensor regarding the subject matter hereof and
-    supersedes all prior oral or written agreements, representations,
-    or understandings. Any terms in a purchase order or other document
-    submitted by the User concerning the Model that add to, differ from, or
-    are inconsistent with the terms of this Agreement shall not be binding
-    upon Licensor and shall be null and void.
-
-By downloading, installing, or using the K-EXAONE AI Model, User acknowledges
-that they have read and understood the terms of this Agreement and agree to
-be bound by them.
+The model weights in this repository are a modified version of Gemma 4 26B A4B
+IT (https://huggingface.co/google/gemma-4-26B-A4B-it), made available by
+Google LLC under the Apache License, Version 2.0. Baseten modified the weights
+by further training. The Apache License, Version 2.0 is available at
+https://www.apache.org/licenses/LICENSE-2.0. Baseten's modifications are
+licensed under the MIT License (see LICENSE). Gemma is a trademark of Google
+LLC; this model is not affiliated with or endorsed by Google.
 
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-The model is licensed under [K-EXAONE AI Model License Agreement](./LICENSE)
+groundhog-1 is fine-tuned by Baseten from [Gemma 4 26B A4B IT](https://huggingface.co/google/gemma-4-26B-A4B-it), which is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Baseten's modifications are released under the MIT License. Use of the model is subject to both licenses; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 ```
+
+## Family `coral-project/roest-v3-wav2vec2`
+
+- Representative repo: https://huggingface.co/CoRal-project/roest-v3-wav2vec2-315m (5,290 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
