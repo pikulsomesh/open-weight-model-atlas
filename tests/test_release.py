@@ -289,3 +289,13 @@ def test_extra_tables_name_only_models_of_the_snapshot(snap, spec):
         table = pd.read_csv((ROOT / spec["file"]).parent / name)
         assert table["model_id"].is_unique and set(table["model_id"]) <= known, name
         assert "\n" not in about, "the description is one row of a table in the README"
+
+
+def test_reserved_doi_names_the_only_draft_to_fill():
+    meta = {"metadata": {"title": "Atlas s"}}
+    z = FakeZenodo([deposit(7, "Atlas s"), deposit(8, "Atlas s", submitted=True), deposit(9, "Another paper")])
+    assert zenodo_draft.open_draft(z, "api", meta, "10.5281/zenodo.7")["id"] == 7
+    for doi in ("10.5281/zenodo.8", "10.5281/zenodo.9", "10.9999/zenodo.7"):
+        with pytest.raises(SystemExit):
+            zenodo_draft.open_draft(z, "api", meta, doi)
+    assert z.posts == 0
