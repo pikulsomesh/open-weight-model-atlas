@@ -51,3 +51,5 @@ run_id,kind,trigger,started_at,finished_at,code_commit,result,outcome,reason,not
 53058323847,daily,schedule,2026-12-31T23:53:57Z,2027-01-01T00:08:24Z,9c36c727c7,success,published,,,64523,34,0,32,227,2027-01-01T00:08:05Z,55817a3021
 53157687905,daily,schedule,2027-01-01T15:18:51Z,2027-01-01T15:19:18Z,a4bf8b2e77,success,not started,the weekly rebuild is due and will pick up the same models,,,,,,,,
 53221162765,daily,schedule,2027-01-02T00:11:45Z,2027-01-02T00:12:30Z,4b7d15c581,success,not started,the weekly rebuild is due and will pick up the same models,,,,,,,,
+53295342510,weekly,schedule,2027-01-02T12:09:44Z,2027-01-02T19:49:18Z,9b8d2c1075,failure,waiting for review,"the weekly check asked for a person: 2 published models are missing without a confirmed reason (Momix-44/Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated, inclusionAI/Duo-1.2-causal-base); speech.asr loses 27 of 94 scores",,,,,,232,,
+53307287728,daily,schedule,2027-01-02T13:59:37Z,2027-01-02T14:00:10Z,9b8d2c1075,success,not started,a full rebuild is running (run 53295342510),,,,,,,,

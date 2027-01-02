@@ -1,0 +1,317 @@
+[
+ {
+  "id": 165048786979,
+  "name": "gate",
+  "conclusion": "success",
+  "started_at": "2027-01-02T12:09:47Z",
+  "completed_at": "2027-01-02T12:10:00Z"
+ },
+ {
+  "id": 165048874475,
+  "name": "catalog",
+  "conclusion": "success",
+  "started_at": "2027-01-02T12:10:02Z",
+  "completed_at": "2027-01-02T13:52:20Z"
+ },
+ {
+  "id": 165083896267,
+  "name": "speed / plan",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:23Z",
+  "completed_at": "2027-01-02T13:52:39Z"
+ },
+ {
+  "id": 165083896361,
+  "name": "quality / plan",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:23Z",
+  "completed_at": "2027-01-02T13:52:42Z"
+ },
+ {
+  "id": 165084002451,
+  "name": "speed / cat0 image 6 models from John6666/nova-furry-xl-il-v120-sdxl (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T15:03:19Z",
+  "completed_at": "2027-01-02T15:05:09Z"
+ },
+ {
+  "id": 165084002461,
+  "name": "speed / cat0 asr 7 models from biodatlab/whisper-th-small-combined (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:41Z",
+  "completed_at": "2027-01-02T16:25:21Z"
+ },
+ {
+  "id": 165084002475,
+  "name": "speed / cat2 vision 8 models from timm/tf_efficientnetv2_b0.in1k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:42Z",
+  "completed_at": "2027-01-02T13:56:14Z"
+ },
+ {
+  "id": 165084002491,
+  "name": "speed / cat0 embed 8 models from s2593817/sft-sql-embedding (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:41Z",
+  "completed_at": "2027-01-02T15:02:09Z"
+ },
+ {
+  "id": 165084002502,
+  "name": "speed / cat1 video 1 models from Neurobrix/SANA-Video_2B_720p_diffusers-nbx (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:55:07Z",
+  "completed_at": "2027-01-02T13:57:26Z"
+ },
+ {
+  "id": 165084002507,
+  "name": "speed / cat0 embed 1 models from allenai/specter3-large (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T15:02:11Z",
+  "completed_at": "2027-01-02T15:03:17Z"
+ },
+ {
+  "id": 165084002525,
+  "name": "speed / cat1 llm 8 models from SimeronAI/Marlin-9B (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:41Z",
+  "completed_at": "2027-01-02T14:05:11Z"
+ },
+ {
+  "id": 165084002527,
+  "name": "speed / cat2 vision 8 models from timm/resnet34.a1_in1k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:41Z",
+  "completed_at": "2027-01-02T14:06:37Z"
+ },
+ {
+  "id": 165084002529,
+  "name": "speed / cat1 tts 8 models from facebook/mms-tts-hat (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:53:42Z",
+  "completed_at": "2027-01-02T13:56:21Z"
+ },
+ {
+  "id": 165084002533,
+  "name": "speed / cat3 vision 8 models from Zetatech/pvt-tiny-224 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:42Z",
+  "completed_at": "2027-01-02T13:57:11Z"
+ },
+ {
+  "id": 165084002538,
+  "name": "speed / cat2 vision 8 models from timm/tf_efficientnetv2_l.in21k_ft_in1k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:56:15Z",
+  "completed_at": "2027-01-02T14:09:18Z"
+ },
+ {
+  "id": 165084002560,
+  "name": "speed / cat1 rerank 2 models from srpone/zoowork-instinct-reranker-2b (linux-x64)",
+  "conclusion": "failure",
+  "started_at": "2027-01-02T13:52:42Z",
+  "completed_at": "2027-01-02T13:55:06Z"
+ },
+ {
+  "id": 165084002566,
+  "name": "speed / cat2 vision 8 models from timm/tf_efficientnetv2_b3.in21k_ft_in1k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:59:10Z",
+  "completed_at": "2027-01-02T14:03:45Z"
+ },
+ {
+  "id": 165084002580,
+  "name": "speed / cat2 vision 8 models from timm/repvit_m1.dist_in1k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:42Z",
+  "completed_at": "2027-01-02T13:59:08Z"
+ },
+ {
+  "id": 165084002584,
+  "name": "speed / cat3 vlm 8 models from inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:41Z",
+  "completed_at": "2027-01-02T14:13:23Z"
+ },
+ {
+  "id": 165084002599,
+  "name": "speed / cat0 asr 8 models from Systran/faster-whisper-medium.en (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:42Z",
+  "completed_at": "2027-01-02T19:18:05Z"
+ },
+ {
+  "id": 165084002657,
+  "name": "speed / cat3 vision 6 models from timm/resnext101_32x8d.fb_swsl_ig1b_ft_in1k (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:42Z",
+  "completed_at": "2027-01-02T13:55:03Z"
+ },
+ {
+  "id": 165084002673,
+  "name": "speed / cat3 vlm 5 models from inclusionAI/DT-OCR-1.0 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:55:05Z",
+  "completed_at": "2027-01-02T14:26:52Z"
+ },
+ {
+  "id": 165084002752,
+  "name": "speed / cat1 music 2 models from declare-lab/tango2 (linux-x64)",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:41Z",
+  "completed_at": "2027-01-02T13:53:40Z"
+ },
+ {
+  "id": 165084004078,
+  "name": "speed / ternary ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2027-01-02T13:52:40Z",
+  "completed_at": "2027-01-02T13:52:39Z"
+ },
+ {
+  "id": 165084004443,
+  "name": "speed / tts (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2027-01-02T13:52:40Z",
+  "completed_at": "2027-01-02T13:52:39Z"
+ },
+ {
+  "id": 165084004843,
+  "name": "speed / llm ${{ matrix.model }} r${{ matrix.rep }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2027-01-02T13:52:40Z",
+  "completed_at": "2027-01-02T13:52:39Z"
+ },
+ {
+  "id": 165084004846,
+  "name": "speed / ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2027-01-02T13:52:40Z",
+  "completed_at": "2027-01-02T13:52:39Z"
+ },
+ {
+  "id": 165084004943,
+  "name": "speed / asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})",
+  "conclusion": "skipped",
+  "started_at": "2027-01-02T13:52:40Z",
+  "completed_at": "2027-01-02T13:52:39Z"
+ },
+ {
+  "id": 165084019601,
+  "name": "quality / data asr",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:44Z",
+  "completed_at": "2027-01-02T13:52:56Z"
+ },
+ {
+  "id": 165084019654,
+  "name": "quality / data rerank",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:44Z",
+  "completed_at": "2027-01-02T13:52:54Z"
+ },
+ {
+  "id": 165084019795,
+  "name": "quality / data t2i",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:44Z",
+  "completed_at": "2027-01-02T13:52:54Z"
+ },
+ {
+  "id": 165084098061,
+  "name": "quality / t2i linaqruf-animagine-xl",
+  "conclusion": "cancelled",
+  "started_at": "2027-01-02T13:52:58Z",
+  "completed_at": "2027-01-02T19:38:16Z"
+ },
+ {
+  "id": 165084098071,
+  "name": "quality / t2i john6666-nova-furry-xl-il-v120-sdxl",
+  "conclusion": "cancelled",
+  "started_at": "2027-01-02T13:52:59Z",
+  "completed_at": "2027-01-02T19:38:19Z"
+ },
+ {
+  "id": 165084098090,
+  "name": "quality / t2i ek12317-ekmix-diffusion",
+  "conclusion": "success",
+  "started_at": "2027-01-02T14:10:54Z",
+  "completed_at": "2027-01-02T14:16:32Z"
+ },
+ {
+  "id": 165084098104,
+  "name": "quality / t2i zatochu-easyfluff",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:59Z",
+  "completed_at": "2027-01-02T16:31:55Z"
+ },
+ {
+  "id": 165084098110,
+  "name": "quality / rerank bytedance-listconranker",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:59Z",
+  "completed_at": "2027-01-02T13:55:52Z"
+ },
+ {
+  "id": 165084098124,
+  "name": "quality / asr systran-faster-whisper-medium-en",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:59Z",
+  "completed_at": "2027-01-02T15:19:01Z"
+ },
+ {
+  "id": 165084098126,
+  "name": "quality / t2i pengsonal-nsfw-image-models-all-devices",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:52:59Z",
+  "completed_at": "2027-01-02T13:57:26Z"
+ },
+ {
+  "id": 165084098148,
+  "name": "quality / t2i gsdf-counterfeitxl",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:59:10Z",
+  "completed_at": "2027-01-02T18:37:07Z"
+ },
+ {
+  "id": 165084098160,
+  "name": "quality / t2i 0ppxnhximxr-refrain",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:55:54Z",
+  "completed_at": "2027-01-02T13:59:08Z"
+ },
+ {
+  "id": 165084098161,
+  "name": "quality / t2i warriormama777-orangemixs",
+  "conclusion": "success",
+  "started_at": "2027-01-02T13:57:28Z",
+  "completed_at": "2027-01-02T14:10:52Z"
+ },
+ {
+  "id": 165207106538,
+  "name": "speed / collect",
+  "conclusion": "success",
+  "started_at": "2027-01-02T19:18:08Z",
+  "completed_at": "2027-01-02T19:18:30Z"
+ },
+ {
+  "id": 165214825478,
+  "name": "quality / collect",
+  "conclusion": "success",
+  "started_at": "2027-01-02T19:38:21Z",
+  "completed_at": "2027-01-02T19:38:38Z"
+ },
+ {
+  "id": 165214945442,
+  "name": "publish",
+  "conclusion": "success",
+  "started_at": "2027-01-02T19:38:39Z",
+  "completed_at": "2027-01-02T19:49:04Z"
+ },
+ {
+  "id": 165218891304,
+  "name": "alert",
+  "conclusion": "success",
+  "started_at": "2027-01-02T19:49:06Z",
+  "completed_at": "2027-01-02T19:49:17Z"
+ }
+]

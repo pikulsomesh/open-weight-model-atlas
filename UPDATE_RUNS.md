@@ -1,11 +1,13 @@
 # Every update run of the atlas
 
-52 finished runs on main from 2026-12-10 to 2027-01-02: 32 published, 13 not published, 7 not started. Data was published on 19 days.
+54 finished runs on main from 2026-12-10 to 2027-01-02: 32 published, 13 not published, 8 not started, 1 waiting for review. Data was published on 19 days.
 
 Daily runs add new models; weekly runs rebuild everything. Changes merged by hand are in atlas_builds.csv, not here. Full logs: run_logs/. Written by tools/run_history.py.
 
 | Started (UTC) | Kind | Trigger | Tried | New in its build | Still waiting | Outcome | Why | Run | Pull request |
 |---|---|---|---:|---:|---:|---|---|---|---|
+| 2027-01-02 13:59 | daily | schedule |  |  |  | not started | a full rebuild is running (run 53295342510) | 53307287728 |  |
+| 2027-01-02 12:09 | weekly | schedule |  |  |  | waiting for review | the weekly check asked for a person: 2 published models are missing without a confirmed reason (Momix-44/Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated, inclusionAI/Duo-1.2-causal-base); speech.asr loses 27 of 94 scores | 53295342510 | #232 |
 | 2027-01-02 00:11 | daily | schedule |  |  |  | not started | the weekly rebuild is due and will pick up the same models | 53221162765 |  |
 | 2027-01-01 15:18 | daily | schedule |  |  |  | not started | the weekly rebuild is due and will pick up the same models | 53157687905 |  |
 | 2026-12-31 23:53 | daily | schedule | 34 | 32 | 0 | published |  | 53058323847 | #227 |

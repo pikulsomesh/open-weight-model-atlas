@@ -51,3 +51,5 @@ run_id,started_at,event,conclusion,pr,outcome
 53058323847,2026-12-31T23:53:57Z,schedule,success,227,merged
 53157687905,2027-01-01T15:18:51Z,schedule,success,,no new models
 53221162765,2027-01-02T00:11:45Z,schedule,success,,no new models
+53295342510,2027-01-02T12:09:44Z,schedule,failure,,failure
+53307287728,2027-01-02T13:59:37Z,schedule,success,,no new models
