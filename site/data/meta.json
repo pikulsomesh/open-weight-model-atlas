@@ -153,7 +153,7 @@
      "notes": "The same leaderboard reports RTFx; that is a speed figure and goes in speed{}, not in quality.",
      "benchmark_gap": false,
      "proxy_of": null,
-     "mixed_tests": true,
+     "mixed_tests": false,
      "metrics": [
       {
        "id": "open_asr_wer",

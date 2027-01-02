@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T00:07:42Z",
+ "generated_at": "2027-01-02T19:48:45Z",
  "evidence_level": "PUBLISHED",
  "source": "GGUF file headers on the Hugging Face Hub",
  "models": [
@@ -88,6 +88,76 @@
   {
    "model_id": "ATH-MaaS/Parrot-7B",
    "status": "no 4-bit GGUF found"
+  },
+  {
+   "model_id": "Agnes-AI/Agnes-3.1-Flash",
+   "status": "ok",
+   "repo": "Preyazz/Agnes-3.1-Flash-GGUF",
+   "revision": "8346791a749fdf9c5fc7b2cf7b7f92a0b287c981",
+   "files": [
+    "Agnes-3.1-Flash-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen4exp",
+   "file_bytes": 38742420832,
+   "expert_bytes": 23926407168,
+   "other_bytes": 14816013664,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 49,
+   "largest_other": [
+    [
+     "per_layer_token_embd.weight",
+     11520258048
+    ],
+    [
+     "token_embd.weight",
+     417177600
+    ],
+    [
+     "output.weight",
+     417177600
+    ],
+    [
+     "blk.9.attn_qkv_gate.weight",
+     26738688
+    ]
+   ]
+  },
+  {
+   "model_id": "Aisaieve/Qwen4-35B-A3B-Heretic-zhstyle",
+   "status": "ok",
+   "repo": "Aisaieve/RP-MoE-Pruned-ZH-GGUF",
+   "revision": "88a94d01f636240aafd5f73460ce2343372baf90",
+   "files": [
+    "MiniCPM5-10B-A2.5B-Unbound.IQ4_XS-k98.gguf"
+   ],
+   "quant": "IQ4_XS",
+   "arch": "minicpm5_moe",
+   "file_bytes": 5274702752,
+   "expert_bytes": 4421910528,
+   "other_bytes": 852792224,
+   "expert_count": 98,
+   "expert_used": 16,
+   "layers": 28,
+   "largest_other": [
+    [
+     "output.weight",
+     219340800
+    ],
+    [
+     "token_embd.weight",
+     142049280
+    ],
+    [
+     "blk.0.ffn_up.weight",
+     8912896
+    ],
+    [
+     "blk.0.ffn_gate.weight",
+     8912896
+    ]
+   ]
   },
   {
    "model_id": "Aleph-Alpha/Bienenelfe-1-BF16",
@@ -1490,41 +1560,6 @@
    "status": "no 4-bit GGUF found"
   },
   {
-   "model_id": "Momix-44/Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated",
-   "status": "ok",
-   "repo": "Momix-44/Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated",
-   "revision": "2a1c800d65d3df99e5a14f688b7f849920384498",
-   "files": [
-    "Huihui-Qwen3-Coder-Next-Opus-4.6-Reasoning-Distilled-abliterated-Q4_K_M.gguf"
-   ],
-   "quant": "Q4_K_M",
-   "arch": "qwen3next",
-   "file_bytes": 48489047936,
-   "expert_bytes": 46808432640,
-   "other_bytes": 1680615296,
-   "expert_count": 512,
-   "expert_used": 10,
-   "layers": 48,
-   "largest_other": [
-    [
-     "output.weight",
-     255252480
-    ],
-    [
-     "token_embd.weight",
-     175030272
-    ],
-    [
-     "blk.8.attn_qkv.weight",
-     13762560
-    ],
-    [
-     "blk.5.attn_qkv.weight",
-     13762560
-    ]
-   ]
-  },
-  {
    "model_id": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
    "status": "no 4-bit GGUF found"
   },
@@ -2786,10 +2821,6 @@
    ]
   },
   {
-   "model_id": "SergiioB/Qwen4-35B-A3B-XeBit4.9",
-   "status": "no 4-bit GGUF found"
-  },
-  {
    "model_id": "ServiceNow-AI/Apriel-Agent-26B-A4B-Preview",
    "status": "ok",
    "repo": "Xylolabs/Apriel-Agent-26B-A4B-Preview-GGUF",
@@ -2860,6 +2891,41 @@
     [
      "blk.40.nextn.embed_tokens.weight",
      264241152
+    ]
+   ]
+  },
+  {
+   "model_id": "ZelligeAI/SubQuad-Inkling-2-Mini-4M",
+   "status": "ok",
+   "repo": "ZelligeAI/SubQuad-Inkling-2-Mini-4M-GGUF",
+   "revision": "cfe33a48a9b7e50d724a4a43234b8a2a8b08b60c",
+   "files": [
+    "SubQuad-Inkling-2-Mini-4M-UL-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "inkling2_loop",
+   "file_bytes": 16610557536,
+   "expert_bytes": 14778650624,
+   "other_bytes": 1831906912,
+   "expert_count": 128,
+   "expert_used": 8,
+   "layers": 24,
+   "largest_other": [
+    [
+     "token_embd.weight",
+     492106752
+    ],
+    [
+     "output.weight",
+     492106752
+    ],
+    [
+     "blk.9.attn_q.weight",
+     7520256
+    ],
+    [
+     "blk.9.attn_output.weight",
+     7520256
     ]
    ]
   },
@@ -4283,7 +4349,7 @@
    "status": "no 4-bit GGUF found"
   },
   {
-   "model_id": "grant-ai/Inkling-2-Mini-EXL3",
+   "model_id": "grantoverton/Inkling-2-Mini-EXL3",
    "status": "no 4-bit GGUF found"
   },
   {
@@ -4462,6 +4528,41 @@
     [
      "blk.29.attn_q.weight",
      24510464
+    ]
+   ]
+  },
+  {
+   "model_id": "huihui-ai/Huihui-gpt-oss-20b-BF16-abliterated",
+   "status": "ok",
+   "repo": "huihui-ai/Huihui-gpt-oss-20b-BF16-abliterated",
+   "revision": "b73ec897fe872d5e3fea830d516520537decdde6",
+   "files": [
+    "GGUF/ggml-model-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "gpt-oss",
+   "file_bytes": 15805135200,
+   "expert_bytes": 14359265280,
+   "other_bytes": 1445869920,
+   "expert_count": 32,
+   "expert_used": 4,
+   "layers": 24,
+   "largest_other": [
+    [
+     "output.weight",
+     615329280
+    ],
+    [
+     "token_embd.weight",
+     398154240
+    ],
+    [
+     "blk.9.attn_q.weight",
+     8110080
+    ],
+    [
+     "blk.8.attn_q.weight",
+     8110080
     ]
    ]
   },
@@ -6622,6 +6723,41 @@
     [
      "token_embd.weight",
      285861888
+    ],
+    [
+     "blk.4.attn_qkv.weight",
+     13762560
+    ],
+    [
+     "blk.38.attn_qkv.weight",
+     13762560
+    ]
+   ]
+  },
+  {
+   "model_id": "openbmb/MiniCPM-o-5_5",
+   "status": "ok",
+   "repo": "openbmb/MiniCPM-o-5_5-gguf",
+   "revision": "10d718abc4539883118d92889be08c662f84c3de",
+   "files": [
+    "MiniCPM-o-5_5-Q4_K_M.gguf"
+   ],
+   "quant": "Q4_K_M",
+   "arch": "qwen35moe",
+   "file_bytes": 21166323776,
+   "expert_bytes": 19503513600,
+   "other_bytes": 1662810176,
+   "expert_count": 256,
+   "expert_used": 8,
+   "layers": 40,
+   "largest_other": [
+    [
+     "output.weight",
+     416922240
+    ],
+    [
+     "token_embd.weight",
+     285889536
     ],
     [
      "blk.4.attn_qkv.weight",

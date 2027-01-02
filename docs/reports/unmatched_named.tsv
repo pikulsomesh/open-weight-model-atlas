@@ -95,6 +95,7 @@ lmarena	Mistral Medium 3.5
 lmarena	Mistral Small 3.1 24B Instruct (2503)
 lmarena	Mistral Small 3.2 (2506)
 lmarena	Muse Glimmer
+lmarena	Muse Glimmer 1.5 (xhigh)
 lmarena	NVIDIA-Nemotron-3-Nano-30B-A3B (BF16)
 lmarena	NVIDIA-Nemotron-3-Super-120B-A12B
 lmarena	NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)
@@ -142,6 +143,7 @@ openvlm	MiniGPT-4-v1-7B
 openvlm	MiniGPT-4-v2
 openvlm	Monkey
 openvlm	Monkey-Chat
+openvlm	OmChat-v2.0-13B
 openvlm	OpenFlamingo v2
 openvlm	PandaGPT-13B
 openvlm	QTuneVL1-2B

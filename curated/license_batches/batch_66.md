@@ -1,274 +1,377 @@
-# License batch 66 (2026-12-26)
+# License batch 66 (2027-01-02)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `davidau/llama-3.2`
+## Family `ideogram-ai/ideogram-4-nf4-diffusers`
 
-- Representative repo: https://huggingface.co/DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B (888 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `basel/attack-bert`
-
-- Representative repo: https://huggingface.co/basel/ATTACK-BERT (885 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ai-music-detection/ai-music-detection-large-60s`
-
-- Representative repo: https://huggingface.co/AI-Music-Detection/ai_music_detection_large_60s (871 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `chuanli11/llama-3.2`
-
-- Representative repo: https://huggingface.co/chuanli11/Llama-3.2-3B-Instruct-uncensored (849 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `thellert/physbert-cased`
-
-- Representative repo: https://huggingface.co/thellert/physbert_cased (839 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/fastspeech2-en-ljspeech`
-
-- Representative repo: https://huggingface.co/facebook/fastspeech2-en-ljspeech (812 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lsx-uniwue/llammlein`
-
-- Representative repo: https://huggingface.co/LSX-UniWue/LLaMmlein_7B (788 downloads)
+- Representative repo: https://huggingface.co/ideogram-ai/ideogram-4-nf4-diffusers (922 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/ideogram-ai/ideogram-4-nf4/blob/main/LICENSE.md
+- Gated: yes
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/ideogram-ai/ideogram-4-nf4-diffusers/blob/main/LICENSE.md
+
+```text
+Ideogram Non-Commercial Model Agreement
+
+Last Updated: June 3, 2026
+
+This Ideogram Non-Commercial Model Agreement (“Agreement”) is a legal agreement between you and Ideogram, Inc. (“Company”, “we” or “us”). This Agreement governs your access to and use of the Models (as defined below) that we make available to you under this Agreement. You expressly agree that if you accept the terms of this Agreement or if you otherwise download, access, use or Distribute any portion of the Model or Model Derivatives, then you agree to be bound by this Agreement. Company may designate certain materials that are designed to be used with the Models (such as related inference code) under a separate license or agreement, and nothing in this Agreement will be deemed to restrict or limit any other rights or licenses granted by Company in such other materials.
+
+If you are entering into this Agreement on behalf of an entity, then “you” means that entity, and you represent and warrant that (a) you are an authorized representative of the entity with the authority to bind the entity to this Agreement and (b) you agree to this Agreement on the entity’s behalf.
+
+1. Definitions.
+
+(a) “Distribution” or “Distribute” means any distribution, making available, transmission, publication or other sharing of the Model or any Model Derivative with or to a third party, including by providing or making the Model or its functionality available as a hosted service via API, web access or any other electronic or remote means (“Hosted Service”), and including by incorporating the Model into products or services that you make available to third parties.
+
+(b) “Model” means the machine learning model, software, algorithms, trained model weights, parameters and documentation that Company designates as subject to this Agreement. For clarity, the following are considered Models subject to this Agreement: Ideogram 4.
+
+(c) “Model Derivative” means all (i) modifications to, and fine-tuned versions of, the Model, (ii) any other machine learning model which is created by transferring the weights and parameters of the Model (or patterns thereof) to such model in a manner that causes it to perform similar to the Model, or (iii) any other derivatives of the Model. For clarity, an Output is not a Model Derivative.
+
+(d) “Non-Commercial Purposes” means activity or use that fits in any of the following categories: (i) use that does not directly or indirectly generate revenue and is not otherwise intended for or directed towards commercial advantage or monetary compensation, (ii) use by a for-profit entity solely for testing, evaluation, or research and development in a “non-production environment” (an environment that is not deployed in live systems, customer-facing applications or any other environment beyond internal development, testing or prototyping), (iii) personal use for research, experimentation, testing purposes as part of a personal study, private entertainment or hobby project, or (iv) use by a charitable organization for charitable purposes. Without limiting the foregoing, any use that involves training, fine tuning, or distilling AI models for commercial use or that involves generating Output to include in, or to advertise or promote, revenue-generating products or services, in each case, is not a Non-Commercial Purpose.
+
+(e) “Output” means any content or other output generated by the inference operation of the Model or any Model Derivative, in response to an input or prompt provided by the user. For the avoidance of doubt, Outputs do not include any components of a Model, such as any fine-tuned versions of the Model, the weights, or parameters.
+
+2. Grant of Rights.
+
+We hereby permit you to use, reproduce, Distribute, copy, create derivative works of (including Model Derivatives), and make modifications to the Model for Non-Commercial Purposes subject to the terms of this Agreement, including any use restrictions set forth below. For clarity, you are only authorized to exercise the rights under this Agreement for Non-Commercial Purposes only, and may not exercise any of the rights under this Agreement for other purposes unless or until Company otherwise expressly grants you such rights in a separate agreement, which Company may grant or not grant in its sole discretion.
+
+3. Redistribution and Use.
+
+You may reproduce or Distribute copies of the Model or Model Derivatives only if you meet all of the following conditions: (i) all permitted use of the reproduced and re-Distributed Model or Model Derivatives must be on terms that are no less restrictive than those set forth in this Agreement for the Model (e.g., including the same standards for Non-Commercial Purposes as set forth in Section 2 above and at least the same use restrictions set forth in Section 4 below), (ii) you provide all third party recipients of the Model or Model Derivative a copy of this Agreement; (iii) you retain in all copies of the Model or Model Derivatives that you Distribute the following attribution notice within a “Notice” text file that accompanies such copy: “Ideogram 4 is provided under and subject to the Ideogram Non-Commercial Model Agreement available at https://github.com/ideogram-oss/ideogram-4/model_licenses/LICENSE-IDEOGRAM-4-NON-COMMERCIAL. All rights reserved. Copyright © Ideogram, Inc.”; (iv) you cause any modified files to carry prominent notices stating that you modified the files; (v) any terms and conditions you impose on third-party recipients must include a disclaimer of warranties and limitation of liability provisions that are at least as protective of Company as those set forth herein; and (vi) you must not misrepresent or imply that any Model Derivative made by you is an official product of Company or has been endorsed, approved or validated by Company.
+
+4. Use Restrictions.
+
+Your use of the Model and any Model Derivative must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy available at https://ideogram.ai/legal/usage-policy, which is hereby incorporated by reference into this Agreement. Without limiting the foregoing, you will not (and will not permit or enable any third party to) use the Model or any Model Derivative: (a) for military purposes or purposes of surveillance, including any research or development relating to surveillance; (b) for biometric processing; (c) in any manner that infringes, misappropriates, or otherwise violates any third party’s legal rights, including rights of publicity; (d) to generate unlawful content, including child sexual abuse material or non-consensual intimate images; (e) in any manner that violates any applicable privacy or data protection laws; or (f) to make automated decisions in domains that affect material or individual rights or well-being (e.g., finance, legal, employment, healthcare, housing, insurance and social welfare) or otherwise in a manner that poses a significant risk of harm to the health, safety or fundamental rights of persons, including to influence any “consequential decision” under applicable law or for any other use case that is categorized as “high risk” under applicable law (“High Risk Use Cases”). You are responsible for implementing appropriate safety measures, including content filters and human oversight, suitable for your use case and to prevent the creation, display, generation or reproduction of unlawful or infringing content, and for including any legally required disclosure (or other provenance measures) to disclose that the Output was generated or modified using artificial intelligence technologies. However, we may also implement certain safety measures, content protections and other technological measures for the Model, including content filters and watermarking, and you agree that you will not circumvent, remove, alter, deactivate, degrade or thwart any such measures. To the extent required under applicable law, you must ensure any Output includes disclosure or other indication that the Output was generated or modified using artificial intelligence technologies.
+
+5. Disclaimer of Warranty.
+
+UNLESS REQUIRED BY APPLICABLE LAW, THE MODEL, ANY MODEL DERIVATIVE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND WE DISCLAIM ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF, AND ASSUME ALL RISKS ASSOCIATED WITH, USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING THE MODEL, ANY MODEL DERIVATIVE OR ANY OUTPUT. YOU AGREE THAT THE MODEL AND ANY MODEL DERIVATIVE ARE NOT DESIGNED OR INTENDED FOR HIGH RISK USE CASES OR AS PART OF HIGH RISK AI SYSTEMS (AS DEFINED UNDER APPLICABLE LAWS), AND ANY SUCH USE IS IN VIOLATION OF THIS AGREEMENT AND AT YOUR OWN RISK.
+
+6. Limitation of Liability.
+
+IN NO EVENT WILL COMPANY OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR DAMAGES OF ANY KIND, INCLUDING DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES OR LOST PROFITS OF ANY KIND, EVEN IF COMPANY OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+7. Intellectual Property.
+
+Company reserves any rights not expressly granted herein. Nothing in this Agreement grants you any rights to use Company’s trademarks, trade names, or logos (except as required for the attribution described above). Subject to Company’s ownership of the Model and Model Derivatives made by or for Company, with respect to any Model Derivatives that are made by you, as between you and Company, you own any incremental rights in such Model Derivatives beyond Company’s rights in the underlying Model or its own Model Derivatives. We claim no rights in outputs you generate using the Model. You are responsible for outputs and their subsequent uses. You may not use any Output to develop, train, fine-tune or distill a model or other product or services that is competitive with the Model or any of Company’s other products or services.
+
+8. Indemnification.
+
+You will indemnify and hold harmless the Company and its affiliates and each of their respective shareholders, directors, officers, employees, agents, successors, and assigns (collectively, the “Company Parties”) from and against any losses, liabilities, damages, fines, penalties, and expenses (including reasonable attorneys’ fees) incurred by any Company Party in connection with any claim, demand, allegation, lawsuit, proceeding, or investigation arising out of or related to your use, access, hosting or Distribution of the Model or Model Derivatives or any Outputs or your breach of this Agreement.
+
+9. Term and Termination.
+
+This Agreement continues in full force and effect until terminated in accordance with the terms and conditions herein. We may terminate this Agreement at any time upon notice to you. We may also terminate this Agreement if you are in breach of any term or condition of this Agreement. If you institute litigation or other proceedings against Company or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model, Model Derivative or output, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. Upon termination of this Agreement, you shall delete and cease use or Distribution of the Model and any Model Derivative. Sections 5–10 shall survive the termination of this Agreement.
+
+10. General.
+
+This Agreement will be governed and construed under the laws of the State of New York without regard to conflicts of law provisions. If any provision or part of a provision of this Agreement is unlawful, void or unenforceable, that provision or part of the provision is deemed severed from this Agreement, and will not affect the validity and enforceability of any remaining provisions. The failure of Company to exercise or enforce any right or provision of this Agreement will not operate as a waiver of such right or provision. This Agreement does not confer any third-party beneficiary rights upon any other person or entity. This Agreement contains the entire understanding between you and Company regarding the subject matter of this Agreement, and supersedes all other written or oral agreements and understandings between you and Company regarding such subject matter. You may not assign or transfer this Agreement, including any of your rights or obligations hereunder, without the prior written consent of Company. Any purported assignment not in accordance with this Section will be null and void. We may modify this Agreement from time to time in which case we will update the “Last Updated” date at the top of these Terms. It is your sole responsibility to review this Agreement from time to time to view any such changes. The updated Agreement will be effective as of the time of posting, or such later date as may be specified in the updated Agreement. Your continued access or use of the Model or any Model Derivatives after the modifications have become effective will be deemed your acceptance of the modified Agreement.
+```
+
+## Family `inclusionai/zwz2`
+
+- Representative repo: https://huggingface.co/inclusionAI/ZwZ2-9B (912 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `license.md` (verbatim)
-Source: https://huggingface.co/LSX-UniWue/LLaMmlein_7B/blob/main/license.md
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `stabilityai/stablebeluga2`
+
+- Representative repo: https://huggingface.co/stabilityai/StableBeluga2 (910 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/stabilityai/StableBeluga2/blob/main/LICENSE.txt
 
 ```text
-~~~
-Generated on: 2024-11-15 08:52:22.151000+00:00
-License ID: 0b3ca1f8-7fa5-4733-ad10-b7f0399c0961
-License Template Version: cfdfad24589013bace51f03eb06cb0f461bc12e5
-~~~
+STABLE BELUGA NON-COMMERCIAL COMMUNITY LICENSE AGREEMENT	
+Dated: July 27, 2023
 
-### **LLäMmlein RESEARCH-ONLY RAIL-M**
+"Agreement" means the terms and conditions for use, reproduction, distribution and modification of the Software Products set forth herein.
 
-Licensed Artifact(s):
+“Documentation” means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software.
 
-- Model
+"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
 
-The model has been trained on data from CommonCrawl, so their terms may apply: <https://commoncrawl.org/terms-of-use>
+"Stability AI" or "we" means Stability AI Ltd. 
 
-**Section I: PREAMBLE**
+"Software" means, collectively, Stability AI’s proprietary Stability Beluga 1 and 2 made available under this Agreement.
 
-This Research-Only RAIL License is generally applicable to the Artifact(s) identified above.
+“Software Products” means Software and Documentation. 
 
-For valuable consideration, You and Licensor agree as follows:
+By using or distributing any portion or element of the Software Products, you agree to be bound by this Agreement.
 
-**1. Definitions**
-
-(a) “**Application**” refers to a sequence of instructions or statements written in machine code language, including object code (that is the product of a compiler), binary code (data using a two-symbol system) or an intermediate language (such as register transfer language).
-
-(b) “**Artifact**” refers to a software application (in either binary or source code format), Model, and/or Source Code, in accordance with what is specified above as the “Licensed Artifact”.
-
-(c) ”**Contribution**" means any work, including any modifications or additions to an Artifact, that is intentionally submitted to Licensor for inclusion or incorporation in the Artifact directly or indirectly by the rights owner. For the purposes of this definition, “**submitted**” means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing, sharing and improving the Artifact, but excluding communication that is conspicuously marked or otherwise designated in writing by the contributor as "**Not a Contribution.**"
-
-(d) "**Contributor**" means Licensor or any other individual or legal entity that creates or owns a Contribution that is added to or incorporated into an Artifact or its Derivative.
-
-(e) **“Data”** means a collection of information and/or content extracted from the dataset used with a given Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under this License.
-
-(f) **“Derivative**” means a work derived from or based upon an Artifact, and includes all modified versions of such Artifact.
-
-(g) **“Distribution”** means any transmission, reproduction, publication or other sharing of an Artifact or Derivative to a third party, including providing a hosted service incorporating the Artifact, which is made available by electronic or other remote means - e.g. API-based or web access.
-
-(h) “**Harm**” includes but is not limited to physical, mental, psychological, financial and reputational damage, pain, or loss.
-
-(i) "**License**" means the terms and conditions for use, reproduction, and Distribution as defined in this document.
-
-(j) “**Licensor**” means the rights owner (by virtue of creation or documented transfer of ownership) or entity authorized by the rights owner (e.g., exclusive licensee) that is granting the rights in this License.
-
-(k) “**Model**” means any machine-learning based assembly or assemblies (including checkpoints), consisting of learnt weights, parameters (including optimizer states), corresponding to the model architecture as embodied in the Source Code.
-
-(l) **“Output”** means the results of operating a Model as embodied in informational content resulting therefrom.
-
-(m) “**Permitted Purpose**” means for academic or research purposes only.
-
-(n) “**Source Code**” means any collection of text written using human-readable programming language, including the code and scripts used to define, run, load, benchmark or evaluate a Model or any component thereof, and/or used to prepare data for training or evaluation, if any. Source Code includes any accompanying documentation, tutorials, examples, etc, if any. For clarity, the term “Source Code” as used in this License includes any and all Derivatives of such Source Code.
-
-(o) “**Third Parties**” means individuals or legal entities that are not under common control with Licensor or You.
-
-(p) **“Use”** includes accessing, using, copying, modifying, and/or distributing an Artifact; in connection with a Model as Artifact, Use also includes creating content, fine-tuning, updating, running, training, evaluating and/or re-parametrizing such Model.
-
-(q) "**You**" (or "**Your**") means an individual or legal entity receiving and exercising permissions granted by this License and/or making use of the Artifact for permitted purposes and in any permitted field of use, including usage of the Artifact in an end-use application - e.g. chatbot, translator, image generator, etc.
-
-**Section II: INTELLECTUAL PROPERTY RIGHTS**
-
-Both copyright and patent grants may apply to the Artifact. The Artifact is subject to additional terms as described in Section III below, which govern the use of the Artifact in the event that Section II is held unenforceable or inapplicable.
-
-**2. Grant of Copyright License**. Conditioned upon compliance with Section III below and subject to the terms and conditions of this License, each Contributor hereby grants to You, only in connection with the Permitted Purpose, a worldwide, non-exclusive, royalty-free copyright license to reproduce, use, publicly display, publicly perform, sublicense, and distribute the Artifact and Derivatives thereof.
-
-**3. Grant of Patent License**. Conditioned upon compliance with Section III below and subject to the terms and conditions of this License, and only where and as applicable, each Contributor hereby grants to You, only in connection with the Permitted Purpose, a worldwide, non-exclusive, royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, sell, offer to sell, import, and otherwise transfer the Artifact where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Artifact to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Artifact and/or a Contribution incorporated within the Artifact constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License in connection with the Artifact shall terminate as of the date such litigation is asserted or filed.
-
-Licensor and Contributor each have the right to grant the licenses above.
-
-**Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION**
-
-**4. Use-based restrictions.** The restrictions set forth in Attachment A are mandatory Use-based restrictions. Therefore You may not Use the Artifact in violation of such restrictions. You may Use the Artifact only subject to this License. You shall require all of Your users who use the Artifact or its Derivative to comply with the terms of this paragraph and only for the Permitted Purpose.
-
-**5. The Output You Generate with a Model (as Artfact).** Except as set forth herein, Licensor claims no rights in the Output You generate. You are accountable for the Output You generate and its subsequent uses. No use of the Output may contravene any provision as stated in this License.
-
-**6. Distribution and Redistribution**. You may host for Third Party remote access purposes (e.g. software-as-a-service), reproduce and distribute copies of the Artifact or its Derivatives in any medium, with or without modifications, provided that You meet the following conditions:
-
-1. Use-based restrictions in paragraph 4 MUST be included as a condition precedent to effect any type of legal agreement (e.g. a license) governing the use and/or distribution of the Artifact or its Derivatives, and You shall give such notice to any subsequent Third Party recipients;
-2. You shall give any Third Party recipients of the Artifact or its Derivatives a copy of this License;
-3. You shall cause any modified files to carry prominent notices stating that You changed the files;
-4. You shall retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of the Artifact or its Derivatives.
-5. You and any Third Party recipients of the Artifact or its Derivative shall adhere to the Permitted Purpose.
-
-You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions with respect to paragraph **6.1.,** to govern the use, reproduction, or Distribution of Your modifications, or for any Derivative, **provided that** Your use, reproduction, and Distribution of the Artifact or its Derivative otherwise complies with the conditions stated in this License. In other words, the Use-based restrictions in Attachment A form the minimum set of terms for You to license to Third Parties any Artifact or its Derivative, but You may add more restrictive terms if You deem it necessary.
-
-**Section IV: OTHER PROVISIONS**
-
-**7. Updates and Runtime Restrictions.** To the maximum extent permitted by law, Licensor reserves the right to restrict (remotely or otherwise) usage of the Artifact in violation of this License or update the Artifact through electronic means.
-
-**8. Trademarks and related.** Nothing in this License permits You to make use of Licensors’ trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensors.
-
-**9. Disclaimer of Warranty**. Unless required by applicable law or agreed to in writing, Licensor provides the Artifact (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using the Artifact, and assume any risks associated with Your exercise of permissions under this License.
-
-**10. Limitation of Liability**. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Artifact (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
-
-**11.** If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-
-**12.** **Term and Termination.** The term of this License will commence upon the earlier of (a) Your acceptance of this License or (b) accessing the Artifact; and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Licensor may terminate this License if You are in breach of any term or condition of this Agreement. Upon termination of this Agreement, You shall delete and cease use of the Artifact. Section 10 shall survive the termination of this License.
-
-END OF TERMS AND CONDITIONS
-
-**Attachment A**
-
-### **USE RESTRICTIONS**
-
-You agree not to use the Artifact or its Derivatives in any of the following ways:
-
-1. Discrimination
-
-   (a) To discriminate or exploit individuals or groups based on legally protected characteristics and/or vulnerabilities.
-
-   (b) For purposes of administration of justice, law enforcement, immigration, or asylum processes, such as predicting that a natural person will commit a crime or the likelihood thereof.
-
-   (c) To engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, or other essential goods and services.
-
-2. Military
-
-   (a) For weaponry or warfare.
-
-3. Legal
-
-   (a) To engage or enable fully automated decision-making that adversely impacts a natural person\'s legal rights without expressly and intelligibly disclosing the impact to such natural person and providing an appeal process.
-
-   (b) To engage or enable fully automated decision-making that creates, modifies or terminates a binding, enforceable obligation between entities; whether these include natural persons or not.
-
-4. Disinformation
-
-   (a) To create, present or disseminate verifiably false or misleading information for economic gain or to intentionally deceive the public, including creating false impersonations of natural persons.
-
-   (b) To synthesize or modify a natural person\'s appearance, voice, or other individual characteristics, unless prior informed consent of said natural person is obtained.
-
-   (c) To autonomously interact with a natural person, in text or audio format, unless disclosure and consent is given prior to interaction that the system engaging in the interaction is not a natural person.
-
-   (d) To defame or harm a natural person\'s reputation, such as by generating, creating, promoting, or spreading defamatory content (statements, images, or other content).
-
-5. Privacy
-
-   (a) To utilize personal information to infer additional personal information about a natural person, including but not limited to legally protected characteristics, vulnerabilities or categories; unless informed consent from the data subject to collect said inferred personal information for a stated purpose and defined duration is received.
-
-6. Health
-
-   (a) To provide medical advice or make clinical decisions without necessary (external) accreditation of the system; unless the use is (i) in an internal research context with independent and accountable oversight and/or (ii) with medical professional oversight that is accompanied by any related compulsory certification and/or safety/quality standard for the implementation of the technology.
-
-7. General
-
-   (a) To defame, disparage or otherwise harass others.
-
-   (b) To Intentionally deceive or mislead others, including failing to appropriately disclose to end users any known dangers of your system.
+License Rights and Redistribution. 
+Stability AI grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license under Stability AI’s intellectual property or other rights owned by Stability AI embodied in the Software Products to reproduce, distribute, and create derivative works of the Software Products for purposes other than commercial or production use.     
+b.	If you distribute or make the Software Products, or any derivative works thereof, available to a third party, you shall (i) provide a copy of this Agreement to such third party, and (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "Stability Beluga is licensed under the Stability Beluga Research License, Copyright (c) Stability AI Ltd. All Rights Reserved.”
+c. The licenses granted to you under this Agreement are conditioned upon your compliance with the Documentation, this Agreement, and the Llama 2 Acceptable Use Policy available at ai.meta.com/llama/use-policy, which is hereby incorporated herein by reference, and whose restrictions will apply to both Llama 2 and the Software Products for purposes of this Agreement.
+2. 	  Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE SOFTWARE PRODUCTS  AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE SOFTWARE PRODUCTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE SOFTWARE PRODUCTS AND ANY OUTPUT AND RESULTS. 
+3.   Limitation of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING. 
+3.   Intellectual Property.
+a. 	No trademark licenses are granted under this Agreement, and in connection with the Software Products, neither Stability AI nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Software Products. 
+Subject to Stability AI’s ownership of the Software Products and derivatives made by or for Stability AI, with respect to any derivative works and modifications of the Software Products that are made by you, as between you and Stability AI, you are and will be the owner of such derivative works and modifications. 
+If you institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Software Products or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to your use or distribution of the Software Products in violation of this Agreement. 
+4.   Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Software Products and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Software Products. Sections 2-4 shall survive the termination of this Agreement. 
 
 ```
 
-### Model card: License section (verbatim)
+## Family `applied-artificial-intelligence-eurecat/terramind-v1-tiny-tim-sen1floods11`
 
-```text
-We release the LLäMmlein models under a research-only RAIL-M license. See [license.md](./license.md) for details.
-[Data Take Down](https://www.informatik.uni-wuerzburg.de/datascience/projects/nlp/llammlein/)
-```
+- Representative repo: https://huggingface.co/Applied-Artificial-Intelligence-Eurecat/TerraMind-v1-Tiny-TiM-Sen1Floods11 (909 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
 
-## Family `nvidia/music-flamingo-think-2601`
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-- Representative repo: https://huggingface.co/nvidia/music-flamingo-think-2601-hf (776 downloads)
+## Family `shrijanagain/speed-2`
+
+- Representative repo: https://huggingface.co/Shrijanagain/Speed-2-Base (909 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `helpingai/helvete`
+
+- Representative repo: https://huggingface.co/HelpingAI/HELVETE-3B (906 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `t8star/vidu-s3-comfy`
+
+- Representative repo: https://huggingface.co/t8star/Vidu-S3-Comfy (900 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://huggingface.co/t8star/Vidu-S3-Comfy/blob/main/LICENSE
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/t8star/Vidu-S3-Comfy/blob/main/LICENSE
 
 ```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
+Vidu S3 Community Model License Agreement
+Vidu S3 release data/License date: December 6, 2026
+
+This Vidu S3 Community Model License Agreement (this “Agreement”) is entered into by and between Beijing Shengshu Technology Co., Ltd., a company duly incorporated and existing under the laws of the People's Republic of China (the “Licensor”), and the individual or entity exercising the rights granted under this Agreement (“Licensee”).
+
+By clicking to accept, or by using, reproducing, modifying, distributing, running, or displaying any portion or element of the Vidu S3 Materials, Licensee agrees to be bound by this Agreement.
+
+1. Definitions
+For purposes of this Agreement:
+1. “Vidu S3” means the artificial intelligence model developed by Licensor and designated as Vidu S3, including the model weights and other components expressly made available by Licensor under this Agreement.
+2. “Vidu S3 Materials” means the model weights, source code, inference code, documentation, technical materials, and other materials relating to Vidu S3 that Licensor expressly releases or makes available under this Agreement. For clarity, any component not expressly released by Licensor is excluded from the Vidu S3 Materials.
+3. “Derivative Models” means models created by modifying, fine-tuning, adapting, or otherwise developing from Vidu S3 or its model weights. For clarity, a model independently developed without using Vidu S3 Materials or Vidu S3 Outputs to train, distill, or otherwise develop such model shall not be deemed a Derivative Model.
+4. “Outputs” means any content, information, or other results generated through the use of Vidu S3.
+5. “Affiliate” means an entity that directly or indirectly controls, is controlled by, or is under common control with a party.
+6. “Excluded Territories” means the European Union, the United Kingdom, the United States, and the Republic of Korea.
+7. “Applicable Territory” means all countries and regions worldwide, excluding the Excluded Territories.
+8. “Annual Revenue Threshold” means annual gross revenue exceeding USD 1,000,000 generated by Licensee and its Affiliates from products or services that incorporate, are powered by, or are materially derived from Vidu S3 or any Derivative Model, excluding applicable taxes, refunds, and rebates.
+
+II. Grant of Rights
+1. Subject to Licensee's compliance with this Agreement, Licensor grants Licensee a non-exclusive, non-transferable, royalty-free license, during the term of this Agreement, to:
+  a. access, download, install, and use Vidu S3 Materials;
+  b. reproduce and modify the Vidu S3 Materials;
+  c. fine-tune, adapt, and create Derivative Models based on Vidu S3;
+  d. use, reproduce, and distribute Outputs generated through the use of Vidu S3; and
+  e. use the Vidu S3 Materials and Derivative Models for commercial and non-commercial purposes,
+in each case solely within the Applicable Territory and subject to the restrictions set forth in this Agreement.
+2. The rights granted under this Agreement include the right to use, reproduce, modify, distribute, sublicense, and commercially exploit the Vidu S3 Materials and Derivative Models within the Applicable Territory, subject to the terms of this Agreement.
+3. Notwithstanding the territorial restrictions in this Agreement, including those in Sections V and VIII and Exhibit A, Licensee may exercise rights in an Excluded Territory solely to the extent expressly permitted under separate written authorization issued by Licensor or a party duly authorized by Licensor.
+4. No rights are granted to any model components, datasets, source code, or other materials that Licensor has not expressly made available.
+5. The accompanying Third-Party Notices (THIRD_PARTY_NOTICES.md) identify the third-party components provided with the Vidu S3 Materials and their applicable upstream license terms. Licensee’s rights and obligations with respect to each such component are governed by its applicable upstream terms.
+6. If Licensee or its Affiliates exceed the Annual Revenue Threshold, Licensee must proactively notify Licensor that the threshold has been exceeded and obtain separate written authorization from Licensor before continuing to commercially exploit Vidu S3, any Derivative Model, or any product or service incorporating or powered by them.
+7. The license granted under this Agreement does not include any right to use Licensor's trademarks, logos, or other brand assets, except for the attribution expressly permitted or required under this Agreement.
+
+III. Distribution and Redistribution
+1. Licensee may reproduce, distribute, publish, or otherwise make available the Vidu S3 Materials or any Derivative Model, in whole or in part, to third parties within the Applicable Territory, provided that Licensee:
+  a. provides a copy of this Agreement to each recipient;
+  b. ensures that each recipient's use of the Vidu S3 Materials and any Derivative Model is subject to terms no less protective of Licensor than this Agreement;
+  c. clearly indicates any modifications made to the Vidu S3 Materials;
+  d. retains all copyright, trademark, patent, and other proprietary notices included in the original Vidu S3 Materials; and
+  e. includes the following notice in a reasonably accessible location in the distributed materials or accompanying documentation: “This product is based on Vidu S3.”
+2. Licensee shall include a copy of this Agreement and any applicable NOTICE file provided by Licensor with each redistribution of the Vidu S3 Materials to Third Parties, other than through Hosted Services.
+3. Licensee is encouraged to include the attribution “Powered by Vidu S3” in products or services incorporating Vidu S3, where reasonably practicable.
+4. Licensee shall not remove, obscure, or alter any proprietary notices or attribution requirements contained in the Vidu S3 Materials.
+
+IV. Additional Commercial Terms
+1. Commercial Use. Licensee may use Vidu S3 and Derivative Models for commercial purposes within the Applicable Territory, subject to this Agreement.
+2. Revenue Threshold. If Licensee or its Affiliates exceed the Annual Revenue Threshold, Licensee must proactively notify Licensor that the threshold has been exceeded and obtain separate written authorization from Licensor before continuing any commercial exploitation described in Section II. Licensor may determine the scope, conditions, and applicable fees of such authorization separately.
+3. Agency and Resale. Licensee may provide agency, resale, distribution, or other commercialization services relating to Vidu S3 and Derivative Models within the Applicable Territory, provided that Licensee ensures that its customers, distributors, agents, and other downstream users comply with the applicable restrictions under this Agreement.
+4. Flow-Down Obligations. The “Required Flow-Down Terms” are the applicable terms that Licensee must communicate to and make binding on its recipients, channel partners, or downstream users under this Agreement. A breach of the Required Flow-Down Terms by any such party constitutes a material breach of this Agreement by Licensee. Under Section VIII.2, Licensor may require Licensee to cause the relevant downstream party to cease the breach within thirty (30) days of receiving written notice. Licensor may terminate this Agreement immediately if the grounds in Section VIII.3 are met.
+5. Attribution. Licensee shall prominently display “Vidu S3” on the user interface of any commercial product or service that uses Vidu S3 or any Derivative Model.
+
+6. SaaS and API Services. Licensee may provide Vidu S3 and Derivative Models through SaaS, API, cloud-based, or other hosted services within the Applicable Territory, provided that Licensee:
+  a. maintains reasonable technical and organizational security measures to protect the Vidu S3 Materials and related systems;
+  b. does not disable, circumvent, or materially impair any safety mechanisms or guardrails provided with Vidu S3;
+  c. establishes reasonable mechanisms for users to report abuse or potentially harmful use; and
+  d. periodically reviews the safety and compliance of its services and takes appropriate remedial measures where necessary.
+7. Output Restrictions. Licensee shall not use Outputs generated by Vidu S3 to train, fine-tune, distill, or otherwise improve any artificial intelligence model other than Vidu S3 and its Derivative Models.
+
+V. Use Restrictions
+1. Licensee shall not, and shall not permit any third party to:
+  a. use Vidu S3, the Vidu S3 Materials, or any Derivative Model outside the Applicable Territory, except to the extent expressly permitted under the separate written authorization described in Section II;
+  b. use Vidu S3 or any Derivative Model in violation of applicable laws or regulations;
+  c. use Vidu S3 or any Derivative Model to develop, facilitate, or engage in military, warfare, weapons-related, or other prohibited activities;
+  d. use Vidu S3 or any Derivative Model to generate, distribute, or facilitate illegal, harmful, discriminatory, or abusive content;
+  e. use Vidu S3 or any Derivative Model for high-risk automated decision-making that may have significant effects on individuals, including decisions concerning employment, education, credit, insurance, healthcare, or access to essential services, without appropriate human oversight and safeguards;
+  f. use Outputs to train, fine-tune, distill, or otherwise improve any artificial intelligence model other than Vidu S3 and its Derivative Models;
+  g. remove, disable, bypass, or circumvent safety mechanisms, content filters, or other safeguards incorporated into Vidu S3;
+  h. misrepresent Outputs as human-generated content where disclosure or labeling is required by applicable laws or regulations;
+  i. use Vidu S3 or any Derivative Model to infringe, misappropriate, or otherwise violate any third party's intellectual property, privacy, publicity, or other legal rights; or
+  j. Licensee shall not remove, obscure, alter, or otherwise tamper with any AI-generated content identifiers or watermarks embedded in or otherwise associated with the Outputs by Licensor, except as expressly permitted by Licensor or applicable laws and regulations, or
+  k. engage in any activity prohibited under Exhibit A (Acceptable Use Policy).
+2. Licensee shall comply with all applicable laws and regulations relating to artificial intelligence, data protection, privacy, intellectual property, cybersecurity, content moderation, and the labeling or disclosure of AI-generated content.
+3. Licensee is responsible for its own use and deployment of Vidu S3 and any Derivative Model, including the use, publication, distribution, and commercialization of Outputs.
+4. Third-Party Components. If Licensee uses or distributes T5Gemma provided with the Vidu S3 Materials, or any Model Derivative of that T5Gemma as defined in the Gemma Terms of Use, Licensee shall comply with the use restrictions in Section 3.2 of the Gemma Terms of Use, including the Gemma Prohibited Use Policy incorporated therein. If Licensee distributes any such component or model, including by making it or its functionality available through a Hosted Service as defined in the Gemma Terms of Use, Licensee shall incorporate those restrictions as enforceable terms in the applicable downstream agreement, notify downstream recipients of those restrictions, and comply with the other applicable requirements of Section 3.1 of the Gemma Terms of Use.
+
+VI. Intellectual Property
+1. Subject to Licensor’s rights in Vidu S3 and the Vidu S3 Materials (and the intellectual property therein), and to Licensee’s compliance with this Agreement, as between Licensor and Licensee, Licensee will own the modifications and derivative works of the Vidu S3 Materials created by or on behalf of Licensee, as well as any Derivative Models.
+2. Except for the limited license expressly granted in this paragraph, no trademark license is granted under this Agreement. Licensee may not use any name or mark owned by or associated with Licensor or its Affiliates, except as reasonably and customarily necessary to describe and distribute the Vidu S3 Materials. Licensor grants Licensee a limited, non-exclusive, non-transferable license to use the “Vidu S3” mark within the Applicable Territory solely for the purpose of complying with Section III.3, subject to applicable trademark laws. All goodwill arising from such use shall inure to the benefit of Licensor.
+3. If Licensee brings or asserts any suit or other legal proceeding (including any cross-claim or counterclaim) against Licensor or any other person alleging that the Vidu S3 Materials, any Output, or any portion thereof infringes any intellectual property or other right owned by or licensable by Licensee, all licenses granted under this Agreement shall terminate upon the filing of such suit or proceeding. Licensee shall defend, indemnify, and hold harmless Licensor and its Affiliates against any Third-Party claim arising out of or relating to the use or distribution of the Vidu S3 Materials by Licensee or any Third Party.
+4. Licensor claims no ownership rights in the Outputs generated by Licensee or its users. Licensee and its users are solely responsible for the Outputs and any subsequent use thereof.
+
+VII. Disclaimers and Limitation of Liability
+1. THE VIDU S3 MATERIALS AND ANY OUTPUTS ARE PROVIDED “AS IS” AND “AS AVAILABLE”, WITHOUT WARRANTIES, REPRESENTATIONS OR CONDITIONS OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY OR OTHERWISE, INCLUDING ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, ACCURACY, COMPLETENESS, RELIABILITY, AVAILABILITY OR UNINTERRUPTED OPERATION.
+2. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, LICENSOR SHALL NOT BE LIABLE FOR ANY CLAIMS, LOSSES, DAMAGES, LIABILITIES, COSTS OR EXPENSES ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT, THE VIDU S3 MATERIALS OR ANY OUTPUTS, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, INCLUDING ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, REVENUE, DATA, GOODWILL, BUSINESS OPPORTUNITIES OR BUSINESS INTERRUPTION, REGARDLESS OF WHETHER LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+3. Nothing in this Agreement excludes or limits any liability that cannot be excluded or limited under applicable law.
+
+VIII. Term and Termination
+1. This Agreement takes effect when Licensee first accesses, downloads, installs, uses, modifies, or distributes any portion of the Vidu S3 Materials, and shall remain effective until terminated in accordance with this Section.
+2. Licensor may terminate this Agreement if Licensee materially breaches any provision of this Agreement and fails to remedy such breach within thirty (30) days after receiving written notice from Licensor, where such breach is capable of remedy.
+3. Licensor may immediately suspend or terminate the rights granted under this Agreement if Licensee:
+  a. uses Vidu S3 or any Derivative Model outside the Applicable Territory, except to the extent expressly permitted under the separate written authorization described in Section II;
+  b. engages in any activity prohibited under Section V or Exhibit A;
+  c. after the Annual Revenue Threshold is exceeded, continues any commercial exploitation described in Section II without obtaining the written authorization required under that Section; or
+  d. commits a breach that cannot reasonably be remedied.
+4. Upon termination of this Agreement, Licensee shall immediately cease accessing, using, reproducing, distributing, and commercializing the Vidu S3 Materials and any Derivative Models, cease using and delete or destroy all copies of the Vidu S3 Materials in its possession or control, and notify all downstream recipients that its authorization under this Agreement has terminated.
+5. Sections that by their nature should survive termination, including provisions relating to intellectual property, use restrictions, disclaimers, limitation of liability, and dispute resolution, shall survive termination.
+
+IX. Governing Law and Dispute Resolution
+1. This Agreement shall be governed by and construed in accordance with the laws of the People's Republic of China.
+2. Any dispute, controversy, or claim arising out of or in connection with this Agreement, including any question regarding its existence, validity, interpretation, performance, breach, or termination, shall be submitted to the Beijing International Arbitration Court for arbitration in Beijing in accordance with its arbitration rules in effect at the time of applying for arbitration.
+3. The arbitral award shall be final and binding upon both parties.
+
+X. Contact Us
+For technical inquiries, please contact us at [openvidus@shengshu.ai] For business inquiries or licensing matters, please contact us at [vidu-s.maas@shengshu.ai] or website contact form (https://platform.vidu.com/vidu-stream/s3-license-request).
+
+Exhibit A – Acceptable Use Policy
+This Acceptable Use Policy (“AUP”) forms an integral part of the Vidu S3 License Agreement. Licensee shall ensure that its use of Vidu S3, the Vidu S3 Materials, Derivative Models, and Outputs complies with this AUP.
+Licensee shall not use, or permit any third party to use, Vidu S3 or any Derivative Model to:
+1. Generate, distribute, or facilitate content involving child sexual abuse or exploitation, sexual exploitation, or any other form of abuse or exploitation of minors.
+2. Create or distribute content that threatens, harasses, intimidates, defames, or incites violence against any individual or group.
+3. Generate or facilitate discriminatory content or conduct based on protected characteristics, including race, ethnicity, nationality, gender, religion, disability, or other legally protected status.
+4. Promote, facilitate, or provide instructions for acts of violence, terrorism, extremism, or other serious physical harm.
+5. Develop, manufacture, acquire, or facilitate weapons, explosives, chemical or biological agents, or other dangerous materials for unlawful or harmful purposes.
+6. Develop, distribute, or deploy malware, ransomware, viruses, or other malicious software, or facilitate unauthorized access to systems, networks, or data.
+7. Conduct phishing, fraud, scams, identity theft, impersonation, or other deceptive or fraudulent activities.
+8. Generate content that impersonates a real person or misleads others about the identity, endorsement, or participation of a real person without appropriate authorization.
+9. Infringe, misappropriate, or otherwise violate any third party's intellectual property, privacy, publicity, or other legal rights.
+10. Circumvent, disable, or interfere with safety mechanisms, content moderation systems, access controls, or other technical safeguards incorporated into Vidu S3.
+11. Use Outputs generated by Vidu S3 to train, fine-tune, distill, or otherwise improve any artificial intelligence model other than Vidu S3 and its Derivative Models.
+12. Use Vidu S3 or any Derivative Model for military, warfare, weapons-related, or other prohibited purposes.
+13. Use Vidu S3 or any Derivative Model in the Excluded Territories, except to the extent expressly permitted under the separate written authorization described in Section II.
+14. Engage in any other activity that violates applicable laws or regulations or that may reasonably result in material harm to individuals, society, or public interests.
+15. Use Vidu S3 or any Derivative Model to generate or facilitate fake online engagement, including fake reviews, fabricated interactions, or other deceptive activities intended to manipulate public opinion or mislead the public.
+16. Engage in any unauthorized or unlicensed professional activity, including financial, legal, medical, healthcare, or other regulated professional services.
+Licensee shall take reasonable measures to prevent violations of this AUP by its employees, contractors, customers, distributors, and other downstream users. Licensor reserves the right to suspend or terminate the license in accordance with this Agreement in the event of a violation of this AUP.
+
 ```
 
-## Family `tiantiaf/wavlm-large-voice-quality`
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/t8star/Vidu-S3-Comfy/blob/main/NOTICE
 
-- Representative repo: https://huggingface.co/tiantiaf/wavlm-large-voice-quality (756 downloads)
+```text
+Vidu-S3
+Copyright (c) 2026 Shengshu Vidu S team
+
+Components distributed in this repository
+-----------------------------------------
+- avatar-pro/, avatar-mini/, editing-pro/, editing-mini/ and refiner/ :
+  Avatar and Editing Pro, Mini, and Refiner weights are licensed under the
+  Vidu S3 Community Model License Agreement in the root LICENSE.
+- lightvae/ :
+  The LightVAE decoder was initialized from pretrained Wan VAE weights and
+  trained by the Shengshu Vidu S team. The decoder weights are released under
+  the Vidu S3 Community Model License Agreement.
+  The runtime front and four-GPU validation use the Wan2.2 encoder for encoding
+  and the pruned LightVAE decoder for decoding.
+  Wan-derived code: Copyright 2024-2025 The Alibaba Wan Team Authors,
+  Apache-2.0; see lightvae/LICENSE.Wan-Apache-2.0 and lightvae/NOTICE.
+- audio_vae/ : architecture and portions of the inference code based on
+  Descript Audio Codec (DAC).
+  DAC-derived code: Copyright (c) 2023-present, Descript, MIT License.
+  See audio_vae/LICENSE.DAC-MIT.
+  Weights trained from scratch: Copyright (c) 2026 Shengshu Vidu S team,
+  MIT License. No upstream DAC pretrained weights were used for initialization
+  or fine-tuning. See audio_vae/LICENSE and audio_vae/NOTICE.
+
+Third-party components fetched at runtime (not redistributed here)
+------------------------------------------------------------------
+The local/ directory is an excluded local cache, not part of the intended
+weight release. Its cached files remain subject to the upstream licenses.
+
+- google/t5gemma-9b-9b-prefixlm-it
+  Gemma Terms of Use: https://ai.google.dev/gemma/terms
+
+- Wan-AI/Wan2.2-TI2V-5B (Wan2.2_VAE.pth)
+  Apache-2.0: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
+
+- facebook/wav2vec2-base-960h
+  Apache-2.0: https://huggingface.co/facebook/wav2vec2-base-960h
+
+```
+
+## Family `keremberke/yolov8n-hard-hat-detection`
+
+- Representative repo: https://huggingface.co/keremberke/yolov8n-hard-hat-detection (899 downloads)
 - Other repos: none
-- HF license tags in family: openrail
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `mshamrai/yolov8x-visdrone`
+## Family `dbddv01/gpt2-french-small`
 
-- Representative repo: https://huggingface.co/mshamrai/yolov8x-visdrone (739 downloads)
+- Representative repo: https://huggingface.co/dbddv01/gpt2-french-small (898 downloads)
 - Other repos: none
-- HF license tags in family: openrail
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `princeton-nlp/sup-simcse-roberta`
+
+- Representative repo: https://huggingface.co/princeton-nlp/sup-simcse-roberta-base (895 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

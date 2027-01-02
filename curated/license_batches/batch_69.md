@@ -1,66 +1,10 @@
-# License batch 69 (2026-12-26)
+# License batch 69 (2027-01-02)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `tencentarc/arc-hunyuan-video`
+## Family `nvidia/music-flamingo-think-2601`
 
-- Representative repo: https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B (596 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B/blob/main/LICENSE
-
-```text
-Tencent is pleased to support the open source community by making ARC-Hunyuan-Video-7B available.
-
-Copyright (C) 2025 Tencent. All rights reserved. 
-
-ARC-Hunyuan-Video-7B is licensed under the License Terms of ARC-Hunyuan-Video-7B. 
-
-For avoidance of doubts, ARC-Hunyuan-Video-7B refers to the parameters and the weights made publicly available by Tencent in accordance with ARC-Hunyuan-Video-7B in this repository.
-
-License Terms of ARC-Hunyuan-Video-7B:
---------------------------------------------------------------------
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-- You agree to use the ARC-Hunyuan-Video-7B only for academic purposes, and refrain from using it for any commercial or production purposes under any circumstances.
-
-- The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-```
-
-## Family `pfnet/plamo-3`
-
-- Representative repo: https://huggingface.co/pfnet/plamo-3-8b-fin-instruct (352 downloads)
-- Other repos: pfnet/plamo-3-0.8b-fin-instruct
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://plamo.preferredai.jp/info/plamo-community-license-en
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-PLaMo-3-8B-Fin-Instruct is released under the PLaMo Community License.
-
-- (EN) https://plamo.preferredai.jp/info/plamo-community-license-en
-- (JA) https://plamo.preferredai.jp/info/plamo-community-license-ja
-
-Please review the PLaMo Community License and contact us via this form for commercial use:
-https://forms.gle/mTL8tBLrMYXKNZD56
-```
-
-## Family `tencent/weviscut`
-
-- Representative repo: https://huggingface.co/tencent/WeVisCut (594 downloads)
+- Representative repo: https://huggingface.co/nvidia/music-flamingo-think-2601-hf (740 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -72,249 +16,23 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-The WeVisCut code is released under the [Apache License 2.0](https://github.com/Tencent/WeVisCut/blob/main/LICENSE). Model weights and third-party components are subject to their respective license terms.
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
 ```
 
-## Family `supertone/supertonic`
+## Family `mshamrai/yolov8x-visdrone`
 
-- Representative repo: https://huggingface.co/Supertone/supertonic (593 downloads)
+- Representative repo: https://huggingface.co/mshamrai/yolov8x-visdrone (713 downloads)
 - Other repos: none
 - HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/Supertone/supertonic/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-BigScience Open RAIL-M License
-dated August 18, 2022
+## Family `chuanli11/llama-3.2`
 
-Section I: PREAMBLE
-
-This Open RAIL-M License was created by BigScience, a collaborative open innovation project aimed at
-the responsible development and use of large multilingual datasets and Large Language Models
-(“LLMs”). While a similar license was originally designed for the BLOOM model, we decided to adapt it
-and create this license in order to propose a general open and responsible license applicable to other
-machine learning based AI models (e.g. multimodal generative models).
-In short, this license strives for both the open and responsible downstream use of the accompanying
-model. When it comes to the open character, we took inspiration from open source permissive licenses
-regarding the grant of IP rights. Referring to the downstream responsible use, we added use-based
-restrictions not permitting the use of the Model in very specific scenarios, in order for the licensor to be
-able to enforce the license in case potential misuses of the Model may occur. Even though downstream
-derivative versions of the model could be released under different licensing terms, the latter will always
-have to include - at minimum - the same use-based restrictions as the ones in the original license (this
-license).
-The development and use of artificial intelligence (“AI”), does not come without concerns. The world has
-witnessed how AI techniques may, in some instances, become risky for the public in general. These risks
-come in many forms, from racial discrimination to the misuse of sensitive information.
-BigScience believes in the intersection between open and responsible AI development; thus, this License
-aims to strike a balance between both in order to enable responsible open-science in the field of AI.
-This License governs the use of the model (and its derivatives) and is informed by the model card
-associated with the model.
-
-NOW THEREFORE, You and Licensor agree as follows:
-
-1. Definitions
-(a) "License" means the terms and conditions for use, reproduction, and Distribution as defined in
-this document.
-(b) “Data” means a collection of information and/or content extracted from the dataset used with the
-Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under
-this License.
-(c)“Output” means the results of operating a Model as embodied in informational content resulting
-therefrom.
-(d)“Model” means any accompanying machine-learning based assemblies (including checkpoints),
-consisting of learnt weights, parameters (including optimizer states), corresponding to the model
-architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or
-in part on the Data, using the Complementary Material.
-(e) “Derivatives of the Model” means all modifications to the Model, works based on the Model, or any
-other model which is created or initialized by transfer of patterns of the weights, parameters,
-activations or output of the Model, to the other model, in order to cause the other model to perform
-similarly to the Model, including - but not limited to - distillation methods entailing the use of
-intermediate data representations or methods based on the generation of synthetic data by the Model
-for training the other model.
-(f)“Complementary Material” means the accompanying source code and scripts used to define,
-run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if
-any. This includes any accompanying documentation, tutorials, examples, etc, if any.
-(g) “Distribution” means any transmission, reproduction, publication or other sharing of the Model or
-Derivatives of the Model to a third party, including providing the Model as a hosted service made
-available by electronic or other remote means - e.g. API-based or web access.
-(h) “Licensor” means the copyright owner or entity authorized by the copyright owner that is
-granting the License, including the persons or entities that may have rights in the Model and/or
-distributing the Model.
-(i) "You" (or "Your") means an individual or Legal Entity exercising permissions granted by this
-License and/or making use of the Model for whichever purpose and in any field of use, including
-usage of the Model in an end-use application - e.g. chatbot, translator, image generator.
-(j) “Third Parties” means individuals or legal entities that are not under common control with
-Licensor or You.
-(k) "Contribution" means any work of authorship, including the original version of the Model and
-any modifications or additions to that Model or Derivatives of the Model thereof, that is
-intentionally submitted to Licensor for inclusion in the Model by the copyright owner or by an
-individual or Legal Entity authorized to submit on behalf of the copyright owner. For the
-purposes of this definition,
-“submitted” means any form of electronic, verbal, or written
-communication sent to the Licensor or its representatives, including but not limited to
-communication on electronic mailing lists, source code control systems, and issue tracking
-systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and
-improving the Model, but excluding communication that is conspicuously marked or otherwise
-designated in writing by the copyright owner as "Not a Contribution."
-(l) "Contributor" means Licensor and any individual or Legal Entity on behalf of whom a
-Contribution has been received by Licensor and subsequently incorporated within the Model.
-
-
-Section II: INTELLECTUAL PROPERTY RIGHTS
-
-Both copyright and patent grants apply to the Model, Derivatives of the Model and Complementary
-Material. The Model and Derivatives of the Model are subject to additional terms as described in Section III.
-
-2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor
-hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the
-Complementary Material, the Model, and Derivatives of the Model.
-
-3. Grant of Patent License. Subject to the terms and conditions of this License and where and as
-applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge,
-royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer
-to sell, sell, import, and otherwise transfer the Model and the Complementary Material, where such
-license applies only to those patent claims licensable by such Contributor that are necessarily infringed by
-their Contribution(s) alone or by combination of their Contribution(s) with the Model to which such
-Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim
-or counterclaim in a lawsuit) alleging that the Model and/or Complementary Material or a Contribution
-incorporated within the Model and/or Complementary Material constitutes direct or contributory patent
-infringement, then any patent licenses granted to You under this License for the Model and/or Work shall
-terminate as of the date such litigation is asserted or filed.
-Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
-
-4. Distribution and Redistribution. You may host for Third Party remote access purposes (e.g.
-software-as-a-service), reproduce and distribute copies of the Model or Derivatives of the Model thereof
-in any medium, with or without modifications, provided that You meet the following conditions:
-
-a. Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision
-by You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the
-Model or Derivatives of the Model, and You shall give notice to subsequent users You Distribute to,
-that the Model or Derivatives of the Model are subject to paragraph 5. This provision does not apply
-to the use of Complementary Material.
-
-b. You must give any Third Party recipients of the Model or Derivatives of the Model a copy of this
-License;
-
-c. You must cause any modified files to carry prominent notices stating that You changed the files;
-
-d. You must retain all copyright, patent, trademark, and attribution notices excluding those notices
-that do not pertain to any part of the Model, Derivatives of the Model.
-You may add Your own copyright statement to Your modifications and may provide additional or
-different license terms and conditions - respecting paragraph 4.a.
-- for use, reproduction, or Distribution
-of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use,
-reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
-
-5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions.
-Therefore You cannot use the Model and the Derivatives of the Model for the specified restricted uses. You
-may use the Model subject to this License, including only for lawful purposes and in accordance with the
-License. Use may include creating any content with, finetuning, updating, running, training, evaluating and/or
-reparametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model
-to comply with the terms of this paragraph (paragraph 5).
-
-6. The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You
-generate using the Model. You are accountable for the Output you generate and its subsequent uses. No
-use of the output can contravene any provision as stated in the License.
-
-Section IV: OTHER PROVISIONS
-
-7. Updates and Runtime Restrictions. To the maximum extent permitted by law, Licensor reserves the
-right to restrict (remotely or otherwise) usage of the Model in violation of this License, update the Model
-through electronic means, or modify the Output of the Model based on updates. You shall undertake
-reasonable efforts to use the latest version of the Model.
-
-8. Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks,
-trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the
-parties; and any rights not expressly granted herein are reserved by the Licensors.
-
-9. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides
-the Model and the Complementary Material (and each Contributor provides its Contributions) on an "AS
-IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
-including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT,
-MERCHANTABILITY , or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for
-determining the appropriateness of using or redistributing the Model, Derivatives of the Model, and the
-Complementary Material and assume any risks associated with Your exercise of permissions under this
-License.
-
-10. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence),
-contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or
-agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect,
-special, incidental, or consequential damages of any character arising as a result of this License or out of
-the use or inability to use the Model and the Complementary Material (including but not limited to
-damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other
-commercial damages or losses), even if such Contributor has been advised of the possibility of such
-damages.
-
-11. Accepting Warranty or Additional Liability. While redistributing the Model, Derivatives of the
-Model and the Complementary Material thereof, You may choose to offer, and charge a fee for, acceptance
-of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License.
-However, in accepting such obligations, You may act only on Your own behalf and on Your sole
-responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and
-hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor
-by reason of your accepting any such warranty or additional liability.
-
-12. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining
-provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-
-END OF TERMS AND CONDITIONS
-
-Attachment A
-
-Use Restrictions
-
-You agree not to use the Model or Derivatives of the Model:
-(a) In any way that violates any applicable national, federal, state, local or international law
-or regulation;
-(b) For the purpose of exploiting, harming or attempting to exploit or harm minors in any
-way;
-(c) To generate or disseminate verifiably false information and/or content with the purpose of
-harming others;
-(d) To generate or disseminate personal identifiable information that can be used to harm an
-individual;
-(e) To generate or disseminate information and/or content (e.g. images, code, posts, articles),
-and place the information and/or content in any context (e.g. bot generating tweets)
-without expressly and intelligibly disclaiming that the information and/or content is
-machine generated;
-(f) To defame, disparage or otherwise harass others;
-(g) To impersonate or attempt to impersonate (e.g. deepfakes) others without their consent;
-(h) For fully automated decision making that adversely impacts an individual’s legal rights or
-otherwise creates or modifies a binding, enforceable obligation;
-(i) For any use intended to or which has the effect of discriminating against or harming
-individuals or groups based on online or offline social behavior or known or predicted
-personal or personality characteristics;
-(j) To exploit any of the vulnerabilities of a specific group of persons based on their age,
-social, physical or mental characteristics, in order to materially distort the behavior of a
-person pertaining to that group in a manner that causes or is likely to cause that person or
-another person physical or psychological harm;
-(k) For any use intended to or which has the effect of discriminating against individuals or
-groups based on legally protected characteristics or categories;
-(l) To provide medical advice and medical results interpretation;
-(m) To generate or disseminate information for the purpose to be used for administration of
-justice, law enforcement, immigration or asylum processes, such as predicting an
-individual will commit fraud/crime commitment (e.g. by text profiling, drawing causal
-relationships between assertions made in documents, indiscriminate and
-arbitrarily-targeted use).
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-This project’s sample code is released under the MIT License. - see the [LICENSE](https://github.com/supertone-inc/supertonic?tab=MIT-1-ov-file) for details.
-
-The accompanying model is released under the OpenRAIL-M License. - see the [LICENSE](https://huggingface.co/Supertone/supertonic/blob/main/LICENSE) file for details.
-
-This model was trained using PyTorch, which is licensed under the BSD 3-Clause License but is not redistributed with this project. - see the [LICENSE](https://docs.pytorch.org/FBGEMM/general/License.html) for details.
-
-Copyright (c) 2025 Supertone Inc.
-```
-
-## Family `linyq/kiwi-edit`
-
-- Representative repo: https://huggingface.co/linyq/kiwi-edit-5b-instruct-reference-diffusers (582 downloads)
+- Representative repo: https://huggingface.co/chuanli11/Llama-3.2-3B-Instruct-uncensored (711 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -323,9 +41,9 @@ Copyright (c) 2025 Supertone Inc.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `wvolf/vit-deepfake-detection`
+## Family `akahana/gpt2-indonesia`
 
-- Representative repo: https://huggingface.co/Wvolf/ViT_Deepfake_Detection (574 downloads)
+- Representative repo: https://huggingface.co/akahana/gpt2-indonesia (709 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -334,179 +52,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `erayyapagci/balbal-v2-manas`
+## Family `dots-studio/dots.tts.edit`
 
-- Representative repo: https://huggingface.co/erayyapagci/balbal-v2-manas (566 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/erayyapagci/balbal-v2-manas/blob/main/LICENSE
-
-```text
-balbal Community License 1.1
-
-Copyright (c) 2026 Eray Yapağcı
-
-This license covers the balbal-v2-manas model: its weights, tokenizer, language
-model and configuration files (together, the "Model"). The inference and
-training code at https://github.com/erayyap/balbal is licensed separately
-under the Apache License 2.0 and is not covered by this license.
-
-In short: anyone may use the Model for research and other non-commercial
-purposes. Small businesses may also use it commercially, including to build
-and sell speech products, as long as those products show "Powered by
-balbal". Commercial use by larger or investor-funded companies needs a
-separate license. This summary is for convenience; the terms below govern.
-
-
-1. Definitions
-
-"You" means the individual or organization using the Model, together with
-its Affiliates.
-
-"Affiliate" means any entity that controls, is controlled by, or is under
-common control with You.
-
-"Derivative" means any modified version of the Model, including fine-tuned,
-quantized, pruned, merged or converted versions, and any model trained or
-distilled from the Model's weights.
-
-"Commercial Use" means any use intended for, or directed toward, commercial
-advantage or monetary compensation.
-
-"Speech Product" means any product, service, API, platform, software or
-device, offered or provided to others, of which speech recognition,
-transcription, captioning, voice agents or other voice AI is a substantial
-part.
-
-
-2. Non-commercial use
-
-You may use, copy, modify and run the Model and Derivatives for any
-non-commercial purpose, including research, evaluation, education and
-personal projects, and you may share the Model and Derivatives under
-Section 5.
-
-
-3. Small business commercial use
-
-You may also make Commercial Use of the Model and Derivatives, free of
-charge, if all of the following are true:
-
-  (a) Revenue: Your total gross revenue in the previous 12 months was less
-      than US$1,000,000 (or the equivalent in other currencies);
-
-  (b) Size: fewer than 25 people work for You, counting employees and
-      contractors; and
-
-  (c) Funding: You have raised less than US$250,000 in total from outside
-      investors, including equity, SAFEs, convertible notes and similar
-      instruments. Government grants and ordinary bank loans do not count.
-
-This includes using the Model to run Your own business, for example to
-transcribe, answer or talk with Your own customers, and building, offering
-and selling a Speech Product to others, such as a transcription app, a
-speech recognition API or a voice assistant, subject to Section 6.
-
-
-4. Uses outside this license
-
-This license grants rights only for the uses in Sections 2 and 3; any other
-use of the Model or a Derivative is outside its scope. In particular,
-Commercial Use by anyone who does not meet all the conditions in Section 3,
-including offering a Speech Product, requires a separate license from the
-copyright holder.
-
-If You stop meeting the conditions in Section 3, You have 60 days to end
-the Commercial Use or obtain a separate license.
-
-
-5. Sharing
-
-You may redistribute the Model and Derivatives only under this license. You
-must:
-
-  (a) include a copy of this license;
-
-  (b) keep this notice: "balbal-v2-manas by Eray Yapağcı, licensed under the
-      balbal Community License 1.1"; and
-
-  (c) state that You modified the Model, if You did.
-
-The encoder was initialized from NVIDIA's stt_en_fastconformer_ctc_large
-(CC BY 4.0, https://huggingface.co/nvidia/stt_en_fastconformer_ctc_large).
-Keep this notice as well.
-
-
-6. Attribution
-
-If You use the Model or a Derivative in a product, service or publication,
-give reasonable credit, for example "Speech recognition by balbal-v2-manas
-(Eray Yapağcı)", in Your documentation, about page or credits.
-
-If You offer a Speech Product that uses the Model or a Derivative, You must
-also show the notice "Powered by balbal", linked to
-https://github.com/erayyap/balbal where links are possible:
-
-  (a) in a visible place on the product's website or app, such as its main
-      page, footer, pricing page or about page; and
-
-  (b) in its API or developer documentation, if it has any.
-
-
-7. Termination
-
-Your rights under this license end automatically if You break it. They are
-reinstated if You fix the breach within 30 days after You become aware of
-it, unless the copyright holder has notified You in writing that this is
-not the first time.
-
-
-8. No warranty and limitation of liability
-
-THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE MODEL OR ITS USE.
-
-
-9. Earlier versions
-
-Copies of the Model obtained under the Creative Commons
-Attribution-NonCommercial 4.0 International license before the balbal
-Community License was published may continue to be used under those terms.
-Copies obtained under the balbal Community License 1.0 may be used under
-that version or, at Your option, under this one.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-The weights, tokenizer and language model in this repository are released under the **balbal Community License 1.1** (see `LICENSE`):
-
-- **Free for research and any non-commercial use**, including fine-tuning and sharing adapted versions.
-- **Free for small businesses' commercial use**: under US$1M revenue in the last 12 months, fewer than 25 people and under US$250k
-  raised from outside investors. This includes running your own business (for example on your own customer calls) and building and
-  selling speech products on balbal-v2-manas, such as a transcription app, a speech recognition API or a voice assistant, as long
-  as the product shows **"Powered by balbal"** (linked to [github.com/erayyap/balbal](https://github.com/erayyap/balbal)) on its
-  website or app and in its API docs.
-- **Larger companies:** commercial use above these limits needs a separate license.
-
-The code in [github.com/erayyap/balbal](https://github.com/erayyap/balbal) is licensed separately under Apache 2.0.
-
-The encoder was initialized from NVIDIA's [stt_en_fastconformer_ctc_large](https://huggingface.co/nvidia/stt_en_fastconformer_ctc_large)
-(CC BY 4.0).
-```
-
-## Family `nvidia/nemotron-labs-audio-visual-flamingo`
-
-- Representative repo: https://huggingface.co/nvidia/nemotron-labs-audio-visual-flamingo-hf (564 downloads)
+- Representative repo: https://huggingface.co/dots-studio/dots.tts.edit (708 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -518,12 +66,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Underlying datasets and components retain their original licenses and distribution terms. AVF uses Qwen2.5-7B as the base LLM and Apache 2.0 component, with AF-Whisper/OmniVinci-derived components under NVIDIA OneWay Noncommercial terms.
+See the repository license metadata and the
+[`dots.tts`](https://github.com/studio-dots-ai/dots.tts) project for the terms
+that apply to the weights and code.
 ```
 
-## Family `guoyww/animatediff-motion-adapter-v1-5`
+## Family `denaya/indosbert-large`
 
-- Representative repo: https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5 (562 downloads)
+- Representative repo: https://huggingface.co/denaya/indoSBERT-large (705 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -532,44 +82,184 @@ The model is released under the [NVIDIA OneWay Noncommercial License](static/NVI
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `valurank/minilm-l6-keyword-extraction`
+## Family `spotlab/yolov8detection`
 
-- Representative repo: https://huggingface.co/valurank/MiniLM-L6-Keyword-Extraction (561 downloads)
+- Representative repo: https://huggingface.co/SpotLab/YOLOv8Detection (704 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sbintuitions/sarashina2.2-tts`
+
+- Representative repo: https://huggingface.co/sbintuitions/sarashina2.2-tts (702 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/sbintuitions/sarashina2.2-tts/blob/main/LICENSE
+
+```text
+Sarashina Model NonCommercial License Agreement Version 2.0
+Released Date by SB Intuitions Corp.: April 24, 2026
+
+This Sarashina Model NonCommercial License Agreement (this “Agreement”) is a legal agreement between Licensee (as defined in Article 1) and SB Intuitions Corp.  (“SB Intuitions”), and governs Licensee's use of the Models (as defined in Article 1) that SB Intuitions provides to Licensee under this Agreement.
+
+The Models released under this Agreement are intended to be used under this Agreement and contribute to the development of AI technologies. 
+
+By using, reproducing, modifying, distributing, performing or displaying any portion or element of the Model or Derivative Models, or otherwise accepting the terms of this Agreement, you agree to be bound by this Agreement. If you do not agree to this Agreement, you may not download the Model or Derivative Models.
+
+1.	Definition
+i.	“Model” means the deliverables including machine learning models, software, learnt weights, algorithms, parameters and configuration files provided by SB Intuitions and shared under this Agreement.
+ii.	"Output Data" means the text, images, sounds, or other information output of the Model that results from operating or otherwise using the Model.
+iii.	“Derivative Model” means all modifications to the Model, or deliverables created based on the Model, and any other machine learning models which have been trained, tuned, or improved by using Output Data. For clarification, Output Data is not the Derivative Model.  
+iv.	"Licensee" means the person or entity exercising the rights granted by this Agreement.
+v.	“Affiliate” means any entity that now or hereafter controls, is controlled by, or is under common control with, SB Intuitions Corp. For the purposes of this definition, “control” shall mean the direct or indirect ownership over or the legal right or power to, directly or indirectly, direct or alter the direction of the management and affairs of the entity.
+vi.	“License” means the rights granted by Licensee under Article 2 （Right）ii of this Agreement.
+vii.	“Intellectual Property Rights” means copyrights, patents, utility model rights, design rights, trademarks and other intellectual property rights including the right to acquire such rights or to apply for the registration, etc. of such rights.
+
+2.	Right
+i.	Condition
+Any use, reproduction, modification, distribution, performance or display of the Model or Derivative Models shall be subject to the following conditions:
+(a)	Upon renewal of the License, Licensee shall agree to comply with the renewed License or to cease using, copying, modifying, distributing, performing or displaying the Model or Derivative Models.
+(b)	Licensee shall comply with the redistribution regulations set out in Article 3.
+(c)	Licensee shall comply with the prohibition regulations set out in Article 6.
+(d)	Licensee shall not use, copy, modify, distribute, perform or display the Model for commercial purpose (except for research and study purpose).
+ii.	Grant of License
+Subject to Licensee's compliance with this Agreement, SB Intuitions grants Licensee a non-exclusive and non-transferable license to use, copy, distribute, modify, perform or display the Model. This license also includes the creation of Derivative Models from the Model.
+iii.	Reservation of Rights
+(a)	SB Intuitions reserves all rights, interests and remedies in and to the Model or Derivatives Models by SB Intuitions, and no other rights are granted to Licensee except as expressly set forth in this Agreement.
+(b)	Licensee reserves the copyright to all Derivative Models created by Licensee.
+(c)	SB Intuitions does not claim any rights in the Output Data generated from the Model or Derivative Models. To the extent permitted by law, SB Intuitions acknowledges that the Output Data belongs to Licensee. Licensee is responsible for the use of Output Data.
+
+3.	Redistribution
+i.	Condition of Redistribution
+Licensee may only reproduce or redistribute the Model or Derivative Models if Licensee complies with all the conditions set out in Article 2, as well as the followings:
+(a)	Licensee shall provide all third-party recipients of the Model or Model Derivatives with a copy of this Agreement;
+(b)	Licensee shall, in all copies of the Model or Derivative Models that Licensee distributes, retain the following attribution notice within a “LICENSE” text file distributed as a part of such copies: 
+“Sarashina is licensed under the Sarashina Model NonCommercial License Agreement, Copyright ©SB Intuitions Corp. All Rights Reserved.”;
+(c)	If Licensee distributes the Model or Derivative Models, Licensee shall also include “Sarashina" at the beginning of the name of any such Model or Derivative Models; 
+(d)	If Licensee uses the Model or Derivative Models as a component of the system, Licensee shall clearly indicate “Built with Sarashina” in relevant materials of the system such as documents, user interfaces, and/or websites.
+
+4.	Trademark
+Nothing in this Agreement grant the Licensee permission to use the trade names, trademarks, service marks, or product names owned by SB Intuitions. However, the use within customary scope or the necessity to implement the content of this Agreement, such as quoting the deliverables, describing the origin of the deliverables and reproducing the content of the LICENSE file, is permitted.
+
+5.	Termination and Changes of the License
+i.	Litigation
+If Licensee institutes a lawsuit (including a cross-claim or counterclaim in a lawsuit) or other legal proceeding against any party in connection with the Model or Derivative Models, this Agreement will terminate as of the date such lawsuit is filed.
+ii.	Changes to the License
+SB Intuitions may revise this Agreement at any time, for security and/or safety reasons, to adapt to new technologies, to comply with legal and regulatory requirements, or for any other reasons. Upon the revision, SB Intuitions will replace this Agreement on the posted sites.
+iii.	Breach of the License
+SB Intuitions may terminate this Agreement if Licensee is in breach of any term or condition of this Agreement. Upon termination of this Agreement, Licensee shall delete and cease use of the Model and any Derivative Model. 
+iv.	Separability
+If any part or provision of this Agreement is held invalid, illegal or unenforceable, the validity, legality, and enforceability of the remaining provisions shall not in any way be affected or impaired thereby.
+
+6.	Prohibited activities
+
+i.	iProhibited Activities Policy
+Licensee shall not engage in any of the prohibited activities set forth in the “Sarashina Prohibited Activities Policy” (hereinafter referred to as the “Policy”), which is defined in paragraph iv of this Article. The Policy shall constitute a part of this Agreement.
+ii.	Mandatory Inheritance of Policy
+When Licensee redistributes or shares the Model or Derivative Models with a third party, Licensee shall include effective provisions to mandatorily inherit all restrictions regarding the prohibited activities set forth in this Article to the recipient, in the redistributed or shared Model, and any Derivative Models derived therefrom.
+iii.	Restriction on Model Improvement
+Licensee shall not use the Model, Derivative Models, or their Output Data to improve other machine learning models (excluding the Sarashina series), except with permission from SB Intuitions or when used for the improvement of Derivative Models of the Sarashina series.
+iv.	Contents of Prohibited Activities
+i. Using the Model, Derivative Models, or their Output Data to improve other machine learning models (excluding the Sarashina series), except with permission from SB Intuitions or when used for the improvement of Derivative Models of the Sarashina series.
+ii. Violating applicable national, local, international laws, regulations, administrative guidelines, or public order and morality.
+iii. Infringing Intellectual Property Rights such as copyrights, patent rights, trademark rights, privacy rights, portrait rights, or other third-party rights, or sharing personal information without consent.
+iv. Harming, exploiting, or attempting to harm individuals or groups, or activities related to serious human rights violations such as human trafficking and forced labor.
+v. Generating or distributing child sexual abuse content (CSAM), or impersonating/grooming children or minors for pedophilic exploitation purposes.
+vi. Generating or distributing information containing extreme gore (extreme depictions of cruelty such as bloodshed, human or animal body mutilation, corpses, or torture).
+vii. Defaming, disparaging, harassing, libelous, or otherwise annoying individuals or organizations.
+viii. Promoting or instructing suicide, self-harm, eating disorders, or encouraging/directing harm to others.
+ix. Supporting organizations or individuals involved in terrorism or hatred (hate), or activities that constitute discriminatory expressions or hate speech based on race, sexual orientation, etc.
+x. Activities that contribute to the development or manufacture of illegal or regulated weapons, or generating or distributing information containing expressions that promote the inappropriate use of drugs.
+xi. Using Output Data for the purpose of disseminating false information, using Output Data while concealing that it was generated by the Model or Derivative Models, deception through deepfakes or similar means, or acts that distort judgment capabilities through subliminal or manipulative/deceptive techniques.
+xii. Impersonation (including unauthorized impersonation of individuals/organizations) or publicly announcing AI-generated Output Data as one's own unique creation.
+xiii. Entrusting all decision-making processes to the Model, Derivative Models, or Output Data, such as decisions regarding hiring, personnel evaluations, legal proceedings, or other decisions that may cause damage to an individual.
+xiv. Exploiting any characteristic of an individual belonging to a specific group based on age, social, physical, or mental condition to substantially distort the behavior of a person belonging to that group in a way that causes or is likely to cause physical or psychological harm to that person or others.
+xv. Generating or distributing content that interferes with electoral participation or democratic/judicial processes, or generating or distributing information for the purpose of being used in judicial, law enforcement, immigration, or asylum procedures, such as predicting that an individual will commit fraud or a crime (e.g., text profiling, uncovering causal relationships between claims in documents, indiscriminate and arbitrary targeted use).
+xvi. Exploiting vulnerabilities (age, disability, etc.), social scoring, creating face recognition DB without consent, inferring thoughts/beliefs through biometrics, or inferring/classifying personal emotions in the workplace or educational institutions.
+xvii. Using Output Data to give advice regarding legally required tasks such as medical, legal, or accounting without expert review.
+xviii. Creating malware, excessive load on the system, or activities that obstruct its operation, as well as intentional circumvention of product safety measures and restrictions (such as prompt injection).
+
+7.	DISCLAIMER
+v.	FUNCTIONALITY AND PERFORMANCE
+THE MODEL IS PROVIDED ON AN “AS IS” BASIS. SB INTUITIONS MAKES NO WARRANTY AS TO FUNCTIONALITY OR PERFORMANCE.
+vi.	SUITABILITY
+SB INTUITIONS MAKES NO WARRANTY, EXPRESSED OR IMPLIED, WITH RESPECT TO THE MODEL OR DERIVATIVE MODELS, AS TO ANY MATTER INCLUDING BUT NOT LIMITED TO, NON-INFRINGEMENT OF THIRD-PARTY INTELLECTUAL PROPERTY RIGHTS AND OTHER RIGHTS, MERCHANTABILITY, INTEGRITY, USABILITY, AND COMPATIBILITY FOR ANY PARTICULAR PURPOSE.
+vii.	APPROPRIATENESS OF USE OR REDISTRIBUTION
+THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE MODEL OR DERIVATIVE MODELS SHALL BE DETERMINED BY THE LICENSEE WHO SHALL BEAR FULL RESPONSIBILITY FOR SUCH DETERMINATION AND ACTIONS.
+viii.	TECHNICAL SERVICES
+SB INTUITIONS HAS NO OBLIGATION TO PROVIDE LICENSEE WITH ANY TECHNICAL SERVICES WITH RESPECT TO THE MODEL OR ANY DERIVATIVE MODELS.
+
+8.	LIMITATION OF LIABILITY
+SB INTUITIONS (INCLUDING ITS AFFILIATES FOR THE PURPOSE OF THIS ARTICLE 8) SHALL NOT BE LIABLE UNDER ANY THEORY OF LIABILITY ARISING FROM THIS AGREEMENT, WHETHER IN AN ACTION BASED ON CONTRACT, TORT, NEGLIGENCE, PRODUCT LIABILITY OR OTHERWISE, EXCEPT IN CASES OF WILFUL MISCONDUCT OR GROSS NEGLIGNECE BY SB INTUITIONS, OR WHERE LIABILITY IS MANDATED BY LAW.
+
+9.	Compensation
+Licensee shall indemnify and hold SB Intuitions (including its Affiliate for the purpose of this Article 9) harmless from and against all claims, demands, damages, losses, liabilities and expenses including, without limitation, reasonable attorneys' fees and expenses which SB Intuitions may suffer or incur as a result or as a consequence of, arising out of or in connection with the use, duplication, modification, distribution, execution or display of the Model, Derivative Models or Output Data by Licensee.
+
+10.	Trade
+The Model, Derivative Models or the technology contained therein may be subject to export controls and sanctions laws and regulations of Japan and other jurisdictions (the “Export Controls”). Licensee shall comply with all applicable Export Controls. Licensee shall not access, use, download or send the Model or Derivative Models in any manner that would cause any party to violate any Export Controls.
+The Model, Derivative Models, or Output Data generated therefrom, are prohibited from being used in the member states of the European Union (EU) or brought into the EU territory, because the amount of computation (FLOPs) used to train the Model may exceed the threshold of the EU AI Act.
+
+11.	Elimination of Anti-Social Forces
+i.	Licensee represents and warrants that it is not a gang, a gang member, an individual that left a gang within the last five (5) years, a quasi-member of a gang, a gang affiliate, corporate racketeer, a blackmailer camouflaged as a social movement activist, crime groups specialized in intellectual crimes or any other persons or groups equivalent to these (collectively “Anti-Social Forces”) and that it does not fall under any of the following categories, presently and in the future:
+(a)	Licensee has relationships in which Anti-Social Forces are recognized to control the management;
+(b)	Licensee has relationships in which Anti-Social Forces are recognized to be substantially involved in the management;
+(c)	Licensee has relationships in which it is recognized to be engaged in unlawful use of Anti-Social Forces; 
+(d)	Licensee provides funds or benefits to Anti-Social Forces; or
+(e)	Licensee’s officers or persons substantially involved in its management have socially reprehensible relationships with Anti-Social Forces.
+ii.	Licensee shall not engage in any of the following actions either by themselves or through a third party:
+(a)	violent demands;
+(b)	unreasonable demands beyond legal liability;
+(c)	threatening actions or use of violence in connection with transactions;
+(d)	spreading rumors, damaging the reputation of the counterparty by using fraudulent means or force, or obstructing the service of the other Party; or
+(e)	any other actions equivalent to any of the preceding items.
+iii.	SB Intuitions shall be entitled to unilaterally terminate this Agreement without giving any notice to Licensee when it is found that Licensee falls under the definition of Licensee or any of the items set forth in paragraph i of this Article 11, or has committed an action that falls under any of the items in paragraph ii of this Article 11, or has made a false declaration with regard to the representation or definitive agreement stated in paragraph i of this Article 11, regardless of any breach attributable to SB Intuitions. SB Intuitions shall not be responsible for any damage caused by the termination in accordance with this paragraph and incurred by Licensee.
+
+12.	Governing Law and Jurisdiction
+i.	Governing Law
+This Agreement shall be governed by and construed in accordance with the laws of Japan.
+ii.	Jurisdiction
+ Any dispute arising from or in connection with this Agreement shall be subject to the exclusive jurisdiction of the Tokyo District Court in the first instance.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+This model is licensed under [Sarashina Model NonCommercial License Agreement](https://huggingface.co/sbintuitions/sarashina2.2-tts/blob/main/LICENSE).
+
+If you are interested in using this model for commercial purposes, please feel free to contact us through our [contact page](https://www.sbintuitions.co.jp/contact/).
+
+The audio provided on this page are for research purposes only and may not be redistributed or used for commercial purposes.
+```
+
+## Family `shunyalabs/zero-stt-hinglish`
+
+- Representative repo: https://huggingface.co/shunyalabs/zero-stt-hinglish (702 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `approximatelabs/openskydive`
+
+- Representative repo: https://huggingface.co/approximatelabs/OpenSkydive-9B-preview (696 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/valurank/MiniLM-L6-Keyword-Extraction/blob/main/LICENSE
-
-```text
-MICROSOFT REFERENCE SOURCE LICENSE (MS-RSL)
-
-This license governs use of the accompanying software. If you use the software, you accept this license. If you do not accept the license, do not use the software.
-
-1. Definitions
-The terms "reproduce," "reproduction" and "distribution" have the same meaning here as under U.S. copyright law.
-
-"You" means the licensee of the software.
-
-"Your company" means the company you worked for when you downloaded the software.
-
-"Reference use" means use of the software within your company as a reference, in read only form, for the sole purposes of debugging your products, maintaining your products, or enhancing the interoperability of your products with the software, and specifically excludes the right to distribute the software outside of your company.
-
-"Licensed patents" means any Licensor patent claims which read directly on the software as distributed by the Licensor under this license.
-
-2. Grant of Rights
-(A) Copyright Grant- Subject to the terms of this license, the Licensor grants you a non-transferable, non-exclusive, worldwide, royalty-free copyright license to reproduce the software for reference use.
-
-(B) Patent Grant- Subject to the terms of this license, the Licensor grants you a non-transferable, non-exclusive, worldwide, royalty-free patent license under licensed patents for reference use.
-
-3. Limitations
-(A) No Trademark License- This license does not grant you any rights to use the Licensor's name, logo, or trademarks.
-
-(B) If you begin patent litigation against the Licensor over patents that you think may apply to the software (including a cross-claim or counterclaim in a lawsuit), your license to the software ends automatically.
-
-(C) The software is licensed "as-is." You bear the risk of using it. The Licensor gives no express warranties, guarantees or conditions. You may have additional consumer rights under your local laws which this license cannot change. To the extent permitted under your local laws, the Licensor excludes the implied warranties of merchantability, fitness for a particular purpose and non-infringement.
-```
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

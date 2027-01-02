@@ -1,476 +1,80 @@
-# License batch 54 (2026-12-26)
+# License batch 54 (2027-01-02)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `ukisai/swift1.5-qwen3.8-flash-next`
+## Family `skywork/skyreels-v2-i2v`
 
-- Representative repo: https://huggingface.co/ukisai/Swift1.5-Qwen3.8-Flash-Next (2,127 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/ukisai/Swift-Qwen3.8-Flash-Next/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/ukisai/Swift1.5-Qwen3.8-Flash-Next/blob/main/LICENSE
-
-```text
-Swift Open License v1.0
-
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-1. Definitions.
-
-"License" shall mean the terms and conditions for use, reproduction, and
-distribution as defined by this document.
-
-"Licensor" shall mean UkisAI.
-
-"Legal Entity" shall mean the union of the acting entity and all other entities
-that control, are controlled by, or are under common control with that entity.
-For the purposes of this definition, "control" means (i) the power, direct or
-indirect, to cause the direction or management of such entity, whether by
-contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the
-outstanding shares, or (iii) beneficial ownership of such entity.
-
-"You" (or "Your") shall mean an individual or Legal Entity exercising
-permissions granted by this License.
-
-"Source" form shall mean the preferred form for making modifications,
-including but not limited to software source code, documentation source,
-configuration files, and model weights in an unquantized, trainable format.
-
-"Object" form shall mean any form resulting from mechanical transformation or
-translation of a Source form, including but not limited to compiled object
-code, generated documentation, quantized or otherwise converted model weights,
-and conversions to other media types or file formats.
-
-"Base Model" shall mean the Qwen3.8-Flash-Next model, Copyright (c) 2026 Qwen,
-made available at https://huggingface.co/Qwen/Qwen3.8-Flash-Next, including its
-weights, configuration, tokenizer, and chat template, in any form.
-
-"Base Model License" shall mean the Qwen Community License 1.0, under which
-the Base Model is made available. A copy is distributed with the Work in the
-file LICENSE-QWEN.
-
-"Swift Contribution" shall mean the modifications to the Base Model authored
-by Licensor, in any form, including without limitation trained weight adapters,
-weight deltas, model weights to the extent they differ from the Base Model, and
-any configuration, documentation, and evaluation materials created by Licensor
-and distributed with the Work.
-
-"Work" shall mean the Swift Contribution together with, to the extent of
-Licensor's rights therein, the Derivative Work of the Base Model made available
-by Licensor under this License (as indicated by a copyright notice that is
-included in or attached to the work), in any format made available by Licensor.
-
-"Derivative Works" shall mean any work, whether in Source or Object form, that
-is based on (or derived from) the Work and for which the editorial revisions,
-annotations, elaborations, or other modifications represent, as a whole, an
-original work of authorship. For the purposes of this License, Derivative Works
-shall not include works that remain separable from, or merely link (or bind by
-name) to the interfaces of, the Work and Derivative Works thereof.
-
-"Contribution" shall mean any work of authorship, including the original
-version of the Work and any modifications or additions to that Work or
-Derivative Works thereof, that is intentionally submitted to Licensor for
-inclusion in the Work by the copyright owner or by an individual or Legal
-Entity authorized to submit on behalf of the copyright owner. For the purposes
-of this definition, "submitted" means any form of electronic, verbal, or
-written communication sent to the Licensor or its representatives, including
-but not limited to communication on electronic mailing lists, source code
-control systems, and issue tracking systems that are managed by, or on behalf
-of, the Licensor for the purpose of discussing and improving the Work, but
-excluding communication that is conspicuously marked or otherwise designated in
-writing by the copyright owner as "Not a Contribution."
-
-"Contributor" shall mean Licensor and any individual or Legal Entity on behalf
-of whom a Contribution has been received by Licensor and subsequently
-incorporated within the Work.
-
-"Commercial Use" shall mean any use of the Work or a Derivative Work for direct
-or indirect commercial advantage or monetary compensation.
-
-"Qualified Non-Profit Organization" shall mean a Legal Entity that is organized
-and operated exclusively for religious, charitable, scientific, testing for
-public safety, literary, or educational purposes, and which is exempt from
-federal income tax under Section 501(c)(3) of the United States Internal
-Revenue Code of 1986, as amended, or any equivalent non-profit or charitable
-organization in a foreign jurisdiction.
-
-"Non-Commercial or Research Purposes" shall mean purposes that do not involve
-any use of the Work or a Derivative Work for Commercial Use.
-
-"Threshold" shall mean gross revenue of one million United States dollars
-(US$1,000,000) or more, measured over the most recently completed fiscal year
-of You together with every Legal Entity that controls, is controlled by, or is
-under common control with You.
-
-2. Grant of Copyright License. Subject to the terms and conditions of this
-License, including the Commercial Use limitation set forth in Section 5, each
-Contributor hereby grants to You a perpetual, worldwide, non-exclusive,
-no-charge, royalty-free, irrevocable copyright license to reproduce, prepare
-Derivative Works of, publicly display, publicly perform, sublicense, and
-distribute the Work and such Derivative Works in Source or Object form.
-
-3. Grant of Patent License. Subject to the terms and conditions of this
-License, including the Commercial Use limitation set forth in Section 5, each
-Contributor hereby grants to You a perpetual, worldwide, non-exclusive,
-no-charge, royalty-free, irrevocable (except as stated in this section) patent
-license to make, have made, use, offer to sell, sell, import, and otherwise
-transfer the Work, where such license applies only to those patent claims
-licensable by such Contributor that are necessarily infringed by their
-Contribution(s) alone or by combination of their Contribution(s) with the Work
-to which such Contribution(s) was submitted. If You institute patent litigation
-against any entity (including a cross-claim or counterclaim in a lawsuit)
-alleging that the Work or a Contribution incorporated within the Work
-constitutes direct or contributory patent infringement, then any patent
-licenses granted to You under this License for that Work shall terminate as of
-the date such litigation is filed.
-
-4. Redistribution. You may reproduce and distribute copies of the Work or
-Derivative Works thereof in any medium, with or without modifications, and in
-Source or Object form, provided that You meet the following conditions:
-
-(a) You must give any other recipients of the Work or Derivative Works a copy
-of this License; and
-
-(b) You must cause any modified files to carry prominent notices stating that
-You changed the files; and
-
-(c) You must retain, in the Source form of any Derivative Works that You
-distribute, all copyright, patent, trademark, and attribution notices from the
-Source form of the Work, excluding those notices that do not pertain to any
-part of the Derivative Works; and
-
-(d) If the Work includes a "NOTICE" text file as part of its distribution, then
-any Derivative Works that You distribute must include a readable copy of the
-attribution notices contained within such NOTICE file, excluding those notices
-that do not pertain to any part of the Derivative Works, in at least one of the
-following places: within a NOTICE text file distributed as part of the
-Derivative Works; within the Source form or documentation, if provided along
-with the Derivative Works; or, within a display generated by the Derivative
-Works, if and wherever such third-party notices normally appear. The contents
-of the NOTICE file are for informational purposes only and do not modify the
-License. You may add Your own attribution notices within Derivative Works that
-You distribute, alongside or as an addendum to the NOTICE text from the Work,
-provided that such additional attribution notices cannot be construed as
-modifying the License; and
-
-(e) If the copy You distribute contains any portion of the Base Model
-(including merged, quantized, or otherwise converted weights that incorporate
-the Base Model), You must also give recipients a copy of the Base Model License
-and must comply with the Base Model License with respect to the Base Model.
-
-You may add Your own copyright statement to Your modifications and may provide
-additional or different license terms and conditions for use, reproduction, or
-distribution of Your modifications, or for any such Derivative Works as a
-whole, provided Your use, reproduction, and distribution of the Work otherwise
-complies with the conditions stated in this License, and provided that Section
-5 continues to apply to the Swift Contribution contained in any such Derivative
-Works.
-
-5. Commercial Use Limitation.
-
-(a) The rights granted under this License for Commercial Use are conditioned
-upon You or Your Legal Entity not exceeding the Threshold.
-
-(b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity that
-exceeds the Threshold is not licensed under this License.
-
-(c) The Threshold shall not apply to a Qualified Non-Profit Organization's use
-of the Work or a Derivative Work for Non-Commercial or Research Purposes.
-
-(d) A Legal Entity that exceeds the Threshold may obtain a separate written
-license for Commercial Use from Licensor (the "Swift Enterprise License").
-Contact: https://ukisai.com/contact.
-
-6. Base Model Rights. The Work incorporates the Base Model. Nothing in this
-License limits, restricts, conditions, or modifies any rights You have in the
-Base Model under the Base Model License, and the Base Model remains available
-to You from its licensor under the Base Model License. Sections 5 and 12 of
-this License apply solely to the Swift Contribution and to the Work or any
-Derivative Work to the extent it contains, incorporates, or is derived from the
-Swift Contribution.
-
-7. Submission of Contributions. Unless You explicitly state otherwise, any
-Contribution intentionally submitted for inclusion in the Work by You to the
-Licensor shall be under the terms and conditions of this License, without any
-additional terms or conditions. Notwithstanding the above, nothing herein shall
-supersede or modify the terms of any separate license agreement you may have
-executed with Licensor regarding such Contributions.
-
-8. Trademarks. This License does not grant permission to use the trade names,
-trademarks, service marks, or product names of the Licensor (including "UkisAI"
-and "Swift"), except for the reasonable and customary use in describing the
-origin of the Work and reproducing the content of the NOTICE file.
-
-9. Disclaimer of Warranty. Unless required by applicable law or agreed to in
-writing, Licensor provides the Work (and each Contributor provides its
-Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-KIND, either express or implied, including, without limitation, any warranties
-or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-PARTICULAR PURPOSE. You are solely responsible for determining the
-appropriateness of using or redistributing the Work and assume any risks
-associated with Your exercise of permissions under this License.
-
-10. Limitation of Liability. In no event and under no legal theory, whether in
-tort (including negligence), contract, or otherwise, unless required by
-applicable law (such as deliberate and grossly negligent acts) or agreed to in
-writing, shall any Contributor be liable to You for damages, including any
-direct, indirect, special, incidental, or consequential damages of any
-character arising as a result of this License or out of the use or inability
-to use the Work (including but not limited to damages for loss of goodwill,
-work stoppage, computer failure or malfunction, or any and all other commercial
-damages or losses), even if such Contributor has been advised of the
-possibility of such damages.
-
-11. Accepting Warranty or Additional Liability. While redistributing the Work
-or Derivative Works thereof, You may choose to offer, and charge a fee for,
-acceptance of support, warranty, indemnity, or other liability obligations
-and/or rights consistent with this License. However, in accepting such
-obligations, You may act only on Your own behalf and on Your sole
-responsibility, not on behalf of any other Contributor, and only if You agree
-to indemnify, defend, and hold each Contributor harmless for any liability
-incurred by, or claims asserted against, such Contributor by reason of your
-accepting any such warranty or additional liability.
-
-12. Termination. This License will terminate automatically and immediately if
-You fail to comply with any of its terms and conditions. Upon termination, You
-must cease all use of the Swift Contribution and of any Work or Derivative
-Works containing it, and delete all copies in Your possession. Termination does
-not affect Your rights in the Base Model under the Base Model License.
-
-END OF TERMS AND CONDITIONS
-
-APPENDIX: Notice for redistributors (quantizations, conversions, merges).
-
-   Copyright 2026 UkisAI. Swift Contribution licensed under the Swift Open
-   License v1.0 (https://huggingface.co/ukisai/Swift-Qwen3.8-Flash-Next/blob/main/LICENSE).
-   Derivative of Qwen3.8-Flash-Next, Copyright (c) 2026 Qwen, Qwen Community License 1.0.
-
-```
-
-### `LICENSE-QWEN` (verbatim)
-Source: https://huggingface.co/ukisai/Swift1.5-Qwen3.8-Flash-Next/blob/main/LICENSE-QWEN
-
-```text
-Qwen Community License 1.0
-
-Copyright (c) 2026 Qwen
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software, including the model weights, parameters, configuration files, inference code and associated documentation files (collectively, the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, sell, deploy, host, fine-tune, and create derivative works from (collectively, "Use" or "Using") copies of the Software; and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. If the Software (or any derivative works thereof) is Used for any of the licensee's commercial products or services that have more than 100,000,000 monthly active users or US$ 20,000,000 (or equivalent in other currencies) monthly revenue, respective model name must be prominently displayed on the user interface of such product or service; and,
-
-2. If the licensee or any of its affiliates conducts a Model as a Service or AI Work Assistant business, the licensee shall obtain a separate license from Qwen before Using the Software or its derivative works for any commercial purpose. The foregoing requirement shall not apply to the licensee's internal Use of the Software, provided that such Use does not make the Software, its outputs, or its underlying model capabilities available to any third party.
-
-"Model as a Service" means giving a third party access to language model inference or fine-tuning (e.g., via API or a hosted endpoint) in a manner that allows such third parties to exercise meaningful control over the inputs, parameters, or training data. This does not include the mere relaying of requests to models hosted by other third parties. 
-“AI Work Assistant” means an independent AI-powered product primarily designed for AI-assisted coding or office productivity (e.g., Qoder and QwenWork). It does not include: (a) a single-purpose AI tool (such as an AI translation tool); (b) an AI assistant primarily designed for a domain other than coding or office productivity (such as Taobao AI Shopping Assistant or AMap AI Chat); or (c) an AI assistant that is a feature of a product whose primary purpose is not AI-assisted coding or office productivity.
-
-THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL QWEN, ITS AFFILIATES OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. THE USE OF THE SOFTWARE MUST COMPLY WITH APPLICABLE LAWS AND REGULATIONS, AND MUST NOT INFRINGE THE INTELLECTUAL PROPERTY RIGHTS OF ANY THIRD PARTY.
-
-For any questions regarding this license, please contact model-business@notice.qwencloud.com.
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/ukisai/Swift1.5-Qwen3.8-Flash-Next/blob/main/NOTICE
-
-```text
-Swift-Qwen3.8-Flash-Next
-Copyright 2026 UkisAI
-
-UkisAI's contribution (the "Swift Contribution") is licensed under the
-Swift Open License v1.0. See LICENSE.
-
-This model is a derivative work of Qwen3.8-Flash-Next
-  https://huggingface.co/Qwen/Qwen3.8-Flash-Next
-  Copyright (c) 2026 Qwen
-  Licensed under the Qwen Community License 1.0. See LICENSE-QWEN.
-
-Changes made by UkisAI:
-  - model-*.safetensors: model weights were modified by UkisAI through fine-tuning.
-  - tokenizer.json, tokenizer_config.json: re-serialized from UkisAI's training
-    base. Vocabulary and merges are unchanged; the file format, some metadata
-    fields and the pre-tokenizer pattern differ from the Base Model files.
-  - README.md: replaced. LICENSE (Swift Open License v1.0), NOTICE,
-    benchmarks/ and ukisai-banner.png added.
-  - The Base Model's license text was moved from LICENSE to LICENSE-QWEN.
-  - All other files (config.json, generation_config.json, chat_template.jinja,
-    model.safetensors.index.json, vocab.json, merges.txt,
-    preprocessor_config.json, video_preprocessor_config.json) are unmodified
-    from Qwen3.8-Flash-Next and remain under the Qwen Community License 1.0.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Swift 1.5 Qwen3.8-Flash-Next is a derivative of [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-(Copyright (c) 2026 Qwen, [Qwen Community License 1.0](https://huggingface.co/ukisai/Swift-Qwen3.8-Flash-Next/blob/main/LICENSE-QWEN)).
-UkisAI's contribution, including the adapted weights, is licensed under the
-**[Swift Open License v1.0](https://huggingface.co/ukisai/Swift-Qwen3.8-Flash-Next/blob/main/LICENSE)**.
-See [NOTICE](https://huggingface.co/ukisai/Swift-Qwen3.8-Flash-Next/blob/main/NOTICE) for the change notice and
-attribution details.
-
-Personal, research, educational, evaluation, and commercial use of the Swift contribution are free for individuals
-and organizations with gross annual revenue, including affiliates, of up to US$1,000,000. Above that threshold,
-commercial use requires a separate Swift Enterprise License. Contact [UkisAI](https://ukisai.com/contact) for terms.
-
-The base model's terms still apply to it. Under the Qwen Community License 1.0, organizations that run a
-Model-as-a-Service or AI Work Assistant business need a separate license from Qwen before any commercial use,
-and products above 100 million monthly active users or US$20 million monthly revenue must prominently display
-the model name. Nothing in the Swift Open License limits your rights in Qwen3.8-Flash-Next itself under the
-Qwen Community License.
-```
-
-## Family `naver-hyperclovax/hyperclovax-seed-omni`
-
-- Representative repo: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B (2,098 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/Skywork/SkyReels-V2-I2V-14B-720P (1,299 downloads)
+- Other repos: Skywork/SkyReels-V2-I2V-1.3B-540P-Diffusers, Skywork/SkyReels-V2-I2V-1.3B-540P, Skywork/SkyReels-V2-I2V-14B-540P
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Omni-8B/blob/main/LICENSE
+Source: https://huggingface.co/Skywork/SkyReels-V2-I2V-14B-720P/blob/main/LICENSE
 
 ```text
-HyperCLOVA X SEED 8B Omni Model License Agreement
+---
+language:
+  - en
+  - zh
+license: other
+tasks:
+  - video-generation
 
-Model Release Date: December 29, 2025
- 
-This HyperCLOVA X SEED 8B Omni Model License Agreement (the “Agreement”) is a legal agreement between you and NAVER Corporation (“Naver Corp.”) and NAVER Cloud Corporation (“Naver Cloud Corp.”) (Naver Corp. and Naver Cloud Corp. are collectively referred to as “NAVER”) and governs your use of the Models that NAVER provides to You under this Agreement. 
+---
 
-NAVER Corp., as the holder of the intellectual property of the Model, and its affiliate, NAVER Cloud Corp., as the exclusive business operator of HyperCLOVA X, enter into this Agreement with you. NAVER and you are each a “party” and collectively the “parties.”
+<!-- markdownlint-disable first-line-h1 -->
+<!-- markdownlint-disable html -->
 
-By using, reproducing, modifying, distributing, performing or displaying any portion or element of the Model or Derivative Model, or otherwise accepting the terms of this Agreement, you agree to be bound by this Agreement. You represent to us that you are lawfully able to enter into contracts, and if you are entering into this Agreement for an entity, that you have legal authority to bind that entity. 
+# <span id="Terms">声明与协议/Terms and Conditions</span>
 
-1.	Definitions. 
+## 声明
 
-1.1.	"Affiliate” means any entity directly or indirectly controlling, controlled by or under common control with either party, where “control” means the possession, directly or indirectly, of the power to independently direct or cause the direction of the management and policies of an entity, whether through ownership of more than fifty percent (50%) of the stock or other equity interests entitled to vote for representation on its board of directors, or body performing similar functions, by contract or otherwise.
+我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
 
-1.2.	“Derivative Model” means all (i) modifications to the Model, (ii) works based on the Model, or (iii) any other machine learning model which is created by transfer of patterns of the weights, parameters, operations, or Output of the Model, to that model in order to cause that model to perform similarly to the Model, including distillation methods that use intermediate data representations or methods based on the generation of synthetic data Outputs by the Model for training that Model. For clarity, Outputs are not deemed Derivative Model. 
+我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
 
-1.3.	“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
+We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
 
-1.4.	“Model” means the foundational large language models and software and algorithms, including machine-learning model code and trained model weights distributed by NAVER. 
+We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
 
+## 协议
 
-1.5.	“Output” means the information content output of the Model or a Derivative Model that results from operating or otherwise using the Model or Derivative Model. 
-
-2.	Conditions for Use, License Grant and Restrictions
-
-2.1.	Conditions for Use. The Model and any Derivative Model are subject to the terms of this Agreement and govern your use. If You institute copyright or patent litigation against any entity (including a crossclaim or counterclaim in a lawsuit) alleging that the Model or Derivative Model constitutes direct or contributory copyright or patent infringement, then any license granted to you under this Agreement for that Model or Derivative Model will terminate as of the date such litigation is filed. NAVER may update this Agreement to comply with legal and regulatory requirements any time and You agree to either comply with any updated license or cease your copying, use, and distribution of the Model and any Derivative Model.
-
-2.2.	License Grant. Subject to the terms and conditions of this Agreement, NAVER hereby grants to you a non-exclusive, worldwide, non-transferable, revocable and royalty-free limited license under NAVER’s intellectual property or other rights owned by NAVER embodied in the Model to access, download, install, copy, use, reproduce, distribute, create derivative works of, and make modifications to the Model. 
-
-2.3.	Prohibited Use Policy. NAVER is committed to ensuring safety trust, and transparency in the development and use of AI technologies. Accordingly, your use of the Model and any Derivative Models is subject to the following conditions:
-(i)	You must ensure that any product or service you develop, use, offer as a service, or distribute complies with all applicable laws and regulations, and is operated appropriately for the relevant industry or use case.
-(ii)	You must comply with the Acceptable Use Policy applicable to the Model and any Derivative Models, which is attached hereto as Addendum A and incorporated by reference into this Agreement. 
-(iii)	NAVER expressly prohibits the use of its products or services for any purpose in violation of applicable law and regulation, including but not limited to:
-(a)	illegal surveillance,
-(b)	illegal collection or processing of biometric information without the consent of the subject which is required under applicable law, or
-(c)	illegal harassment, abuse, threatening or bullying of individuals or groups of individuals or intentionally misleading or deceiving others.
-(iv)	You must take reasonable measures to address unintended bias and to mitigate harm to others, including underrepresented or vulnerable groups.
+社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
 
 
-3.	Redistribution. 
+The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
 
-3.1.	You may reproduce, distribute or make available the Model or Derivative Models thereof, or a product or service (including another AI model) that contains any of them, if you meet all of the following conditions: you must (i) include the Prohibited Use Policy referenced in Section 2.3. as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of the Model or Derivative Model and you must provide notice to subsequence users you distribute to the Model or Derivative Models are subject to the use restrictions in Section 2.3., (ii) provide all third party recipients of the Model or Derivative Models a copy of this Agreement, (iii) cause any modified files to carry prominent notices stating that you modified the files; (iv) include the following attribution notice within a “Notice” text file distributed as part of such copies: “HyperCLOVA X SEED 8B Omni Model is licensed under the HyperCLOVA X SEED 8B Omni Model License Agreement, Copyright © NAVER Corp. All Rights Reserved.”, and (v) prominently display “Powered by HyperCLOVA X” on a related website, user interface, blogpost, about page, or product documentation. If you use the Model or any Outputs of the Model to create, train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also include “HyperCLOVA X” at the beginning of any such AI model name.
-3.2.	You may add your own copyright statement to your modifications and, except as set forth in this Section, may provide additional or different license terms and conditions for use, reproduction, or distribution of your modifications, or for any such Derivative Models as a whole, provided your use, reproduction, and distribution of the Model or Derivative Models otherwise comply with the terms and conditions stated in this Agreement. Any additional or different terms and conditions you impose must not conflict with the terms of this Agreement. 
+  
 
-4.	Additional Commercial Terms. If (i) as of the Model Release Date, the monthly active users of the products or services made available by or for Licensee, or Licensee’s Affiliates, is greater than 10 million monthly active users in the preceding calendar month, or (ii) the Licensee or its Affiliate distributes or makes available any product or service, which is substantially similar to or directly competes with any product and service provided by NAVER, then the Licensee must request a license from NAVER. Such a license may be granted by NAVER at its sole discretion, and the Licensee is not authorized to exercise any rights under this Agreement unless and until NAVER expressly grants you such rights.
-
-5.	Generated Output. NAVER claims no rights in Outputs you generate using the Model. You and your use are solely responsible for Outputs and their subsequent uses. 
-
-6.	DISCLAIMER OF WARRANTY. UNLESS REQUIRED BY APPLICABLE LAW, THE MODEL AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OR ANY KIND, AND NAVER DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE MODEL, DERIVATIVE MODELS, OUTPUTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE MODEL AND ANY OUTPUTS AND RESULTS AND YOUR EXERCISE OF PERMISSION UNDER THIS AGREEMENT. 
-
-7.	LIMITATION OF LIABILITY. IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW (SUCH AS IN CASES OF DELIBERATE AND GROSSLY NEGLIGENT ACTS), WILL NAVER BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND, ARISING FROM OR RELATED TO THIS AGREEMENT, OR RESULTING FROM THE USE OR INABILITY TO USE THE MODEL, DERIVATIVE MODELS OR, OUTPUTS (INCLUDING, BUT NOT LIMITED TO, DAMAGES FOR LOSS OF GOODWILL, WORK STOPPAGES, COMPUTER FAILURE OR MALFUNCTION, OR ANY AND ALL OTHER COMMERCIAL DAMAGES OR LOSSES), EVEN IF NAVER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. 
-
-8.	Indemnity. You will indemnify and hold harmless NAVER from and against any claim by any third party arising out of or related to your use or distribution of the Model, Derivative Model or Outputs. 
-
-9.	Intellectual Property.
-
-9.1.	This Agreement does not grant permission to use the trade names, trademarks, service marks, or product names of NAVER, except as required for reasonable and customary use in describing the origin of the Model and reproducing the content of the “Notice” text file. 
-
-9.2.	NAVER Corp. owns the Model and any Derivative Model created by NAVER Corp. Except as expressively granted in this Agreement, NAVER Corp. reserves all rights, interests and remedies in connection with the Model and Derivative Model created by NAVER Corp. and no other license or right is granted to you by implication, estoppel or otherwise. Subject to NAVER Corp.’s ownership of the Model and any Derivative Model made by or for NAVER Corp., with respect to any derivative works and modifications of the Model that are made by you, as between you and NAVER Corp., you are and will be the owner of such derivative works and modifications.
-
-10.	Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Model and will continue in full force and effect until terminated in accordance with the terms and conditions of this Agreement. NAVER may terminate this Agreement if you breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Model and Derivative Model. Section 5, 6, 7 and 10 shall survive the termination of this Agreement. 
-
-11.	Governing Law and Jurisdiction. 
-
-11.1.	This Agreement will be governed by and construed in accordance with the laws of the Republic of Korea, without regard to its conflicts of laws principles. 
-
-11.2.	Any disputes, controversies, or claims arising out of or relating to this Agreement, including its existence, validity, interpretation, performance, breach, or termination, shall be referred to and finally resolved by arbitration administered by the Korean Commercial Arbitration Board (KCAB) in accordance with the International Arbitration Rules of the Korean Commercial Arbitration Board in force at the time of the commencement of the arbitration. The seat of arbitration shall be Seoul, Republic of Korea. The tribunal shall consist of one arbitrator. The language of the arbitration shall be English. Either party may seek interim or provisional relief from a court of competent jurisdiction and doing so shall not be considered a waiver of any provision in this section. The arbitral tribunal also has the authority to issue orders for interim or provisional relief.
-
-12.	Modifications. NAVER reserves the right to modify or amend this Agreement at any time, in its sole discretion. Any modifications will be effective upon posting the updated Agreement on our website or through other means of communication. You are responsible for reviewing the Agreement periodically for changes. 
-
-13.	No Waiver. NAVER will not be treated as having waived any rights by not exercising (or delaying the exercise of) any rights under this Agreement.
+[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
 
 
- 
-Addendum A – Acceptable Use Policy
-
-NAVER is committed to promoting safe and responsible use of its AI technologies, including the HyperCLOVA X SEED 8B Omni Model (the “Model”). By accessing or using the Model and Derivative Model (Defined in the Model License Agreement) (the Model and Derivative Model are collectively referred to as the “Models”), you agree to this Acceptable Use Policy (“Policy”).
-
-We want everyone to use the Models safely, legally, and ethically. You agree that you will not use, or allow others to use, the Models to:
-
-1. Violate applicable laws or the rights of others, including by:
-a. Engaging in, promoting, contributing to, encouraging, planning, inciting, or furthering illegal or unlawful activity or content, such as:
-	Violence or terrorism
-	Exploitation or harm to children, including the creation or dissemination of child exploitative content
-	Human trafficking, exploitation, or sexual violence
-	The unlawful distribution of obscene or harmful material to minors, or failure to apply legally required age restrictions
-	Sexual solicitation or sexually exploitative behavior
-	Any other criminal activity
-b. Engaging in, promoting, inciting, or facilitating the harassment, abuse, threatening, or bullying of individuals or groups
-c. Engaging in, promoting, inciting, or facilitating discrimination or other unlawful or harmful conduct in the provision of employment, credit, housing, or access to essential goods and services
-d. Providing unauthorized or unlicensed professional services, including but not limited to financial, legal, medical/health, or related services
-e. Collecting, processing, disclosing, generating, or inferring private or sensitive personal information, including identity, health, or demographic data, unless lawfully permitted under applicable laws
-f. Infringing, misappropriating, or otherwise violating third-party rights, including through the generation or use of outputs derived from the Models
-g. Creating, generating, or facilitating malicious code, malware, or computer viruses, or interfering with the functioning, security, or integrity of a website, application, or system
-h. Intentionally bypassing or disabling usage restrictions, safety measures, or access controls imposed by NAVER
-
-2. Engage in or promote use cases that may pose a risk of death, bodily harm, or significant safety hazard to individuals, including use of the Models in connection with:
-a. Military, warfare, nuclear technology or espionage
-b. The development or distribution of firearms or illegal weapons
-c. Illegal drugs or regulated controlled substances
-d. Operation of critical infrastructure, transportation systems, or heavy machinery
-e. Content promoting self-harm, including suicide, or eating disorders
-f. Any other use intended to incite or cause physical harm
-
-3. Intentionally deceive or mislead others, including by:
-a. Generating, promoting, or disseminating fraudulent or misleading content
-b. Creating or sharing defamatory content
-c. Generating or distributing spam
-d. Impersonating another individual or entity without proper authorization
-e. Representing Model output as human-generated
-f. Generating or enabling fake online engagement, such as fake reviews or fake users
-
-4. Fail to disclose to end users any known risks or limitations of an AI system that incorporates the Models.
-
-5. Use the Models in conjunction with third-party tools, models, or software designed to generate unlawful content or conduct, or falsely represent outputs from such tools as associated with NAVER or HyperCLOVA X.
-
-If you become aware of a violation of this Policy, a bug, or any behavior that could result in a breach of this Policy, please report it to us:
-
-Reporting risky outputs: dl_hcxopensource@navercorp.com
-Reporting policy violations or unauthorized use: dl_037xs@navercorp.com
-
-
-
+[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
 ```
+
+## Family `nvidia/audio-flamingo-next`
+
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-hf (2,079 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-The model is licensed under [HyperCLOVA X SEED 8B Omni Model License Agreement](./LICENSE)
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
 ```
 
 ## Family `microsoft/orca-2`
 
-- Representative repo: https://huggingface.co/microsoft/Orca-2-13b (1,118 downloads)
+- Representative repo: https://huggingface.co/microsoft/Orca-2-13b (1,041 downloads)
 - Other repos: microsoft/Orca-2-7b
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -563,9 +167,9 @@ Orca 2 is licensed under the [Microsoft Research License](LICENSE).
 Llama 2 is licensed under the [LLAMA 2 Community License](https://ai.meta.com/llama/license/), Copyright © Meta Platforms, Inc. All Rights Reserved.
 ```
 
-## Family `aadel4/omniasr-ctc`
+## Family `furusu/ssd`
 
-- Representative repo: https://huggingface.co/aadel4/omniASR-CTC-1B-v2 (2,093 downloads)
+- Representative repo: https://huggingface.co/furusu/SSD-1B-anime (2,043 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -574,9 +178,181 @@ Llama 2 is licensed under the [LLAMA 2 Community License](https://ai.meta.com/ll
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nielsr/mobilesam`
+## Family `gryphe/mythomax-l2`
 
-- Representative repo: https://huggingface.co/nielsr/mobilesam (2,080 downloads)
+- Representative repo: https://huggingface.co/Gryphe/MythoMax-L2-13b (2,021 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `aadel4/omniasr-ctc`
+
+- Representative repo: https://huggingface.co/aadel4/omniASR-CTC-1B-v2 (2,018 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ncair1/yoruba-asr`
+
+- Representative repo: https://huggingface.co/NCAIR1/Yoruba-ASR (2,013 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**Effective Date:** September 2025  
+**Version:** 1.0  
+
+---
+
+## 1. Introduction & Scope  
+Awarri Technologies, in partnership with the Federal Government of Nigeria, hereby releases **Yoruba-ASR**, an Automatic Speech Recognition (ASR) model for the Yoruba language, based on the Whisper Small architecture.   
+
+Yoruba-ASR is released under an Open-Source Research and Innovation License inspired by permissive licenses such as Apache 2.0 and MIT, but with additional restrictions tailored for responsible use in Nigeria and globally.  
+
+The model is intended to support:  
+
+- Research and academic study  
+- Education and capacity development  
+- Civic technology and accessibility initiatives  
+- Linguistic and cultural preservation, and community projects  
+
+⚠️ Yoruba-ASR is *not* an enterprise-grade or commercial system. Commercial or large-scale enterprise use requires a separate licensing agreement (see Section 3).  
+
+---
+
+## 2. License Grant  
+Subject to compliance with these Terms, users are granted a worldwide, royalty-free, non-exclusive, non-transferable license to:  
+
+- Download, use, and run Yoruba-ASR for permitted purposes  
+- Modify, adapt, and create derivative works of Yoruba-ASR  
+- Redistribute Yoruba-ASR and derivative works under these same Terms  
+
+**Conditions:**  
+1. Attribution must be given to:  
+   > “Awarri Technologies and the Federal Government of Nigeria, developers of N-ATLaS (Yoruba-ASR).”  
+
+2. Derivative works must be released under the same license, ensuring consistency and traceability.  
+3. If Yoruba-ASR or its derivatives are renamed, they must carry the suffix: **“Powered by Awarri.”**  
+
+---
+
+## 3. User License Cap (1000 Users)  
+Use of Yoruba-ASR is limited to organizations, institutions, or projects with no more than **1000 active end-users**.  
+
+- An *active end-user* is an individual who directly interacts with Yoruba-ASR outputs (e.g., via an app, website, or integrated service) within a rolling 30-day period.  
+- Organizations exceeding the 1000-user cap must obtain a **commercial license** directly from Awarri Technologies in partnership with the Federal Ministry of Communications, Innovation, and Digital Economy.  
+
+---
+
+## 4. Acceptable Use  
+
+### ✅ Permitted Use Cases include (but are not limited to):  
+- Academic and non-profit research  
+- Accessibility for persons with disabilities  
+- Language and cultural preservation projects  
+- Civic technology and public benefit applications  
+- Education, training, and community innovation  
+
+### ❌ Prohibited Use Cases include (but are not limited to):  
+- Surveillance or unlawful monitoring  
+- Discriminatory profiling or exclusionary practices  
+- Disinformation, impersonation, or synthetic fraud  
+- Military, intelligence, or weaponized deployment  
+- Exploitative, harmful, or unlawful applications  
+
+---
+
+## 5. Limitations & Disclaimer  
+- Yoruba-ASR is released **“as-is”**, without warranties of any kind, express or implied.  
+
+**Known limitations include:**  
+- Dialectal coverage: Some regional dialects of Yoruba may have varying accuracy levels  
+- Code-switching: Reduced performance when mixing Yoruba with English or other languages  
+- Audio quality: Performance degrades with poor audio or excessive background noise  
+- Children’s speech: Limited training data for younger speakers  
+
+Neither Awarri Technologies nor the Federal Government of Nigeria shall be liable for damages arising from the use of Yoruba-ASR.  
+
+---
+
+## 6. Ethical & Cultural Considerations  
+Users must:  
+
+- Respect Nigeria’s cultural and linguistic diversity, particularly within Yoruba speaking communities  
+- Ensure transparent reporting of accuracy, bias, and limitations  
+- Uphold human rights and privacy standards in all deployments  
+
+---
+
+## 7. Data & Privacy  
+- All training data used in Yoruba-ASR was either publicly available or government-approved for use.  
+- Users are strictly prohibited from using Yoruba-ASR for unauthorized personal data scraping, collection, or profiling.  
+
+---
+
+## 8. Governance & Updates  
+- Governance and oversight are led by the Federal Ministry of Communications, Innovation, and Digital Economy, in collaboration with the National Centre for Artificial Intelligence & Robotics (NCAIR).  
+- Awarri Technologies shall act as the technical maintainer and custodian of Yoruba-ASR.  
+- Updates, improvements, and community contributions will be published periodically.  
+- Users must comply with the specific Terms attached to each version release.  
+
+---
+
+## 9. Legal & Jurisdiction  
+- These Terms are governed by the laws of the Federal Republic of Nigeria.  
+- In the event of a dispute, parties agree to seek resolution first through mediation under the auspices of the Federal Ministry of Justice, before pursuing litigation in Nigerian courts.  
+
+---
+
+## 10. Termination  
+The Federal Government of Nigeria and Awarri Technologies reserve the right to revoke, suspend, or terminate usage rights if these Terms are violated.  
+
+Termination may apply to individual users, institutions, or organizations found in breach.  
+
+---
+
+## 11. Contact & Attribution  
+
+For licensing, inquiries, and commercial partnerships regarding Yoruba-ASR, contact:  
+
+**Awarri Technologies**  
+- Email: [datasupport@awarri.com](mailto:datasupport@awarri.com)  
+- Website: [awarri.com](https://awarri.com)  
+
+**Federal Ministry of Communications, Innovation, and Digital Economy**  
+- Email: [ncair@nitda.gov.ng](mailto:ncair@nitda.gov.ng)  
+- Website: [NCAIR](https://ncair.nitda.gov.ng/)  
+
+**Required attribution in all public use:**  
+> “Yoruba-ASR is developed by Awarri Technologies in partnership with the Federal Government of Nigeria.”  
+
+If renamed, the model must carry the suffix:  
+> **“Powered by Awarri.”**  
+
+
+---
+
+*This model contributes to digital inclusion, cultural preservation, and the advancement of indigenous language technologies in Nigeria.*
+```
+
+## Family `microsoft/codegpt-small-py`
+
+- Representative repo: https://huggingface.co/microsoft/CodeGPT-small-py (2,003 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -587,7 +363,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `guoyww/animatediff-sparsectrl-rgb`
 
-- Representative repo: https://huggingface.co/guoyww/animatediff-sparsectrl-rgb (2,074 downloads)
+- Representative repo: https://huggingface.co/guoyww/animatediff-sparsectrl-rgb (1,994 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -596,174 +372,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `iapp/openthai2.1-asr-edge-20261205`
+## Family `mykes/medicus`
 
-- Representative repo: https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205 (2,073 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/blob/main/LICENSE
-
-```text
-# OpenThai Community License
-
-Version 1.1 — 10 December 2026
-
-Licensor: iApp Technology Co., Ltd., 80/359 Moo 3, Soi Klong Luang 26, Phahonyothin Road, Klong Nueng, Klong Luang, Pathum Thani 12120, Thailand ("iApp").
-
-## In short (this summary is not part of the License)
-
-- Anyone may use, copy, change and share the Model for research, teaching, personal use and testing, at no charge. Non-commercial evaluation and testing are also permitted. Large Enterprises may evaluate and test the Model on a non-commercial basis for up to ninety (90) days from their first use.
-- Individuals and organisations whose combined Annual Revenue, including the Annual Revenue of their Affiliates, is **USD 10 million a year or less** may also use it commercially, at no charge.
-- A Large Enterprise whose Annual Revenue, including the Annual Revenue of its Affiliates, exceeds **USD 10 million a year** must obtain an Enterprise License from iApp before using the Model commercially. The ninety (90)-day period under Section 4.4 applies only if Your Annual Revenue rises above this threshold while You are already using the Model commercially.
-- Keep the notices, say what you changed, and pass the Model on under this same License, subject to any applicable third-party licences.
-- No warranty.
-
-## 1. Definitions
-
-"License" means this document.
-
-"Model" means the model weights and parameters, configuration, tokenizer, code and documentation that iApp makes available under this License, in any format.
-
-"Derivative" means any model or other work that is based on the Model, including a fine-tuned, quantised, converted, pruned, merged or distilled version of it. A model trained mainly on Outputs in order to reproduce the Model's abilities is a Derivative.
-
-"Output" means text, timestamps and any other data produced by running the Model or a Derivative on an input. An Output is not a Derivative.
-
-"You" means the person or legal entity exercising rights under this License. If You act for an employer or another entity, "You" also means that entity, and You represent and warrant that You are duly authorised to act on behalf of and bind that entity to this License.
-
-"Affiliate" means any entity that controls You, is controlled by You, or is under common control with You, where "control" means owning more than fifty percent of the voting interests or otherwise directing the entity's management.
-
-"Annual Revenue" means the gross revenue from all sources of You and all Your Affiliates together during the twelve months before the day in question, converted to United States dollars at an exchange rate published by the Bank of Thailand on the last business day of those twelve months, calculated on a consolidated basis and excluding transactions between You and Your Affiliates. For the avoidance of doubt, Annual Revenue shall be calculated before deduction of expenses and costs. For a government body, a public institution, a non-profit organisation or any other organisation that is funded mainly by a budget rather than by revenue, Annual Revenue means its total budget or its total expenditure for those twelve months, whichever is larger.
-
-"Large Enterprise" means a person or entity whose Annual Revenue is more than ten million United States dollars (USD 10,000,000).
-
-"Commercial Use" means any use of the Model or a Derivative in or for a business, trade or other activity carried on for revenue or commercial advantage. It includes use inside any organisation's own operations, including those of a government body, a public institution or a non-profit organisation, and use in a product or service offered to others, whether or not a fee is charged for it. A use that is Non-Commercial Use is not Commercial Use.
-
-"Non-Commercial Use" means use for research, teaching, personal purposes, or evaluation and testing that does not serve production work or support any business or commercial activity. Evaluation and testing by a Large Enterprise is Non-Commercial Use for at most ninety (90) days from its first use of the Model. For the purposes of this definition, the ninety (90)-day period shall commence on the first use of the Model by You or any of Your Affiliates and shall not restart by reason of any subsequent use by another Affiliate or any update, modification, replacement or Derivative of the same Model. Upon expiry of such period, any continued evaluation or testing by a Large Enterprise shall constitute Commercial Use for the purposes of this License.
-
-"Enterprise License" means a separate written agreement with iApp that permits use beyond this License.
-
-## 2. Copyright licence
-
-Subject to this License, iApp grants You a perpetual, worldwide, non-exclusive, no-charge, royalty-free licence to use, reproduce, modify, prepare Derivatives of, publicly display, publicly perform and distribute the Model and Derivatives, but only to the extent that iApp owns or is authorised to license the relevant rights in the Model. iApp may end this licence only as Section 10 provides.
-
-Except for the rights expressly granted under this License, iApp reserves all rights in and to the Model to the extent owned or controlled by iApp. No rights are granted by implication, estoppel or otherwise.
-
-## 3. Patent licence
-
-Subject to this License, iApp grants You a perpetual, worldwide, non-exclusive, no-charge, royalty-free patent licence to make, use, offer to sell, sell, import and otherwise transfer the Model, limited to patent claims that iApp can license and that the Model necessarily infringes. If You start patent litigation against anyone alleging that the Model infringes a patent, the patent licences granted to You for the Model end on the day the litigation is filed. For the avoidance of doubt, the termination of the patent licences under this paragraph shall not apply to any cross-claim or counterclaim brought solely in defence of a patent infringement claim first brought against You.
-
-## 4. Commercial use and the revenue threshold
-
-4.1 Non-Commercial Use is permitted to everyone.
-
-4.2 Commercial Use is permitted, at no charge, to any person or entity that is not a Large Enterprise.
-
-4.3 Subject to Section 4.4, a Large Enterprise must enter into and maintain a valid Enterprise License with iApp before any Commercial Use of the Model or a Derivative.
-
-4.4 If Your Annual Revenue rises above the threshold while You use the Model or a Derivative commercially, You may continue such Commercial Use for a period not exceeding ninety (90) days from the date on which Your Annual Revenue first exceeds the threshold. If You have not entered into an Enterprise License by the expiry of such period, You must immediately cease all Commercial Use of the Model and any Derivative.
-
-4.5 Running the Model or a Derivative for one Large Enterprise, inside its systems or in a deployment dedicated to it, is Commercial Use by that Large Enterprise, whoever operates it. Offering Your own product or service to many customers is Your use, even when some customers are Large Enterprises.
-
-4.6 This License places no restriction on Outputs that were produced in compliance with it. iApp claims no rights in Outputs as between iApp and You. For the avoidance of doubt, nothing in this Section shall be construed as granting You any rights in third-party materials, personal data or other materials incorporated into or reflected in any Output, or as relieving You of any obligation to comply with applicable laws.
-
-4.7 Enterprise License enquiries: sale@iapp.co.th.
-
-4.8 You shall maintain records reasonably sufficient to verify Your Annual Revenue and, upon iApp's reasonable written request, provide a written certification and supporting documentation reasonably necessary to verify whether You meet the requirements for Commercial Use under this License.
-
-Any information provided under this Section shall be treated as confidential by iApp and used solely for the purpose of verifying Your eligibility under this License, except where disclosure is required by applicable law.
-
-## 5. Redistribution
-
-You may distribute the Model or Derivatives, changed or unchanged, in any format, if You meet all of these conditions:
-
-(a) You give every recipient a copy of this License and any applicable third-party licences and notices accompanying the Model or Derivative.
-
-(b) Every recipient receives the Model or Derivative under this License, subject to the applicable third-party licences as set out in Section 6. You may add terms for Your own additions, but they may not remove, weaken or contradict any part of this License, in particular Section 4. Nothing in this Section shall restrict any rights granted to recipients under the applicable third-party licences in respect of the relevant third-party materials.
-
-(c) You keep all copyright, patent, trademark, attribution and third-party notices that came with the Model, including the contents of any NOTICE file.
-
-(d) A Derivative carries a clear statement that You changed the Model, and its documentation says: "Based on [name of the Model] made available by iApp Technology Co., Ltd. under the OpenThai Community License 1.1. Modified by [name of the party making the modifications]."
-
-A person who only uses a service that You host does not receive the Model or any Derivative solely by reason of using such service, provided that no copy of the Model or Derivative is made available to such person.
-
-## 6. Third-party materials
-
-The Model may contain or be built on materials from others, such as a base model. Those materials are identified in the NOTICE file together with their own applicable licences. Those licences continue to govern the relevant third-party materials and any modifications or derivative works thereof, to the extent required by the applicable third-party licences, and nothing here limits rights they give You.
-
-## 7. Names and marks
-
-This License gives no right to use the names "OpenThai", "Chinda" or "iApp", or any logo of iApp, except to state the origin of the Model as Section 5(d) requires. You may not suggest that iApp endorses Your Derivative, product or service.
-
-## 8. Lawful use
-
-You are responsible for Your use of the Model and of Outputs, including compliance with the laws that apply to recording, transcribing and processing speech and personal data. You shall ensure that You have all rights, permissions and lawful bases required to submit any input to the Model and to use or distribute any Output. Nothing in this License shall exclude or transfer any obligation imposed on iApp or You under applicable law. Where iApp processes Personal Data on Your behalf in connection with a separate service, the parties shall enter into a separate data processing agreement where required by applicable law.
-
-## 9. No warranty; limitation of liability
-
-Unless the law requires otherwise or iApp has agreed in writing, the Model is provided "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, express or implied, including warranties of title, non-infringement, merchantability, accuracy and fitness for a particular purpose. You alone decide whether the Model is suitable for Your use and You bear the risks of using it.
-
-To the fullest extent the law allows, iApp and its contributors are not liable to You for any direct, indirect, special, incidental or consequential damages arising from this License or from the use of, or inability to use, the Model or Outputs, even if told that such damages were possible. Nothing in this Section shall exclude or limit any liability to the extent that such exclusion or limitation is prohibited by applicable law, including liability arising from fraud or gross negligence under Section 373 of the Thai Civil and Commercial Code.
-
-## 10. Termination
-
-10.1 If You breach this License and do not cure the breach within thirty (30) days after iApp notifies You, Your rights under it end. Notwithstanding the foregoing, iApp may immediately suspend Your rights to use or distribute the Model or any Derivative by written notice where reasonably necessary to prevent continued unauthorised Commercial Use or distribution, or where the breach is incapable of remedy.
-
-10.2 When Your rights end, You must stop using and distributing the Model and Derivatives and promptly delete or destroy all copies of the Model and Derivatives in Your possession or control, including copies stored in Your systems or backups, to the extent reasonably practicable, except to the extent that retention is required by applicable law. Recipients who received them from You in accordance with this License keep their rights as long as they comply with this License.
-
-10.3 Sections 1, 4.6, 6, 7, 8, 9, 10 and 11 survive termination.
-
-## 11. General
-
-11.1 iApp may publish new versions of this License. You may keep using the Model under the version it was released under.
-
-11.2 This License is governed by the laws of Thailand, and the courts of Thailand have jurisdiction over disputes arising from it.
-
-11.3 If any part of this License cannot be enforced, the rest remains in force. A failure by iApp to enforce a right is not a waiver of it.
-
-11.4 Nothing in this License stops You and iApp from making a separate agreement. In the event of any conflict between this License and such separate agreement, the terms of the separate agreement shall prevail solely to the extent of such conflict and in respect of the Model or use expressly covered by that separate agreement.
-
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/blob/main/NOTICE
-
-```text
-OpenThai2.1 ASR Edge
-Copyright 2026 iApp Technology Co., Ltd.
-
-Released under the OpenThai Community License, version 1.1 (see LICENSE).
-Enterprise License enquiries: sale@iapp.co.th
-
-This model was trained by iApp from random weights. It has no base model and contains no third-party weights.
-
-Third-party materials used to build and run it. Each stays under its own licence, and nothing in the OpenThai
-Community License limits the rights those licences give.
-
-1. NVIDIA NeMo Speech (https://github.com/NVIDIA-NeMo/Speech), Copyright NVIDIA Corporation, Apache License 2.0.
-   The network (a FastConformer encoder with a TDT head and a CTC head, class EncDecHybridRNNTCTCBPEModel) was
-   trained with NeMo, and the .nemo file loads with it. NeMo is not redistributed here.
-   onnx/edge_onnx.py re-implements NeMo's log-mel features and its greedy TDT decoding in NumPy so that the ONNX
-   files run without PyTorch.
-
-2. SentencePiece (https://github.com/google/sentencepiece), Apache License 2.0. The tokenizer model inside the
-   .nemo file and in onnx/tokenizer.model was trained with it.
-
-3. ONNX Runtime (https://github.com/microsoft/onnxruntime), MIT License. Used by onnx/edge_onnx.py; not
-   redistributed here.
-
-Training data is described in README.md. No training audio and no training transcripts are redistributed here.
-benchmark/ holds this model's own outputs on public test sets (file names and output text only).
-
-```
-
-## Family `huggingfacem4/florence-2-docvqa`
-
-- Representative repo: https://huggingface.co/HuggingFaceM4/Florence-2-DocVQA (2,068 downloads)
+- Representative repo: https://huggingface.co/Mykes/medicus (1,986 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -771,81 +382,4 @@ benchmark/ holds this model's own outputs on public test sets (file names and ou
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `furusu/ssd`
-
-- Representative repo: https://huggingface.co/furusu/SSD-1B-anime (2,015 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `skt/a.x-4.0`
-
-- Representative repo: https://huggingface.co/skt/A.X-4.0 (1,982 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/skt/A.X-4.0/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/skt/A.X-4.0/blob/main/LICENSE
-
-```text
-Qwen LICENSE AGREEMENT
- 
-Qwen LICENSE AGREEMENT Release Date: September 19, 2024
- 
-By clicking to agree or by using or distributing any portion or element of the Qwen Materials, you will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
- 
-1. Definitions
-    a. This Qwen LICENSE AGREEMENT (this "Agreement") shall mean the terms and conditions for use, reproduction, distribution and modification of the Materials as defined by this Agreement.
-    b. "We" (or "Us") shall mean Alibaba Cloud.
-    c. "You" (or "Your") shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Materials for any purpose and in any field of use.
-    d. "Third Parties" shall mean individuals or legal entities that are not under common control with us or you.
-    e. "Qwen" shall mean the large language models, and software and algorithms, consisting of trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by us.
-    f. "Materials" shall mean, collectively, Alibaba Cloud's proprietary Qwen and Documentation (and any portion thereof) made available under this Agreement.
-    g. "Source" form shall mean the preferred form for making modifications, including but not limited to model source code, documentation source, and configuration files.
-    h. "Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
- 
-2. Grant of Rights
-You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Alibaba Cloud's intellectual property or other rights owned by us embodied in the Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Materials.
- 
-3. Redistribution
-You may distribute copies or make the Materials, or derivative works thereof, available as part of a product or service that contains any of them, with or without modifications, and in Source or Object form, provided that you meet the following conditions:
-    a. You shall give any other recipients of the Materials or derivative works a copy of this Agreement;
-    b. You shall cause any modified files to carry prominent notices stating that you changed the files;
-    c. You shall retain in all copies of the Materials that you distribute the following attribution notices within a "Notice" text file distributed as a part of such copies: "Qwen is licensed under the Qwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved."; and
-    d. You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of your modifications, or for any such derivative works as a whole, provided your use, reproduction, and distribution of the work otherwise complies with the terms and conditions of this Agreement.
- 
-4. Restrictions
-If you are commercially using the Materials, and your product or service has more than 100 million monthly active users, you shall request a license from us. You cannot exercise your rights under this Agreement without our express authorization.
- 
-5. Rules of use
-    a. The Materials may be subject to export controls or restrictions in China, the United States or other countries or regions. You shall comply with applicable laws and regulations in your use of the Materials.
-    b. If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model that is distributed or made available, you shall prominently display “Built with Qwen” or “Improved using Qwen” in the related product documentation.
- 
-6. Intellectual Property
-    a. We retain ownership of all intellectual property rights in and to the Materials and derivatives made by or for us. Conditioned upon compliance with the terms and conditions of this Agreement, with respect to any derivative works and modifications of the Materials that are made by you, you are and will be the owner of such derivative works and modifications.
-    b. No trademark license is granted to use the trade names, trademarks, service marks, or product names of us, except as required to fulfill notice requirements under this Agreement or as required for reasonable and customary use in describing and redistributing the Materials.
-    c. If you commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against us or any entity alleging that the Materials or any output therefrom, or any part of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licenses granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is commenced or brought.
- 
-7. Disclaimer of Warranty and Limitation of Liability
-    a. We are not obligated to support, update, provide training for, or develop any further version of the Qwen Materials or to grant any license thereto.
-    b. THE MATERIALS ARE PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTY OF ANY KIND INCLUDING WARRANTIES OF MERCHANTABILITY, NONINFRINGEMENT, OR FITNESS FOR A PARTICULAR PURPOSE. WE MAKE NO WARRANTY AND ASSUME NO RESPONSIBILITY FOR THE SAFETY OR STABILITY OF THE MATERIALS AND ANY OUTPUT THEREFROM.
-    c. IN NO EVENT SHALL WE BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE MATERIALS OR ANY OUTPUT OF IT, NO MATTER HOW IT’S CAUSED.
-    d. You will defend, indemnify and hold harmless us from and against any claim by any third party arising out of or related to your use or distribution of the Materials.
- 
-8. Survival and Termination.
-    a. The term of this Agreement shall commence upon your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
-    b. We may terminate this Agreement if you breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, you must delete and cease use of the Materials. Sections 7 and 9 shall survive the termination of this Agreement.
- 
-9. Governing Law and Jurisdiction.
-    a. This Agreement and any dispute arising out of or relating to it will be governed by the laws of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
-    b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
-```
 
