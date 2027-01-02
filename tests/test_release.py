@@ -299,3 +299,15 @@ def test_reserved_doi_names_the_only_draft_to_fill():
         with pytest.raises(SystemExit):
             zenodo_draft.open_draft(z, "api", meta, doi)
     assert z.posts == 0
+
+
+@pytest.mark.parametrize("status,want", [(200, 0), (403, 1)])
+def test_zenodo_token_check_reads_only_and_prints_no_titles(status, want, capsys):
+    class Session:
+        def get(self, url, params=None, timeout=None):
+            body = [deposit(7, "Secret title")] if params else {**deposit(7, "Secret title"), "message": "Permission denied."}
+            return type("R", (), {"status_code": 200 if params else status, "json": lambda self: body, "text": ""})()
+
+    assert zenodo_draft.check_access(Session(), "api", "10.5281/zenodo.7") == want
+    out = capsys.readouterr().out
+    assert "Secret title" not in out and ("Permission denied." in out) == (status == 403)

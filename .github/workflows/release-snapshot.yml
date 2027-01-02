@@ -51,6 +51,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: pip install -q pyyaml requests
+      - name: Test the Zenodo token before the long part
+        if: github.event_name == 'workflow_dispatch' && inputs.zenodo != 'no'
+        env:
+          HOST: ${{ inputs.zenodo == 'sandbox' && 'sandbox.zenodo.org' || 'zenodo.org' }}
+          ZENODO_TOKEN: ${{ inputs.zenodo == 'sandbox' && secrets.ZENODO_SANDBOX_TOKEN || secrets.ZENODO_TOKEN }}
+        run: python tools/zenodo_draft.py --snapshot "$SNAP" --host "$HOST" --check-access
       - run: pip install -q -e ".[dev]" mlcroissant
       - run: python -m pytest -q tests/test_release.py
       - id: spec
