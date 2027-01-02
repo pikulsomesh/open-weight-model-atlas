@@ -1,6 +1,7 @@
 # Where each released snapshot comes from. tools/build_release.py and release-snapshot.yml read this.
 # Optional keys: patch (applied to the build commit), raw_artifact (default raw-<build_run>), extras (more tables),
 # counts_of_this_version_only (the packaged changelog leaves out the counts of the version before),
+# doi (reserved on Zenodo; the upload goes to that draft and no other),
 # restore (addresses and checksums that let a reader fetch the left-out scores; made by the restore-scores workflow).
 2026-12.2:
   file: snapshots/2026-12.2/atlas-2026-12.2.json
@@ -15,6 +16,7 @@
   patch: snapshots/fix-2026-12.2/pipeline.patch
   restore: release/restore/2026-12.2.json
   counts_of_this_version_only: true
+  doi: 10.5281/zenodo.25891124
   extras:
     safety_flags-2026-12.2.csv: >-
       180 models flagged by name or hand list, not a safety evaluation. `rule`: R1 = refusals removed, R2 = made for

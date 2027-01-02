@@ -4,7 +4,8 @@
 
 The token needs the scope deposit:write only. Run it again after a change: the draft with the same title is used again,
 so its reserved DOI stays the same and may already be cited. Only its files are replaced; the form on Zenodo keeps what
-was typed there. It stops if the record is already published.
+was typed there. A `doi` in release/snapshots.yaml names the draft to fill, and no other is opened or made. It stops if
+the record is already published.
 """
 import argparse
 import hashlib
@@ -15,6 +16,7 @@ import sys
 from pathlib import Path
 
 import requests
+import yaml
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -37,7 +39,16 @@ def find_draft(session, api: str, title: str) -> dict | None:
     return found[0] if found else None
 
 
-def open_draft(session, api: str, metadata: dict) -> dict:
+def open_draft(session, api: str, metadata: dict, doi: str | None = None) -> dict:
+    """The draft to fill: the one that holds the reserved DOI if there is one, else by title, else a new one."""
+    if doi:
+        r = session.get(f"{api}/{doi.rsplit('.', 1)[1]}", timeout=60)
+        r.raise_for_status()
+        draft = r.json()
+        title, got = metadata["metadata"]["title"], draft["metadata"]["prereserve_doi"]["doi"]
+        if draft["submitted"] or got != doi or draft["metadata"].get("title") != title:
+            raise SystemExit(f"{doi} is published already or is not the draft of '{title}'; nothing was changed")
+        return draft
     old = find_draft(session, api, metadata["metadata"]["title"])
     r = session.get(f"{api}/{old['id']}", timeout=60) if old else session.post(api, json=metadata, timeout=60)
     r.raise_for_status()
@@ -75,7 +86,9 @@ def main() -> int:
     session.headers["Authorization"] = f"Bearer {token}"
     api = f"https://{a.host}/api/deposit/depositions"
     run = [sys.executable, TOOLS / "zenodo_metadata.py", "--package", a.package, "--snapshot", a.snapshot]
-    draft = open_draft(session, api, json.loads(subprocess.run(run, check=True, capture_output=True, text=True).stdout))
+    meta = json.loads(subprocess.run(run, check=True, capture_output=True, text=True).stdout)
+    spec = yaml.safe_load((TOOLS.parent / "release" / "snapshots.yaml").read_text())[a.snapshot]
+    draft = open_draft(session, api, meta, spec.get("doi") if a.host == "zenodo.org" else None)
     doi = draft["metadata"]["prereserve_doi"]["doi"]
     subprocess.run([sys.executable, TOOLS / "build_release.py", "--snapshot", a.snapshot, "--out", a.package,
                     "--set-doi", doi], check=True)
