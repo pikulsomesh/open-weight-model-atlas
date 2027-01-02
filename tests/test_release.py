@@ -311,3 +311,8 @@ def test_zenodo_token_check_reads_only_and_prints_no_titles(status, want, capsys
     assert zenodo_draft.check_access(Session(), "api", "10.5281/zenodo.7") == want
     out = capsys.readouterr().out
     assert "Secret title" not in out and ("Permission denied." in out) == (status == 403)
+
+
+def test_citation_file_gives_the_doi_of_its_version():
+    cff = yaml.safe_load((ROOT / "CITATION.cff").read_text())
+    assert cff["doi"] == yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text())[cff["version"]]["doi"]

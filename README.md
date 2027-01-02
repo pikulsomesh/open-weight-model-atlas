@@ -83,6 +83,8 @@ API keys are read from environment variables only. Never commit `.env`.
 
 Use "Cite this repository" on GitHub (from [CITATION.cff](CITATION.cff)) and give the date of the data you used.
 
+Snapshot 2026-12.2 is archived with a permanent DOI: [10.5281/zenodo.25891124](https://doi.org/10.5281/zenodo.25891124). Cite it when you need data that never changes.
+
 ## Licenses
 
 Code: MIT ([LICENSE](LICENSE)). Data: CC BY 4.0 ([DATA_LICENSE](DATA_LICENSE)), except benchmark scores from others, which keep their sources' terms.

@@ -62,7 +62,7 @@ Everything else starts by hand or with a pull request. Limits on use that only a
 
 - All 24 tasks have scored models, but the evidence is uneven. [coverage.md](reports/coverage.md) has the counts for each task.
 - The data was fully rebuilt on 22 December. The next weekly rebuild is on 26 December. The first one of January becomes snapshot 2027-01.
-- The current snapshot is 2026-12.2. A release with a permanent identifier (DOI) is prepared with `tools/build_release.py` and not published yet.
+- The current snapshot is 2026-12.2. It was published on 2 January 2027 as [10.5281/zenodo.25891124](https://doi.org/10.5281/zenodo.25891124) and as the GitHub release atlas-2026-12.2. Both stay as they are.
 
 ## Open work, most useful first
 

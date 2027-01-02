@@ -33,7 +33,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]  # build_croissant imports its s
 from tools import build_croissant, build_downloads  # noqa: E402
 from tools.redistribution import leaks, load_sources, redact  # noqa: E402
 
-AUTHOR = {"family": "Mohapatra", "given": "Somesh"}
+AUTHOR = {"family": "Mohapatra", "given": "Somesh", "orcid": "0000-0001-9498-3834"}
 SITE = "https://pikulsomesh.github.io/open-weight-model-atlas/"
 DOI_PENDING = "DOI not assigned yet"
 
@@ -251,7 +251,7 @@ def citation_cff(snap: str, date: str, doi: str | None) -> str:
         'message: "If you use this dataset, please cite this snapshot."',
         f'title: "Open-Weight Model Atlas, snapshot {snap}"',
         "type: dataset", "authors:", f"  - family-names: {AUTHOR['family']}", f"    given-names: {AUTHOR['given']}",
-        "    affiliation: Independent Researcher",
+        "    affiliation: Independent Researcher", f"    orcid: \"https://orcid.org/{AUTHOR['orcid']}\"",
         f'repository-code: "{build_croissant.REPO}"', f'url: "{SITE}"', "license: CC-BY-4.0",
         f'version: "{snap}"', f"date-released: {date}", *([f"doi: {doi}"] if doi else []), ""])
 
