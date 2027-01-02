@@ -47,6 +47,12 @@ print(ok[ok.model_id.isin(fits.model_id)][["model_id", "main_task_id"]])`;
   $("dl-open").innerHTML = p.sources.filter((s) => s.scores_included).map((s) => `<li>${link(s.path, s.credit || s.title)}</li>`).join("");
   $("dl-closed").innerHTML = p.sources.filter((s) => !s.scores_included).map((s) => `<li>${link(s.path, s.title)}</li>`).join("");
 
+  if (cfg.archive) {
+    $("dl-archive-name").textContent = cfg.archive.snapshot;
+    $("dl-archive-link").href = `https://doi.org/${cfg.archive.doi}`;
+    $("dl-archive-link").textContent = `doi.org/${cfg.archive.doi}`;
+    $("dl-archive").hidden = false;
+  }
   const c = cfg.citation || {}, [year] = p.version.split("-");
   const title = `Open-Weight Model Atlas (data of ${p.version})`;
   $("dl-cite").textContent = `${c.author || "Open-Weight Model Atlas"} (${year}). ${title} [Data set].${c.url ? ` ${c.url}` : ""}`;

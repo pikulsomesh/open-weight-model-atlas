@@ -53,7 +53,6 @@ replace:
   - ['Use "Cite this repository" on GitHub \(from \[CITATION\.cff\]\(CITATION\.cff\)\) and give', 'Citation details are withheld during review. Give']
   # The published record and the ORCID iD lead to the author.
   - ['\nSnapshot [0-9.-]+ is archived with a permanent DOI:[^\n]*\n', '']
-  - ['[ \t]*<p>This page''s tables change with each update\.[^\n]*</p>\n', '']
   - ['(?:https?://)?(?:doi\.org/)?10\.5281/zenodo\.25891124', 'withheld-for-review']
   - ['(?:https?://orcid\.org/)?0000-0001-9498-3834', 'withheld-for-review']
   - ['https?://pikulsomesh\.github\.io/open-weight-model-atlas/?', '{site}/']
