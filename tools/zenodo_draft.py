@@ -17,6 +17,8 @@ from pathlib import Path
 
 import requests
 import yaml
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -112,6 +114,10 @@ def main() -> int:
         print("::error::The Zenodo token secret is missing")
         return 1
     session = requests.Session()
+    # Zenodo refused one good request with 403 and took it minutes later. POST is never repeated: it makes a draft.
+    session.mount("https://", HTTPAdapter(max_retries=Retry(
+        total=5, backoff_factor=4, status_forcelist=[403, 429, 502, 503, 504], raise_on_status=False,
+        allowed_methods=["GET", "PUT", "DELETE"])))
     session.headers["Authorization"] = f"Bearer {token}"
     api = f"https://{a.host}/api/deposit/depositions"
     spec = yaml.safe_load((TOOLS.parent / "release" / "snapshots.yaml").read_text())[a.snapshot]
